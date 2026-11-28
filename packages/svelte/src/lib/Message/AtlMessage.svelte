@@ -1,16 +1,19 @@
 <script>
 	/**
-	 * Static contextual message for feedback and guidance (`AtlMessage`).
+	 * Contextual message for feedback, status updates, and guidance (`AtlMessage`).
 	 *
 	 * Supports five semantic kinds (`neutral`, `info`, `success`, `warning`, `error`) in
 	 * both boxed callout and compact `inline` layouts (such as form field
-	 * validation). For dismissible or temporary notifications, use a dedicated
-	 * notification/toast component.
+	 * validation), plus optional user dismissal (`AtlCloseButton`), `fadeIn`, and
+	 * auto-dismiss `timeout` (with mandatory built-in pause on pointer hover or focus).
 	 *
 	 * @component
 	 * @slot title - Custom heading markup (falls back to the `title` prop; omitted when `inline` or `hideTitle` is `true`).
 	 * @slot default - Main message body content (falls back to the `subtitle` prop).
+	 * @event {CustomEvent<{ timeout: boolean }>} close - Cancelable event dispatched before the message closes (via `AtlCloseButton` or `timeout`).
 	 */
+	import { createEventDispatcher, onDestroy } from "svelte";
+	import { fade } from "svelte/transition";
 	import {
 		infoFill,
 		checkCircleFill,
@@ -18,6 +21,10 @@
 		reportFill,
 	} from "@design-atlas/ms-icons";
 	import AtlIcon from "../AtlIcon.svelte";
+	import AtlCloseButton from "../Button/AtlCloseButton.svelte";
+
+	const dispatch = createEventDispatcher();
+	const DEFAULT_TIMEOUT_MS = 4000;
 
 	/**
 	 * Semantic visual style and icon of the message.
@@ -26,10 +33,16 @@
 	export let kind = "info";
 
 	/**
-	 * Renders a compact, borderless single-line message without a title (e.g. form validation).
+	 * Renders a compact, borderless single-line message without a title or close button (e.g. form validation).
 	 * @type {boolean}
 	 */
 	export let inline = false;
+
+	/**
+	 * Controls visibility of the message (`bind:open`).
+	 * @type {boolean}
+	 */
+	export let open = true;
 
 	/**
 	 * Optional heading text displayed above the message body (ignored when `inline` or `hideTitle` is `true`).
@@ -57,6 +70,33 @@
 	export let icon = null;
 
 	/**
+	 * Enables the user-dismissible close button (`AtlCloseButton`) on boxed messages.
+	 * @type {boolean}
+	 */
+	export let allowUserDismiss = false;
+
+	/**
+	 * Visually-hidden accessible label for the dismiss button. Omit to use the default locale value (`"Close"`).
+	 * @type {string}
+	 */
+	export let dismissButtonLabel = "";
+
+	/**
+	 * Whether the message should fade in when dynamically displayed. Respects `prefers-reduced-motion`.
+	 * @type {boolean}
+	 */
+	export let fadeIn = false;
+
+	/**
+	 * Enables automatic dismissal after a period of time. Set to `true` for the default `4000` ms,
+	 * or pass a positive number of milliseconds. Ignored when `kind` is `"error"` or `inline` is `true`.
+	 * Auto-dismiss always pauses while hovered or focused and resumes once pointer and focus leave.
+	 * TODO: consider adding a stricter validator to set limits on this.
+	 * @type {boolean | number}
+	 */
+	export let timeout = false;
+
+	/**
 	 * ARIA role for the message container. Defaults to `"alert"` for `"error"` and `"warning"`,
 	 * and `"status"` for `"neutral"`, `"info"`, and `"success"`. Pass `null` or `""` to omit the role.
 	 * @type {string | null | undefined}
@@ -77,11 +117,94 @@
 		error: reportFill,
 	};
 
+	let dismissTimer;
+	let remainingMs = 0;
+	let timerStartedAt = 0;
+	let isHovered = false;
+	let isFocused = false;
+
+	function prefersReducedMotion() {
+		return (
+			typeof window !== "undefined" &&
+			typeof window.matchMedia === "function" &&
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches
+		);
+	}
+
+	function clearDismissTimer() {
+		if (dismissTimer !== undefined) {
+			clearTimeout(dismissTimer);
+			dismissTimer = undefined;
+		}
+	}
+
+	function startTimer(durationMs) {
+		clearDismissTimer();
+		if (durationMs <= 0) return;
+		remainingMs = durationMs;
+		if (isHovered || isFocused) return;
+		timerStartedAt = Date.now();
+		dismissTimer = setTimeout(() => {
+			dismissTimer = undefined;
+			remainingMs = 0;
+			dismiss(true);
+		}, remainingMs);
+	}
+
+	function pauseTimer() {
+		if (dismissTimer === undefined) return;
+		clearDismissTimer();
+		const elapsed = Date.now() - timerStartedAt;
+		remainingMs = Math.max(0, remainingMs - elapsed);
+	}
+
+	function resumeTimer() {
+		if (!open || effectiveTimeoutMs <= 0 || isHovered || isFocused) return;
+		if (dismissTimer !== undefined || remainingMs <= 0) return;
+		startTimer(remainingMs);
+	}
+
+	function handleMouseEnter() {
+		isHovered = true;
+		pauseTimer();
+	}
+
+	function handleMouseLeave() {
+		isHovered = false;
+		resumeTimer();
+	}
+
+	function handleFocusIn() {
+		isFocused = true;
+		pauseTimer();
+	}
+
+	function handleFocusOut(event) {
+		if (ref && event.relatedTarget && ref.contains(event.relatedTarget)) {
+			return;
+		}
+		isFocused = false;
+		resumeTimer();
+	}
+
+	function dismiss(viaTimeout = false) {
+		clearDismissTimer();
+		const shouldClose = dispatch(
+			"close",
+			{ timeout: viaTimeout },
+			{ cancelable: true },
+		);
+		if (shouldClose) {
+			open = false;
+		}
+	}
+
 	$: activeKind = kind in kindIcons ? kind : "info";
 	$: canOverrideIcon = activeKind === "info" || activeKind === "neutral";
 	$: activeIcon = canOverrideIcon && icon ? icon : kindIcons[activeKind];
 	$: iconColorClass =
 		activeKind === "neutral" ? "color-base" : `color-${activeKind}`;
+	$: canDismiss = allowUserDismiss && !inline;
 	$: showTitle =
 		!inline && !hideTitle && (Boolean(title) || Boolean($$slots.title));
 	$: hasBody = Boolean($$slots.default) || Boolean(subtitle);
@@ -98,36 +221,79 @@
 				? "alert"
 				: "status"
 			: role || undefined;
+	$: effectiveTimeoutMs =
+		inline || activeKind === "error"
+			? 0
+			: timeout === true
+				? DEFAULT_TIMEOUT_MS
+				: typeof timeout === "number" && timeout > 0
+					? timeout
+					: 0;
+	$: fadeDuration = fadeIn && !prefersReducedMotion() ? 200 : 0;
+
+	$: {
+		clearDismissTimer();
+		if (open && effectiveTimeoutMs > 0) {
+			startTimer(effectiveTimeoutMs);
+		} else {
+			remainingMs = 0;
+			if (!open) {
+				isHovered = false;
+				isFocused = false;
+			}
+		}
+	}
+
+	onDestroy(() => {
+		clearDismissTimer();
+	});
 </script>
 
-<div
-	bind:this={ref}
-	{...$$restProps}
-	class="atl-message atl-message--{activeKind} {variantClasses} {$$restProps.class ??
-		''}"
-	class:atl-message--inline={inline}
-	role={resolvedRole}
->
-	<div class="atl-message__icon {iconColorClass}" aria-hidden="true">
-		<AtlIcon icon={activeIcon} size={inline ? "20px" : "24px"} />
-	</div>
-	<div class="atl-message__content">
-		{#if showTitle}
-			<div class="atl-message__title semibold color-base">
-				<slot name="title">{title}</slot>
+{#if open}
+	<div
+		bind:this={ref}
+		{...$$restProps}
+		class="atl-message atl-message--{activeKind} {variantClasses} {$$restProps.class ??
+			''}"
+		class:atl-message--inline={inline}
+		class:atl-message--dismissible={canDismiss}
+		role={resolvedRole}
+		in:fade={{ duration: fadeDuration }}
+		on:mouseenter={handleMouseEnter}
+		on:mouseleave={handleMouseLeave}
+		on:focusin={handleFocusIn}
+		on:focusout={handleFocusOut}
+	>
+		<div class="atl-message__icon {iconColorClass}" aria-hidden="true">
+			<AtlIcon icon={activeIcon} size={inline ? "20px" : "24px"} />
+		</div>
+		<div class="atl-message__content">
+			{#if showTitle}
+				<div class="atl-message__title semibold color-base">
+					<slot name="title">{title}</slot>
+				</div>
+			{/if}
+			{#if hasBody}
+				<div
+					class="atl-message__body {inline
+						? 'body-sm bold'
+						: 'body-md color-base'}"
+				>
+					<slot>{subtitle}</slot>
+				</div>
+			{/if}
+		</div>
+
+		{#if canDismiss}
+			<div class="atl-message__close">
+				<AtlCloseButton
+					label={dismissButtonLabel}
+					on:click={() => dismiss(false)}
+				/>
 			</div>
 		{/if}
-		{#if hasBody}
-			<div
-				class="atl-message__body {inline
-					? 'body-sm bold'
-					: 'body-md color-base'}"
-			>
-				<slot>{subtitle}</slot>
-			</div>
-		{/if}
 	</div>
-</div>
+{/if}
 
 <style>
 	.atl-message {
@@ -143,6 +309,10 @@
 		border-width: var(--border-width-1);
 		border-style: solid;
 		box-sizing: border-box;
+
+		&.atl-message--dismissible {
+			padding-inline-end: var(--spacing-32);
+		}
 
 		& .atl-message__icon {
 			width: 24px;
@@ -168,6 +338,12 @@
 
 		& .atl-message__body {
 			line-height: 1.25;
+		}
+
+		& .atl-message__close {
+			position: absolute;
+			inset-block-start: var(--spacing-4);
+			inset-inline-end: var(--spacing-4);
 		}
 
 		&.atl-message--inline {
