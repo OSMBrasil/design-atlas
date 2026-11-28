@@ -23,7 +23,7 @@ npm install @design-atlas/svelte
 ## Available Components
 
 - `AtlAccordion` / `AtlAccordionItem` - Compositional accordion component
-- `AtlButton` - Button component
+- `AtlButton` / `AtlCloseButton` - Button and circular close button components
 - `AtlCheckbox` - Checkbox input component
 - `AtlField` - Form field wrapper
 - `AtlLabel` - Form label component

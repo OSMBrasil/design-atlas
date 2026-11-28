@@ -4,7 +4,7 @@
   import { expect } from "storybook/test";
   import AtlAccordion from "@atlas/Accordion/AtlAccordion.svelte";
   import AtlAccordionItem from "@atlas/Accordion/AtlAccordionItem.svelte";
-  import AtlButton from "@atlas/AtlButton.svelte";
+  import AtlButton from "@atlas/Button/AtlButton.svelte";
   import AtlCheckbox from "@atlas/AtlCheckbox.svelte";
 
   const { Story } = defineMeta({

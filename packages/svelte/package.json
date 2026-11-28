@@ -17,6 +17,10 @@
       "svelte": "./dist/Accordion/index.js",
       "import": "./dist/Accordion/index.js"
     },
+    "./Button": {
+      "svelte": "./dist/Button/index.js",
+      "import": "./dist/Button/index.js"
+    },
     "./Message": {
       "svelte": "./dist/Message/index.js",
       "import": "./dist/Message/index.js"
