@@ -1,0 +1,100 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "./Button.stories.svelte";
+
+<Meta of={ButtonStories} />
+
+# Button
+
+## Overview
+
+A **Button** (`AtlButton`) triggers an action or navigates to a destination. It supports four visual kinds (`primary`, `outline`, `tertiary`, `danger`), leading or trailing icons from `@design-atlas/ms-icons`, square `iconOnly` buttons with accessible descriptions, and anchor (`<a>`) rendering when `href` is provided.
+
+<Canvas of={ButtonStories.BasicUsage} />
+
+<Controls of={ButtonStories.BasicUsage} />
+
+## Examples
+
+### Outline
+
+Secondary bordered button (`kind="outline"`) for medium-emphasis actions.
+
+<Canvas of={ButtonStories.Outline} />
+
+### Tertiary
+
+Low-emphasis transparent button (`kind="tertiary"`) for subtle actions.
+
+<Canvas of={ButtonStories.Tertiary} />
+
+### Danger
+
+Destructive action button (`kind="danger"`) for irreversible operations.
+
+<Canvas of={ButtonStories.Danger} />
+
+### With Icon
+
+Leading icon from `@design-atlas/ms-icons` (`icon="add"`).
+
+<Canvas of={ButtonStories.WithIcon} />
+
+### Icon at End
+
+Trailing directional icon (`iconPosition="end"`), automatically mirrored in RTL layouts.
+
+<Canvas of={ButtonStories.IconEnd} />
+
+### Icon Only
+
+Square icon-only button (`iconOnly={true}`). Always provide `iconDescription` for an accessible name.
+
+<Canvas of={ButtonStories.IconOnly} />
+
+### As Link
+
+Passing `href` renders a semantic `<a>` element styled as a button.
+
+<Canvas of={ButtonStories.AsLink} />
+
+### Disabled
+
+Disabled button state (`disabled={true}`).
+
+<Canvas of={ButtonStories.Disabled} />
+
+## Technical implementation
+
+### Events
+
+| Component | Event | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlButton` | `click`, `focus`, `blur`, `mouseenter`, `mouseleave`, `mouseover` | Native DOM event | Forwarded from the underlying `<button>` or `<a>` element. |
+
+### Props
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlButton` | `kind` | `"primary" \| "outline" \| "tertiary" \| "danger"` | `"primary"` | Visual style variant of the button. |
+| `AtlButton` | `type` | `"button" \| "submit" \| "reset"` | `"button"` | Native HTML button type (ignored when `href` is provided). |
+| `AtlButton` | `disabled` | `boolean` | `false` | Disables interaction on the button or anchor element. |
+| `AtlButton` | `icon` | `IconDefinition \| string \| null` | `null` | Optional icon from `@design-atlas/ms-icons`. |
+| `AtlButton` | `iconPosition` | `"start" \| "end"` | `"start"` | Placement of the icon relative to the label (adapts in RTL). |
+| `AtlButton` | `iconOnly` | `boolean` | `false` | Renders a square icon-only button. |
+| `AtlButton` | `iconDescription` | `string` | `""` | Accessible label (`aria-label`) and tooltip used when `iconOnly` is `true`. |
+| `AtlButton` | `href` | `string \| undefined` | `undefined` | When provided, renders an `<a>` element styled as a button. |
+| `AtlButton` | `ref` | `HTMLButtonElement \| HTMLAnchorElement \| null` (bindable) | `null` | Reference to the underlying `<button>` or `<a>` element. |
+
+### Slots
+
+| Component | Slot | Description |
+| --- | --- | --- |
+| `AtlButton` | `default` | Visible button label (not rendered when `iconOnly` is `true`). |
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the button. |
+| `Enter` | Activates the focused `<button>` or navigates the `<a>` link. |
+| `Space` | Activates the focused `<button>`. |
