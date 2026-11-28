@@ -21,6 +21,10 @@
       "svelte": "./dist/Button/index.js",
       "import": "./dist/Button/index.js"
     },
+    "./Label": {
+      "svelte": "./dist/Label/index.js",
+      "import": "./dist/Label/index.js"
+    },
     "./Message": {
       "svelte": "./dist/Message/index.js",
       "import": "./dist/Message/index.js"

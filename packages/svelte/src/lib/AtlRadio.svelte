@@ -1,5 +1,5 @@
 <script lang="ts">
-	import AtlLabel from './AtlLabel.svelte';
+	import AtlLabel from './Label/AtlLabel.svelte';
 
 	interface RadioOption {
 		key: string;

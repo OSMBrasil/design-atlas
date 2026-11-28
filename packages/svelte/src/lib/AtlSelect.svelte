@@ -1,7 +1,7 @@
 <script>
 	import { keyboardArrowDown } from '@design-atlas/ms-icons';
 	import AtlIcon from './AtlIcon.svelte';
-	import AtlLabel from './AtlLabel.svelte';
+	import AtlLabel from './Label/AtlLabel.svelte';
 	import { getAtlLocale } from './i18n/messages.js';
 
 	const atlLocale = getAtlLocale();

@@ -4,7 +4,7 @@
 
 <script>
 	import AtlMessage from './Message/AtlMessage.svelte';
-	import AtlLabel from './AtlLabel.svelte';
+	import AtlLabel from './Label/AtlLabel.svelte';
 	import AtlTextInput from './AtlTextInput.svelte';
 
 	// Identifier

@@ -2,11 +2,11 @@
 export { AtlAccordion, AtlAccordionItem } from "./Accordion/index.js";
 export { AtlMessage } from "./Message/index.js";
 export { AtlButton, AtlButtonGroup } from "./Button/index.js";
+export { AtlLabel } from "./Label/index.js";
 export { default as AtlCheckbox } from "./AtlCheckbox.svelte";
 export { default as AtlContainer } from "./AtlContainer.svelte";
 export { default as AtlField } from "./AtlField.svelte";
 export { default as AtlIcon } from "./AtlIcon.svelte";
-export { default as AtlLabel } from "./AtlLabel.svelte";
 export { default as AtlLink } from "./AtlLink.svelte";
 export { default as AtlLocaleProvider } from "./AtlLocaleProvider.svelte";
 export { default as AtlMenu } from "./AtlMenu.svelte";

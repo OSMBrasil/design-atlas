@@ -4,7 +4,7 @@
 
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import AtlLabel from './AtlLabel.svelte';
+	import AtlLabel from './Label/AtlLabel.svelte';
 
 	type Status = 'default' | 'success' | 'error';
 	type Resize = 'none' | 'vertical' | 'horizontal' | 'both';
