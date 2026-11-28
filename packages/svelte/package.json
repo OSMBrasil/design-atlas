@@ -16,6 +16,10 @@
     "./Accordion": {
       "svelte": "./dist/Accordion/index.js",
       "import": "./dist/Accordion/index.js"
+    },
+    "./Message": {
+      "svelte": "./dist/Message/index.js",
+      "import": "./dist/Message/index.js"
     }
   },
   "files": [

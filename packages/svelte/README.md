@@ -12,22 +12,23 @@ npm install @design-atlas/svelte
 
 ```svelte
 <script>
-  import { AtlButton, AtlAlert, AtlField } from '@design-atlas/svelte';
+  import { AtlButton, AtlMessage, AtlField } from '@design-atlas/svelte';
 </script>
 
 <AtlButton>Click me</AtlButton>
-<AtlAlert type="info">This is an info message</AtlAlert>
+<AtlMessage kind="info">This is an info message</AtlMessage>
 <AtlField label="Name" placeholder="Enter your name" />
 ```
 
 ## Available Components
 
-- `AtlAlert` - Alert/notification component
+- `AtlAccordion` / `AtlAccordionItem` - Compositional accordion component
 - `AtlButton` - Button component
 - `AtlCheckbox` - Checkbox input component
 - `AtlField` - Form field wrapper
 - `AtlLabel` - Form label component
 - `AtlLink` - Link component
+- `AtlMessage` - Contextual static message and inline validation component
 - `AtlRadio` - Radio button component
 - `AtlSelect` - Select dropdown component
 - `AtlTextArea` - Multi-line text input

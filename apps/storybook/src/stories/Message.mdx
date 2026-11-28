@@ -1,0 +1,106 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as MessageStories from "./Message.stories.svelte";
+
+<Meta of={MessageStories} />
+
+# Message
+
+## Overview
+
+A **Message** (`AtlMessage`) displays static contextual feedback, status information, or form validation guidance directly within the page layout. It supports five semantic kinds (`neutral`, `info`, `success`, `warning`, `error`) in both boxed callout and compact `inline` layouts.
+
+For temporary or dismissible notifications, use a dedicated notification or toast component instead.
+
+<Canvas of={MessageStories.BasicUsage} />
+
+<Controls of={MessageStories.BasicUsage} />
+
+## Examples
+
+### Neutral
+
+Neutral callout (`kind="neutral"`) styled with base surface, border, and icon tokens (`--bgn-base`, `--border-color-base`, `--color-base`) and automatic `role="status"`.
+
+<Canvas of={MessageStories.Neutral} />
+
+### Success
+
+Positive confirmation callout (`kind="success"`) with automatic `role="status"`.
+
+<Canvas of={MessageStories.Success} />
+
+### Warning
+
+Cautionary callout (`kind="warning"`) with automatic `role="alert"`.
+
+<Canvas of={MessageStories.Warning} />
+
+### Error
+
+Critical error callout (`kind="error"`) with automatic `role="alert"`.
+
+<Canvas of={MessageStories.Error} />
+
+### Without Title
+
+Set `hideTitle={true}` (or omit `title`) to render a single-block callout with only the status icon and message body.
+
+<Canvas of={MessageStories.WithoutTitle} />
+
+### Inline
+
+Compact, borderless variant (`inline={true}`) designed for form validation inside `AtlField`. Titles are automatically hidden in inline mode.
+
+<Canvas of={MessageStories.Inline} />
+
+### Inline Kinds
+
+All five semantic kinds (`neutral`, `info`, `success`, `warning`, `error`) rendered in compact `inline` mode.
+
+<Canvas of={MessageStories.InlineKinds} />
+
+### Custom Icon
+
+Use the `icon` prop (an `IconDefinition` or icon name from `@design-atlas/ms-icons`) to customize the leading icon on `"info"` and `"neutral"` messages. Semantic status kinds (`"success"`, `"warning"`, `"error"`) ignore `icon` and always keep their canonical status icon.
+
+<Canvas of={MessageStories.CustomIcon} />
+
+### With Rich Content
+
+Use the named `title` slot and the default slot to compose formatted text or links such as `AtlLink`.
+
+<Canvas of={MessageStories.WithRichContent} />
+
+## Technical implementation
+
+### Events
+
+`AtlMessage` is a static, non-interactive container and does not dispatch custom events. Standard HTML attributes and event listeners are forwarded to the root `<div>` element via `$$restProps`.
+
+### Props
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlMessage` | `kind` | `"neutral" \| "info" \| "success" \| "warning" \| "error"` | `"info"` | Semantic visual style and status icon of the message. |
+| `AtlMessage` | `inline` | `boolean` | `false` | Renders a compact, borderless single-line message without a title. |
+| `AtlMessage` | `icon` | `IconDefinition \| string \| null` | `null` | Custom icon from `@design-atlas/ms-icons`. Only applies when `kind` is `"info"` or `"neutral"`; ignored for `"success"`, `"warning"`, and `"error"`. |
+| `AtlMessage` | `title` | `string` | `""` | Optional heading text displayed above the message body (ignored when `inline` or `hideTitle` is `true`). |
+| `AtlMessage` | `hideTitle` | `boolean` | `false` | Hides the heading block even when `title` or `slot="title"` is provided. |
+| `AtlMessage` | `subtitle` | `string` | `""` | Plain-text body content used when the default slot is not provided. |
+| `AtlMessage` | `role` | `string \| null \| undefined` | auto (`"alert"` for `error`/`warning`, `"status"` for `neutral`/`info`/`success`) | ARIA role for the container. Pass `null` or `""` to omit the role attribute. |
+| `AtlMessage` | `ref` | `HTMLDivElement \| null` (bindable) | `null` | Reference to the root `<div>` element. |
+
+### Slots
+
+| Component | Slot | Description |
+| --- | --- | --- |
+| `AtlMessage` | `title` | Custom heading markup inside the title block (falls back to the `title` prop; omitted when `inline` or `hideTitle` is `true`). |
+| `AtlMessage` | `default` | Main message body content—accepts text, rich HTML, or interactive components (falls back to the `subtitle` prop). |
+
+## Keyboard Navigation
+
+`AtlMessage` itself is non-interactive and does not capture keyboard focus.
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus through any interactive elements (such as `AtlLink`) placed inside the default slot. |

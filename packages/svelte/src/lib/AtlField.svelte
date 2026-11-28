@@ -3,7 +3,7 @@
 </script>
 
 <script>
-	import AtlAlert from './AtlAlert.svelte';
+	import AtlMessage from './Message/AtlMessage.svelte';
 	import AtlLabel from './AtlLabel.svelte';
 	import AtlTextInput from './AtlTextInput.svelte';
 
@@ -80,9 +80,9 @@
 
 		{#if showInlineAlert}
 			<div id={alertId} class="atl-field__alert">
-				<AtlAlert type="inline" state={status} title={false}>
+				<AtlMessage inline kind={status}>
 					{alertMessage}
-				</AtlAlert>
+				</AtlMessage>
 			</div>
 		{/if}
 	</fieldset>
@@ -123,9 +123,9 @@
 
 		{#if showInlineAlert}
 			<div id={alertId} class="atl-field__alert">
-				<AtlAlert type="inline" state={status} title={false}>
+				<AtlMessage inline kind={status}>
 					{alertMessage}
-				</AtlAlert>
+				</AtlMessage>
 			</div>
 		{/if}
 	</div>

@@ -1,0 +1,338 @@
+<script module lang="ts">
+  import type { ComponentProps } from "svelte";
+  import { defineMeta } from "@storybook/addon-svelte-csf";
+  import { expect } from "storybook/test";
+  import { icons } from "@design-atlas/ms-icons";
+  import AtlMessage from "@atlas/Message/AtlMessage.svelte";
+  import AtlLink from "@atlas/AtlLink.svelte";
+
+  const fillIconNames = Object.keys(icons).filter((name) =>
+    name.endsWith("-fill"),
+  );
+  const outlineIconNames = Object.keys(icons).filter(
+    (name) => !name.endsWith("-fill"),
+  );
+  const iconOptions = ["", ...fillIconNames, ...outlineIconNames];
+
+  const { Story } = defineMeta({
+    title: "Components/Message",
+    component: AtlMessage,
+    tags: ["!autodocs"],
+    render: template,
+    args: {
+      kind: "info",
+      inline: false,
+      icon: "",
+      title: "Scheduled maintenance",
+      hideTitle: false,
+      subtitle:
+        "Map tile exports will be read-only on Saturday from 02:00 to 04:00 UTC.",
+    },
+    argTypes: {
+      kind: {
+        control: "select",
+        options: ["neutral", "info", "success", "warning", "error"],
+        description: "Semantic visual style and status icon of the message.",
+        table: { category: "Appearance" },
+      },
+      inline: {
+        control: "boolean",
+        description:
+          "Renders a compact, borderless single-line message without a title (used for form field validation).",
+        table: { category: "Appearance" },
+      },
+      icon: {
+        control: {
+          type: "select",
+          labels: { "": "Default (info-fill)" },
+        },
+        options: iconOptions,
+        description:
+          'Custom icon from @design-atlas/ms-icons (IconDefinition or icon name). Only applies when kind is "info" or "neutral".',
+        table: { category: "Appearance" },
+      },
+      title: {
+        control: "text",
+        description:
+          "Optional heading text displayed above the message body (ignored when inline or hideTitle is true).",
+        table: { category: "Content" },
+      },
+      hideTitle: {
+        control: "boolean",
+        description:
+          "Hides the heading block even when title or slot=\"title\" is provided.",
+        table: { category: "Content" },
+      },
+      subtitle: {
+        control: "text",
+        description:
+          "Plain-text body content used when the default slot is not provided.",
+        table: { category: "Content" },
+      },
+      role: {
+        control: "text",
+        description:
+          'ARIA role override. Defaults to "alert" for error/warning and "status" for neutral/info/success.',
+        table: { category: "Accessibility" },
+      },
+    },
+  });
+</script>
+
+{#snippet template(args: ComponentProps<typeof AtlMessage>)}
+  <AtlMessage {...args} />
+{/snippet}
+
+<Story
+  name="BasicUsage"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'Default informational callout (`kind="info"`). Automatically sets `role="status"` and displays an icon, optional title, and body text.',
+      },
+    },
+  }}
+  play={async ({ canvas }) => {
+    const message = canvas.getByRole("status");
+    await expect(message).toBeVisible();
+    await expect(canvas.getByText("Scheduled maintenance")).toBeVisible();
+  }}
+/>
+
+<Story
+  name="Neutral"
+  args={{
+    kind: "neutral",
+    title: "Title",
+    subtitle: "A simple primary Info—check it out!",
+  }}
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'Neutral callout (`kind="neutral"`) using base surface (`--bgn-base`), border (`--border-color-base`), and icon/text (`--color-base`) tokens with `role="status"`.',
+      },
+    },
+  }}
+  play={async ({ canvas }) => {
+    const message = canvas.getByRole("status");
+    await expect(message).toBeVisible();
+    await expect(message).toHaveClass("bgn-base", "border-color-base");
+    await expect(canvas.getByText("Title")).toBeVisible();
+  }}
+/>
+
+<Story
+  name="Success"
+  args={{
+    kind: "success",
+    title: "Changes saved",
+    subtitle: "Your layer visibility settings have been updated.",
+  }}
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'Positive confirmation callout (`kind="success"`) with `role="status"`.',
+      },
+    },
+  }}
+  play={async ({ canvas }) => {
+    const message = canvas.getByRole("status");
+    await expect(message).toBeVisible();
+    await expect(canvas.getByText("Changes saved")).toBeVisible();
+  }}
+/>
+
+<Story
+  name="Warning"
+  args={{
+    kind: "warning",
+    title: "Offline cache almost full",
+    subtitle: "This area has used 90% of its allocated offline map storage.",
+  }}
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'Cautionary callout (`kind="warning"`) with automatic `role="alert"`.',
+      },
+    },
+  }}
+  play={async ({ canvas }) => {
+    const message = canvas.getByRole("alert");
+    await expect(message).toBeVisible();
+    await expect(canvas.getByText("Offline cache almost full")).toBeVisible();
+  }}
+/>
+
+<Story
+  name="Error"
+  args={{
+    kind: "error",
+    title: "Unable to publish changeset",
+    subtitle: "Resolve the conflicting road segments before uploading again.",
+  }}
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'Critical error callout (`kind="error"`) with automatic `role="alert"`.',
+      },
+    },
+  }}
+  play={async ({ canvas }) => {
+    const message = canvas.getByRole("alert");
+    await expect(message).toBeVisible();
+    await expect(
+      canvas.getByText("Unable to publish changeset"),
+    ).toBeVisible();
+  }}
+/>
+
+<Story
+  name="WithoutTitle"
+  args={{
+    kind: "info",
+    title: "Hidden heading",
+    hideTitle: true,
+    subtitle: "Coordinates are displayed in WGS 84 decimal degrees.",
+  }}
+  parameters={{
+    docs: {
+      description: {
+        story:
+          "Set `hideTitle={true}` (or omit `title`) to render a single-block callout with only the icon and message body.",
+      },
+    },
+  }}
+  play={async ({ canvas }) => {
+    await expect(canvas.queryByText("Hidden heading")).toBeNull();
+    await expect(
+      canvas.getByText("Coordinates are displayed in WGS 84 decimal degrees."),
+    ).toBeVisible();
+  }}
+/>
+
+<Story
+  name="Inline"
+  args={{
+    inline: true,
+    kind: "error",
+    title: "Ignored in inline mode",
+    subtitle: "This field is required.",
+  }}
+  parameters={{
+    docs: {
+      description: {
+        story:
+          "Compact, borderless inline variant (`inline={true}`) designed for form field validation inside `AtlField`. Titles are automatically hidden.",
+      },
+    },
+  }}
+  play={async ({ canvas }) => {
+    const message = canvas.getByRole("alert");
+    await expect(message).toBeVisible();
+    await expect(canvas.getByText("This field is required.")).toBeVisible();
+    await expect(canvas.queryByText("Ignored in inline mode")).toBeNull();
+  }}
+/>
+
+<Story
+  name="InlineKinds"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          "All five semantic kinds (`neutral`, `info`, `success`, `warning`, `error`) rendered in compact `inline` mode.",
+      },
+    },
+  }}
+>
+  {#snippet template()}
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <AtlMessage inline kind="neutral">
+        Standard projection applied to this layer.
+      </AtlMessage>
+      <AtlMessage inline kind="info">
+        Optional postal code for regional search.
+      </AtlMessage>
+      <AtlMessage inline kind="success">
+        Address verified on OpenStreetMap.
+      </AtlMessage>
+      <AtlMessage inline kind="warning">
+        Coordinates fall outside the selected bounding box.
+      </AtlMessage>
+      <AtlMessage inline kind="error">
+        Enter a valid latitude between -90 and 90.
+      </AtlMessage>
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="CustomIcon"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'Customizing the leading icon with `icon` from `@design-atlas/ms-icons`. Icon overrides are only applied to `"info"` and `"neutral"`—`"success"`, `"warning"`, and `"error"` always preserve their canonical status icon.',
+      },
+    },
+  }}
+  play={async ({ canvas }) => {
+    const statuses = canvas.getAllByRole("status");
+    await expect(statuses).toHaveLength(2);
+    const errorAlert = canvas.getByRole("alert");
+    await expect(errorAlert).toBeVisible();
+  }}
+>
+  {#snippet template()}
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <AtlMessage
+        kind="info"
+        icon="layers-fill"
+        title="Custom map layers"
+        subtitle="You can switch between satellite and vector tile overlays at any time."
+      />
+      <AtlMessage
+        kind="neutral"
+        icon="map-fill"
+        title="Offline area selected"
+        subtitle="This region will remain available without an active connection."
+      />
+      <AtlMessage
+        kind="error"
+        icon="map-fill"
+        title="Semantic icon locked"
+        subtitle="Even when a custom icon is passed, error messages keep their canonical status icon."
+      />
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="WithRichContent"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          "Using the named `title` slot and default slot to compose formatted text and interactive Design Atlas components such as `AtlLink`.",
+      },
+    },
+  }}
+>
+  {#snippet template()}
+    <AtlMessage kind="info">
+      <svelte:fragment slot="title">
+        New tagging guidelines available
+      </svelte:fragment>
+      Review the updated highway classification rules in the
+      <AtlLink href="https://wiki.openstreetmap.org" target="_blank">
+        OpenStreetMap Wiki
+      </AtlLink>
+      before mapping new segments.
+    </AtlMessage>
+  {/snippet}
+</Story>
