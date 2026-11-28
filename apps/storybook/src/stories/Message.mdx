@@ -7,9 +7,7 @@ import * as MessageStories from "./Message.stories.svelte";
 
 ## Overview
 
-A **Message** (`AtlMessage`) displays static contextual feedback, status information, or form validation guidance directly within the page layout. It supports five semantic kinds (`neutral`, `info`, `success`, `warning`, `error`) in both boxed callout and compact `inline` layouts.
-
-For temporary or dismissible notifications, use a dedicated notification or toast component instead.
+A **Message** (`AtlMessage`) displays contextual feedback, status information, or form validation guidance directly within the page layout. It supports five semantic kinds (`neutral`, `info`, `success`, `warning`, `error`) in both boxed callout and compact `inline` layouts, with optional user dismissal (`AtlCloseButton`), `fadeIn`, and auto-dismiss `timeout` (with mandatory built-in pause on hover and focus).
 
 <Canvas of={MessageStories.BasicUsage} />
 
@@ -65,6 +63,24 @@ Use the `icon` prop (an `IconDefinition` or icon name from `@design-atlas/ms-ico
 
 <Canvas of={MessageStories.CustomIcon} />
 
+### Dismissible
+
+Enable user dismissal on boxed messages with `allowUserDismiss={true}`. Uses `AtlCloseButton` with an accessible label (`dismissButtonLabel`, defaulting to `"Close"`).
+
+<Canvas of={MessageStories.Dismissible} />
+
+### Fade In
+
+Set `fadeIn={true}` on messages that appear dynamically after page load. Automatically respects `prefers-reduced-motion`.
+
+<Canvas of={MessageStories.FadeIn} />
+
+### Auto Dismiss (Timeout)
+
+Set `timeout={true}` (4000 ms) or a custom number of milliseconds to dismiss automatically. The countdown always pauses while the pointer is hovered over the message or focus is inside it, and resumes once both leave. Error messages (`kind="error"`) always ignore `timeout`.
+
+<Canvas of={MessageStories.AutoDismiss} />
+
 ### With Rich Content
 
 Use the named `title` slot and the default slot to compose formatted text or links such as `AtlLink`.
@@ -75,18 +91,25 @@ Use the named `title` slot and the default slot to compose formatted text or lin
 
 ### Events
 
-`AtlMessage` is a static, non-interactive container and does not dispatch custom events. Standard HTML attributes and event listeners are forwarded to the root `<div>` element via `$$restProps`.
+| Component | Event | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlMessage` | `close` | `CustomEvent<{ timeout: boolean }>` | Cancelable event dispatched before the message closes via `AtlCloseButton` (`timeout: false`) or auto-dismiss (`timeout: true`). Call `event.preventDefault()` to keep it open. |
 
 ### Props
 
 | Component | Prop | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `AtlMessage` | `kind` | `"neutral" \| "info" \| "success" \| "warning" \| "error"` | `"info"` | Semantic visual style and status icon of the message. |
-| `AtlMessage` | `inline` | `boolean` | `false` | Renders a compact, borderless single-line message without a title. |
+| `AtlMessage` | `inline` | `boolean` | `false` | Renders a compact, borderless single-line message without a title or close button. |
+| `AtlMessage` | `open` | `boolean` (bindable) | `true` | Controls visibility of the message (`bind:open`). |
 | `AtlMessage` | `icon` | `IconDefinition \| string \| null` | `null` | Custom icon from `@design-atlas/ms-icons`. Only applies when `kind` is `"info"` or `"neutral"`; ignored for `"success"`, `"warning"`, and `"error"`. |
 | `AtlMessage` | `title` | `string` | `""` | Optional heading text displayed above the message body (ignored when `inline` or `hideTitle` is `true`). |
 | `AtlMessage` | `hideTitle` | `boolean` | `false` | Hides the heading block even when `title` or `slot="title"` is provided. |
 | `AtlMessage` | `subtitle` | `string` | `""` | Plain-text body content used when the default slot is not provided. |
+| `AtlMessage` | `allowUserDismiss` | `boolean` | `false` | Displays `AtlCloseButton` so the user can dismiss boxed messages. |
+| `AtlMessage` | `dismissButtonLabel` | `string` | `""` (`"Close"` via locale) | Visually-hidden accessible label for the dismiss button. |
+| `AtlMessage` | `fadeIn` | `boolean` | `false` | Fades the message in when dynamically displayed (respects `prefers-reduced-motion`). |
+| `AtlMessage` | `timeout` | `boolean \| number` | `false` | Enables auto-dismiss (`true` = `4000` ms, or custom ms). Ignored when `kind="error"` or `inline={true}`. Always pauses on hover and focus. |
 | `AtlMessage` | `role` | `string \| null \| undefined` | auto (`"alert"` for `error`/`warning`, `"status"` for `neutral`/`info`/`success`) | ARIA role for the container. Pass `null` or `""` to omit the role attribute. |
 | `AtlMessage` | `ref` | `HTMLDivElement \| null` (bindable) | `null` | Reference to the root `<div>` element. |
 
@@ -99,8 +122,7 @@ Use the named `title` slot and the default slot to compose formatted text or lin
 
 ## Keyboard Navigation
 
-`AtlMessage` itself is non-interactive and does not capture keyboard focus.
-
 | Key | Action |
 | --- | --- |
-| `Tab` / `Shift + Tab` | Moves focus through any interactive elements (such as `AtlLink`) placed inside the default slot. |
+| `Tab` / `Shift + Tab` | Moves focus through interactive elements inside the default slot and to `AtlCloseButton` (when `allowUserDismiss` is enabled). Focusing inside a timed message pauses auto-dismiss until focus leaves. |
+| `Enter` / `Space` | Activates the focused `AtlCloseButton` to dismiss the message. |

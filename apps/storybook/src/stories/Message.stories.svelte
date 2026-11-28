@@ -4,6 +4,7 @@
   import { expect } from "storybook/test";
   import { icons } from "@design-atlas/ms-icons";
   import AtlMessage from "@atlas/Message/AtlMessage.svelte";
+  import AtlButton from "@atlas/Button/AtlButton.svelte";
   import AtlLink from "@atlas/AtlLink.svelte";
 
   const fillIconNames = Object.keys(icons).filter((name) =>
@@ -27,6 +28,10 @@
       hideTitle: false,
       subtitle:
         "Map tile exports will be read-only on Saturday from 02:00 to 04:00 UTC.",
+      allowUserDismiss: false,
+      dismissButtonLabel: "",
+      fadeIn: false,
+      timeout: false,
     },
     argTypes: {
       kind: {
@@ -60,7 +65,7 @@
       hideTitle: {
         control: "boolean",
         description:
-          "Hides the heading block even when title or slot=\"title\" is provided.",
+          'Hides the heading block even when title or slot="title" is provided.',
         table: { category: "Content" },
       },
       subtitle: {
@@ -68,6 +73,30 @@
         description:
           "Plain-text body content used when the default slot is not provided.",
         table: { category: "Content" },
+      },
+      allowUserDismiss: {
+        control: "boolean",
+        description:
+          "Displays the AtlCloseButton so the user can dismiss boxed messages.",
+        table: { category: "Behavior" },
+      },
+      dismissButtonLabel: {
+        control: "text",
+        description:
+          'Accessible label for the dismiss button. Omit to use the default locale value ("Close").',
+        table: { category: "Accessibility" },
+      },
+      fadeIn: {
+        control: "boolean",
+        description:
+          "Fades the message in when dynamically displayed (respects prefers-reduced-motion).",
+        table: { category: "Behavior" },
+      },
+      timeout: {
+        control: "boolean",
+        description:
+          'Enables automatic dismissal (true = 4000ms, or pass a number of ms). Ignored for kind="error". Always pauses on hover or focus.',
+        table: { category: "Behavior" },
       },
       role: {
         control: "text",
@@ -77,6 +106,13 @@
       },
     },
   });
+</script>
+
+<script lang="ts">
+  let showDismissible = $state(true);
+  let showFadeIn = $state(false);
+  let showTimeout = $state(false);
+  let showErrorTimeout = $state(false);
 </script>
 
 {#snippet template(args: ComponentProps<typeof AtlMessage>)}
@@ -308,6 +344,133 @@
         title="Semantic icon locked"
         subtitle="Even when a custom icon is passed, error messages keep their canonical status icon."
       />
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="Dismissible"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          "User-dismissible message (`allowUserDismiss={true}`) using `AtlCloseButton`. Click the close button to dismiss, or click the button below to show it again.",
+      },
+    },
+  }}
+  play={async ({ canvas, userEvent }) => {
+    const closeBtn = canvas.getByRole("button", { name: /close/i });
+    await expect(closeBtn).toBeVisible();
+    await userEvent.click(closeBtn);
+    await expect(canvas.queryByRole("status")).toBeNull();
+  }}
+>
+  {#snippet template()}
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      {#if showDismissible}
+        <AtlMessage
+          kind="info"
+          allowUserDismiss
+          bind:open={showDismissible}
+          title="Dismissible message"
+          subtitle="Click the circular close button in the top corner to dismiss this message."
+        />
+      {:else}
+        <div>
+          <AtlButton on:click={() => (showDismissible = true)}>
+            Show dismissible message
+          </AtlButton>
+        </div>
+      {/if}
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="FadeIn"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          "Dynamic message with `fadeIn={true}` triggered by a button. Respects `prefers-reduced-motion`.",
+      },
+    },
+  }}
+  play={async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", {
+      name: /show message with fade-in/i,
+    });
+    await userEvent.click(trigger);
+    await expect(canvas.getByRole("status")).toBeVisible();
+  }}
+>
+  {#snippet template()}
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div>
+        <AtlButton on:click={() => (showFadeIn = true)}>
+          Show message with fade-in
+        </AtlButton>
+      </div>
+      {#if showFadeIn}
+        <AtlMessage
+          kind="info"
+          fadeIn
+          allowUserDismiss
+          bind:open={showFadeIn}
+          title="Dynamically displayed"
+          subtitle="This message fades in smoothly when triggered by a user action."
+        />
+      {/if}
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="AutoDismiss"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'Auto-dismissing message (`timeout={true}`, 4000 ms) triggered by a button. Hovering over the message or focusing inside it automatically pauses the countdown until both pointer and focus leave. Error messages (`kind="error"`) always ignore `timeout`.',
+      },
+    },
+  }}
+>
+  {#snippet template()}
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <AtlButton on:click={() => (showTimeout = true)}>
+          Trigger auto-dismiss (4s)
+        </AtlButton>
+        <AtlButton
+          variant="outline"
+          on:click={() => (showErrorTimeout = true)}
+        >
+          Trigger error with timeout (ignored)
+        </AtlButton>
+      </div>
+      {#if showTimeout}
+        <AtlMessage
+          kind="success"
+          fadeIn
+          timeout={true}
+          allowUserDismiss
+          bind:open={showTimeout}
+          title="Changes synced"
+          subtitle="This message dismisses automatically after 4 seconds. Hover over it or focus the close button to pause the timer."
+        />
+      {/if}
+      {#if showErrorTimeout}
+        <AtlMessage
+          kind="error"
+          fadeIn
+          timeout={true}
+          allowUserDismiss
+          bind:open={showErrorTimeout}
+          title="Upload failed"
+          subtitle="Error messages ignore timeout and remain visible until dismissed by the user."
+        />
+      {/if}
     </div>
   {/snippet}
 </Story>
