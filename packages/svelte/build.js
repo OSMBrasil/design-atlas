@@ -14,6 +14,7 @@ mkdirSync(distDir, { recursive: true });
 
 /** @type {{ name: string, relPath: string }[]} */
 const componentExports = [];
+const INTERNAL_COMPONENTS = new Set(["AtlCloseButton.svelte"]);
 
 /**
  * Recursively copies files from `srcDir` into `targetDir` and collects
@@ -37,7 +38,11 @@ function copyDirRecursive(srcDir, targetDir) {
         continue;
       }
       copyFileSync(srcPath, targetPath);
-      if (entry.endsWith(".svelte") && entry.startsWith("Atl")) {
+      if (
+        entry.endsWith(".svelte") &&
+        entry.startsWith("Atl") &&
+        !INTERNAL_COMPONENTS.has(entry)
+      ) {
         const relPath = relative(srcLibDir, srcPath).replace(/\\/g, "/");
         componentExports.push({
           name: entry.replace(".svelte", ""),

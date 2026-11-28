@@ -1,28 +1,145 @@
 <script>
-	export let type = 'button';
-	export let disabled = false;
-	export let variant = '';
-	export let withIcon = false;
-	export let children;
-</script>
+	/**
+	 * Primary interactive action trigger (`AtlButton`).
+	 *
+	 * Supports four visual kinds (`primary`, `outline`, `tertiary`, `danger`),
+	 * optional leading or trailing `@design-atlas/ms-icons` icons, `iconOnly`
+	 * mode with accessible `iconDescription`, and link rendering when `href` is
+	 * provided.
+	 *
+	 * @component
+	 * @slot default - Visible button label (omitted visually when `iconOnly` is `true`).
+	 */
+	import AtlIcon from "../AtlIcon.svelte";
 
-<button
-	{...$$restProps}
-	class={[
-		'atl-button',
-		variant,
-		withIcon && 'with-icon',
-		disabled && 'disabled',
-		$$restProps.class
+	/**
+	 * Visual style variant of the button.
+	 * @type {"primary" | "outline" | "tertiary" | "danger"}
+	 */
+	export let kind = "primary";
+
+	/**
+	 * Native HTML button type (ignored when `href` is provided).
+	 * @type {"button" | "submit" | "reset"}
+	 */
+	export let type = "button";
+
+	/**
+	 * Disables interaction on the button or anchor element.
+	 * @type {boolean}
+	 */
+	export let disabled = false;
+
+	/**
+	 * Optional icon from `@design-atlas/ms-icons` (`IconDefinition` or icon name).
+	 * @type {import("@design-atlas/ms-icons").IconDefinition | string | null}
+	 */
+	export let icon = null;
+
+	/**
+	 * Placement of the icon relative to the label (adapts automatically in RTL).
+	 * @type {"start" | "end"}
+	 */
+	export let iconPosition = "start";
+
+	/**
+	 * Renders a square icon-only button. Always provide `iconDescription` (or `aria-label`) for accessibility.
+	 * @type {boolean}
+	 */
+	export let iconOnly = false;
+
+	/**
+	 * Accessible label (and native tooltip) used when `iconOnly` is `true`.
+	 * @type {string}
+	 */
+	export let iconDescription = "";
+
+	/**
+	 * When provided, renders an `<a>` element styled as a button instead of `<button>`.
+	 * @type {string | undefined}
+	 */
+	export let href = undefined;
+
+	/**
+	 * Bindable reference to the underlying `<button>` or `<a>` element.
+	 * @type {HTMLButtonElement | HTMLAnchorElement | null}
+	 */
+	export let ref = null;
+
+	const VALID_KINDS = new Set(["primary", "outline", "tertiary", "danger"]);
+
+	$: activeKind = VALID_KINDS.has(kind) ? kind : "primary";
+	$: hasIcon = Boolean(icon);
+	$: resolvedClasses = [
+		"atl-button",
+		`atl-button--${activeKind}`,
+		hasIcon && !iconOnly && "atl-button--with-icon",
+		iconOnly && "atl-button--icon-only",
+		disabled && "atl-button--disabled",
+		$$restProps.class,
 	]
 		.filter(Boolean)
-		.join(' ')}
-	{type}
-	{disabled}
-	on:click
->
-	{@render children?.()}
-</button>
+		.join(" ");
+	$: resolvedAriaLabel =
+		$$restProps["aria-label"] ?? (iconOnly && iconDescription ? iconDescription : undefined);
+	$: resolvedTitle =
+		$$restProps.title ?? (iconOnly && iconDescription ? iconDescription : undefined);
+</script>
+
+{#if href}
+	<a
+		bind:this={ref}
+		{...$$restProps}
+		href={disabled ? undefined : href}
+		class={resolvedClasses}
+		aria-label={resolvedAriaLabel}
+		aria-disabled={disabled ? "true" : undefined}
+		tabindex={disabled ? -1 : $$restProps.tabindex}
+		title={resolvedTitle}
+		on:click
+		on:focus
+		on:blur
+		on:mouseenter
+		on:mouseleave
+		on:mouseover
+	>
+		{#if hasIcon && (iconOnly || iconPosition === "start")}
+			<AtlIcon {icon} size="20px" />
+		{/if}
+		{#if !iconOnly}
+			<slot />
+		{/if}
+		{#if hasIcon && !iconOnly && iconPosition === "end"}
+			<AtlIcon {icon} size="20px" />
+		{/if}
+	</a>
+{:else}
+	<button
+		bind:this={ref}
+		{...$$restProps}
+		class={resolvedClasses}
+		{type}
+		{disabled}
+		aria-label={resolvedAriaLabel}
+		title={resolvedTitle}
+		on:click
+		on:focus
+		on:blur
+		on:mouseenter
+		on:mouseleave
+		on:mouseover
+	>
+		{#if hasIcon && (iconOnly || iconPosition === "start")}
+			<AtlIcon {icon} size="20px" />
+		{/if}
+		{#if !iconOnly}
+			<slot />
+		{/if}
+		{#if hasIcon && !iconOnly && iconPosition === "end"}
+			<AtlIcon {icon} size="20px" />
+		{/if}
+	</button>
+{/if}
 
 <style>
 	.atl-button {
@@ -40,8 +157,10 @@
 		font-weight: var(--font-weight-regular);
 		font-size: var(--font-size-16);
 		line-height: var(--line-height-label);
+		text-decoration: none;
 		cursor: var(--cursor-pointer);
 		height: var(--dimension-36);
+		box-sizing: border-box;
 		flex-shrink: 0;
 
 		&:hover {
@@ -57,7 +176,7 @@
 			outline-offset: 2px;
 		}
 
-		&.danger {
+		&.atl-button--danger {
 			background-color: var(--bgn-danger);
 
 			&:hover {
@@ -69,7 +188,7 @@
 			}
 		}
 
-		&.tertiary {
+		&.atl-button--tertiary {
 			padding: var(--spacing-8) var(--spacing-16);
 			color: var(--color-base);
 			background-color: transparent;
@@ -86,7 +205,7 @@
 			}
 		}
 
-		&.outline {
+		&.atl-button--outline {
 			background-color: transparent;
 			border: var(--border-style-accent);
 			font-weight: var(--font-weight-semibold, 600);
@@ -103,27 +222,33 @@
 			}
 		}
 
-		&.with-icon {
-			padding: var(--spacing-8) var(--spacing-24);
+		&.atl-button--with-icon {
+			padding-block: var(--spacing-8);
+			padding-inline: var(--spacing-24);
+		}
+
+		&.atl-button--icon-only {
+			width: var(--dimension-36);
+			padding: 0;
 		}
 
 		&:disabled,
-		&.disabled {
+		&.atl-button--disabled {
 			background-color: var(--bgn-disable);
 			color: var(--color-disable);
 			cursor: var(--cursor-not-allowed);
 			pointer-events: none;
 		}
 
-		&.outline:disabled,
-		&.outline.disabled {
+		&.atl-button--outline:disabled,
+		&.atl-button--outline.atl-button--disabled {
 			background-color: transparent;
 			border-color: var(--border-color-disable);
 			color: var(--color-disable);
 		}
 
-		&.tertiary:disabled,
-		&.tertiary.disabled {
+		&.atl-button--tertiary:disabled,
+		&.atl-button--tertiary.atl-button--disabled {
 			background-color: transparent;
 			color: var(--color-disable);
 		}
