@@ -2,21 +2,30 @@
 	/**
 	 * Primary interactive action trigger (`AtlButton`).
 	 *
-	 * Supports four visual kinds (`primary`, `outline`, `tertiary`, `danger`),
+	 * Supports four visual kinds (`primary`, `outline`, `ghost`, `danger`),
 	 * optional leading or trailing `@design-atlas/ms-icons` icons, `iconOnly`
-	 * mode with accessible `iconDescription`, and link rendering when `href` is
+	 * mode with accessible `iconDescription`, toggle/switch selection (standalone
+	 * or coordinated by `<AtlButtonGroup>`), and link rendering when `href` is
 	 * provided.
 	 *
 	 * @component
 	 * @slot default - Visible button label (omitted visually when `iconOnly` is `true`).
 	 */
+	import { createEventDispatcher, getContext } from "svelte";
 	import AtlIcon from "../AtlIcon.svelte";
 
+	const dispatch = createEventDispatcher();
+	const groupContext = getContext("atl-button-group");
+	const groupKindStore = groupContext?.kind;
+	const groupSelectionModeStore = groupContext?.selectionMode;
+	const groupSelectedStore = groupContext?.selected;
+
 	/**
-	 * Visual style variant of the button.
-	 * @type {"primary" | "outline" | "tertiary" | "danger"}
+	 * Visual style variant of the button. When omitted inside `<AtlButtonGroup>`,
+	 * inherits the group's `kind` (defaulting to `"primary"` standalone).
+	 * @type {"primary" | "outline" | "ghost" | "danger" | undefined}
 	 */
-	export let kind = "primary";
+	export let kind = undefined;
 
 	/**
 	 * Native HTML button type (ignored when `href` is provided).
@@ -29,6 +38,18 @@
 	 * @type {boolean}
 	 */
 	export let disabled = false;
+
+	/**
+	 * Optional value identifier used when inside a selectable `<AtlButtonGroup>`.
+	 * @type {string | undefined}
+	 */
+	export let value = undefined;
+
+	/**
+	 * Selected/pressed state for standalone toggle buttons (automatically synced when inside a selectable `<AtlButtonGroup>`).
+	 * @type {boolean}
+	 */
+	export let selected = false;
 
 	/**
 	 * Optional icon from `@design-atlas/ms-icons` (`IconDefinition` or icon name).
@@ -66,24 +87,55 @@
 	 */
 	export let ref = null;
 
-	const VALID_KINDS = new Set(["primary", "outline", "tertiary", "danger"]);
+	const VALID_KINDS = new Set(["primary", "outline", "ghost", "danger"]);
 
-	$: activeKind = VALID_KINDS.has(kind) ? kind : "primary";
+	$: inheritedKind = groupKindStore ? $groupKindStore : undefined;
+	$: rawKind = kind ?? inheritedKind ?? "primary";
+	$: activeKind = VALID_KINDS.has(rawKind) ? rawKind : "primary";
+
+	$: groupSelectionMode = groupSelectionModeStore
+		? $groupSelectionModeStore
+		: "none";
+	$: isGroupSelectable =
+		Boolean(groupContext) &&
+		groupSelectionMode !== "none" &&
+		value !== undefined;
+	$: groupSelectedValue = groupSelectedStore ? $groupSelectedStore : undefined;
+	$: isSelected = isGroupSelectable
+		? groupSelectionMode === "multiple"
+			? Array.isArray(groupSelectedValue) && groupSelectedValue.includes(value)
+			: groupSelectedValue === value
+		: selected;
+
 	$: hasIcon = Boolean(icon);
 	$: resolvedClasses = [
 		"atl-button",
 		`atl-button--${activeKind}`,
 		hasIcon && !iconOnly && "atl-button--with-icon",
 		iconOnly && "atl-button--icon-only",
+		isSelected && "atl-button--selected",
 		disabled && "atl-button--disabled",
 		$$restProps.class,
 	]
 		.filter(Boolean)
 		.join(" ");
 	$: resolvedAriaLabel =
-		$$restProps["aria-label"] ?? (iconOnly && iconDescription ? iconDescription : undefined);
+		$$restProps["aria-label"] ??
+		(iconOnly && iconDescription ? iconDescription : undefined);
 	$: resolvedTitle =
-		$$restProps.title ?? (iconOnly && iconDescription ? iconDescription : undefined);
+		$$restProps.title ??
+		(iconOnly && iconDescription ? iconDescription : undefined);
+	$: resolvedAriaPressed =
+		$$restProps["aria-pressed"] ??
+		(isGroupSelectable ? (isSelected ? "true" : "false") : undefined);
+
+	function handleClick(event) {
+		if (disabled) return;
+		if (isGroupSelectable) {
+			groupContext.toggle(value);
+		}
+		dispatch("click", event);
+	}
 </script>
 
 {#if href}
@@ -96,7 +148,7 @@
 		aria-disabled={disabled ? "true" : undefined}
 		tabindex={disabled ? -1 : $$restProps.tabindex}
 		title={resolvedTitle}
-		on:click
+		on:click={handleClick}
 		on:focus
 		on:blur
 		on:mouseenter
@@ -121,8 +173,9 @@
 		{type}
 		{disabled}
 		aria-label={resolvedAriaLabel}
+		aria-pressed={resolvedAriaPressed}
 		title={resolvedTitle}
-		on:click
+		on:click={handleClick}
 		on:focus
 		on:blur
 		on:mouseenter
@@ -175,7 +228,8 @@
 			background-color: var(--bgn-accent-hover);
 		}
 
-		&:active {
+		&:active,
+		&.atl-button--selected {
 			background-color: var(--bgn-accent-active);
 		}
 
@@ -191,12 +245,13 @@
 				background-color: var(--bgn-danger-hover);
 			}
 
-			&:active {
+			&:active,
+			&.atl-button--selected {
 				background-color: var(--bgn-danger-active);
 			}
 		}
 
-		&.atl-button--tertiary {
+		&.atl-button--ghost {
 			padding-inline: var(--spacing-16);
 			color: var(--color-base);
 			background-color: transparent;
@@ -211,6 +266,11 @@
 				background-color: var(--bgn-surface-hover);
 				color: var(--color-base-hover);
 			}
+
+			&.atl-button--selected {
+				background-color: var(--bgn-foreground);
+				color: var(--color-accent);
+			}
 		}
 
 		&.atl-button--outline {
@@ -224,8 +284,9 @@
 				color: var(--color-inverse);
 			}
 
-			&:active {
-				background-color: var(--bgn-accent-active);
+			&:active,
+			&.atl-button--selected {
+				background-color: var(--bgn-accent);
 				color: var(--color-inverse);
 			}
 		}
@@ -242,7 +303,7 @@
 		&:disabled,
 		&.atl-button--disabled {
 			background-color: var(--bgn-disable);
-			color: var(--color-disable);
+			color: var(--color-disabled);
 			cursor: var(--cursor-not-allowed);
 			pointer-events: none;
 		}
@@ -251,13 +312,13 @@
 		&.atl-button--outline.atl-button--disabled {
 			background-color: transparent;
 			border-color: var(--border-color-disable);
-			color: var(--color-disable);
+			color: var(--color-disabled);
 		}
 
-		&.atl-button--tertiary:disabled,
-		&.atl-button--tertiary.atl-button--disabled {
+		&.atl-button--ghost:disabled,
+		&.atl-button--ghost.atl-button--disabled {
 			background-color: transparent;
-			color: var(--color-disable);
+			color: var(--color-disabled);
 		}
 	}
 </style>
