@@ -107,7 +107,7 @@
 			<AtlIcon {icon} size="20px" />
 		{/if}
 		{#if !iconOnly}
-			<slot />
+			<span class="atl-button__label"><slot /></span>
 		{/if}
 		{#if hasIcon && !iconOnly && iconPosition === "end"}
 			<AtlIcon {icon} size="20px" />
@@ -133,7 +133,7 @@
 			<AtlIcon {icon} size="20px" />
 		{/if}
 		{#if !iconOnly}
-			<slot />
+			<span class="atl-button__label"><slot /></span>
 		{/if}
 		{#if hasIcon && !iconOnly && iconPosition === "end"}
 			<AtlIcon {icon} size="20px" />
@@ -149,19 +149,27 @@
 		width: fit-content;
 		background-color: var(--bgn-accent);
 		color: var(--color-inverse);
-		padding: var(--spacing-8) var(--spacing-32);
+		padding-block: 0;
+		padding-inline: var(--spacing-32);
 		border: none;
 		gap: var(--spacing-4);
 		border-radius: var(--border-radius-4);
 		font-family: var(--font-family-sans-serif);
 		font-weight: var(--font-weight-regular);
 		font-size: var(--font-size-16);
-		line-height: var(--line-height-label);
+		line-height: 1;
 		text-decoration: none;
 		cursor: var(--cursor-pointer);
 		height: var(--dimension-36);
 		box-sizing: border-box;
 		flex-shrink: 0;
+
+		& .atl-button__label {
+			display: inline-block;
+			line-height: 1;
+			text-box-trim: trim-both;
+			text-box-edge: cap alphabetic;
+		}
 
 		&:hover {
 			background-color: var(--bgn-accent-hover);
@@ -189,7 +197,7 @@
 		}
 
 		&.atl-button--tertiary {
-			padding: var(--spacing-8) var(--spacing-16);
+			padding-inline: var(--spacing-16);
 			color: var(--color-base);
 			background-color: transparent;
 			font-weight: var(--font-weight-semibold, 600);
@@ -223,7 +231,6 @@
 		}
 
 		&.atl-button--with-icon {
-			padding-block: var(--spacing-8);
 			padding-inline: var(--spacing-24);
 		}
 
