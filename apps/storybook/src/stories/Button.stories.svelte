@@ -30,7 +30,7 @@
     argTypes: {
       kind: {
         control: "select",
-        options: ["primary", "outline", "tertiary", "danger"],
+        options: ["primary", "outline", "ghost", "danger"],
         description: "Visual style variant of the button.",
         table: { category: "Appearance" },
       },
@@ -119,13 +119,13 @@
 />
 
 <Story
-  name="Tertiary"
-  args={{ kind: "tertiary" }}
+  name="Ghost"
+  args={{ kind: "ghost" }}
   parameters={{
     docs: {
       description: {
         story:
-          'Low-emphasis transparent button (`kind="tertiary"`) for subtle inline actions.',
+          'Low-emphasis transparent button (`kind="ghost"`) for subtle inline actions.',
       },
     },
   }}
