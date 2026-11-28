@@ -1,0 +1,67 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ButtonGroupStories from "./ButtonGroup.stories.svelte";
+
+<Meta of={ButtonGroupStories} />
+
+# ButtonGroup
+
+## Overview
+
+A **ButtonGroup** (`AtlButtonGroup`) groups related `AtlButton` components into a connected horizontal or vertically stacked set with shared outer rounded corners and subtle internal dividers.
+
+<Canvas of={ButtonGroupStories.BasicUsage} />
+
+<Controls of={ButtonGroupStories.BasicUsage} />
+
+## Examples
+
+### Stacked
+
+Vertically stacked button group (`stacked={true}`) for narrow containers or vertical toolbars.
+
+<Canvas of={ButtonGroupStories.Stacked} />
+
+### With Icons
+
+Grouping buttons that include `@design-atlas/ms-icons` icons.
+
+<Canvas of={ButtonGroupStories.WithIcons} />
+
+### Outline Group
+
+Connected group composed of `kind="outline"` buttons.
+
+<Canvas of={ButtonGroupStories.OutlineGroup} />
+
+### Icon-Only Toolbar
+
+Compact segmented toolbar using `iconOnly` buttons with `iconDescription`.
+
+<Canvas of={ButtonGroupStories.IconOnlyToolbar} />
+
+## Technical implementation
+
+### Events
+
+`AtlButtonGroup` is a layout container (`role="group"`) and does not dispatch custom events. Listen to `click` and focus events on the child `<AtlButton>` elements.
+
+### Props
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlButtonGroup` | `stacked` | `boolean` | `false` | Stacks the grouped buttons vertically instead of side-by-side. |
+| `AtlButtonGroup` | `ariaLabel` | `string` | `""` | Accessible label for the `role="group"` container. |
+| `AtlButtonGroup` | `ref` | `HTMLDivElement \| null` (bindable) | `null` | Reference to the root `<div>` element. |
+
+### Slots
+
+| Component | Slot | Description |
+| --- | --- | --- |
+| `AtlButtonGroup` | `default` | Composed `<AtlButton>` children. |
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus sequentially through each enabled `<AtlButton>` in the group. |
+| `Enter` / `Space` | Activates the focused button. |
