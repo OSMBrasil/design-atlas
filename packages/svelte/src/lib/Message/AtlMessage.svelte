@@ -328,7 +328,6 @@
 			flex-direction: column;
 			flex: 1;
 			gap: var(--spacing-4);
-			padding-top: 2px;
 		}
 
 		& .atl-message__title {
