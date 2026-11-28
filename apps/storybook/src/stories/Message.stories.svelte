@@ -112,7 +112,6 @@
   let showDismissible = $state(true);
   let showFadeIn = $state(false);
   let showTimeout = $state(false);
-  let showErrorTimeout = $state(false);
 </script>
 
 {#snippet template(args: ComponentProps<typeof AtlMessage>)}
@@ -398,7 +397,7 @@
   }}
   play={async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole("button", {
-      name: /show message with fade-in/i,
+      name: /show message/i,
     });
     await userEvent.click(trigger);
     await expect(canvas.getByRole("status")).toBeVisible();
@@ -408,7 +407,7 @@
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <div>
         <AtlButton on:click={() => (showFadeIn = true)}>
-          Show message with fade-in
+          Show message
         </AtlButton>
       </div>
       {#if showFadeIn}
@@ -438,15 +437,9 @@
 >
   {#snippet template()}
     <div style="display: flex; flex-direction: column; gap: 12px;">
-      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <div>
         <AtlButton on:click={() => (showTimeout = true)}>
-          Trigger auto-dismiss (4s)
-        </AtlButton>
-        <AtlButton
-          variant="outline"
-          on:click={() => (showErrorTimeout = true)}
-        >
-          Trigger error with timeout (ignored)
+          Show message
         </AtlButton>
       </div>
       {#if showTimeout}
@@ -458,17 +451,6 @@
           bind:open={showTimeout}
           title="Changes synced"
           subtitle="This message dismisses automatically after 4 seconds. Hover over it or focus the close button to pause the timer."
-        />
-      {/if}
-      {#if showErrorTimeout}
-        <AtlMessage
-          kind="error"
-          fadeIn
-          timeout={true}
-          allowUserDismiss
-          bind:open={showErrorTimeout}
-          title="Upload failed"
-          subtitle="Error messages ignore timeout and remain visible until dismissed by the user."
         />
       {/if}
     </div>

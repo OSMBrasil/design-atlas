@@ -315,8 +315,8 @@
 		}
 
 		& .atl-message__icon {
-			width: 24px;
-			height: 24px;
+			width: var(--size-24);
+			height: var(--size-24);
 			flex-shrink: 0;
 			display: flex;
 			align-items: center;
@@ -360,7 +360,7 @@
 			}
 
 			& .atl-message__content {
-				width: auto;
+				width: 100%;
 				padding-top: 0;
 				flex-direction: row;
 				align-items: center;
