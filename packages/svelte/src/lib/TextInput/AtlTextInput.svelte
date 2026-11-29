@@ -237,7 +237,7 @@
 		return val;
 	}
 
-	const fallbackId = useId("", "atl-text-input", uid);
+	const fallbackId = useId("atl-text-input", "", uid);
 	const resolvedType = $derived(inputType || type || "text");
 	const resolvedClearLabel = $derived(
 		clearText || clearButtonLabel || atlLocale.messages.textInput.clear,

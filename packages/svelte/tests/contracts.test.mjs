@@ -128,3 +128,37 @@ test("TextInput and TextArea contract: maxCount, invalid, and no hardcoded Engli
   assert.doesNotMatch(ta.body, />Label</);
   assert.doesNotMatch(ta.body, /placeholder="Placeholder"/);
 });
+
+test("Select and MultiSelect native form submission: hidden inputs, form, disabled, and aria-required", async () => {
+  const sel = await renderSsr("Select/AtlSelect.svelte", {
+    label: "Country",
+    name: "country",
+    form: "profile-form",
+    required: true,
+    options: ["Brazil", "Argentina"],
+    index: 0,
+  });
+  assert.match(sel.body, /aria-required="true"/);
+  assert.match(sel.body, /<input\b[^>]*type="hidden"[^>]*name="country"[^>]*value="Brazil"[^>]*form="profile-form"/);
+
+  const ms = await renderSsr("MultiSelect/AtlMultiSelect.svelte", {
+    label: "Interests",
+    name: "interests",
+    form: "profile-form",
+    required: true,
+    options: ["OSM", "GIS", "Maps"],
+    value: ["OSM", "Maps"],
+  });
+  assert.match(ms.body, /aria-required="true"/);
+  assert.match(ms.body, /<input\b[^>]*type="hidden"[^>]*name="interests"[^>]*value="OSM"[^>]*form="profile-form"/);
+  assert.match(ms.body, /<input\b[^>]*type="hidden"[^>]*name="interests"[^>]*value="Maps"[^>]*form="profile-form"/);
+
+  const selDisabled = await renderSsr("Select/AtlSelect.svelte", {
+    label: "Country",
+    name: "country",
+    disabled: true,
+    options: ["Brazil"],
+    index: 0,
+  });
+  assert.match(selDisabled.body, /<input\b[^>]*type="hidden"[^>]*disabled/);
+});

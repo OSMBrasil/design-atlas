@@ -40,6 +40,24 @@
 		 */
 		disabled?: boolean;
 		/**
+		 * Marks the multi-select as required (`aria-required="true"`).
+		 * @default false
+		 * @since 0.2.0
+		 */
+		required?: boolean;
+		/**
+		 * Name attribute for native form submission (renders one hidden input per selected value).
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		name?: string;
+		/**
+		 * Associates the control with a `<form>` element by its `id`.
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		form?: string;
+		/**
 		 * Marks the multi-select as invalid (`aria-invalid="true"`).
 		 * @default false
 		 * @since 0.2.0
@@ -154,6 +172,9 @@
 		display_func = (a: unknown) => String(a ?? ""),
 		value = $bindable<unknown[]>([]),
 		disabled = false,
+		required = false,
+		name = "",
+		form = "",
 		invalid = false,
 		placeholder = "",
 		clearable = true,
@@ -184,6 +205,7 @@
 
 	let ctxFieldId = $state("");
 	let ctxDisabled = $state(false);
+	let ctxRequired = $state(false);
 	let ctxStatus = $state("default");
 	let ctxDescribedBy = $state("");
 
@@ -195,6 +217,9 @@
 		}
 		if (fieldContext.disabled) {
 			unsubs.push(fieldContext.disabled.subscribe((v) => (ctxDisabled = Boolean(v))));
+		}
+		if (fieldContext.required) {
+			unsubs.push(fieldContext.required.subscribe((v) => (ctxRequired = Boolean(v))));
 		}
 		if (fieldContext.status) {
 			unsubs.push(fieldContext.status.subscribe((v) => (ctxStatus = v)));
@@ -209,7 +234,7 @@
 	let dropdownRef = $state<HTMLDivElement | null>(null);
 	let activeIndex = $state(-1);
 
-	const fallbackId = useId("", "atl-multi-select", uid);
+	const fallbackId = useId("atl-multi-select", "", uid);
 	const showOwnLabel = $derived(Boolean(label) && !fieldContext);
 	const resolvedPlaceholder = $derived(
 		placeholder || atlLocale.messages.select.placeholder,
@@ -223,11 +248,35 @@
 		id || (fieldContext && !fieldContext.isFieldset && ctxFieldId ? ctxFieldId : "") || fallbackId,
 	);
 	const resolvedDisabled = $derived(disabled || ctxDisabled);
+	const resolvedRequired = $derived(required || ctxRequired);
 	const showClear = $derived(clearable && value.length > 0 && !resolvedDisabled);
 	const allSelected = $derived(
 		options.length > 0 && options.every((opt) => value.includes(opt)),
 	);
 	const isError = $derived(invalid || ctxStatus === "error");
+
+	function serializeOption(opt: unknown): string {
+		if (opt === undefined || opt === null) return "";
+		if (typeof opt === "object" && "value" in (opt as Record<string, unknown>)) {
+			return String((opt as Record<string, unknown>).value ?? "");
+		}
+		return String(opt);
+	}
+
+	const initialValue = [...value];
+
+	$effect(() => {
+		const ownerForm =
+			(form ? (document.getElementById(form) as HTMLFormElement | null) : null) ??
+			ref?.closest("form") ??
+			null;
+		if (!ownerForm) return;
+		const handleReset = () => {
+			value = [...initialValue];
+		};
+		ownerForm.addEventListener("reset", handleReset);
+		return () => ownerForm.removeEventListener("reset", handleReset);
+	});
 	const describedBy = $derived(
 		[
 			typeof restProps["aria-describedby"] === "string"
@@ -423,6 +472,7 @@
 				aria-activedescendant={activeOptionId}
 				aria-describedby={describedBy}
 				aria-invalid={isError || undefined}
+				aria-required={resolvedRequired || undefined}
 				aria-labelledby={labelledBy}
 			>
 				{#if icon}
@@ -460,6 +510,18 @@
 				</span>
 			{/if}
 		</div>
+
+		{#if name}
+			{#each value as item}
+				<input
+					type="hidden"
+					{name}
+					value={serializeOption(item)}
+					form={form || undefined}
+					disabled={resolvedDisabled}
+				/>
+			{/each}
+		{/if}
 
 		{#if isOpen}
 			<ul

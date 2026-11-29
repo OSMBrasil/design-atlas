@@ -237,7 +237,7 @@
 	let baseHeight = $state(0);
 	let minThreeRowsHeight = $state(0);
 
-	const fallbackId = useId("", "atl-textarea", uid);
+	const fallbackId = useId("atl-textarea", "", uid);
 	const showOwnLabel = $derived(Boolean(label) && !fieldContext);
 	const textareaId = $derived(
 		id || (fieldContext && !fieldContext.isFieldset && ctxFieldId ? ctxFieldId : "") || fallbackId,
