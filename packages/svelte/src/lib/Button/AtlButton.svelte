@@ -208,7 +208,7 @@
 		width: fit-content;
 		background-color: var(--bgn-accent);
 		color: var(--color-inverse);
-		padding-block: 0;
+		padding-block: var(--spacing-8);
 		padding-inline: var(--spacing-32);
 		border: none;
 		gap: var(--spacing-4);
@@ -216,18 +216,17 @@
 		font-family: var(--font-family-sans-serif);
 		font-weight: var(--font-weight-regular);
 		font-size: var(--font-size-16);
-		line-height: 1;
+		line-height: 1.25;
 		text-decoration: none;
 		cursor: var(--cursor-pointer);
-		height: var(--dimension-36);
+		min-height: var(--dimension-36);
 		box-sizing: border-box;
 		flex-shrink: 0;
 
 		& .atl-button__label {
-			display: inline-block;
-			line-height: 1;
-			text-box-trim: trim-both;
-			text-box-edge: cap alphabetic;
+			display: inline-flex;
+			align-items: center;
+			line-height: 1.25;
 		}
 
 		&:hover {
