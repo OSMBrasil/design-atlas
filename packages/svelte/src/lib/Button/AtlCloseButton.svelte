@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	/**
 	 * Reusable circular icon-only close button (`AtlCloseButton`).
 	 *
@@ -11,17 +11,33 @@
 	import AtlIcon from "../AtlIcon.svelte";
 	import { getAtlLocale } from "../i18n/messages.js";
 
+	interface AtlCloseButtonProps {
+		closeText?: string;
+		/** @deprecated Use `closeText` instead. */
+		label?: string;
+		disabled?: boolean;
+		ref?: HTMLButtonElement | null;
+		class?: string;
+		[key: string]: unknown;
+	}
+
 	const atlLocale = getAtlLocale();
 
 	let {
+		closeText = "",
 		label = "",
 		disabled = false,
 		ref = $bindable(null),
 		class: className = "",
 		...restProps
-	} = $props();
+	}: AtlCloseButtonProps = $props();
 
-	const resolvedLabel = $derived(label || atlLocale.messages.alert.dismiss);
+	const resolvedLabel = $derived(
+		closeText ||
+			label ||
+			atlLocale.messages.common?.close ||
+			atlLocale.messages.alert?.dismiss,
+	);
 	const resolvedClass = $derived(
 		["atl-close-button", disabled && "disabled", className]
 			.filter(Boolean)

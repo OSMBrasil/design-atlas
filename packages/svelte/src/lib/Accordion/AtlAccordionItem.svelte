@@ -27,7 +27,7 @@
         ariaLabel?: string;
         ref?: HTMLButtonElement | null;
         id?: string;
-        ontoggle?: (detail: { open: boolean }) => void;
+        ontoggle?: (detail: { open: boolean; preventDefault: () => void }) => void;
         onclick?: (event: MouseEvent) => void;
         children?: Snippet;
         [key: string]: unknown;
@@ -109,8 +109,17 @@
     function handleToggle(event: MouseEvent) {
         onclick?.(event);
         if (isDisabled) return;
-        open = !open;
-        ontoggle?.({ open });
+        const nextOpen = !open;
+        let prevented = false;
+        ontoggle?.({
+            open: nextOpen,
+            preventDefault() {
+                prevented = true;
+            },
+        });
+        if (!prevented) {
+            open = nextOpen;
+        }
     }
 </script>
 

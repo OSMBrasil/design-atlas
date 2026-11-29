@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	/**
 	 * Contextual message for feedback, status updates, and guidance (`AtlMessage`).
 	 *
@@ -9,6 +9,7 @@
 	 *
 	 * @component
 	 */
+	import type { Snippet } from "svelte";
 	import { fade } from "svelte/transition";
 	import {
 		infoFill,
@@ -19,8 +20,34 @@
 	import AtlIcon from "../AtlIcon.svelte";
 	import AtlCloseButton from "../Button/AtlCloseButton.svelte";
 
+	type AtlMessageKind = "neutral" | "info" | "success" | "warning" | "error";
+
+	interface AtlMessageProps {
+		kind?: AtlMessageKind;
+		inline?: boolean;
+		open?: boolean;
+		title?: string;
+		hideTitle?: boolean;
+		subtitle?: string;
+		icon?: unknown;
+		allowUserDismiss?: boolean;
+		dismissText?: string;
+		/** @deprecated Use `dismissText` instead. */
+		dismissButtonLabel?: string;
+		fadeIn?: boolean;
+		timeout?: boolean | number;
+		role?: string | null;
+		ref?: HTMLDivElement | null;
+		class?: string;
+		onclose?: (detail: { timeout: boolean; preventDefault: () => void }) => void;
+		children?: Snippet;
+		[key: string]: unknown;
+	}
+
 	const DEFAULT_TIMEOUT_MS = 4000;
-	const kindIcons = {
+	const MIN_RECOMMENDED_TIMEOUT_MS = 1000;
+	const MAX_RECOMMENDED_TIMEOUT_MS = 30000;
+	const kindIcons: Record<AtlMessageKind, unknown> = {
 		neutral: infoFill,
 		info: infoFill,
 		success: checkCircleFill,
@@ -37,6 +64,7 @@
 		subtitle = "",
 		icon = null,
 		allowUserDismiss = false,
+		dismissText = "",
 		dismissButtonLabel = "",
 		fadeIn = false,
 		timeout = false,
@@ -46,13 +74,31 @@
 		onclose = undefined,
 		children,
 		...restProps
-	} = $props();
+	}: AtlMessageProps = $props();
 
-	let dismissTimer;
+	let dismissTimer: ReturnType<typeof setTimeout> | undefined;
 	let remainingMs = 0;
 	let timerStartedAt = 0;
 	let isHovered = false;
 	let isFocused = false;
+
+	$effect(() => {
+		if (
+			typeof timeout === "number" &&
+			timeout > 0 &&
+			typeof console !== "undefined"
+		) {
+			if (timeout < MIN_RECOMMENDED_TIMEOUT_MS) {
+				console.warn(
+					`[Design Atlas] AtlMessage timeout (${timeout}ms) is below ${MIN_RECOMMENDED_TIMEOUT_MS}ms; users may not have enough time to read the message.`,
+				);
+			} else if (timeout > MAX_RECOMMENDED_TIMEOUT_MS) {
+				console.warn(
+					`[Design Atlas] AtlMessage timeout (${timeout}ms) exceeds ${MAX_RECOMMENDED_TIMEOUT_MS}ms; consider using allowUserDismiss instead of auto-dismiss.`,
+				);
+			}
+		}
+	});
 
 	function prefersReducedMotion() {
 		return (
@@ -83,7 +129,7 @@
 		}
 	}
 
-	function startTimer(durationMs) {
+	function startTimer(durationMs: number) {
 		clearDismissTimer();
 		if (durationMs <= 0) return;
 		remainingMs = durationMs;
@@ -124,8 +170,12 @@
 		pauseTimer();
 	}
 
-	function handleFocusOut(event) {
-		if (ref && event.relatedTarget && ref.contains(event.relatedTarget)) {
+	function handleFocusOut(event: FocusEvent) {
+		if (
+			ref &&
+			event.relatedTarget instanceof Node &&
+			ref.contains(event.relatedTarget)
+		) {
 			return;
 		}
 		isFocused = false;
@@ -244,7 +294,7 @@
 		{#if canDismiss}
 			<div class="atl-message__close">
 				<AtlCloseButton
-					label={dismissButtonLabel}
+					closeText={dismissText || dismissButtonLabel}
 					onclick={() => dismiss(false)}
 				/>
 			</div>

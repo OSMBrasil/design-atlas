@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	/**
 	 * Accessible form label or fieldset legend (`AtlLabel`).
 	 *
@@ -11,8 +11,29 @@
 	 *
 	 * @component
 	 */
+	import type { Snippet } from "svelte";
 	import AtlIcon from "../AtlIcon.svelte";
 	import { getAtlLocale } from "../i18n/messages.js";
+
+	interface AtlLabelProps {
+		id?: string;
+		inputId?: string;
+		descriptionId?: string;
+		label?: string;
+		icon?: unknown;
+		optional?: boolean;
+		optionalText?: string;
+		/** @deprecated Use `optionalText` instead. */
+		optionalLabel?: string;
+		visuallyHidden?: boolean;
+		isLegend?: boolean;
+		disabled?: boolean;
+		description?: string | Snippet;
+		ref?: HTMLDivElement | HTMLLegendElement | null;
+		class?: string;
+		children?: Snippet;
+		[key: string]: unknown;
+	}
 
 	const atlLocale = getAtlLocale();
 
@@ -20,9 +41,10 @@
 		id = "",
 		inputId = "",
 		descriptionId = "",
-		label = "Label",
+		label = "",
 		icon = "",
 		optional = false,
+		optionalText = "",
 		optionalLabel = "",
 		visuallyHidden = false,
 		isLegend = false,
@@ -32,10 +54,10 @@
 		class: className = "",
 		children,
 		...restProps
-	} = $props();
+	}: AtlLabelProps = $props();
 
 	const resolvedOptionalLabel = $derived(
-		optionalLabel || atlLocale.messages.label.optional,
+		optionalText || optionalLabel || atlLocale.messages.label.optional,
 	);
 	const resolvedFor = $derived(inputId || id || undefined);
 	const hasDescription = $derived(Boolean(description));

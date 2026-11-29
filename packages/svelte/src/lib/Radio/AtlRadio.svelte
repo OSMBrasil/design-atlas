@@ -1,24 +1,69 @@
-<script>
+<script lang="ts">
 	/**
 	 * Single radio button option (`AtlRadio`).
 	 *
 	 * Supports standalone usage with `bind:checked`, `disabled`, focusable
 	 * `readonly` (`aria-readonly="true"` with click, Space, and Arrow-key
-	 * guards), `error` + `errorMessage` (exempted when disabled or read-only),
+	 * guards), `invalid` + `invalidText` (exempted when disabled or read-only),
 	 * `labelPosition` (`"end" | "start"`), helper `description`, and
 	 * `hideLabel` / `visuallyHidden` `.sr-only` labels.
 	 *
 	 * @component
 	 */
-	import { getContext } from "svelte";
+	import { getContext, type Snippet } from "svelte";
 	import { reportFill } from "@design-atlas/ms-icons";
 	import AtlIcon from "../AtlIcon.svelte";
 	import { useId } from "../utils/id-scope.js";
 	import { splitAriaNaming } from "../utils/aria-naming.js";
 	import { getFieldContext } from "../utils/field-context.js";
 
+	interface AtlRadioGroupContext {
+		readonly selected: unknown;
+		readonly name: string;
+		readonly labelPosition: "start" | "end";
+		readonly disabled: boolean;
+		readonly readonly: boolean;
+		readonly required: boolean;
+		readonly error: boolean;
+		select: (value: unknown) => void;
+	}
+
+	interface AtlRadioProps {
+		value?: unknown;
+		group?: unknown;
+		checked?: boolean;
+		label?: string;
+		description?: string;
+		disabled?: boolean;
+		readonly?: boolean;
+		required?: boolean;
+		invalid?: boolean;
+		invalidText?: string;
+		/** @deprecated Use `invalid` instead. */
+		error?: boolean;
+		/** @deprecated Use `invalidText` instead. */
+		errorMessage?: string;
+		labelPosition?: "start" | "end";
+		hideLabel?: boolean;
+		visuallyHidden?: boolean;
+		id?: string;
+		name?: string;
+		ref?: HTMLInputElement | null;
+		class?: string;
+		onselect?: (value: unknown) => void;
+		onchange?: (event: Event) => void;
+		onclick?: (event: MouseEvent) => void;
+		onkeydown?: (event: KeyboardEvent) => void;
+		onfocus?: (event: FocusEvent) => void;
+		onblur?: (event: FocusEvent) => void;
+		children?: Snippet;
+		[key: string]: unknown;
+	}
+
 	const fallbackId = useId("radio", $props.id());
-	const groupContext = getContext("atl-radio-group");
+	const groupContext = getContext<AtlRadioGroupContext | undefined>(
+		"atl-radio-group",
+	);
 	const fieldContext = getFieldContext();
 
 	let {
@@ -30,6 +75,8 @@
 		disabled = false,
 		readonly = false,
 		required = false,
+		invalid = false,
+		invalidText = "",
 		error = false,
 		errorMessage = "",
 		labelPosition = undefined,
@@ -47,7 +94,7 @@
 		onblur = undefined,
 		children,
 		...restProps
-	} = $props();
+	}: AtlRadioProps = $props();
 
 	let fieldDisabled = $state(false);
 	let fieldError = $state(false);
@@ -58,10 +105,10 @@
 			fieldError = false;
 			return;
 		}
-		const unsubDisabled = fieldContext.disabled.subscribe((v) => {
+		const unsubDisabled = fieldContext.disabled.subscribe((v: unknown) => {
 			fieldDisabled = Boolean(v);
 		});
-		const unsubStatus = fieldContext.status.subscribe((v) => {
+		const unsubStatus = fieldContext.status.subscribe((v: unknown) => {
 			fieldError = v === "error";
 		});
 		return () => {
@@ -80,8 +127,9 @@
 	const isError = $derived(
 		!isDisabled &&
 			!isReadonly &&
-			(error || Boolean(groupContext?.error) || fieldError),
+			(invalid || error || Boolean(groupContext?.error) || fieldError),
 	);
+	const resolvedInvalidText = $derived(invalidText || errorMessage);
 	const useGroup = $derived(group !== undefined && value !== undefined);
 	const useContextGroup = $derived(
 		!useGroup && Boolean(groupContext) && value !== undefined,
@@ -105,7 +153,7 @@
 	const descriptionId = $derived(
 		hasDescription ? `${resolvedId}-description` : "",
 	);
-	const hasErrorMessage = $derived(isError && Boolean(errorMessage));
+	const hasErrorMessage = $derived(isError && Boolean(resolvedInvalidText));
 	const errorId = $derived(hasErrorMessage ? `${resolvedId}-error` : "");
 	const resolvedDescribedBy = $derived(
 		[ariaSplit.ariaDescribedBy, descriptionId, errorId]
@@ -233,7 +281,7 @@
 			{#if hasErrorMessage}
 				<div id={errorId} class="atl-radio__error">
 					<AtlIcon icon={reportFill} size="16px" />
-					<span>{errorMessage}</span>
+					<span>{resolvedInvalidText}</span>
 				</div>
 			{/if}
 		</div>

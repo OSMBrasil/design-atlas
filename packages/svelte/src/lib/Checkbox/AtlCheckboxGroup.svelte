@@ -1,17 +1,34 @@
-<script>
+<script lang="ts">
 	/**
 	 * Compositional checkbox group (`AtlCheckboxGroup`).
 	 *
 	 * Coordinates multiple `<AtlCheckbox value="..." />` children via Svelte 5
 	 * reactive context (`"atl-checkbox-group"`), supporting `bind:selected`,
 	 * `orientation` (`"vertical" | "horizontal"`), shared `name`, `disabled`,
-	 * `readonly`, and `error` propagation. Works standalone or inside
+	 * `readonly`, and `invalid` propagation. Works standalone or inside
 	 * `<AtlField isFieldset>`.
 	 *
 	 * @component
 	 */
-	import { setContext } from "svelte";
+	import { setContext, type Snippet } from "svelte";
 	import { getFieldContext } from "../utils/field-context.js";
+
+	interface AtlCheckboxGroupProps {
+		selected?: unknown[];
+		orientation?: "vertical" | "horizontal";
+		disabled?: boolean;
+		readonly?: boolean;
+		invalid?: boolean;
+		/** @deprecated Use `invalid` instead. */
+		error?: boolean;
+		name?: string;
+		ariaLabel?: string;
+		ref?: HTMLDivElement | null;
+		class?: string;
+		onchange?: (selected: unknown[]) => void;
+		children?: Snippet;
+		[key: string]: unknown;
+	}
 
 	const fieldContext = getFieldContext();
 
@@ -20,6 +37,7 @@
 		orientation = "vertical",
 		disabled = false,
 		readonly = false,
+		invalid = false,
 		error = false,
 		name = "",
 		ariaLabel = "",
@@ -28,7 +46,7 @@
 		onchange = undefined,
 		children,
 		...restProps
-	} = $props();
+	}: AtlCheckboxGroupProps = $props();
 
 	let fieldDisabled = $state(false);
 	let fieldError = $state(false);
@@ -39,10 +57,10 @@
 			fieldError = false;
 			return;
 		}
-		const unsubDisabled = fieldContext.disabled.subscribe((v) => {
+		const unsubDisabled = fieldContext.disabled.subscribe((v: unknown) => {
 			fieldDisabled = Boolean(v);
 		});
-		const unsubStatus = fieldContext.status.subscribe((v) => {
+		const unsubStatus = fieldContext.status.subscribe((v: unknown) => {
 			fieldError = v === "error";
 		});
 		return () => {
@@ -52,7 +70,9 @@
 	});
 
 	const isDisabled = $derived(disabled || fieldDisabled);
-	const isError = $derived(!isDisabled && !readonly && (error || fieldError));
+	const isError = $derived(
+		!isDisabled && !readonly && (invalid || error || fieldError),
+	);
 	const isHorizontal = $derived(orientation === "horizontal");
 	const rootClass = $derived(
 		[
@@ -64,7 +84,7 @@
 			.join(" "),
 	);
 
-	function toggleValue(value, checked) {
+	function toggleValue(value: unknown, checked: boolean) {
 		const current = Array.isArray(selected) ? selected : [];
 		const next = checked
 			? current.includes(value)

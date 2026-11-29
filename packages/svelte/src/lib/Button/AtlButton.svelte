@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	/**
 	 * Primary interactive action trigger (`AtlButton`).
 	 *
@@ -10,11 +10,40 @@
 	 *
 	 * @component
 	 */
-	import { getContext } from "svelte";
+	import { getContext, type Snippet } from "svelte";
 	import AtlIcon from "../AtlIcon.svelte";
 
-	const groupContext = getContext("atl-button-group");
-	const VALID_KINDS = new Set(["primary", "outline", "ghost", "danger"]);
+	type AtlButtonKind = "primary" | "outline" | "ghost" | "danger";
+
+	interface AtlButtonGroupContext {
+		readonly kind: AtlButtonKind;
+		readonly selectionMode: "none" | "single" | "multiple";
+		readonly selected: unknown;
+		toggle: (value: unknown) => void;
+	}
+
+	interface AtlButtonProps {
+		kind?: AtlButtonKind;
+		type?: "button" | "submit" | "reset";
+		disabled?: boolean;
+		value?: unknown;
+		selected?: boolean;
+		icon?: unknown;
+		iconPosition?: "start" | "end";
+		iconOnly?: boolean;
+		iconDescription?: string;
+		href?: string;
+		ref?: HTMLButtonElement | HTMLAnchorElement | null;
+		class?: string;
+		onclick?: (event: MouseEvent) => void;
+		children?: Snippet;
+		[key: string]: unknown;
+	}
+
+	const groupContext = getContext<AtlButtonGroupContext | undefined>(
+		"atl-button-group",
+	);
+	const VALID_KINDS = new Set<string>(["primary", "outline", "ghost", "danger"]);
 
 	let {
 		kind = undefined,
@@ -32,7 +61,7 @@
 		onclick = undefined,
 		children,
 		...restProps
-	} = $props();
+	}: AtlButtonProps = $props();
 
 	const rawKind = $derived(kind ?? groupContext?.kind ?? "primary");
 	const activeKind = $derived(VALID_KINDS.has(rawKind) ? rawKind : "primary");
@@ -79,7 +108,7 @@
 			(isGroupSelectable ? (isSelected ? "true" : "false") : undefined),
 	);
 
-	function handleClick(event) {
+	function handleClick(event: MouseEvent) {
 		if (disabled) return;
 		if (isGroupSelectable) {
 			groupContext.toggle(value);

@@ -1,16 +1,16 @@
-<script>
+<script lang="ts">
 	/**
 	 * Binary or indeterminate checkbox input (`AtlCheckbox`).
 	 *
 	 * Supports standalone `bind:checked`, native-style array `bind:group`,
 	 * `indeterminate` mixed state (automatically cleared on user toggle),
 	 * `readonly` focusable guard (`aria-readonly="true"`), helper description,
-	 * validation error state with `errorMessage`, and visually hidden `.sr-only`
+	 * validation `invalid` state with `invalidText`, and visually hidden `.sr-only`
 	 * label support.
 	 *
 	 * @component
 	 */
-	import { getContext } from "svelte";
+	import { getContext, type Snippet } from "svelte";
 	import {
 		check as checkIcon,
 		remove as removeIcon,
@@ -21,8 +21,51 @@
 	import { splitAriaNaming } from "../utils/aria-naming.js";
 	import { getFieldContext } from "../utils/field-context.js";
 
+	interface AtlCheckboxGroupContext {
+		readonly selected: unknown[];
+		readonly disabled: boolean;
+		readonly readonly: boolean;
+		readonly error: boolean;
+		readonly name: string;
+		toggle: (value: unknown, checked: boolean) => void;
+	}
+
+	interface AtlCheckboxProps {
+		checked?: boolean;
+		group?: unknown[];
+		value?: unknown;
+		indeterminate?: boolean;
+		disabled?: boolean;
+		readonly?: boolean;
+		required?: boolean;
+		invalid?: boolean;
+		invalidText?: string;
+		/** @deprecated Use `invalid` instead. */
+		error?: boolean;
+		/** @deprecated Use `invalidText` instead. */
+		errorMessage?: string;
+		label?: string;
+		description?: string;
+		hideLabel?: boolean;
+		visuallyHidden?: boolean;
+		id?: string;
+		name?: string;
+		ref?: HTMLInputElement | null;
+		class?: string;
+		oncheck?: (checked: boolean) => void;
+		onchange?: (event: Event) => void;
+		onclick?: (event: MouseEvent) => void;
+		onkeydown?: (event: KeyboardEvent) => void;
+		onfocus?: (event: FocusEvent) => void;
+		onblur?: (event: FocusEvent) => void;
+		children?: Snippet;
+		[key: string]: unknown;
+	}
+
 	const fallbackId = useId("checkbox", $props.id());
-	const groupContext = getContext("atl-checkbox-group");
+	const groupContext = getContext<AtlCheckboxGroupContext | undefined>(
+		"atl-checkbox-group",
+	);
 	const fieldContext = getFieldContext();
 
 	let {
@@ -33,6 +76,8 @@
 		disabled = false,
 		readonly = false,
 		required = false,
+		invalid = false,
+		invalidText = "",
 		error = false,
 		errorMessage = "",
 		label = "",
@@ -51,7 +96,7 @@
 		onblur = undefined,
 		children,
 		...restProps
-	} = $props();
+	}: AtlCheckboxProps = $props();
 
 	let fieldDisabled = $state(false);
 	let fieldError = $state(false);
@@ -62,10 +107,10 @@
 			fieldError = false;
 			return;
 		}
-		const unsubDisabled = fieldContext.disabled.subscribe((v) => {
+		const unsubDisabled = fieldContext.disabled.subscribe((v: unknown) => {
 			fieldDisabled = Boolean(v);
 		});
-		const unsubStatus = fieldContext.status.subscribe((v) => {
+		const unsubStatus = fieldContext.status.subscribe((v: unknown) => {
 			fieldError = v === "error";
 		});
 		return () => {
@@ -83,8 +128,9 @@
 	const isError = $derived(
 		!isDisabled &&
 			!isReadonly &&
-			(error || Boolean(groupContext?.error) || fieldError),
+			(invalid || error || Boolean(groupContext?.error) || fieldError),
 	);
+	const resolvedInvalidText = $derived(invalidText || errorMessage);
 
 	const useStandaloneGroup = $derived(
 		Array.isArray(group) && value !== undefined,
@@ -113,7 +159,7 @@
 	const descriptionId = $derived(
 		hasDescription ? `${resolvedId}-description` : "",
 	);
-	const hasErrorMessage = $derived(isError && Boolean(errorMessage));
+	const hasErrorMessage = $derived(isError && Boolean(resolvedInvalidText));
 	const errorId = $derived(hasErrorMessage ? `${resolvedId}-error` : "");
 	const resolvedDescribedBy = $derived(
 		[ariaSplit.ariaDescribedBy, descriptionId, errorId]
@@ -248,7 +294,7 @@
 			{#if hasErrorMessage}
 				<div id={errorId} class="atl-checkbox__error">
 					<AtlIcon icon={reportFill} size="16px" />
-					<span>{errorMessage}</span>
+					<span>{resolvedInvalidText}</span>
 				</div>
 			{/if}
 		</div>

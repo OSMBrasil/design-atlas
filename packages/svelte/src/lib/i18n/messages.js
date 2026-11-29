@@ -6,6 +6,9 @@ export const ATL_LOCALE_CONTEXT_KEY = Symbol.for('design-atlas:locale');
  * Default English messages for Design Atlas Svelte components.
  */
 export const defaultMessagesEn = Object.freeze({
+	common: {
+		close: 'Close',
+	},
 	alert: {
 		dismiss: 'Close',
 		defaultTitle: 'Title',
@@ -41,6 +44,9 @@ export const defaultMessagesEn = Object.freeze({
  * Example Brazilian Portuguese message catalog for AtlLocaleProvider.
  */
 export const exampleMessagesPtBr = Object.freeze({
+	common: {
+		close: 'Fechar',
+	},
 	alert: {
 		dismiss: 'Fechar',
 		defaultTitle: 'Título',
@@ -77,6 +83,7 @@ export const exampleMessagesPtBr = Object.freeze({
  */
 export function mergeMessages(overrides = {}) {
 	return {
+		common: { ...defaultMessagesEn.common, ...(overrides.common || {}) },
 		alert: { ...defaultMessagesEn.alert, ...(overrides.alert || {}) },
 		textInput: { ...defaultMessagesEn.textInput, ...(overrides.textInput || {}) },
 		select: { ...defaultMessagesEn.select, ...(overrides.select || {}) },

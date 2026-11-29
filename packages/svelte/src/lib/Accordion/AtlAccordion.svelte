@@ -8,6 +8,7 @@
         outline?: boolean;
         disabled?: boolean;
         type?: "single" | "multiple";
+        ref?: HTMLUListElement | null;
         class?: string;
         children?: Snippet;
         [key: string]: unknown;
@@ -18,12 +19,12 @@
         outline = true,
         disabled = false,
         type = "multiple",
+        ref = $bindable(null),
         class: className = "",
         children,
         ...restProps
     }: AtlAccordionProps = $props();
 
-    let ref = $state<HTMLUListElement | null>(null);
     let openId = $state.raw<object | null>(null);
     let mounted = $state(false);
 

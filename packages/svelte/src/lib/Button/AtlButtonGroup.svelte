@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	/**
 	 * Groups related `<AtlButton>` elements into a connected action bar or an
 	 * interactive segmented switch/selector (`AtlButtonGroup`).
@@ -9,10 +9,27 @@
 	 *
 	 * @component
 	 */
-	import { setContext } from "svelte";
+	import { setContext, type Snippet } from "svelte";
 
-	const VALID_KINDS = new Set(["primary", "outline", "ghost"]);
-	const VALID_MODES = new Set(["none", "single", "multiple"]);
+	type AtlButtonGroupKind = "primary" | "outline" | "ghost";
+	type AtlButtonGroupMode = "none" | "single" | "multiple";
+
+	interface AtlButtonGroupProps {
+		kind?: AtlButtonGroupKind;
+		selectionMode?: AtlButtonGroupMode;
+		selected?: unknown;
+		stacked?: boolean;
+		ariaLabel?: string;
+		ref?: HTMLDivElement | null;
+		class?: string;
+		onchange?: (detail: { selected: unknown; value: unknown }) => void;
+		onkeydown?: (event: KeyboardEvent) => void;
+		children?: Snippet;
+		[key: string]: unknown;
+	}
+
+	const VALID_KINDS = new Set<string>(["primary", "outline", "ghost"]);
+	const VALID_MODES = new Set<string>(["none", "single", "multiple"]);
 
 	let {
 		kind = "primary",
@@ -26,7 +43,7 @@
 		onkeydown = undefined,
 		children,
 		...restProps
-	} = $props();
+	}: AtlButtonGroupProps = $props();
 
 	const activeKind = $derived(VALID_KINDS.has(kind) ? kind : "primary");
 	const activeMode = $derived(

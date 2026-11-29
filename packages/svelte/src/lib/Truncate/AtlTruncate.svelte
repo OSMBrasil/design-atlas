@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	/**
 	 * Overflow text clipping (`AtlTruncate`).
 	 *
@@ -12,15 +12,36 @@
 	 *
 	 * @component
 	 */
+	import type { Snippet } from "svelte";
 	import AtlButton from "../Button/AtlButton.svelte";
 	import { truncate } from "./truncate.js";
 	import { useId } from "../utils/id-scope.js";
 	import { getAtlLocale } from "../i18n/messages.js";
 
+	interface AtlTruncateProps {
+		clamp?: "end" | "front";
+		lines?: number;
+		tag?: string;
+		reveal?: "none" | "tooltip" | "expand";
+		expanded?: boolean;
+		expandText?: string;
+		collapseText?: string;
+		/** @deprecated Use `expandText` instead. */
+		expandLabel?: string;
+		/** @deprecated Use `collapseText` instead. */
+		collapseLabel?: string;
+		tooltipAlign?: string;
+		id?: string;
+		ref?: HTMLElement | null;
+		class?: string;
+		children?: Snippet;
+		[key: string]: unknown;
+	}
+
 	const atlLocale = getAtlLocale();
 	const fallbackId = useId("truncate", $props.id());
 
-	const VALID_ALIGNS = new Set([
+	const VALID_ALIGNS = new Set<string>([
 		"top",
 		"top-start",
 		"top-end",
@@ -41,6 +62,8 @@
 		tag = "p",
 		reveal = "none",
 		expanded = $bindable(false),
+		expandText = "",
+		collapseText = "",
 		expandLabel = "",
 		collapseLabel = "",
 		tooltipAlign = "top",
@@ -49,9 +72,9 @@
 		class: className = "",
 		children,
 		...restProps
-	} = $props();
+	}: AtlTruncateProps = $props();
 
-	let textEl = $state(null);
+	let textEl = $state<HTMLElement | null>(null);
 	let isTruncated = $state(false);
 	let tooltipVisible = $state(false);
 	let fullText = $state("");
@@ -64,10 +87,10 @@
 	);
 	const isExpanded = $derived(reveal === "expand" && Boolean(expanded));
 	const resolvedExpandLabel = $derived(
-		expandLabel || atlLocale.messages.truncate.expand,
+		expandText || expandLabel || atlLocale.messages.truncate.expand,
 	);
 	const resolvedCollapseLabel = $derived(
-		collapseLabel || atlLocale.messages.truncate.collapse,
+		collapseText || collapseLabel || atlLocale.messages.truncate.collapse,
 	);
 	const resolvedAlign = $derived(
 		VALID_ALIGNS.has(tooltipAlign) ? tooltipAlign : "top",

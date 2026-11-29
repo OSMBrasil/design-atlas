@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	/**
 	 * Form field wrapper (`AtlField`).
 	 *
@@ -19,7 +19,7 @@
 	 *
 	 * @component
 	 */
-	import { setContext } from "svelte";
+	import { setContext, type Snippet } from "svelte";
 	import { writable } from "svelte/store";
 	import AtlLabel from "../Label/AtlLabel.svelte";
 	import AtlMessage from "../Message/AtlMessage.svelte";
@@ -29,6 +29,34 @@
 		getFieldContext,
 	} from "../utils/field-context.js";
 
+	type AtlFieldStatus = "default" | "error" | "warning" | "success";
+
+	interface AtlFieldProps {
+		id?: string;
+		label?: string;
+		labelIcon?: unknown;
+		labelDescription?: string;
+		description?: string | Snippet;
+		optional?: boolean;
+		optionalText?: string;
+		/** @deprecated Use `optionalText` instead. */
+		optionalLabel?: string;
+		hideLabel?: boolean;
+		isFieldset?: boolean;
+		disabled?: boolean;
+		required?: boolean;
+		status?: AtlFieldStatus;
+		messages?: Partial<Record<"error" | "warning" | "success", string>>;
+		helpText?: string;
+		error?: Snippet;
+		warning?: Snippet;
+		success?: Snippet;
+		ref?: HTMLDivElement | HTMLFieldSetElement | null;
+		class?: string;
+		children?: Snippet;
+		[key: string]: unknown;
+	}
+
 	let {
 		id = "",
 		label = "",
@@ -36,6 +64,7 @@
 		labelDescription = "",
 		description = undefined,
 		optional = false,
+		optionalText = "",
 		optionalLabel = "",
 		hideLabel = false,
 		isFieldset = false,
@@ -51,7 +80,7 @@
 		class: className = "",
 		children,
 		...restProps
-	} = $props();
+	}: AtlFieldProps = $props();
 
 	const parentField = getFieldContext();
 	const baseId = createIdScope(id || undefined, "field", $props.id());
@@ -153,7 +182,7 @@
 			{descriptionId}
 			icon={labelIcon}
 			{optional}
-			{optionalLabel}
+			optionalText={optionalText || optionalLabel}
 			isLegend={isFieldset}
 			disabled={resolvedDisabled}
 			visuallyHidden={hideLabel}
