@@ -226,7 +226,9 @@
 		& .atl-button__label {
 			display: inline-flex;
 			align-items: center;
-			line-height: 1.25;
+			line-height: 1;
+			text-box-trim: trim-both;
+			text-box-edge: cap alphabetic;
 		}
 
 		&:hover {
