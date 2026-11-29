@@ -184,7 +184,8 @@
 		[key: string]: unknown;
 	}
 
-	const fallbackId = useId("radio", $props.id());
+	const uid = $props.id();
+	const fallbackId = useId("radio", uid);
 	const groupContext = getContext<AtlRadioGroupContext | undefined>(
 		"atl-radio-group",
 	);

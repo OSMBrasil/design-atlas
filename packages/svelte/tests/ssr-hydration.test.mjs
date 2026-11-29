@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { renderSsr, compileClient } from "./helpers/compile-svelte.mjs";
+
+const SSR_COMPONENTS = [
+  {
+    name: "AtlButton",
+    path: "Button/AtlButton.svelte",
+    props: { kind: "primary", "aria-label": "Submit" },
+    expectedMarkup: /<button\b[^>]*class="[^"]*atl-button--primary/,
+  },
+  {
+    name: "AtlCheckbox",
+    path: "Checkbox/AtlCheckbox.svelte",
+    props: { label: "Remember me", checked: true },
+    expectedMarkup: /<input\b[^>]*type="checkbox"/,
+  },
+  {
+    name: "AtlField",
+    path: "Field/AtlField.svelte",
+    props: { label: "Username", helpText: "3-20 characters" },
+    expectedMarkup: /class="[^"]*atl-field/,
+  },
+  {
+    name: "AtlAccordion",
+    path: "Accordion/AtlAccordion.svelte",
+    props: { outline: true, type: "single" },
+    expectedMarkup: /<ul\b[^>]*class="[^"]*atl-accordion/,
+  },
+];
+
+for (const { name, path, props, expectedMarkup } of SSR_COMPONENTS) {
+  test(`${name}: renders on server with deterministic output and compiles cleanly for client hydration`, async () => {
+    const render1 = await renderSsr(path, props);
+    const render2 = await renderSsr(path, props);
+
+    assert.match(render1.body, expectedMarkup, `${name} should emit expected SSR markup`);
+    assert.equal(
+      render1.body,
+      render2.body,
+      `${name} SSR output must be deterministic for hydration`,
+    );
+
+    const client = compileClient(path);
+    assert.ok(client.js.code.length > 0, `${name} should compile cleanly for client hydration`);
+    assert.equal(
+      client.warnings.filter((w) => w.code.startsWith("state_")).length,
+      0,
+      `${name} should have no Svelte 5 state warnings on client compile`,
+    );
+  });
+}

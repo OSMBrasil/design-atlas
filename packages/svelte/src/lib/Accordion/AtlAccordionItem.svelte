@@ -78,13 +78,14 @@
         [key: string]: unknown;
     }
 
+    const uid = $props.id();
     let {
         title = undefined,
         open = $bindable(false),
         disabled = false,
         ariaLabel = undefined,
         ref = $bindable(null),
-        id = useId("accordion-item", $props.id()),
+        id = useId("accordion-item", uid),
         ontoggle = undefined,
         onclick = undefined,
         children,

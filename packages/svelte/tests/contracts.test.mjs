@@ -1,0 +1,102 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { renderSsr } from "./helpers/compile-svelte.mjs";
+
+test("ARIA & restProps forwarding across scoped components", async () => {
+  const cases = [
+    ["Accordion/AtlAccordion.svelte", { class: "custom-acc", "data-testid": "acc" }],
+    ["Button/AtlButton.svelte", { class: "custom-btn", "data-testid": "btn", "aria-label": "Save" }],
+    ["Button/AtlButtonGroup.svelte", { class: "custom-grp", "data-testid": "grp", ariaLabel: "Actions" }],
+    ["Button/AtlCloseButton.svelte", { class: "custom-close", "data-testid": "close" }],
+    ["Checkbox/AtlCheckbox.svelte", { class: "custom-chk", "data-testid": "chk", label: "Accept" }],
+    ["Checkbox/AtlCheckboxGroup.svelte", { class: "custom-chkg", "data-testid": "chkg", ariaLabel: "Options" }],
+    ["Field/AtlField.svelte", { class: "custom-fld", "data-testid": "fld", label: "Email" }],
+    ["Label/AtlLabel.svelte", { class: "custom-lbl", "data-testid": "lbl", label: "Name" }],
+    ["Message/AtlMessage.svelte", { class: "custom-msg", "data-testid": "msg", subtitle: "Saved" }],
+    ["Radio/AtlRadio.svelte", { class: "custom-rad", "data-testid": "rad", label: "Yes" }],
+    ["Radio/AtlRadioGroup.svelte", { class: "custom-radg", "data-testid": "radg", ariaLabel: "Choices" }],
+    ["Truncate/AtlTruncate.svelte", { class: "custom-trc", "data-testid": "trc" }],
+  ];
+
+  for (const [componentPath, props] of cases) {
+    const { body } = await renderSsr(componentPath, props);
+    assert.match(body, new RegExp(props.class), `${componentPath} should forward class`);
+    assert.match(
+      body,
+      new RegExp(`data-testid="${props["data-testid"]}"`),
+      `${componentPath} should forward restProps`,
+    );
+  }
+});
+
+test("Field contract: label, description, error message, and aria-describedby", async () => {
+  const { body } = await renderSsr("Field/AtlField.svelte", {
+    id: "email-field",
+    label: "Email address",
+    description: "We will never share your email.",
+    status: "error",
+    messages: { error: "Invalid email format" },
+    isFieldset: true,
+  });
+
+  assert.match(body, /<fieldset\b/);
+  assert.match(body, /<legend\b/);
+  assert.match(body, /Email address/);
+  assert.match(body, /We will never share your email\./);
+  assert.match(body, /Invalid email format/);
+  assert.match(body, /aria-describedby="email-field-description email-field-message"/);
+});
+
+test("Checkbox and Radio contract: invalid/invalidText and deprecated error/errorMessage aliases", async () => {
+  const chkCanonical = await renderSsr("Checkbox/AtlCheckbox.svelte", {
+    label: "Terms",
+    invalid: true,
+    invalidText: "You must accept the terms",
+  });
+  assert.match(chkCanonical.body, /aria-invalid="true"/);
+  assert.match(chkCanonical.body, /You must accept the terms/);
+
+  const chkAlias = await renderSsr("Checkbox/AtlCheckbox.svelte", {
+    label: "Terms",
+    error: true,
+    errorMessage: "Legacy error message",
+  });
+  assert.match(chkAlias.body, /aria-invalid="true"/);
+  assert.match(chkAlias.body, /Legacy error message/);
+
+  const radCanonical = await renderSsr("Radio/AtlRadio.svelte", {
+    label: "Option A",
+    invalid: true,
+    invalidText: "Selection required",
+  });
+  assert.match(radCanonical.body, /aria-invalid="true"/);
+  assert.match(radCanonical.body, /Selection required/);
+});
+
+test("SSR IDs are deterministic across separate renders (no module counter drift)", async () => {
+  const first = await renderSsr("Checkbox/AtlCheckbox.svelte", { label: "One" });
+  const second = await renderSsr("Checkbox/AtlCheckbox.svelte", { label: "One" });
+
+  const id1 = first.body.match(/id="([^"]+)"/)?.[1];
+  const id2 = second.body.match(/id="([^"]+)"/)?.[1];
+
+  assert.ok(id1, "Checkbox should generate an id");
+  assert.equal(id1, id2, "Separate SSR renders should produce identical deterministic IDs");
+});
+
+test("No hardcoded English defaults in AtlLabel and localized *Text props work", async () => {
+  const emptyLabel = await renderSsr("Label/AtlLabel.svelte", {});
+  assert.doesNotMatch(emptyLabel.body, />Label</, "AtlLabel must not default to hardcoded 'Label'");
+
+  const customOptional = await renderSsr("Label/AtlLabel.svelte", {
+    label: "Telefone",
+    optional: true,
+    optionalText: "(opcional)",
+  });
+  assert.match(customOptional.body, /\(opcional\)/);
+
+  const customClose = await renderSsr("Button/AtlCloseButton.svelte", {
+    closeText: "Fechar alerta",
+  });
+  assert.match(customClose.body, /aria-label="Fechar alerta"/);
+});

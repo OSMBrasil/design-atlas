@@ -187,7 +187,8 @@
 		[key: string]: unknown;
 	}
 
-	const fallbackId = useId("checkbox", $props.id());
+	const uid = $props.id();
+	const fallbackId = useId("checkbox", uid);
 	const groupContext = getContext<AtlCheckboxGroupContext | undefined>(
 		"atl-checkbox-group",
 	);

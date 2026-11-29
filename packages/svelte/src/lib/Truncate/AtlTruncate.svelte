@@ -109,8 +109,9 @@
 		[key: string]: unknown;
 	}
 
+	const uid = $props.id();
 	const atlLocale = getAtlLocale();
-	const fallbackId = useId("truncate", $props.id());
+	const fallbackId = useId("truncate", uid);
 
 	const VALID_ALIGNS = new Set<string>([
 		"top",

@@ -187,8 +187,9 @@
 		...restProps
 	}: AtlFieldProps = $props();
 
+	const uid = $props.id();
 	const parentField = getFieldContext();
-	const baseId = createIdScope(id || undefined, "field", $props.id());
+	const baseId = createIdScope(id || undefined, "field", uid);
 
 	let parentDisabled = $state(false);
 

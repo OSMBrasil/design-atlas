@@ -107,7 +107,8 @@
 		[key: string]: unknown;
 	}
 
-	const fallbackName = useId("radio-group", $props.id());
+	const uid = $props.id();
+	const fallbackName = useId("radio-group", uid);
 	const fieldContext = getFieldContext();
 
 	let {
