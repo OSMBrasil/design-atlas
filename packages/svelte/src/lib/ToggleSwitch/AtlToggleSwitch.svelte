@@ -8,121 +8,70 @@
 	 * `"sm"` sizes, focusable `readonly` (`aria-readonly="true"`), disabled
 	 * state, optional hidden `<input type="hidden">` for HTML form submission,
 	 * and loop-safe bidirectional synchronization between `toggled` (`boolean`)
-	 * and legacy `value` (`"on" | "off"`).
+	 * and `value` (`"on" | "off"`).
 	 *
 	 * @component
-	 * @slot default - Custom label text or markup inside `<AtlLabel>` (falls back to the `label` prop).
-	 * @slot description - Custom helper description markup linked via `aria-describedby` (falls back to the `description` prop).
-	 * @slot labelA - Custom visual state text/markup shown when the switch is off (falls back to the `labelA` prop).
-	 * @slot labelB - Custom visual state text/markup shown when the switch is on (falls back to the `labelB` prop).
-	 * @event {CustomEvent<{ toggled: boolean, value: "on" | "off" }>} toggle - Dispatched on user toggle with the updated `{ toggled, value }` state.
-	 * @event {CustomEvent<{ toggled: boolean, value: "on" | "off" }>} change - Dispatched on user toggle with the updated `{ toggled, value }` state.
 	 */
-	import { createEventDispatcher } from "svelte";
 	import AtlLabel from "../Label/AtlLabel.svelte";
 	import { useId } from "../utils/id-scope.js";
 	import { splitAriaNaming } from "../utils/aria-naming.js";
 	import { getFieldContext } from "../utils/field-context.js";
 
-	const dispatch = createEventDispatcher();
 	const fallbackId = useId("toggle");
 	const fieldContext = getFieldContext();
-	const fieldIdStore = fieldContext?.fieldId;
-	const fieldDisabledStore = fieldContext?.disabled;
-	const fieldDescribedByStore = fieldContext?.describedBy;
 
-	/**
-	 * Checked state of the toggle switch. Bindable via `bind:toggled`.
-	 * Synchronized with `value` (`true` <-> `"on"`, `false` <-> `"off"`).
-	 * @type {boolean} [toggled=false]
-	 */
-	export let toggled = undefined;
+	let {
+		toggled = $bindable(undefined),
+		value = $bindable(undefined),
+		size = "md",
+		label = "",
+		description = "",
+		labelA = "",
+		labelB = "",
+		hideLabel = false,
+		visuallyHidden = false,
+		disabled = false,
+		readonly = false,
+		id = "",
+		name = "",
+		ref = $bindable(null),
+		class: className = "",
+		ontoggle = undefined,
+		onchange = undefined,
+		onclick = undefined,
+		onkeydown = undefined,
+		onfocus = undefined,
+		onblur = undefined,
+		children,
+		...restProps
+	} = $props();
 
-	/**
-	 * String representation of the toggle state (`"on"` or `"off"`). Bindable via `bind:value`.
-	 * Synchronized with `toggled`.
-	 * @type {"on" | "off"} [value="off"]
-	 */
-	export let value = undefined;
+	let fieldId = $state("");
+	let fieldDisabled = $state(false);
+	let fieldDescribedBy = $state("");
 
-	/**
-	 * Visual size of the switch track and thumb.
-	 * @type {"md" | "sm"}
-	 */
-	export let size = "md";
-
-	/**
-	 * Plain-text label fallback rendered via `<AtlLabel>` when the `default` slot is not provided.
-	 * @type {string}
-	 */
-	export let label = "";
-
-	/**
-	 * Plain-text helper description linked via `aria-describedby` when the `description` slot is not provided.
-	 * @type {string}
-	 */
-	export let description = "";
-
-	/**
-	 * Visual state text shown next to the switch when toggled off (when `labelA` slot is not provided).
-	 * @type {string}
-	 */
-	export let labelA = "";
-
-	/**
-	 * Visual state text shown next to the switch when toggled on (when `labelB` slot is not provided).
-	 * @type {string}
-	 */
-	export let labelB = "";
-
-	/**
-	 * Visually hides the `<AtlLabel>` (and description when standalone) with `.sr-only` while preserving accessible naming.
-	 * @type {boolean}
-	 */
-	export let hideLabel = false;
-
-	/**
-	 * Alias for `hideLabel`: visually hides the `<AtlLabel>` with `.sr-only`.
-	 * @type {boolean}
-	 */
-	export let visuallyHidden = false;
-
-	/**
-	 * Disables interaction and removes the switch button from keyboard tab order.
-	 * @type {boolean}
-	 */
-	export let disabled = false;
-
-	/**
-	 * Makes the switch read-only (`aria-readonly="true"`): remains focusable, but blocks user toggling on click, `Space`, and `Enter`.
-	 * @type {boolean}
-	 */
-	export let readonly = false;
-
-	/**
-	 * Unique ID for the `<button role="switch">` element (auto-generated via `useId("toggle")` when omitted).
-	 * @type {string}
-	 */
-	export let id = "";
-
-	/**
-	 * Optional form field name; when non-empty, renders a hidden `<input type="hidden">` with `"on"` or `"off"`.
-	 * @type {string}
-	 */
-	export let name = "";
-
-	/**
-	 * Bindable reference to the underlying `<button role="switch">` element.
-	 * @type {HTMLButtonElement | null}
-	 */
-	export let ref = null;
-
-	/**
-	 * Optional legacy callback invoked with `"on"` or `"off"` when the user toggles the switch.
-	 * Prefer `on:toggle` or `on:change` for Svelte event listeners.
-	 * @type {((value: "on" | "off") => void) | undefined}
-	 */
-	export let onchange = undefined;
+	$effect(() => {
+		if (!fieldContext) {
+			fieldId = "";
+			fieldDisabled = false;
+			fieldDescribedBy = "";
+			return;
+		}
+		const unsubId = fieldContext.fieldId.subscribe((v) => {
+			fieldId = v || "";
+		});
+		const unsubDisabled = fieldContext.disabled.subscribe((v) => {
+			fieldDisabled = Boolean(v);
+		});
+		const unsubDescribedBy = fieldContext.describedBy.subscribe((v) => {
+			fieldDescribedBy = v || "";
+		});
+		return () => {
+			unsubId();
+			unsubDisabled();
+			unsubDescribedBy();
+		};
+	});
 
 	if (toggled !== undefined) {
 		toggled = Boolean(toggled);
@@ -138,7 +87,7 @@
 	let prevToggled = toggled;
 	let prevValue = value;
 
-	$: {
+	$effect(() => {
 		if (toggled !== prevToggled) {
 			const nextToggled = Boolean(toggled);
 			const nextValue = nextToggled ? "on" : "off";
@@ -158,61 +107,50 @@
 			}
 			prevToggled = nextToggled;
 		}
-	}
+	});
 
-	$: isToggled = Boolean(toggled);
-	$: resolvedValue = isToggled ? "on" : "off";
+	const isToggled = $derived(Boolean(toggled));
+	const resolvedValue = $derived(isToggled ? "on" : "off");
+	const ariaSplit = $derived(splitAriaNaming(restProps));
 
-	$: ({
-		ariaLabel: restAriaLabel,
-		ariaLabelledBy,
-		ariaDescribedBy,
-		rest: wrapperProps,
-	} = splitAriaNaming($$restProps));
+	const resolvedId = $derived(
+		id || (fieldContext && !fieldContext.isFieldset ? fieldId : "") || fallbackId,
+	);
+	const resolvedDisabled = $derived(disabled || fieldDisabled);
+	const resolvedSize = $derived(size === "sm" ? "sm" : "md");
+	const isLabelHidden = $derived(hideLabel || visuallyHidden);
+	const hasLabel = $derived(
+		(Boolean(children) || Boolean(label)) && !fieldContext,
+	);
+	const hasDescription = $derived(Boolean(description) && !fieldContext);
+	const descriptionId = $derived(
+		hasDescription ? `${resolvedId}-description` : "",
+	);
+	const resolvedDescribedBy = $derived(
+		[ariaSplit.ariaDescribedBy, descriptionId, fieldDescribedBy]
+			.filter(Boolean)
+			.join(" ") || undefined,
+	);
+	const hasStateLabels = $derived(Boolean(labelA) || Boolean(labelB));
 
-	$: resolvedId =
-		id ||
-		(fieldContext && !fieldContext.isFieldset && fieldIdStore
-			? $fieldIdStore
-			: "") ||
-		fallbackId;
-	$: resolvedDisabled =
-		disabled || Boolean(fieldDisabledStore && $fieldDisabledStore);
-	$: resolvedSize = size === "sm" ? "sm" : "md";
-	$: isLabelHidden = hideLabel || visuallyHidden;
-	$: hasLabel =
-		(Boolean($$slots.default) || Boolean(label)) && !fieldContext;
-	$: hasDescription =
-		(Boolean($$slots.description) || Boolean(description)) && !fieldContext;
-	$: descriptionId = hasDescription ? `${resolvedId}-description` : "";
-	$: resolvedDescribedBy =
+	const resolvedClasses = $derived(
 		[
-			ariaDescribedBy,
-			descriptionId,
-			fieldDescribedByStore ? $fieldDescribedByStore : "",
+			"atl-toggle-switch",
+			`atl-toggle-switch--${resolvedSize}`,
+			isToggled && "atl-toggle-switch--checked",
+			resolvedDisabled && "atl-toggle-switch--disabled",
+			readonly && "atl-toggle-switch--readonly",
+			className,
 		]
 			.filter(Boolean)
-			.join(" ") || undefined;
-	$: hasStateLabels = Boolean(
-		$$slots.labelA || labelA || $$slots.labelB || labelB,
+			.join(" "),
 	);
-
-	$: resolvedClasses = [
-		"atl-toggle-switch",
-		`atl-toggle-switch--${resolvedSize}`,
-		isToggled && "atl-toggle-switch--checked",
-		resolvedDisabled && "atl-toggle-switch--disabled",
-		readonly && "atl-toggle-switch--readonly",
-		wrapperProps.class,
-	]
-		.filter(Boolean)
-		.join(" ");
 
 	function handleClick(event) {
 		if (resolvedDisabled) return;
 		if (readonly) {
 			event.preventDefault();
-			dispatch("click", event);
+			onclick?.(event);
 			return;
 		}
 
@@ -224,10 +162,10 @@
 		prevToggled = nextToggled;
 		prevValue = nextValue;
 
+		const detail = { toggled: nextToggled, value: nextValue };
+		ontoggle?.(detail);
 		onchange?.(nextValue);
-		dispatch("toggle", { toggled: nextToggled, value: nextValue });
-		dispatch("change", { toggled: nextToggled, value: nextValue });
-		dispatch("click", event);
+		onclick?.(event);
 	}
 
 	function handleKeyDown(event) {
@@ -238,70 +176,37 @@
 		) {
 			event.preventDefault();
 		}
-		dispatch("keydown", event);
+		onkeydown?.(event);
 	}
 </script>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
-<div
-	{...wrapperProps}
-	class={resolvedClasses}
-	on:mouseenter
-	on:mouseleave
-	on:mouseover
->
+<div {...ariaSplit.rest} class={resolvedClasses}>
 	{#if hasLabel}
-		{#if $$slots.default && $$slots.description}
-			<AtlLabel
-				inputId={resolvedId}
-				{descriptionId}
-				disabled={resolvedDisabled}
-				visuallyHidden={isLabelHidden}
-			>
-				<slot />
-				<svelte:fragment slot="description">
-					<slot name="description" />
-				</svelte:fragment>
-			</AtlLabel>
-		{:else if $$slots.default}
-			<AtlLabel
-				inputId={resolvedId}
-				{descriptionId}
-				disabled={resolvedDisabled}
-				visuallyHidden={isLabelHidden}
-				{description}
-			>
-				<slot />
-			</AtlLabel>
-		{:else if $$slots.description}
-			<AtlLabel
-				inputId={resolvedId}
-				{descriptionId}
+		<AtlLabel
+			inputId={resolvedId}
+			{descriptionId}
+			{label}
+			disabled={resolvedDisabled}
+			visuallyHidden={isLabelHidden}
+			{description}
+		>
+			{#if children}
+				{@render children()}
+			{:else}
 				{label}
-				disabled={resolvedDisabled}
-				visuallyHidden={isLabelHidden}
-			>
-				<svelte:fragment slot="description">
-					<slot name="description" />
-				</svelte:fragment>
-			</AtlLabel>
-		{:else}
-			<AtlLabel
-				inputId={resolvedId}
-				{descriptionId}
-				{label}
-				disabled={resolvedDisabled}
-				visuallyHidden={isLabelHidden}
-				{description}
-			/>
-		{/if}
+			{/if}
+		</AtlLabel>
 	{:else if hasDescription}
 		<div
 			id={descriptionId}
 			class="atl-toggle-switch__description"
 			class:sr-only={isLabelHidden}
 		>
-			<slot name="description">{description}</slot>
+			{#if typeof description === "function"}
+				{@render description()}
+			{:else}
+				{description}
+			{/if}
 		</div>
 	{/if}
 
@@ -315,28 +220,39 @@
 			aria-checked={isToggled}
 			disabled={resolvedDisabled}
 			aria-readonly={readonly ? "true" : undefined}
-			aria-label={restAriaLabel}
-			aria-labelledby={ariaLabelledBy}
+			aria-label={ariaSplit.ariaLabel}
+			aria-labelledby={ariaSplit.ariaLabelledBy}
 			aria-describedby={resolvedDescribedBy}
-			on:click={handleClick}
-			on:keydown={handleKeyDown}
-			on:focus
-			on:blur
+			onclick={handleClick}
+			onkeydown={handleKeyDown}
+			{onfocus}
+			{onblur}
 		></button>
 
 		{#if hasStateLabels}
 			<span class="atl-toggle-switch__state" aria-hidden="true">
 				{#if isToggled}
-					<slot name="labelB">{labelB}</slot>
+					{#if typeof labelB === "function"}
+						{@render labelB()}
+					{:else}
+						{labelB}
+					{/if}
+				{:else if typeof labelA === "function"}
+					{@render labelA()}
 				{:else}
-					<slot name="labelA">{labelA}</slot>
+					{labelA}
 				{/if}
 			</span>
 		{/if}
 	</div>
 
 	{#if name}
-		<input type="hidden" {name} value={resolvedValue} disabled={resolvedDisabled} />
+		<input
+			type="hidden"
+			{name}
+			value={resolvedValue}
+			disabled={resolvedDisabled}
+		/>
 	{/if}
 </div>
 
@@ -411,7 +327,9 @@
 
 			&::before {
 				background-color: var(--color-inverse);
-				inset-inline-start: calc(100% - var(--size-16) - var(--border-width-1));
+				inset-inline-start: calc(
+					100% - var(--size-16) - var(--border-width-1)
+				);
 			}
 		}
 
@@ -445,7 +363,9 @@
 		}
 
 		&[aria-checked="true"]::before {
-			inset-inline-start: calc(100% - var(--size-12) - var(--border-width-1));
+			inset-inline-start: calc(
+				100% - var(--size-12) - var(--border-width-1)
+			);
 		}
 	}
 
