@@ -5,7 +5,7 @@
   import AtlField from "@atlas/Field/AtlField.svelte";
   import AtlTextInput from "@atlas/TextInput/AtlTextInput.svelte";
   import AtlTextArea from "@atlas/TextArea/AtlTextArea.svelte";
-  import AtlSelect from "@atlas/AtlSelect.svelte";
+  import AtlSelect from "@atlas/Select/AtlSelect.svelte";
   import AtlToggleSwitch from "@atlas/ToggleSwitch/AtlToggleSwitch.svelte";
   import AtlRadioGroup from "@atlas/Radio/AtlRadioGroup.svelte";
   import AtlRadio from "@atlas/Radio/AtlRadio.svelte";

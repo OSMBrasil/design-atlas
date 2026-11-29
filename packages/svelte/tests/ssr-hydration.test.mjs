@@ -45,6 +45,18 @@ const SSR_COMPONENTS = [
     props: { label: "Bio", value: "Hello", maxCount: 120 },
     expectedMarkup: /<textarea\b[^>]*class="[^"]*atl-textarea__input/,
   },
+  {
+    name: "AtlSelect",
+    path: "Select/AtlSelect.svelte",
+    props: { label: "Country", options: ["Brazil", "Argentina"], index: 0 },
+    expectedMarkup: /<button\b[^>]*role="combobox"/,
+  },
+  {
+    name: "AtlMultiSelect",
+    path: "MultiSelect/AtlMultiSelect.svelte",
+    props: { label: "Tags", options: ["OSM", "GIS"], value: ["OSM"] },
+    expectedMarkup: /<button\b[^>]*role="combobox"/,
+  },
 ];
 
 for (const { name, path, props, expectedMarkup } of SSR_COMPONENTS) {

@@ -1,0 +1,671 @@
+<script lang="ts">
+	import {
+		keyboardArrowDown,
+		check as checkIcon,
+		close as closeIcon,
+	} from "@design-atlas/ms-icons";
+	import AtlIcon from "../AtlIcon.svelte";
+	import AtlLabel from "../Label/AtlLabel.svelte";
+	import { getAtlLocale } from "../i18n/messages.js";
+	import { getFieldContext } from "../utils/field-context.js";
+	import { useId } from "../utils/id-scope.js";
+
+	/**
+	 * Props for AtlMultiSelect.
+	 */
+	export interface AtlMultiSelectProps {
+		/**
+		 * List of selectable options (strings or objects).
+		 * @default []
+		 * @since 0.2.0
+		 */
+		options?: unknown[];
+		/**
+		 * Formatter function returning the display label for each option.
+		 * @default (a) => String(a ?? "")
+		 * @since 0.2.0
+		 */
+		display_func?: (item: unknown) => string;
+		/**
+		 * Currently selected option values.
+		 * @default []
+		 * @bindable
+		 * @since 0.2.0
+		 */
+		value?: unknown[];
+		/**
+		 * Disables the multi-select control.
+		 * @default false
+		 * @since 0.2.0
+		 */
+		disabled?: boolean;
+		/**
+		 * Marks the multi-select as invalid (`aria-invalid="true"`).
+		 * @default false
+		 * @since 0.2.0
+		 */
+		invalid?: boolean;
+		/**
+		 * Placeholder text shown when no options are selected. Falls back to `AtlLocaleProvider` (`select.placeholder`).
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		placeholder?: string;
+		/**
+		 * Whether to display a clear-all button when one or more options are selected.
+		 * @default true
+		 * @since 0.2.0
+		 */
+		clearable?: boolean;
+		/**
+		 * Accessible label for the clear-all button. Falls back to `AtlLocaleProvider` (`textInput.clear`).
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		clearText?: string;
+		/**
+		 * Optional leading icon SVG path data displayed in the trigger.
+		 * @default null
+		 * @since 0.2.0
+		 */
+		icon?: string | null;
+		/**
+		 * Custom id for the trigger button. Auto-generated when omitted.
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		id?: string;
+		/**
+		 * Standalone label text rendered via `AtlLabel` (suppressed inside `AtlField`).
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		label?: string;
+		/**
+		 * Marks the standalone label as optional.
+		 * @default false
+		 * @since 0.2.0
+		 */
+		optional?: boolean;
+		/**
+		 * Custom optional suffix text forwarded to `AtlLabel`.
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		optionalText?: string;
+		/**
+		 * Visually hides the standalone label while keeping it accessible to screen readers.
+		 * @default false
+		 * @since 0.2.0
+		 */
+		visuallyHidden?: boolean;
+		/**
+		 * Renders the standalone label as a `<legend>` element.
+		 * @default false
+		 * @since 0.2.0
+		 */
+		isLegend?: boolean;
+		/**
+		 * Helper description rendered below the standalone label.
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		description?: string;
+		/**
+		 * Additional CSS classes applied to the root wrapper element.
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		class?: string;
+		/**
+		 * Reference to the underlying `<button role="combobox">` trigger element.
+		 * @default null
+		 * @bindable
+		 * @since 0.2.0
+		 */
+		ref?: HTMLButtonElement | null;
+		/**
+		 * Called whenever the selected values array changes.
+		 * @since 0.2.0
+		 */
+		onchange?: (detail: { value: unknown[] }) => void;
+		/**
+		 * Called when the clear-all button is clicked.
+		 * @since 0.2.0
+		 */
+		onclear?: () => void;
+		[key: string]: unknown;
+	}
+
+	let {
+		options = [],
+		display_func = (a: unknown) => String(a ?? ""),
+		value = $bindable<unknown[]>([]),
+		disabled = false,
+		invalid = false,
+		placeholder = "",
+		clearable = true,
+		clearText = "",
+		/** @type {string | null} */
+		icon = null,
+		id = "",
+		label = "",
+		optional = false,
+		optionalText = "",
+		visuallyHidden = false,
+		isLegend = false,
+		description = "",
+		class: className = "",
+		ref = $bindable<HTMLButtonElement | null>(null),
+		/** @type {((detail: { value: unknown[] }) => void) | undefined} */
+		onchange,
+		/** @type {(() => void) | undefined} */
+		onclear,
+		...restProps
+	}: AtlMultiSelectProps = $props();
+
+	const uid = $props.id();
+	const atlLocale = getAtlLocale();
+	const fieldContext = getFieldContext();
+
+	let ctxFieldId = $state("");
+	let ctxDisabled = $state(false);
+	let ctxStatus = $state("default");
+	let ctxDescribedBy = $state("");
+
+	$effect(() => {
+		if (!fieldContext) return;
+		const unsubs: Array<() => void> = [];
+		if (fieldContext.fieldId) {
+			unsubs.push(fieldContext.fieldId.subscribe((v) => (ctxFieldId = v)));
+		}
+		if (fieldContext.disabled) {
+			unsubs.push(fieldContext.disabled.subscribe((v) => (ctxDisabled = Boolean(v))));
+		}
+		if (fieldContext.status) {
+			unsubs.push(fieldContext.status.subscribe((v) => (ctxStatus = v)));
+		}
+		if (fieldContext.describedBy) {
+			unsubs.push(fieldContext.describedBy.subscribe((v) => (ctxDescribedBy = v)));
+		}
+		return () => unsubs.forEach((u) => u());
+	});
+
+	let isOpen = $state(false);
+	let dropdownRef = $state<HTMLDivElement | null>(null);
+	let activeIndex = $state(-1);
+
+	const fallbackId = useId("", "atl-multi-select", uid);
+	const showOwnLabel = $derived(Boolean(label) && !fieldContext);
+	const resolvedPlaceholder = $derived(
+		placeholder || atlLocale.messages.select.placeholder,
+	);
+	const resolvedClearLabel = $derived(clearText || atlLocale.messages.textInput.clear);
+	const resolvedId = $derived(
+		id || (fieldContext && !fieldContext.isFieldset && ctxFieldId ? ctxFieldId : "") || fallbackId,
+	);
+	const resolvedDisabled = $derived(disabled || ctxDisabled);
+	const isError = $derived(invalid || ctxStatus === "error");
+	const describedBy = $derived(
+		[
+			typeof restProps["aria-describedby"] === "string"
+				? restProps["aria-describedby"]
+				: "",
+			ctxDescribedBy,
+		]
+			.filter(Boolean)
+			.join(" ") || undefined,
+	);
+	const labelId = $derived(`${resolvedId}-label`);
+	const valueId = $derived(`${resolvedId}-value`);
+	const listboxId = $derived(`${resolvedId}-listbox`);
+	const activeOptionId = $derived(
+		isOpen && activeIndex >= 0 && activeIndex < options.length
+			? `${resolvedId}-option-${activeIndex}`
+			: undefined,
+	);
+	const labelledBy = $derived(
+		showOwnLabel
+			? `${labelId} ${valueId}`
+			: typeof restProps["aria-labelledby"] === "string"
+				? restProps["aria-labelledby"]
+				: undefined,
+	);
+
+	const selectedSummary = $derived(
+		value.length > 0 ? value.map((item) => display_func(item)).join(", ") : resolvedPlaceholder,
+	);
+
+	function isSelected(option: unknown): boolean {
+		return value.includes(option);
+	}
+
+	function openDropdown() {
+		if (resolvedDisabled) return;
+		isOpen = true;
+		activeIndex = options.length > 0 ? 0 : -1;
+	}
+
+	function closeDropdown() {
+		isOpen = false;
+		activeIndex = -1;
+	}
+
+	function toggleDropdown() {
+		if (resolvedDisabled) return;
+		if (isOpen) {
+			closeDropdown();
+		} else {
+			openDropdown();
+		}
+	}
+
+	function toggleOption(i: number) {
+		if (i < 0 || i >= options.length) return;
+		const option = options[i];
+		const next = isSelected(option)
+			? value.filter((item) => item !== option)
+			: [...value, option];
+		value = next;
+		onchange?.({ value: next });
+	}
+
+	function clearSelection(event: MouseEvent) {
+		event.stopPropagation();
+		if (resolvedDisabled) return;
+		value = [];
+		onchange?.({ value: [] });
+		onclear?.();
+		ref?.focus();
+	}
+
+	function handleKeydown(event: KeyboardEvent) {
+		if (resolvedDisabled) return;
+
+		switch (event.key) {
+			case "Enter":
+			case " ":
+				event.preventDefault();
+				if (isOpen) {
+					if (activeIndex >= 0) {
+						toggleOption(activeIndex);
+					}
+				} else {
+					openDropdown();
+				}
+				break;
+			case "Escape":
+				if (isOpen) {
+					event.preventDefault();
+					closeDropdown();
+					ref?.focus();
+				}
+				break;
+			case "ArrowDown":
+				event.preventDefault();
+				if (!isOpen) {
+					openDropdown();
+				} else if (activeIndex < options.length - 1) {
+					activeIndex = activeIndex + 1;
+				}
+				break;
+			case "ArrowUp":
+				event.preventDefault();
+				if (!isOpen) {
+					openDropdown();
+				} else if (activeIndex > 0) {
+					activeIndex = activeIndex - 1;
+				}
+				break;
+			case "Home":
+				event.preventDefault();
+				if (options.length > 0) {
+					if (!isOpen) openDropdown();
+					activeIndex = 0;
+				}
+				break;
+			case "End":
+				event.preventDefault();
+				if (options.length > 0) {
+					if (!isOpen) openDropdown();
+					activeIndex = options.length - 1;
+				}
+				break;
+		}
+	}
+
+	function handleClickOutside(event: MouseEvent) {
+		if (dropdownRef && !dropdownRef.contains(event.target as Node)) {
+			closeDropdown();
+		}
+	}
+</script>
+
+<svelte:window onclick={handleClickOutside} />
+
+<div class="atl-multi-select {className}">
+	{#if showOwnLabel}
+		<div id={labelId}>
+			<AtlLabel
+				inputId={resolvedId}
+				{label}
+				{optional}
+				{optionalText}
+				{visuallyHidden}
+				{isLegend}
+				{description}
+				disabled={resolvedDisabled}
+			/>
+		</div>
+	{/if}
+
+	<div class="atl-multi-select__control" bind:this={dropdownRef}>
+		<div class="atl-multi-select__trigger-row">
+			<button
+				{...restProps}
+				bind:this={ref}
+				type="button"
+				role="combobox"
+				id={resolvedId}
+				class="atl-multi-select__trigger"
+				class:atl-multi-select__trigger--open={isOpen}
+				class:error={isError}
+				disabled={resolvedDisabled}
+				onclick={toggleDropdown}
+				onkeydown={handleKeydown}
+				aria-haspopup="listbox"
+				aria-expanded={isOpen}
+				aria-controls={isOpen ? listboxId : undefined}
+				aria-activedescendant={activeOptionId}
+				aria-describedby={describedBy}
+				aria-invalid={isError || undefined}
+				aria-labelledby={labelledBy}
+			>
+				{#if icon}
+					<span class="atl-multi-select__icon" aria-hidden="true">
+						<AtlIcon {icon} size="16px" />
+					</span>
+				{/if}
+
+				{#if value.length > 0}
+					<span class="atl-multi-select__badge" aria-hidden="true">
+						{value.length}
+					</span>
+				{/if}
+
+				<span
+					id={valueId}
+					class="atl-multi-select__text"
+					class:atl-multi-select__text--placeholder={value.length === 0}
+				>
+					{selectedSummary}
+				</span>
+
+				<span
+					class="atl-multi-select__arrow"
+					class:atl-multi-select__arrow--open={isOpen}
+					aria-hidden="true"
+				>
+					<AtlIcon icon={keyboardArrowDown} size="24px" />
+				</span>
+			</button>
+
+			{#if clearable && value.length > 0 && !resolvedDisabled}
+				<button
+					type="button"
+					class="atl-multi-select__clear"
+					onclick={clearSelection}
+					aria-label={resolvedClearLabel}
+				>
+					<AtlIcon icon={closeIcon} size="18px" />
+				</button>
+			{/if}
+		</div>
+
+		{#if isOpen}
+			<ul
+				id={listboxId}
+				class="atl-multi-select__menu"
+				role="listbox"
+				aria-multiselectable="true"
+				aria-labelledby={showOwnLabel ? labelId : resolvedId}
+			>
+				{#each options as option, i}
+					{@const selected = isSelected(option)}
+					<li
+						id={`${resolvedId}-option-${i}`}
+						class="atl-multi-select__item"
+						class:atl-multi-select__item--selected={selected}
+						class:atl-multi-select__item--active={i === activeIndex}
+						role="option"
+						aria-selected={selected}
+						onclick={() => toggleOption(i)}
+						onmouseenter={() => (activeIndex = i)}
+						onkeydown={(e) => (e.key === "Enter" || e.key === " ") && toggleOption(i)}
+						tabindex="-1"
+					>
+						<span
+							class="atl-multi-select__checkbox"
+							class:atl-multi-select__checkbox--checked={selected}
+							aria-hidden="true"
+						>
+							{#if selected}
+								<AtlIcon icon={checkIcon} size="14px" />
+							{/if}
+						</span>
+						<span class="atl-multi-select__option-label">{display_func(option)}</span>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</div>
+
+<style>
+	.atl-multi-select {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-8);
+		font-family: var(--font-family-sans-serif);
+
+		& .atl-multi-select__control {
+			position: relative;
+			display: inline-block;
+		}
+
+		& .atl-multi-select__trigger-row {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--spacing-4);
+		}
+
+		& .atl-multi-select__trigger {
+			display: flex;
+			align-items: center;
+			gap: var(--spacing-8);
+			width: var(--dimension-240);
+			min-height: var(--size-40);
+			padding: var(--spacing-8) var(--spacing-12);
+			box-sizing: border-box;
+			background-color: transparent;
+			border: var(--border-width-1) solid var(--border-color-base);
+			border-radius: var(--border-radius-4);
+			font-family: var(--font-family-sans-serif);
+			font-size: var(--font-size-16);
+			font-weight: var(--font-weight-regular);
+			line-height: var(--line-height-label);
+			color: var(--color-base);
+			text-align: start;
+			cursor: var(--cursor-pointer);
+			transition: border-color 0.2s ease;
+
+			&:hover:not(:disabled) {
+				border-color: var(--border-color-accent);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--border-color-focus);
+				outline-offset: 2px;
+			}
+
+			&.atl-multi-select__trigger--open {
+				border-color: var(--border-color-accent);
+			}
+
+			&.error {
+				border-color: var(--border-color-error);
+			}
+
+			&:disabled {
+				cursor: var(--cursor-not-allowed);
+				opacity: var(--opacity-50);
+				background-color: var(--bgn-disable);
+				border-color: var(--border-color-disable);
+				color: var(--color-disable);
+			}
+		}
+
+		& .atl-multi-select__badge {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: var(--size-20);
+			height: var(--size-20);
+			padding-inline: var(--spacing-4);
+			border-radius: var(--border-radius-4);
+			background-color: var(--bgn-accent);
+			color: var(--color-inverse);
+			font-size: var(--font-size-12);
+			font-weight: var(--font-weight-medium);
+			line-height: 1;
+			flex-shrink: 0;
+		}
+
+		& .atl-multi-select__icon {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			color: inherit;
+		}
+
+		& .atl-multi-select__text {
+			flex: 1;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+
+			&.atl-multi-select__text--placeholder {
+				color: var(--color-subtle);
+			}
+		}
+
+		& .atl-multi-select__arrow {
+			margin-inline-start: auto;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			color: inherit;
+			transition: transform 0.2s ease;
+
+			&.atl-multi-select__arrow--open {
+				transform: rotate(180deg);
+			}
+		}
+
+		& .atl-multi-select__clear {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: var(--size-32);
+			height: var(--size-32);
+			padding: 0;
+			border: var(--border-width-1) solid var(--border-color-base);
+			border-radius: var(--border-radius-4);
+			background: transparent;
+			color: var(--color-base);
+			cursor: var(--cursor-pointer);
+
+			&:hover {
+				border-color: var(--border-color-accent);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--border-color-focus);
+				outline-offset: 2px;
+			}
+		}
+
+		& .atl-multi-select__menu {
+			position: absolute;
+			inset-block-start: 100%;
+			inset-inline: 0;
+			z-index: 1000;
+			margin-block-start: var(--spacing-4);
+			margin-block-end: 0;
+			margin-inline: 0;
+			padding-block: var(--spacing-4);
+			padding-inline: 0;
+			list-style: none;
+			background-color: var(--bgn-surface);
+			border: var(--border-width-04) solid var(--border-color-subtle);
+			border-radius: var(--border-radius-4);
+			box-shadow: var(--shadow-md);
+			max-height: var(--dimension-208);
+			overflow-y: auto;
+		}
+
+		& .atl-multi-select__item {
+			display: flex;
+			align-items: center;
+			gap: var(--spacing-8);
+			padding: var(--spacing-8) var(--spacing-12);
+			font-family: var(--font-family-sans-serif);
+			font-size: var(--font-size-16);
+			font-weight: var(--font-weight-regular);
+			line-height: var(--line-height-label);
+			color: var(--color-base);
+			cursor: var(--cursor-pointer);
+			transition: background-color 0.2s ease;
+
+			&:hover,
+			&:focus,
+			&.atl-multi-select__item--active {
+				outline: none;
+				background-color: var(--bgn-base);
+			}
+		}
+
+		& .atl-multi-select__checkbox {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: var(--size-16);
+			height: var(--size-16);
+			border: var(--border-width-1) solid var(--border-color-base);
+			border-radius: var(--border-radius-2);
+			background-color: transparent;
+			color: var(--color-inverse);
+			flex-shrink: 0;
+
+			&.atl-multi-select__checkbox--checked {
+				background-color: var(--bgn-accent);
+				border-color: var(--bgn-accent);
+			}
+		}
+	}
+
+	@media (max-width: 768px) {
+		.atl-multi-select {
+			& .atl-multi-select__trigger {
+				width: 100%;
+				min-height: var(--dimension-44);
+			}
+
+			& .atl-multi-select__menu {
+				max-height: 40vh;
+			}
+		}
+	}
+</style>

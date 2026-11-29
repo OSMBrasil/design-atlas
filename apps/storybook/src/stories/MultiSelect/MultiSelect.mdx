@@ -1,0 +1,89 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as MultiSelectStories from "./MultiSelect.stories.svelte";
+
+<Meta of={MultiSelectStories} />
+
+# MultiSelect
+
+## Overview
+
+Multi-option dropdown control (`AtlMultiSelect`) built on the ARIA combobox + `aria-multiselectable="true"` listbox pattern with visual checkboxes, selected count badge, clear-all button, keyboard navigation, and automatic wiring inside `AtlField`.
+
+<Canvas of={MultiSelectStories.Default} />
+
+<Controls of={MultiSelectStories.Default} />
+
+## Examples
+
+### Preselected
+
+<Canvas of={MultiSelectStories.Preselected} />
+
+### With Icon
+
+<Canvas of={MultiSelectStories.WithIcon} />
+
+### Invalid & Disabled
+
+<Canvas of={MultiSelectStories.Invalid} />
+
+<Canvas of={MultiSelectStories.Disabled} />
+
+## Technical implementation
+
+### Events
+
+| Component | Callback | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlMultiSelect` | `onchange` | `{ value: unknown[] }` | Called whenever the selected values array changes. |
+| `AtlMultiSelect` | `onclear` | `void` | Called when the clear-all button is clicked. |
+| `AtlMultiSelect` | Native DOM events | Native DOM event | Forwarded to the `<button role="combobox">` trigger via `...restProps`. |
+
+### Props
+
+Extra `class` applies to the root `<div class="atl-multi-select">` wrapper, while remaining attributes (`...restProps`, including `aria-*` and `data-*`) forward directly to the `<button role="combobox">` trigger.
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlMultiSelect` | `options` | `unknown[]` | `[]` | List of selectable options (strings or objects). |
+| `AtlMultiSelect` | `display_func` | `(item: unknown) => string` | `(a) => String(a ?? "")` | Formatter returning the display text for each option. |
+| `AtlMultiSelect` | `value` | `unknown[]` (bindable) | `[]` | Array of currently selected option values. |
+| `AtlMultiSelect` | `placeholder` | `string` | `""` | Placeholder shown when no options are selected (falls back to `AtlLocaleProvider` `select.placeholder`). |
+| `AtlMultiSelect` | `clearable` | `boolean` | `true` | Displays a clear-all button when one or more options are selected. |
+| `AtlMultiSelect` | `clearText` | `string` | `""` | Accessible label for the clear-all button (falls back to `AtlLocaleProvider` `textInput.clear`). |
+| `AtlMultiSelect` | `icon` | `string \| null` | `null` | Optional leading icon SVG path data. |
+| `AtlMultiSelect` | `disabled` | `boolean` | `false` | Disables the multi-select (inherits from `AtlField`). |
+| `AtlMultiSelect` | `invalid` | `boolean` | `false` | Marks the multi-select as invalid (`aria-invalid="true"`, inherits `"error"` from `AtlField`). |
+| `AtlMultiSelect` | `id` | `string` | auto-generated | Custom ID for the trigger button (inherits `AtlField` ID). |
+| `AtlMultiSelect` | `label` | `string` | `""` | Standalone label text rendered via `AtlLabel` (suppressed inside `AtlField`). |
+| `AtlMultiSelect` | `description` | `string` | `""` | Helper description rendered below the standalone label. |
+| `AtlMultiSelect` | `optional` | `boolean` | `false` | Marks the standalone label as optional. |
+| `AtlMultiSelect` | `optionalText` | `string` | `""` | Custom optional suffix text forwarded to `AtlLabel`. |
+| `AtlMultiSelect` | `visuallyHidden` | `boolean` | `false` | Visually hides the standalone label while keeping it accessible. |
+| `AtlMultiSelect` | `isLegend` | `boolean` | `false` | Renders the standalone label as `<legend>`. |
+| `AtlMultiSelect` | `class` | `string` | `""` | Additional CSS classes applied to the root wrapper. |
+| `AtlMultiSelect` | `ref` | `HTMLButtonElement \| null` (bindable) | `null` | Reference to the `<button role="combobox">` trigger. |
+
+### Slots / Snippets
+
+`AtlMultiSelect` does not expose slots or snippets; wrap it in `AtlField` for custom labels, descriptions, and validation messages.
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Enter` / `Space` | Opens the listbox when closed; toggles the active option without closing when open. |
+| `ArrowDown` / `ArrowUp` | Opens the listbox or moves the active option highlight. |
+| `Home` / `End` | Moves the active option highlight to the first or last option. |
+| `Escape` | Closes the listbox and returns focus to the trigger. |
+
+## Accessibility
+
+| Check | Status | Notes |
+| --- | --- | --- |
+| Keyboard navigation | Verified | Full combobox + multi-selectable listbox keyboard support |
+| Screen reader / ARIA | Verified | `role="combobox"`, `aria-multiselectable="true"`, `aria-selected`, `aria-invalid`, localized `clearText` |
+| Color contrast | Verified | Automated via Storybook axe addon |
+| Forced colors | Pending | Manual high-contrast verification pending |
+| RTL | Pending | Uses logical properties (`inset-inline`, `margin-inline-start`); manual RTL check pending |
+| Reduced motion | Verified | Subtle border and arrow transitions only |

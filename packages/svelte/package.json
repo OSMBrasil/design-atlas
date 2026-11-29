@@ -37,9 +37,17 @@
       "svelte": "./dist/Message/index.js",
       "import": "./dist/Message/index.js"
     },
+    "./MultiSelect": {
+      "svelte": "./dist/MultiSelect/index.js",
+      "import": "./dist/MultiSelect/index.js"
+    },
     "./Radio": {
       "svelte": "./dist/Radio/index.js",
       "import": "./dist/Radio/index.js"
+    },
+    "./Select": {
+      "svelte": "./dist/Select/index.js",
+      "import": "./dist/Select/index.js"
     },
     "./TextArea": {
       "svelte": "./dist/TextArea/index.js",

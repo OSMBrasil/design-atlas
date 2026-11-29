@@ -211,6 +211,38 @@
 | --- | --- | --- |
 | `onclose` | `(detail: { timeout: boolean; preventDefault: () => void }) => void` | Fired before the message closes; call `detail.preventDefault()` to keep it open. |
 
+## `AtlMultiSelect`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `any[]` | `[]` | — |
+| `display_func` | `(a: unknown) => string` | `(a: unknown) => String(a ?? "")` | — |
+| `value` | `any[]` | `[]` | — |
+| `disabled` | `boolean` | `false` | — |
+| `invalid` | `boolean` | `false` | — |
+| `placeholder` | `string` | `""` | — |
+| `clearable` | `boolean` | `true` | — |
+| `clearText` | `string` | `""` | — |
+| `icon` | `string \| null` | `null` | — |
+| `id` | `string` | `""` | — |
+| `label` | `string` | `""` | — |
+| `optional` | `boolean` | `false` | — |
+| `optionalText` | `string` | `""` | — |
+| `visuallyHidden` | `boolean` | `false` | — |
+| `isLegend` | `boolean` | `false` | — |
+| `description` | `string` | `""` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLButtonElement` | `null` | — |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `onchange` | `((detail: { value: unknown[] }) => void) \| undefined` | — |
+| `onclear` | `(() => void) \| undefined` | — |
+
 ## `AtlRadio`
 
 ### Props
@@ -271,6 +303,37 @@
 | Callback | Type | Description |
 | --- | --- | --- |
 | `onchange` | `(selected: unknown) => void` | Fired with the newly selected value when the selection changes. |
+
+## `AtlSelect`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `any[]` | `[]` | — |
+| `display_func` | `(a: unknown) => string` | `(a: unknown) => String(a ?? "")` | — |
+| `index` | `number` | `-1` | — |
+| `value` | `unknown` | `undefined` | — |
+| `disabled` | `boolean` | `false` | — |
+| `invalid` | `boolean` | `false` | — |
+| `placeholder` | `string` | `""` | — |
+| `variant` | `string` | `"default"` | — |
+| `icon` | `string \| null` | `null` | — |
+| `id` | `string` | `""` | — |
+| `label` | `string` | `""` | — |
+| `optional` | `boolean` | `false` | — |
+| `optionalText` | `string` | `""` | — |
+| `visuallyHidden` | `boolean` | `false` | — |
+| `isLegend` | `boolean` | `false` | — |
+| `description` | `string` | `""` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLButtonElement` | `null` | — |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `onchange` | `((detail: { value: unknown; index: number }) => void) \| undefined` | — |
 
 ## `AtlTextArea`
 
