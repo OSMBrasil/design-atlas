@@ -241,11 +241,14 @@
 	const labelId = $derived(`${resolvedId}-label`);
 	const valueId = $derived(`${resolvedId}-value`);
 	const listboxId = $derived(`${resolvedId}-listbox`);
-	const activeOptionId = $derived(
-		isOpen && activeIndex >= 0 && activeIndex < options.length
-			? `${resolvedId}-option-${activeIndex}`
-			: undefined,
-	);
+	const hasSelectAll = $derived(selectAll && options.length > 0);
+	const totalItems = $derived(hasSelectAll ? options.length + 1 : options.length);
+	const activeOptionId = $derived.by(() => {
+		if (!isOpen || activeIndex < 0 || activeIndex >= totalItems) return undefined;
+		if (hasSelectAll && activeIndex === 0) return `${resolvedId}-option-all`;
+		const optIdx = hasSelectAll ? activeIndex - 1 : activeIndex;
+		return `${resolvedId}-option-${optIdx}`;
+	});
 	const labelledBy = $derived(
 		showOwnLabel
 			? `${labelId} ${valueId}`
@@ -320,11 +323,17 @@
 			case " ":
 				event.preventDefault();
 				if (isOpen) {
-					if (activeIndex >= 0) {
-						toggleOption(activeIndex);
+					if (activeIndex >= 0 && activeIndex < totalItems) {
+						if (hasSelectAll && activeIndex === 0) {
+							toggleSelectAll();
+						} else {
+							const optIdx = hasSelectAll ? activeIndex - 1 : activeIndex;
+							toggleOption(optIdx);
+						}
 					}
 				} else {
 					openDropdown();
+					if (totalItems > 0) activeIndex = 0;
 				}
 				break;
 			case "Escape":
@@ -338,7 +347,8 @@
 				event.preventDefault();
 				if (!isOpen) {
 					openDropdown();
-				} else if (activeIndex < options.length - 1) {
+					if (totalItems > 0) activeIndex = 0;
+				} else if (activeIndex < totalItems - 1) {
 					activeIndex = activeIndex + 1;
 				}
 				break;
@@ -346,22 +356,23 @@
 				event.preventDefault();
 				if (!isOpen) {
 					openDropdown();
+					if (totalItems > 0) activeIndex = totalItems - 1;
 				} else if (activeIndex > 0) {
 					activeIndex = activeIndex - 1;
 				}
 				break;
 			case "Home":
 				event.preventDefault();
-				if (options.length > 0) {
+				if (totalItems > 0) {
 					if (!isOpen) openDropdown();
 					activeIndex = 0;
 				}
 				break;
 			case "End":
 				event.preventDefault();
-				if (options.length > 0) {
+				if (totalItems > 0) {
 					if (!isOpen) openDropdown();
-					activeIndex = options.length - 1;
+					activeIndex = totalItems - 1;
 				}
 				break;
 		}
@@ -458,15 +469,16 @@
 				aria-multiselectable="true"
 				aria-labelledby={showOwnLabel ? labelId : resolvedId}
 			>
-				{#if selectAll && options.length > 0}
+				{#if hasSelectAll}
 					<li
 						id={`${resolvedId}-option-all`}
 						class="atl-multi-select__item atl-multi-select__item--all"
 						class:atl-multi-select__item--selected={allSelected}
+						class:atl-multi-select__item--active={activeIndex === 0}
 						role="option"
 						aria-selected={allSelected}
 						onclick={toggleSelectAll}
-						onmouseenter={() => (activeIndex = -1)}
+						onmouseenter={() => (activeIndex = 0)}
 						onkeydown={(e) => (e.key === "Enter" || e.key === " ") && toggleSelectAll()}
 						tabindex="-1"
 					>
@@ -484,15 +496,16 @@
 				{/if}
 				{#each options as option, i}
 					{@const selected = isSelected(option)}
+					{@const navIndex = hasSelectAll ? i + 1 : i}
 					<li
 						id={`${resolvedId}-option-${i}`}
 						class="atl-multi-select__item"
 						class:atl-multi-select__item--selected={selected}
-						class:atl-multi-select__item--active={i === activeIndex}
+						class:atl-multi-select__item--active={navIndex === activeIndex}
 						role="option"
 						aria-selected={selected}
 						onclick={() => toggleOption(i)}
-						onmouseenter={() => (activeIndex = i)}
+						onmouseenter={() => (activeIndex = navIndex)}
 						onkeydown={(e) => (e.key === "Enter" || e.key === " ") && toggleOption(i)}
 						tabindex="-1"
 					>
@@ -593,6 +606,8 @@
 
 		& .atl-multi-select__text {
 			flex: 1;
+			line-height: 1.4;
+			padding-block: 1px;
 			overflow: hidden;
 			text-overflow: ellipsis;
 			white-space: nowrap;

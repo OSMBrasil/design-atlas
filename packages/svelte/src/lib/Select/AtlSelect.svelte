@@ -482,6 +482,8 @@
 
 		& .atl-select__text {
 			flex: 1;
+			line-height: 1.4;
+			padding-block: 1px;
 			overflow: hidden;
 			text-overflow: ellipsis;
 			white-space: nowrap;
