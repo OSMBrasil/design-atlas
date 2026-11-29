@@ -235,6 +235,7 @@
 	});
 
 	let baseHeight = $state(0);
+	let minThreeRowsHeight = $state(0);
 
 	const fallbackId = useId("", "atl-textarea", uid);
 	const showOwnLabel = $derived(Boolean(label) && !fieldContext);
@@ -276,10 +277,15 @@
 		ref.value = "";
 		ref.style.height = "auto";
 
-		const testText = Array(rows).fill("A").join("\n");
+		const minRowsText = Array(3).fill("A").join("\n");
+		ref.value = minRowsText;
+		minThreeRowsHeight = ref.scrollHeight;
+
+		const effectiveRows = Math.max(rows, 3);
+		const testText = Array(effectiveRows).fill("A").join("\n");
 		ref.value = testText;
 
-		baseHeight = ref.scrollHeight;
+		baseHeight = Math.max(ref.scrollHeight, minThreeRowsHeight);
 
 		ref.value = currentValue;
 	}
@@ -378,9 +384,9 @@
 		style="
 			resize: {autosize ? 'vertical' : resizable ? resize : 'none'};
 			{width ? `max-width: ${width}px;` : ''}
+			{minThreeRowsHeight ? `min-height: ${minThreeRowsHeight}px;` : 'min-height: calc(3 * 1.5em + 16px);'}
 			{useRowsHeight
-				? (autosize ? 'height: auto;' : baseHeight ? `height: ${baseHeight}px;` : '') +
-					(autosize && baseHeight ? ` min-height: ${baseHeight}px;` : '')
+				? (autosize ? 'height: auto;' : baseHeight ? `height: ${baseHeight}px;` : '')
 				: autosize
 					? 'height: auto;'
 					: `height: ${height}px;`}

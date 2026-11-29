@@ -419,14 +419,17 @@
 
 		& .atl-select__control {
 			position: relative;
-			display: inline-block;
+			display: block;
+			width: 100%;
+			max-width: var(--size-416);
 		}
 
 		& .atl-select__trigger {
 			display: flex;
 			align-items: center;
 			gap: var(--spacing-8);
-			width: var(--dimension-240);
+			width: 100%;
+			max-width: var(--size-416);
 			min-height: var(--size-40);
 			padding: var(--spacing-8) var(--spacing-12);
 			box-sizing: border-box;

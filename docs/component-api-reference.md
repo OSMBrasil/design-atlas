@@ -225,6 +225,8 @@
 | `placeholder` | `string` | `""` | — |
 | `clearable` | `boolean` | `true` | — |
 | `clearText` | `string` | `""` | — |
+| `selectAll` | `boolean` | `true` | — |
+| `selectAllText` | `string` | `""` | — |
 | `icon` | `string \| null` | `null` | — |
 | `id` | `string` | `""` | — |
 | `label` | `string` | `""` | — |

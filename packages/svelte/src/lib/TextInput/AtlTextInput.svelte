@@ -8,6 +8,7 @@
 		person,
 	} from "@design-atlas/ms-icons";
 	import AtlIcon from "../AtlIcon.svelte";
+	import AtlCloseButton from "../Button/AtlCloseButton.svelte";
 	import { getAtlLocale } from "../i18n/messages.js";
 	import { getFieldContext } from "../utils/field-context.js";
 	import { useId } from "../utils/id-scope.js";
@@ -334,14 +335,11 @@
 	{/if}
 
 	{#if clearable && value && !readonly && !resolvedDisabled}
-		<button
+		<AtlCloseButton
 			class="atl-text-input__clear"
-			type="button"
+			closeText={resolvedClearLabel}
 			onclick={clearInput}
-			aria-label={resolvedClearLabel}
-		>
-			<AtlIcon icon={closeIcon} size="20px" />
-		</button>
+		/>
 	{/if}
 
 	{#if resolvedEndIcon}

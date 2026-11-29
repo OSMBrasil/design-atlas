@@ -2,9 +2,9 @@
 	import {
 		keyboardArrowDown,
 		check as checkIcon,
-		close as closeIcon,
 	} from "@design-atlas/ms-icons";
 	import AtlIcon from "../AtlIcon.svelte";
+	import AtlCloseButton from "../Button/AtlCloseButton.svelte";
 	import AtlLabel from "../Label/AtlLabel.svelte";
 	import { getAtlLocale } from "../i18n/messages.js";
 	import { getFieldContext } from "../utils/field-context.js";
@@ -63,6 +63,18 @@
 		 * @since 0.2.0
 		 */
 		clearText?: string;
+		/**
+		 * Whether to include a "Select all" option at the top of the listbox.
+		 * @default true
+		 * @since 0.2.0
+		 */
+		selectAll?: boolean;
+		/**
+		 * Label for the "Select all" option. Falls back to `AtlLocaleProvider` (`select.selectAll`).
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		selectAllText?: string;
 		/**
 		 * Optional leading icon SVG path data displayed in the trigger.
 		 * @default null
@@ -146,6 +158,8 @@
 		placeholder = "",
 		clearable = true,
 		clearText = "",
+		selectAll = true,
+		selectAllText = "",
 		/** @type {string | null} */
 		icon = null,
 		id = "",
@@ -201,10 +215,17 @@
 		placeholder || atlLocale.messages.select.placeholder,
 	);
 	const resolvedClearLabel = $derived(clearText || atlLocale.messages.textInput.clear);
+	const resolvedSelectAllText = $derived(
+		selectAllText || atlLocale.messages.select?.selectAll || "Select all",
+	);
 	const resolvedId = $derived(
 		id || (fieldContext && !fieldContext.isFieldset && ctxFieldId ? ctxFieldId : "") || fallbackId,
 	);
 	const resolvedDisabled = $derived(disabled || ctxDisabled);
+	const showClear = $derived(clearable && value.length > 0 && !resolvedDisabled);
+	const allSelected = $derived(
+		options.length > 0 && options.every((opt) => value.includes(opt)),
+	);
 	const isError = $derived(invalid || ctxStatus === "error");
 	const describedBy = $derived(
 		[
@@ -266,6 +287,13 @@
 		const next = isSelected(option)
 			? value.filter((item) => item !== option)
 			: [...value, option];
+		value = next;
+		onchange?.({ value: next });
+	}
+
+	function toggleSelectAll() {
+		if (resolvedDisabled || options.length === 0) return;
+		const next = allSelected ? [] : [...options];
 		value = next;
 		onchange?.({ value: next });
 	}
@@ -401,24 +429,25 @@
 					{selectedSummary}
 				</span>
 
-				<span
-					class="atl-multi-select__arrow"
-					class:atl-multi-select__arrow--open={isOpen}
-					aria-hidden="true"
-				>
-					<AtlIcon icon={keyboardArrowDown} size="24px" />
-				</span>
+				{#if !showClear}
+					<span
+						class="atl-multi-select__arrow"
+						class:atl-multi-select__arrow--open={isOpen}
+						aria-hidden="true"
+					>
+						<AtlIcon icon={keyboardArrowDown} size="24px" />
+					</span>
+				{/if}
 			</button>
 
-			{#if clearable && value.length > 0 && !resolvedDisabled}
-				<button
-					type="button"
-					class="atl-multi-select__clear"
-					onclick={clearSelection}
-					aria-label={resolvedClearLabel}
-				>
-					<AtlIcon icon={closeIcon} size="18px" />
-				</button>
+			{#if showClear}
+				<span class="atl-multi-select__clear-slot">
+					<AtlCloseButton
+						class="atl-multi-select__clear"
+						closeText={resolvedClearLabel}
+						onclick={clearSelection}
+					/>
+				</span>
 			{/if}
 		</div>
 
@@ -430,6 +459,29 @@
 				aria-multiselectable="true"
 				aria-labelledby={showOwnLabel ? labelId : resolvedId}
 			>
+				{#if selectAll && options.length > 0}
+					<li
+						id={`${resolvedId}-option-all`}
+						class="atl-multi-select__item atl-multi-select__item--all"
+						class:atl-multi-select__item--selected={allSelected}
+						role="option"
+						aria-selected={allSelected}
+						onclick={toggleSelectAll}
+						onkeydown={(e) => (e.key === "Enter" || e.key === " ") && toggleSelectAll()}
+						tabindex="-1"
+					>
+						<span
+							class="atl-multi-select__checkbox"
+							class:atl-multi-select__checkbox--checked={allSelected}
+							aria-hidden="true"
+						>
+							{#if allSelected}
+								<AtlIcon icon={checkIcon} size="14px" />
+							{/if}
+						</span>
+						<span class="atl-multi-select__option-label">{resolvedSelectAllText}</span>
+					</li>
+				{/if}
 				{#each options as option, i}
 					{@const selected = isSelected(option)}
 					<li
@@ -470,22 +522,28 @@
 
 		& .atl-multi-select__control {
 			position: relative;
-			display: inline-block;
+			display: block;
+			width: 100%;
+			max-width: var(--size-416);
 		}
 
 		& .atl-multi-select__trigger-row {
-			display: inline-flex;
+			position: relative;
+			display: flex;
 			align-items: center;
-			gap: var(--spacing-4);
+			width: 100%;
+			max-width: var(--size-416);
 		}
 
 		& .atl-multi-select__trigger {
 			display: flex;
 			align-items: center;
 			gap: var(--spacing-8);
-			width: var(--dimension-240);
+			width: 100%;
+			max-width: var(--size-416);
 			min-height: var(--size-40);
 			padding: var(--spacing-8) var(--spacing-12);
+			padding-inline-end: calc(var(--spacing-12) + var(--size-24) + var(--spacing-8));
 			box-sizing: border-box;
 			background-color: transparent;
 			border: var(--border-width-1) solid var(--border-color-base);
@@ -561,7 +619,8 @@
 		}
 
 		& .atl-multi-select__arrow {
-			margin-inline-start: auto;
+			position: absolute;
+			inset-inline-end: var(--spacing-12);
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
@@ -574,27 +633,20 @@
 			}
 		}
 
-		& .atl-multi-select__clear {
+		& .atl-multi-select__clear-slot {
+			position: absolute;
+			inset-inline-end: var(--spacing-12);
+			inset-block-start: 50%;
+			transform: translateY(-50%);
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			width: var(--size-32);
-			height: var(--size-32);
-			padding: 0;
-			border: var(--border-width-1) solid var(--border-color-base);
-			border-radius: var(--border-radius-4);
-			background: transparent;
-			color: var(--color-base);
-			cursor: var(--cursor-pointer);
+			z-index: 1;
+		}
 
-			&:hover {
-				border-color: var(--border-color-accent);
-			}
-
-			&:focus-visible {
-				outline: 2px solid var(--border-color-focus);
-				outline-offset: 2px;
-			}
+		& .atl-multi-select__item--all {
+			border-block-end: var(--border-width-1) solid var(--border-color-subtle);
+			font-weight: var(--font-weight-medium);
 		}
 
 		& .atl-multi-select__menu {
