@@ -3,7 +3,7 @@ export { AtlAccordion, AtlAccordionItem } from "./Accordion/index.js";
 export { AtlMessage } from "./Message/index.js";
 export { AtlButton, AtlButtonGroup } from "./Button/index.js";
 export { AtlLabel } from "./Label/index.js";
-export { default as AtlCheckbox } from "./AtlCheckbox.svelte";
+export { AtlCheckbox, AtlCheckboxGroup } from "./Checkbox/index.js";
 export { default as AtlContainer } from "./AtlContainer.svelte";
 export { default as AtlField } from "./AtlField.svelte";
 export { default as AtlIcon } from "./AtlIcon.svelte";

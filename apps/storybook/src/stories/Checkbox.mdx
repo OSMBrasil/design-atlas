@@ -1,0 +1,188 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as CheckboxStories from "./Checkbox.stories.svelte";
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+## Overview
+
+A **Checkbox** (`AtlCheckbox`) lets users toggle one or more independent options on or off, or represent a mixed `indeterminate` parent state. Use `<AtlCheckbox>` standalone with `bind:checked` or `bind:group`, or compose multiple `<AtlCheckbox>` children inside `<AtlCheckboxGroup>` (`<fieldset>` + `<AtlLabel isLegend={true}>`) for vertical or horizontal grouped selections with shared `disabled`, `readonly`, `name`, and `error` propagation.
+
+<Canvas of={CheckboxStories.BasicUsage} />
+
+<Controls of={CheckboxStories.BasicUsage} />
+
+## Examples
+
+### Indeterminate
+
+Use `indeterminate={true}` for parent "select all" checkboxes when only some child options are selected. Activating the checkbox clears `indeterminate` to `false` before toggling `checked`.
+
+<Canvas of={CheckboxStories.Indeterminate} />
+
+### Disabled
+
+Set `disabled={true}` to prevent pointer and keyboard interaction and remove the checkbox from tab order.
+
+<Canvas of={CheckboxStories.Disabled} />
+
+### Read-only
+
+Set `readonly={true}` to apply `aria-readonly="true"` and block toggling on click or `Space` while keeping the checkbox focusable in tab order.
+
+<Canvas of={CheckboxStories.ReadOnly} />
+
+### Error
+
+Set `error={true}` with an optional `errorMessage` to mark the input `aria-invalid="true"` and link the inline error message via `aria-describedby`.
+
+<Canvas of={CheckboxStories.Error} />
+
+### With Description
+
+Provide `description` (or the named `description` slot) to render helper text below the checkbox label, linked via `aria-describedby`.
+
+<Canvas of={CheckboxStories.WithDescription} />
+
+### Visually Hidden Label
+
+Set `hideLabel={true}` (or `visuallyHidden={true}`) to hide the `<label>` visually with `.sr-only` while preserving its accessible name for assistive technologies.
+
+<Canvas of={CheckboxStories.VisuallyHiddenLabel} />
+
+### Group (Vertical)
+
+Compose `<AtlCheckbox>` items inside `<AtlCheckboxGroup>` with `bind:selected` to manage multi-select state under a shared `<legend>` and optional description.
+
+<Canvas of={CheckboxStories.GroupVertical} />
+
+### Group (Horizontal)
+
+Set `orientation="horizontal"` on `<AtlCheckboxGroup>` for compact inline options with short, consistent labels.
+
+<Canvas of={CheckboxStories.GroupHorizontal} />
+
+### Group Error Exemption
+
+When `<AtlCheckboxGroup error={true}>` is active, disabled and read-only child checkboxes are automatically exempted from error styling and `aria-invalid="true"`.
+
+<Canvas of={CheckboxStories.GroupErrorExemption} />
+
+### Standalone Group Binding
+
+Bind multiple standalone `<AtlCheckbox>` inputs directly to a shared array using `bind:group` and `value` without a group wrapper.
+
+<Canvas of={CheckboxStories.StandaloneGroupBinding} />
+
+## Technical implementation
+
+### Events
+
+| Component | Event | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlCheckbox` | `check` | `CustomEvent<boolean>` | Dispatched on user toggle with the next boolean checked state. |
+| `AtlCheckbox` | `change` | `Event` | Dispatched after a user toggle with the native `<input>` change event. |
+| `AtlCheckbox` | `click`, `focus`, `blur`, `keydown` | Native DOM event | Forwarded from the inner `<input type="checkbox">` element (`click` and `Space` `keydown` are prevented when `readonly` is `true`). |
+| `AtlCheckbox` | `mouseenter`, `mouseleave`, `mouseover` | Native `MouseEvent` | Forwarded from the root `<div class="atl-checkbox">` wrapper. |
+| `AtlCheckboxGroup` | `change` | `CustomEvent<Array<string \| number>>` | Dispatched once per child checkbox toggle with the updated `selected` array. |
+
+### Props
+
+On `AtlCheckbox`, `aria-label`, `aria-labelledby`, and `aria-describedby` passed via `$$restProps` are forwarded to the inner `<input type="checkbox">` via `splitAriaNaming`, while remaining HTML attributes (`class`, `style`, `data-*`) apply to the root `<div class="atl-checkbox">` wrapper. On `AtlCheckboxGroup`, `$$restProps` are forwarded to `<fieldset>`.
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlCheckbox` | `checked` | `boolean` (bindable) | `false` | Checked state for standalone usage (ignored when `group` array or `<AtlCheckboxGroup>` manages selection). |
+| `AtlCheckbox` | `group` | `Array<string \| number> \| undefined` (bindable) | `undefined` | Bindable selected-values array for standalone multi-checkbox binding (takes precedence over `checked` when `Array.isArray(group) && value !== undefined`). |
+| `AtlCheckbox` | `value` | `string \| number \| undefined` | `undefined` | Option value tracked by `bind:group` or `<AtlCheckboxGroup>`. |
+| `AtlCheckbox` | `indeterminate` | `boolean` (bindable) | `false` | Mixed visual and DOM state (`ref.indeterminate`); automatically cleared to `false` on user toggle. |
+| `AtlCheckbox` | `disabled` | `boolean` | `false` | Disables the checkbox and removes it from tab order. |
+| `AtlCheckbox` | `readonly` | `boolean` | `false` | Applies `aria-readonly="true"` and blocks toggling while remaining focusable. |
+| `AtlCheckbox` | `required` | `boolean` | `false` | Marks the `<input>` element as required. |
+| `AtlCheckbox` | `error` | `boolean` | `false` | Applies error styling and `aria-invalid="true"` (exempted when `disabled` or `readonly`). |
+| `AtlCheckbox` | `errorMessage` | `string` | `""` | Inline validation message displayed below the checkbox when error state is active. |
+| `AtlCheckbox` | `label` | `string` | `""` | Plain-text label fallback rendered when the `default` slot is not provided. |
+| `AtlCheckbox` | `description` | `string` | `""` | Plain-text helper description rendered below the checkbox when the `description` slot is not provided. |
+| `AtlCheckbox` | `hideLabel` | `boolean` | `false` | Visually hides the `<label>` element using `.sr-only`. |
+| `AtlCheckbox` | `visuallyHidden` | `boolean` | `false` | Alias for `hideLabel`: visually hides the `<label>` element using `.sr-only`. |
+| `AtlCheckbox` | `id` | `string` | auto-generated (`useId("checkbox")`) | Unique ID for `<input>` and `<label for={...}>` association. |
+| `AtlCheckbox` | `name` | `string` | `""` | Native `name` attribute (inherits from `<AtlCheckboxGroup>` when omitted). |
+| `AtlCheckbox` | `ref` | `HTMLInputElement \| null` (bindable) | `null` | Reference to the underlying `<input type="checkbox">` element. |
+| `AtlCheckboxGroup` | `selected` | `Array<string \| number>` (bindable) | `[]` | Array of currently selected child checkbox values. |
+| `AtlCheckboxGroup` | `label` | `string` | `""` | Group legend text rendered via `<AtlLabel isLegend={true}>`. |
+| `AtlCheckboxGroup` | `description` | `string` | `""` | Plain-text helper description displayed below the group legend. |
+| `AtlCheckboxGroup` | `optional` | `boolean` | `false` | Displays the localized `(optional)` indicator on the group legend. |
+| `AtlCheckboxGroup` | `optionalLabel` | `string` | `""` | Custom optional indicator text when `optional` is `true`. |
+| `AtlCheckboxGroup` | `visuallyHidden` | `boolean` | `false` | Visually hides the group legend with `.sr-only`. |
+| `AtlCheckboxGroup` | `required` | `boolean` | `false` | Displays a decorative required asterisk (`*`) on the group legend. |
+| `AtlCheckboxGroup` | `disabled` | `boolean` | `false` | Disables the `<fieldset>` and propagates disabled state to all children. |
+| `AtlCheckboxGroup` | `readonly` | `boolean` | `false` | Propagates read-only state (`aria-readonly="true"` and toggle guard) to all children. |
+| `AtlCheckboxGroup` | `error` | `boolean` | `false` | Propagates error state to enabled, non-read-only child checkboxes. |
+| `AtlCheckboxGroup` | `errorMessage` | `string` | `""` | Group validation error message displayed below the checkbox items. |
+| `AtlCheckboxGroup` | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Layout orientation of child checkboxes. |
+| `AtlCheckboxGroup` | `name` | `string` | `""` | Shared `name` inherited by child `<AtlCheckbox>` elements without an explicit `name`. |
+| `AtlCheckboxGroup` | `id` | `string` | auto-generated (`createIdScope`) | Unique ID for `<fieldset>` and scoped child checkbox IDs. |
+| `AtlCheckboxGroup` | `ref` | `HTMLFieldSetElement \| null` (bindable) | `null` | Reference to the root `<fieldset>` element. |
+
+### Slots
+
+| Component | Slot | Description |
+| --- | --- | --- |
+| `AtlCheckbox` | `default` | Custom label text or markup inside `<label>` (falls back to the `label` prop). |
+| `AtlCheckbox` | `description` | Custom helper description markup below the checkbox (falls back to the `description` prop). |
+| `AtlCheckboxGroup` | `default` | Composed `<AtlCheckbox>` child components. |
+| `AtlCheckboxGroup` | `description` | Custom helper description markup for the group legend (falls back to the `description` prop). |
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to the next or previous focusable checkbox (including `readonly` checkboxes, while skipping `disabled` checkboxes). |
+| `Space` | Toggles the focused checkbox between unchecked and checked (clears `indeterminate` if active; ignored when `readonly` or `disabled`). |
+
+## Accessibility
+
+### Keyboard interaction
+
+Refer to the Keyboard Navigation table above. `AtlCheckbox` relies on native `<input type="checkbox">` keyboard handling for `Tab` navigation and `Space` activation, adding an explicit `Space` key and click guard when `readonly={true}`.
+
+### ARIA roles and attributes
+
+- Uses a native `<input type="checkbox">` control so screen readers announce the checkbox role and `checked` / `mixed` (`indeterminate`) states natively.
+- `<AtlCheckboxGroup>` wraps items in a `<fieldset>` with `<AtlLabel isLegend={true}>` so all child checkboxes share the group accessible name.
+- Applies `aria-invalid="true"` when error state is active (automatically omitted on `disabled` and `readonly` children, even inside an errored group).
+- Applies `aria-readonly="true"` when `readonly` is active.
+- Links helper descriptions and error messages via `aria-describedby` (on both `<input>` and `<fieldset>`), and hides decorative check/minus icons with `aria-hidden="true"`.
+- Uses `splitAriaNaming` to forward `aria-label`, `aria-labelledby`, and `aria-describedby` passed on `<AtlCheckbox>` directly to `<input>`.
+
+### Accessible name and label
+
+- Provides an explicit `<label for={resolvedId}>` wrapping only the label text (keeping descriptions and error messages outside `<label>` so the accessible name remains concise).
+- Supports `hideLabel={true}` / `visuallyHidden={true}` with `.sr-only` for compact layouts such as table row selectors.
+
+### Focus management
+
+- Native DOM tab order is preserved.
+- `:focus-visible` renders a `2px solid var(--border-color-focus)` outline with `2px` offset.
+- `readonly` checkboxes stay focusable in tab order, whereas `disabled` checkboxes are excluded natively.
+
+### Visual and motion adaptation
+
+- Styled with `@design-atlas/css` tokens (`--bgn-surface`, `--bgn-accent`, `--bgn-danger`, `--bgn-disable`, `--border-color-base`, `--border-color-error`, `--color-base`, `--color-subtle`, `--color-error`) for automatic light/dark adaptation.
+- Uses logical spacing (`padding-inline-start`) so indentation mirrors automatically in RTL layouts.
+- Reflows cleanly at 200% zoom with no motion or animation dependencies.
+
+### Known limitations
+
+- Native HTML `<input type="checkbox">` ignores the HTML `readonly` attribute, so read-only enforcement relies on `aria-readonly="true"` combined with `click`, `keydown` (`Space`), and `change` event guards.
+- When `disabled={true}`, background and label colors intentionally use muted tokens (`--bgn-disable`, `--color-subtle`) which do not meet active-control contrast ratios by design.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Default state & click/Space toggle (`BasicUsage`) | Automated | Tested | 2026-11-28 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `Checkbox.stories.svelte` 11/11 passed; `@storybook/addon-a11y` informative mode) |
+| Variant and state coverage (`Indeterminate`, `Disabled`, `ReadOnly`, `Error`, `WithDescription`, `VisuallyHiddenLabel`) | Automated | Tested | 2026-11-28 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `Checkbox.stories.svelte` 11/11 passed; `@storybook/addon-a11y` informative mode) |
+| Group composition, `change` events, error exemption & `bind:group` (`GroupVertical`, `GroupHorizontal`, `GroupErrorExemption`, `StandaloneGroupBinding`) | Automated | Tested | 2026-11-28 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `Checkbox.stories.svelte` 11/11 passed) |
+| Screen reader (NVDA / VoiceOver) | Manual | Not tested | No manual screen reader pass recorded |

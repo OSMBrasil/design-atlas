@@ -5,7 +5,7 @@
   import AtlAccordion from "@atlas/Accordion/AtlAccordion.svelte";
   import AtlAccordionItem from "@atlas/Accordion/AtlAccordionItem.svelte";
   import AtlButton from "@atlas/Button/AtlButton.svelte";
-  import AtlCheckbox from "@atlas/AtlCheckbox.svelte";
+  import AtlCheckbox from "@atlas/Checkbox/AtlCheckbox.svelte";
 
   const { Story } = defineMeta({
     title: "Components/Accordion",

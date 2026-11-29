@@ -21,6 +21,10 @@
       "svelte": "./dist/Button/index.js",
       "import": "./dist/Button/index.js"
     },
+    "./Checkbox": {
+      "svelte": "./dist/Checkbox/index.js",
+      "import": "./dist/Checkbox/index.js"
+    },
     "./Label": {
       "svelte": "./dist/Label/index.js",
       "import": "./dist/Label/index.js"
