@@ -5,7 +5,7 @@
 	 * Coordinates multiple `<AtlRadio value="..." />` children via Svelte 5
 	 * reactive context (`"atl-radio-group"`), supporting `bind:selected`,
 	 * `orientation` (`"vertical" | "horizontal"`), shared `name` (auto-generated
-	 * when omitted for native Arrow-key cycling), `labelPosition`, `disabled`,
+	 * when omitted for native Arrow-key cycling), `disabled`,
 	 * `readonly`, `required`, and `invalid` propagation. Works standalone or
 	 * inside `<AtlField isFieldset>`.
 	 *
@@ -31,12 +31,6 @@
 		 * @since 0.1.0
 		 */
 		orientation?: "vertical" | "horizontal";
-		/**
-		 * Label placement propagated to child `<AtlRadio>` options.
-		 * @default "end"
-		 * @since 0.1.0
-		 */
-		labelPosition?: "start" | "end";
 		/**
 		 * Disables all radio options in the group.
 		 * @default false
@@ -113,7 +107,6 @@
 	let {
 		selected = $bindable(undefined),
 		orientation = "vertical",
-		labelPosition = "end",
 		disabled = false,
 		readonly = false,
 		required = false,
@@ -162,9 +155,6 @@
 		!isDisabled && !readonly && (invalid || error || fieldError),
 	);
 	const isHorizontal = $derived(orientation === "horizontal");
-	const resolvedLabelPosition = $derived(
-		labelPosition === "start" ? "start" : "end",
-	);
 	const rootClass = $derived(
 		[
 			"atl-radio-group",
@@ -199,9 +189,6 @@
 		},
 		get error() {
 			return isError;
-		},
-		get labelPosition() {
-			return resolvedLabelPosition;
 		},
 		selectValue,
 	});

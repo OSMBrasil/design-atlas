@@ -20,7 +20,6 @@
       errorMessage: "",
       label: "Standard map",
       description: "",
-      labelPosition: "end",
       hideLabel: false,
     },
     argTypes: {
@@ -38,12 +37,6 @@
         control: "text",
         description: "Validation error message displayed when error is true.",
         table: { category: "Content" },
-      },
-      labelPosition: {
-        control: "inline-radio",
-        options: ["end", "start"],
-        description: "Placement of the label relative to the radio circle.",
-        table: { category: "Appearance" },
       },
       checked: {
         control: "boolean",
@@ -94,11 +87,6 @@
 />
 
 <Story name="Checked" args={{ checked: true }} />
-
-<Story
-  name="LabelStart"
-  args={{ labelPosition: "start", label: "Label before radio" }}
-/>
 
 <Story
   name="WithDescription"

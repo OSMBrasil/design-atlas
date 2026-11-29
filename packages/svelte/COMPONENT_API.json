@@ -7913,7 +7913,7 @@
           "column": 0
         },
         "end": {
-          "line": 578,
+          "line": 562,
           "column": 0
         }
       },
@@ -7944,11 +7944,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 194,
+              "line": 187,
               "column": 2
             },
             "end": {
-              "line": 194,
+              "line": 187,
               "column": 19
             }
           }
@@ -7978,11 +7978,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 195,
+              "line": 188,
               "column": 2
             },
             "end": {
-              "line": 195,
+              "line": 188,
               "column": 30
             }
           }
@@ -8013,11 +8013,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 196,
+              "line": 189,
               "column": 2
             },
             "end": {
-              "line": 196,
+              "line": 189,
               "column": 28
             }
           }
@@ -8047,11 +8047,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 197,
+              "line": 190,
               "column": 2
             },
             "end": {
-              "line": 197,
+              "line": 190,
               "column": 12
             }
           }
@@ -8081,11 +8081,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 199,
+              "line": 192,
               "column": 2
             },
             "end": {
-              "line": 199,
+              "line": 192,
               "column": 18
             }
           }
@@ -8115,11 +8115,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 200,
+              "line": 193,
               "column": 2
             },
             "end": {
-              "line": 200,
+              "line": 193,
               "column": 18
             }
           }
@@ -8149,11 +8149,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 201,
+              "line": 194,
               "column": 2
             },
             "end": {
-              "line": 201,
+              "line": 194,
               "column": 18
             }
           }
@@ -8183,11 +8183,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 202,
+              "line": 195,
               "column": 2
             },
             "end": {
-              "line": 202,
+              "line": 195,
               "column": 17
             }
           }
@@ -8217,11 +8217,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 203,
+              "line": 196,
               "column": 2
             },
             "end": {
-              "line": 203,
+              "line": 196,
               "column": 18
             }
           }
@@ -8252,11 +8252,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 204,
+              "line": 197,
               "column": 2
             },
             "end": {
-              "line": 204,
+              "line": 197,
               "column": 15
             }
           }
@@ -8287,45 +8287,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 205,
+              "line": 198,
               "column": 2
             },
             "end": {
-              "line": 205,
+              "line": 198,
               "column": 19
-            }
-          }
-        },
-        {
-          "name": "labelPosition",
-          "kind": "let",
-          "description": "Position of the label relative to the radio indicator.",
-          "tags": [
-            {
-              "name": "since",
-              "body": "0.1.0"
-            }
-          ],
-          "type": "\"start\" | \"end\"",
-          "typeSource": "typescript",
-          "value": "\"end\"",
-          "defaultValue": {
-            "raw": "undefined",
-            "kind": "expression"
-          },
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": false,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 206,
-              "column": 2
-            },
-            "end": {
-              "line": 206,
-              "column": 27
             }
           }
         },
@@ -8354,11 +8321,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 207,
+              "line": 199,
               "column": 2
             },
             "end": {
-              "line": 207,
+              "line": 199,
               "column": 19
             }
           }
@@ -8388,11 +8355,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 208,
+              "line": 200,
               "column": 2
             },
             "end": {
-              "line": 208,
+              "line": 200,
               "column": 24
             }
           }
@@ -8422,11 +8389,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 209,
+              "line": 201,
               "column": 2
             },
             "end": {
-              "line": 209,
+              "line": 201,
               "column": 9
             }
           }
@@ -8456,11 +8423,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 210,
+              "line": 202,
               "column": 2
             },
             "end": {
-              "line": 210,
+              "line": 202,
               "column": 11
             }
           }
@@ -8491,11 +8458,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 211,
+              "line": 203,
               "column": 2
             },
             "end": {
-              "line": 211,
+              "line": 203,
               "column": 23
             }
           }
@@ -8526,11 +8493,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 212,
+              "line": 204,
               "column": 2
             },
             "end": {
-              "line": 212,
+              "line": 204,
               "column": 23
             }
           }
@@ -8559,11 +8526,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 213,
+              "line": 205,
               "column": 2
             },
             "end": {
-              "line": 213,
+              "line": 205,
               "column": 22
             }
           }
@@ -8592,11 +8559,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 214,
+              "line": 206,
               "column": 2
             },
             "end": {
-              "line": 214,
+              "line": 206,
               "column": 22
             }
           }
@@ -8625,11 +8592,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 215,
+              "line": 207,
               "column": 2
             },
             "end": {
-              "line": 215,
+              "line": 207,
               "column": 21
             }
           }
@@ -8658,11 +8625,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 216,
+              "line": 208,
               "column": 2
             },
             "end": {
-              "line": 216,
+              "line": 208,
               "column": 23
             }
           }
@@ -8691,11 +8658,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 217,
+              "line": 209,
               "column": 2
             },
             "end": {
-              "line": 217,
+              "line": 209,
               "column": 21
             }
           }
@@ -8724,11 +8691,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 218,
+              "line": 210,
               "column": 2
             },
             "end": {
-              "line": 218,
+              "line": 210,
               "column": 20
             }
           }
@@ -8742,11 +8709,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 381,
+              "line": 367,
               "column": 5
             },
             "end": {
-              "line": 381,
+              "line": 367,
               "column": 25
             }
           }
@@ -8757,11 +8724,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 399,
+              "line": 383,
               "column": 6
             },
             "end": {
-              "line": 399,
+              "line": 383,
               "column": 29
             }
           }
@@ -8781,7 +8748,7 @@
           "column": 0
         },
         "end": {
-          "line": 235,
+          "line": 222,
           "column": 0
         }
       },
@@ -8813,11 +8780,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 114,
+              "line": 108,
               "column": 2
             },
             "end": {
-              "line": 114,
+              "line": 108,
               "column": 33
             }
           }
@@ -8847,46 +8814,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 115,
+              "line": 109,
               "column": 2
             },
             "end": {
-              "line": 115,
+              "line": 109,
               "column": 26
-            }
-          }
-        },
-        {
-          "name": "labelPosition",
-          "kind": "let",
-          "description": "Label placement propagated to child `<AtlRadio>` options.",
-          "tags": [
-            {
-              "name": "since",
-              "body": "0.1.0"
-            }
-          ],
-          "type": "\"start\" | \"end\"",
-          "typeSource": "typescript",
-          "value": "\"end\"",
-          "defaultValue": {
-            "raw": "\"end\"",
-            "kind": "literal",
-            "value": "end"
-          },
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": false,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 116,
-              "column": 2
-            },
-            "end": {
-              "line": 116,
-              "column": 23
             }
           }
         },
@@ -8915,11 +8848,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 117,
+              "line": 110,
               "column": 2
             },
             "end": {
-              "line": 117,
+              "line": 110,
               "column": 18
             }
           }
@@ -8949,11 +8882,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 118,
+              "line": 111,
               "column": 2
             },
             "end": {
-              "line": 118,
+              "line": 111,
               "column": 18
             }
           }
@@ -8983,11 +8916,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 119,
+              "line": 112,
               "column": 2
             },
             "end": {
-              "line": 119,
+              "line": 112,
               "column": 18
             }
           }
@@ -9017,11 +8950,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 120,
+              "line": 113,
               "column": 2
             },
             "end": {
-              "line": 120,
+              "line": 113,
               "column": 17
             }
           }
@@ -9052,11 +8985,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 121,
+              "line": 114,
               "column": 2
             },
             "end": {
-              "line": 121,
+              "line": 114,
               "column": 15
             }
           }
@@ -9086,11 +9019,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 122,
+              "line": 115,
               "column": 2
             },
             "end": {
-              "line": 122,
+              "line": 115,
               "column": 11
             }
           }
@@ -9120,11 +9053,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 123,
+              "line": 116,
               "column": 2
             },
             "end": {
-              "line": 123,
+              "line": 116,
               "column": 16
             }
           }
@@ -9155,11 +9088,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 124,
+              "line": 117,
               "column": 2
             },
             "end": {
-              "line": 124,
+              "line": 117,
               "column": 23
             }
           }
@@ -9190,11 +9123,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 125,
+              "line": 118,
               "column": 2
             },
             "end": {
-              "line": 125,
+              "line": 118,
               "column": 23
             }
           }
@@ -9223,11 +9156,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 126,
+              "line": 119,
               "column": 2
             },
             "end": {
-              "line": 126,
+              "line": 119,
               "column": 22
             }
           }
@@ -9241,11 +9174,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 218,
+              "line": 205,
               "column": 1
             },
             "end": {
-              "line": 218,
+              "line": 205,
               "column": 23
             }
           }
@@ -9296,11 +9229,6 @@
               "optional": false
             },
             {
-              "name": "labelPosition",
-              "type": "string",
-              "optional": false
-            },
-            {
               "name": "selectValue",
               "type": "(value: unknown) => void",
               "optional": false
@@ -9308,11 +9236,11 @@
           ],
           "source": {
             "start": {
-              "line": 184,
+              "line": 174,
               "column": 1
             },
             "end": {
-              "line": 207,
+              "line": 194,
               "column": 3
             }
           }

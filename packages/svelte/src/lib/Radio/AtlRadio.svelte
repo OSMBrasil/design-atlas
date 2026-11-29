@@ -5,7 +5,7 @@
 	 * Supports standalone usage with `bind:checked`, `disabled`, focusable
 	 * `readonly` (`aria-readonly="true"` with click, Space, and Arrow-key
 	 * guards), `invalid` + `invalidText` (exempted when disabled or read-only),
-	 * `labelPosition` (`"end" | "start"`), helper `description`, and
+	 * helper `description`, and
 	 * `hideLabel` / `visuallyHidden` `.sr-only` labels.
 	 *
 	 */
@@ -19,7 +19,6 @@
 	interface AtlRadioGroupContext {
 		readonly selected: unknown;
 		readonly name: string;
-		readonly labelPosition: "start" | "end";
 		readonly disabled: boolean;
 		readonly readonly: boolean;
 		readonly required: boolean;
@@ -102,12 +101,6 @@
 		 * @since 0.1.0
 		 */
 		errorMessage?: string;
-		/**
-		 * Position of the label relative to the radio indicator.
-		 * @default "end"
-		 * @since 0.1.0
-		 */
-		labelPosition?: "start" | "end";
 		/**
 		 * Visually hides the label while keeping it accessible to screen readers.
 		 * @default false
@@ -203,7 +196,6 @@
 		invalidText = "",
 		error = false,
 		errorMessage = "",
-		labelPosition = undefined,
 		hideLabel = false,
 		visuallyHidden = false,
 		id = "",
@@ -265,11 +257,6 @@
 				? groupContext.selected === value
 				: checked,
 	);
-	const resolvedLabelPosition = $derived(
-		labelPosition === "start" || labelPosition === "end"
-			? labelPosition
-			: (groupContext?.labelPosition ?? "end"),
-	);
 
 	const isLabelHidden = $derived(hideLabel || visuallyHidden);
 	const hasLabel = $derived(Boolean(children) || Boolean(label));
@@ -293,7 +280,6 @@
 			isDisabled && "atl-radio--disabled",
 			isReadonly && "atl-radio--readonly",
 			isError && "atl-radio--error",
-			resolvedLabelPosition === "start" && "atl-radio--label-start",
 			className,
 		]
 			.filter(Boolean)
@@ -389,9 +375,7 @@
 	{#if hasDescription || hasErrorMessage}
 		<div
 			class="atl-radio__meta"
-			class:atl-radio__meta--indented={hasLabel &&
-				!isLabelHidden &&
-				resolvedLabelPosition === "end"}
+			class:atl-radio__meta--indented={hasLabel && !isLabelHidden}
 		>
 			{#if hasDescription}
 				<div id={descriptionId} class="atl-radio__description">

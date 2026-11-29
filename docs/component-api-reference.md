@@ -435,7 +435,6 @@
 | `invalidText` | `string` | `""` | Inline validation error message displayed when `invalid` is true. |
 | `error` | `boolean` | `false` | Marks the radio button as invalid. |
 | `errorMessage` | `string` | `""` | Inline validation error message. |
-| `labelPosition` | `"start" \| "end"` | `"end"` | Position of the label relative to the radio indicator. |
 | `hideLabel` | `boolean` | `false` | Visually hides the label while keeping it accessible to screen readers. |
 | `visuallyHidden` | `boolean` | `false` | Alias for visually hiding the label (`.sr-only`). |
 | `id` | `string` | `""` | Unique ID for the `<input>`; auto-generated via `$props.id()` when omitted. |
@@ -462,7 +461,6 @@
 | --- | --- | --- | --- |
 | `selected` | `unknown` | `undefined` | Currently selected radio option value. |
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Layout direction of the radio options. |
-| `labelPosition` | `"start" \| "end"` | `"end"` | Label placement propagated to child `<AtlRadio>` options. |
 | `disabled` | `boolean` | `false` | Disables all radio options in the group. |
 | `readonly` | `boolean` | `false` | Makes all radio options in the group read-only. |
 | `required` | `boolean` | `false` | Marks the radio group as required. |

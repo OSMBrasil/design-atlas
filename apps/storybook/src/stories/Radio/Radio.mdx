@@ -19,10 +19,6 @@ A **Radio** (`AtlRadio`) lets users choose a single option from a mutually exclu
 
 <Canvas of={RadioStories.Checked} />
 
-### Label Start
-
-<Canvas of={RadioStories.LabelStart} />
-
 ### With Description
 
 <Canvas of={RadioStories.WithDescription} />
@@ -75,7 +71,6 @@ Set `orientation="horizontal"` on `<AtlRadioGroup>` to arrange radio buttons sid
 | `AtlRadio` | `checked` | `boolean` (bindable) | `false` | Checked state for standalone usage when `group` is not provided. |
 | `AtlRadio` | `label` | `string` | `""` | Plain-text label fallback when `children` is not provided. |
 | `AtlRadio` | `description` | `string \| Snippet` | `""` | Helper description below the radio option. |
-| `AtlRadio` | `labelPosition` | `"end" \| "start"` | `"end"` | Placement of the label relative to the radio circle. |
 | `AtlRadio` | `disabled` | `boolean` | `false` | Disables interaction (also inherited from parent `AtlField`). |
 | `AtlRadio` | `readonly` | `boolean` | `false` | Focusable read-only state (`aria-readonly="true"`). |
 | `AtlRadio` | `required` | `boolean` | `false` | Marks the `<input type="radio">` as required. |
