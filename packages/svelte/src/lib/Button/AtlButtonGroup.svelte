@@ -7,7 +7,6 @@
 	 * child `<AtlButton>` elements via context), `none` / `single` / `multiple`
 	 * selection modes, `stacked` vertical layout, and arrow-key roving focus.
 	 *
-	 * @component
 	 */
 	import { setContext, type Snippet } from "svelte";
 

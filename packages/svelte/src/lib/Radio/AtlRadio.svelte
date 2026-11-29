@@ -8,7 +8,6 @@
 	 * `labelPosition` (`"end" | "start"`), helper `description`, and
 	 * `hideLabel` / `visuallyHidden` `.sr-only` labels.
 	 *
-	 * @component
 	 */
 	import { getContext, type Snippet } from "svelte";
 	import { reportFill } from "@design-atlas/ms-icons";

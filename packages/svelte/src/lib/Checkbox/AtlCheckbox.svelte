@@ -8,7 +8,6 @@
 	 * validation `invalid` state with `invalidText`, and visually hidden `.sr-only`
 	 * label support.
 	 *
-	 * @component
 	 */
 	import { getContext, type Snippet } from "svelte";
 	import {

@@ -1,19 +1,19 @@
-<script>
+<script lang="ts">
 	import { setContext } from 'svelte';
 	import { ATL_LOCALE_CONTEXT_KEY, mergeMessages } from './i18n/messages.js';
 
-	export let locale = 'en';
-	export let dir = 'ltr';
-	export let messages = {};
+	export let locale: string = 'en';
+	export let dir: 'ltr' | 'rtl' = 'ltr';
+	export let messages: Record<string, Record<string, unknown>> = {};
 
 	const contextValue = {
-		get locale() {
+		get locale(): string {
 			return locale;
 		},
-		get dir() {
+		get dir(): 'ltr' | 'rtl' {
 			return dir;
 		},
-		get messages() {
+		get messages(): Record<string, Record<string, unknown>> {
 			return mergeMessages(messages);
 		},
 	};

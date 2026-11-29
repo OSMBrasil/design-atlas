@@ -10,7 +10,6 @@
 	 * Content is wrapped in `<bdi>` for bidi isolation. For the same clipping
 	 * on any element without wrapper markup, use the `truncate` action.
 	 *
-	 * @component
 	 */
 	import type { Snippet } from "svelte";
 	import AtlButton from "../Button/AtlButton.svelte";

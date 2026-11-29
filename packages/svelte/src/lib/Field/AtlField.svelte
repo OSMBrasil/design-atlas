@@ -17,7 +17,6 @@
 	 * fields); nested fields inherit `disabled` from the parent and use a
 	 * regular-weight label.
 	 *
-	 * @component
 	 */
 	import { setContext, type Snippet } from "svelte";
 	import { writable } from "svelte/store";

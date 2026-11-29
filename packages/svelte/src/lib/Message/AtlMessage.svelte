@@ -7,7 +7,6 @@
 	 * validation), plus optional user dismissal (`AtlCloseButton`), `fadeIn`, and
 	 * auto-dismiss `timeout` (with mandatory built-in pause on pointer hover or focus).
 	 *
-	 * @component
 	 */
 	import type { Snippet } from "svelte";
 	import { fade } from "svelte/transition";

@@ -9,7 +9,6 @@
 	 * `readonly`, `required`, and `invalid` propagation. Works standalone or
 	 * inside `<AtlField isFieldset>`.
 	 *
-	 * @component
 	 */
 	import { setContext, type Snippet } from "svelte";
 	import { useId } from "../utils/id-scope.js";

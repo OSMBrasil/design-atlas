@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/svelte-5-runes]
+    branches: [main, feat/svelte-5-runes, form-controls]
   pull_request:
-    branches: [main]
+    branches: [main, feat/svelte-5-runes, form-controls]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -39,7 +39,7 @@ jobs:
         run: pnpm --filter @design-atlas/svelte test
 
       - name: Check Svelte API with sveld
-        run: pnpm --filter @design-atlas/svelte check:api || true
+        run: pnpm --filter @design-atlas/svelte check:api
 
       - name: Install Playwright Chromium for Storybook tests
         run: pnpm --filter @design-atlas/storybook exec playwright install --with-deps chromium

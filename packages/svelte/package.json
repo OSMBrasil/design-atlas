@@ -80,7 +80,7 @@
   "scripts": {
     "build": "node build.js",
     "test": "node --test tests/*.test.mjs",
-    "check:api": "sveld --entry ./dist/index.js --strict --types=false",
+    "check:api": "sveld --entry ./dist/index.js --strict --check ./COMPONENT_API.json --types=false",
     "clean": "rimraf dist",
     "prepack": "pnpm build"
   },

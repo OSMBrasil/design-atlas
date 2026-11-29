@@ -9,7 +9,6 @@
 	 * `AtlLocaleProvider`, visually-hidden `.sr-only` mode, and helper
 	 * description text or snippet markup.
 	 *
-	 * @component
 	 */
 	import type { Snippet } from "svelte";
 	import AtlIcon from "../AtlIcon.svelte";

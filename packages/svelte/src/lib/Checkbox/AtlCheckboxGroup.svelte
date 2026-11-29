@@ -8,7 +8,6 @@
 	 * `readonly`, and `invalid` propagation. Works standalone or inside
 	 * `<AtlField isFieldset>`.
 	 *
-	 * @component
 	 */
 	import { setContext, type Snippet } from "svelte";
 	import { getFieldContext } from "../utils/field-context.js";

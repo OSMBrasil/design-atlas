@@ -8,7 +8,6 @@
 	 * or coordinated by `<AtlButtonGroup>`), and link rendering when `href` is
 	 * provided.
 	 *
-	 * @component
 	 */
 	import { getContext, type Snippet } from "svelte";
 	import AtlIcon from "../AtlIcon.svelte";
