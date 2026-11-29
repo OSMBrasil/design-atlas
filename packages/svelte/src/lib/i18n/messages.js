@@ -19,6 +19,7 @@ export const defaultMessagesEn = Object.freeze({
 	select: {
 		placeholder: 'Select an option',
 		selectAll: 'Select all',
+		all: 'All',
 	},
 	tabs: {
 		navigationLabel: 'Tabs navigation',
@@ -58,6 +59,7 @@ export const exampleMessagesPtBr = Object.freeze({
 	select: {
 		placeholder: 'Selecione uma opção',
 		selectAll: 'Selecionar tudo',
+		all: 'Todos',
 	},
 	tabs: {
 		navigationLabel: 'Navegação por abas',

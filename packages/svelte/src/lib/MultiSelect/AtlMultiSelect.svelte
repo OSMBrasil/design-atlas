@@ -218,6 +218,7 @@
 	const resolvedSelectAllText = $derived(
 		selectAllText || atlLocale.messages.select?.selectAll || "Select all",
 	);
+	const resolvedAllText = $derived(atlLocale.messages.select?.all || "All");
 	const resolvedId = $derived(
 		id || (fieldContext && !fieldContext.isFieldset && ctxFieldId ? ctxFieldId : "") || fallbackId,
 	);
@@ -254,7 +255,11 @@
 	);
 
 	const selectedSummary = $derived(
-		value.length > 0 ? value.map((item) => display_func(item)).join(", ") : resolvedPlaceholder,
+		value.length === 0
+			? resolvedPlaceholder
+			: allSelected
+				? `(${value.length}) ${resolvedAllText}`
+				: value.map((item) => display_func(item)).join(", "),
 	);
 
 	function isSelected(option: unknown): boolean {
@@ -264,7 +269,7 @@
 	function openDropdown() {
 		if (resolvedDisabled) return;
 		isOpen = true;
-		activeIndex = options.length > 0 ? 0 : -1;
+		activeIndex = -1;
 	}
 
 	function closeDropdown() {
@@ -415,12 +420,6 @@
 					</span>
 				{/if}
 
-				{#if value.length > 0}
-					<span class="atl-multi-select__badge" aria-hidden="true">
-						{value.length}
-					</span>
-				{/if}
-
 				<span
 					id={valueId}
 					class="atl-multi-select__text"
@@ -467,6 +466,7 @@
 						role="option"
 						aria-selected={allSelected}
 						onclick={toggleSelectAll}
+						onmouseenter={() => (activeIndex = -1)}
 						onkeydown={(e) => (e.key === "Enter" || e.key === " ") && toggleSelectAll()}
 						tabindex="-1"
 					>
@@ -581,22 +581,6 @@
 				border-color: var(--border-color-disable);
 				color: var(--color-disable);
 			}
-		}
-
-		& .atl-multi-select__badge {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			min-width: var(--size-20);
-			height: var(--size-20);
-			padding-inline: var(--spacing-4);
-			border-radius: var(--border-radius-4);
-			background-color: var(--bgn-accent);
-			color: var(--color-inverse);
-			font-size: var(--font-size-12);
-			font-weight: var(--font-weight-medium);
-			line-height: 1;
-			flex-shrink: 0;
 		}
 
 		& .atl-multi-select__icon {
