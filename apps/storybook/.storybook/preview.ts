@@ -49,11 +49,11 @@ const preview: Preview = {
     theme: {
       description: "Atlas Theme",
       toolbar: {
-        title: "Tema",
+        title: "Theme",
         icon: "circlehollow",
         items: [
-          { value: "light", icon: "sun", title: "Claro" },
-          { value: "dark", icon: "moon", title: "Escuro" },
+          { value: "light", icon: "sun", title: "Light" },
+          { value: "dark", icon: "moon", title: "Dark" },
         ],
         dynamicTitle: true,
       },
