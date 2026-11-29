@@ -98,13 +98,18 @@
 
 <Story
   name="Indeterminate"
-  args={{ indeterminate: true, label: "Select all layers" }}
+  args={{ indeterminate: true, tristate: true, label: "Select all layers" }}
   play={async ({ canvas, userEvent }) => {
     const checkbox = canvas.getByRole("checkbox") as HTMLInputElement;
     await expect(checkbox.indeterminate).toBe(true);
     await userEvent.click(checkbox);
     await expect(checkbox.indeterminate).toBe(false);
     await expect(checkbox).toBeChecked();
+    await userEvent.click(checkbox);
+    await expect(checkbox).not.toBeChecked();
+    await expect(checkbox.indeterminate).toBe(false);
+    await userEvent.click(checkbox);
+    await expect(checkbox.indeterminate).toBe(true);
   }}
 />
 
