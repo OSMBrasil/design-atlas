@@ -5,7 +5,7 @@
     "version": "0.41.1",
     "svelteVersion": "5.59.1"
   },
-  "total": 27,
+  "total": 29,
   "components": [
     {
       "moduleName": "AtlAccordion",
@@ -9464,26 +9464,360 @@
       "contexts": []
     },
     {
-      "moduleName": "AtlTabs",
-      "filePath": "dist/AtlTabs.svelte",
+      "moduleName": "AtlTab",
+      "filePath": "dist/Tabs/AtlTab.svelte",
       "source": {
         "start": {
           "line": 1,
           "column": 0
         },
         "end": {
-          "line": 175,
+          "line": 154,
           "column": 0
         }
       },
-      "syntaxMode": "legacy",
+      "syntaxMode": "runes",
+      "scriptLanguage": "ts",
+      "props": [
+        {
+          "name": "label",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 66,
+              "column": 2
+            },
+            "end": {
+              "line": 66,
+              "column": 12
+            }
+          }
+        },
+        {
+          "name": "href",
+          "kind": "let",
+          "type": "string | undefined",
+          "typeSource": "jsdoc",
+          "value": "undefined",
+          "defaultValue": {
+            "raw": "undefined",
+            "kind": "expression"
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 68,
+              "column": 2
+            },
+            "end": {
+              "line": 68,
+              "column": 18
+            }
+          }
+        },
+        {
+          "name": "icon",
+          "kind": "let",
+          "type": "import(\"@design-atlas/ms-icons\").IconDefinition | string | null",
+          "typeSource": "jsdoc",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 70,
+              "column": 2
+            },
+            "end": {
+              "line": 70,
+              "column": 13
+            }
+          }
+        },
+        {
+          "name": "disabled",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 71,
+              "column": 2
+            },
+            "end": {
+              "line": 71,
+              "column": 18
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "className",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 72,
+              "column": 2
+            },
+            "end": {
+              "line": 72,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "ref",
+          "kind": "let",
+          "bindable": true,
+          "type": "null | HTMLAnchorElement | HTMLButtonElement",
+          "typeSource": "inferred",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 73,
+              "column": 2
+            },
+            "end": {
+              "line": 73,
+              "column": 69
+            }
+          }
+        }
+      ],
+      "moduleExports": [],
+      "slots": [
+        {
+          "name": null,
+          "default": true,
+          "slot_props": "Record<string, never>",
+          "source": {
+            "start": {
+              "line": 148,
+              "column": 3
+            },
+            "end": {
+              "line": 148,
+              "column": 23
+            }
+          }
+        }
+      ],
+      "events": [],
+      "typedefs": [],
+      "generics": null,
+      "rest_props": {
+        "type": "Element",
+        "name": "a"
+      },
+      "contexts": []
+    },
+    {
+      "moduleName": "AtlTabContent",
+      "filePath": "dist/Tabs/AtlTabContent.svelte",
+      "source": {
+        "start": {
+          "line": 1,
+          "column": 0
+        },
+        "end": {
+          "line": 83,
+          "column": 0
+        }
+      },
+      "syntaxMode": "runes",
+      "scriptLanguage": "ts",
+      "props": [
+        {
+          "name": "flush",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 45,
+              "column": 2
+            },
+            "end": {
+              "line": 45,
+              "column": 15
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "className",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 46,
+              "column": 2
+            },
+            "end": {
+              "line": 46,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "ref",
+          "kind": "let",
+          "bindable": true,
+          "type": "null | HTMLDivElement",
+          "typeSource": "inferred",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 47,
+              "column": 2
+            },
+            "end": {
+              "line": 47,
+              "column": 46
+            }
+          }
+        }
+      ],
+      "moduleExports": [],
+      "slots": [
+        {
+          "name": null,
+          "default": true,
+          "slot_props": "Record<string, never>",
+          "source": {
+            "start": {
+              "line": 69,
+              "column": 1
+            },
+            "end": {
+              "line": 69,
+              "column": 23
+            }
+          }
+        }
+      ],
+      "events": [],
+      "typedefs": [],
+      "generics": null,
+      "rest_props": {
+        "type": "Element",
+        "name": "div"
+      },
+      "contexts": []
+    },
+    {
+      "moduleName": "AtlTabs",
+      "filePath": "dist/Tabs/AtlTabs.svelte",
+      "source": {
+        "start": {
+          "line": 1,
+          "column": 0
+        },
+        "end": {
+          "line": 298,
+          "column": 0
+        }
+      },
+      "syntaxMode": "runes",
       "scriptLanguage": "ts",
       "props": [
         {
           "name": "items",
           "kind": "let",
-          "type": "TabItem[]",
-          "typeSource": "typescript",
+          "type": "any[]",
+          "typeSource": "default",
           "value": "[]",
           "defaultValue": {
             "raw": "[]",
@@ -9497,12 +9831,40 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 17,
-              "column": 4
+              "line": 75,
+              "column": 2
             },
             "end": {
-              "line": 17,
-              "column": 37
+              "line": 75,
+              "column": 12
+            }
+          }
+        },
+        {
+          "name": "selected",
+          "kind": "let",
+          "bindable": true,
+          "type": "number",
+          "typeSource": "default",
+          "value": "0",
+          "defaultValue": {
+            "raw": "0",
+            "kind": "literal",
+            "value": 0
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 76,
+              "column": 2
+            },
+            "end": {
+              "line": 76,
+              "column": 25
             }
           }
         },
@@ -9510,10 +9872,10 @@
           "name": "ariaLabel",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "''",
+          "typeSource": "default",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -9524,22 +9886,176 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 18,
-              "column": 4
+              "line": 77,
+              "column": 2
             },
             "end": {
-              "line": 18,
-              "column": 38
+              "line": 77,
+              "column": 16
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "className",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 78,
+              "column": 2
+            },
+            "end": {
+              "line": 78,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "ref",
+          "kind": "let",
+          "bindable": true,
+          "type": "null | HTMLDivElement",
+          "typeSource": "inferred",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 79,
+              "column": 2
+            },
+            "end": {
+              "line": 79,
+              "column": 46
+            }
+          }
+        },
+        {
+          "name": "onchange",
+          "kind": "let",
+          "type": "((detail: { selected: number }) => void) | undefined",
+          "typeSource": "jsdoc",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 81,
+              "column": 2
+            },
+            "end": {
+              "line": 81,
+              "column": 10
             }
           }
         }
       ],
       "moduleExports": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": null,
+          "default": true,
+          "slot_props": "Record<string, never>",
+          "source": {
+            "start": {
+              "line": 193,
+              "column": 3
+            },
+            "end": {
+              "line": 193,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "content",
+          "default": false,
+          "slot_props": "Record<string, never>",
+          "source": {
+            "start": {
+              "line": 223,
+              "column": 3
+            },
+            "end": {
+              "line": 223,
+              "column": 22
+            }
+          }
+        }
+      ],
       "events": [],
       "typedefs": [],
       "generics": null,
-      "contexts": []
+      "rest_props": {
+        "type": "Element",
+        "name": "div"
+      },
+      "contexts": [
+        {
+          "key": "design-atlas:tabs",
+          "typeName": "DesignAtlasTabsContext",
+          "properties": [
+            {
+              "name": "baseId",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "getSelected",
+              "type": "() => number",
+              "optional": false
+            },
+            {
+              "name": "select",
+              "type": "(index: number) => void",
+              "optional": false
+            },
+            {
+              "name": "registerTab",
+              "type": "() => number",
+              "optional": false
+            },
+            {
+              "name": "registerPanel",
+              "type": "() => number",
+              "optional": false
+            }
+          ],
+          "source": {
+            "start": {
+              "line": 173,
+              "column": 1
+            },
+            "end": {
+              "line": 179,
+              "column": 3
+            }
+          }
+        }
+      ]
     },
     {
       "moduleName": "AtlTextArea",

@@ -61,6 +61,10 @@
       "svelte": "./dist/Select/index.js",
       "import": "./dist/Select/index.js"
     },
+    "./Tabs": {
+      "svelte": "./dist/Tabs/index.js",
+      "import": "./dist/Tabs/index.js"
+    },
     "./TextArea": {
       "svelte": "./dist/TextArea/index.js",
       "import": "./dist/TextArea/index.js"

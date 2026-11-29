@@ -458,6 +458,47 @@
 | --- | --- | --- |
 | `onchange` | `((detail: { value: unknown; index: number; originalEvent?: Event }) => void) \| undefined` | — |
 
+## `AtlTab`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `""` | — |
+| `href` | `string \| undefined` | `undefined` | — |
+| `icon` | `import("@design-atlas/ms-icons").IconDefinition \| string \| null` | `null` | — |
+| `disabled` | `boolean` | `false` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLAnchorElement \| HTMLButtonElement` | `null` | — |
+
+## `AtlTabContent`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `flush` | `boolean` | `false` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLDivElement` | `null` | — |
+
+## `AtlTabs`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `any[]` | `[]` | — |
+| `selected` | `number` | `0` | — |
+| `ariaLabel` | `string` | `""` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLDivElement` | `null` | — |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `onchange` | `((detail: { selected: number }) => void) \| undefined` | — |
+
 ## `AtlTextArea`
 
 ### Props

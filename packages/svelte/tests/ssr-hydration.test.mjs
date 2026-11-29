@@ -117,6 +117,12 @@ const SSR_COMPONENTS = [
     props: { text: "Helpful hint", open: true },
     expectedMarkup: /role="tooltip"/,
   },
+  {
+    name: "AtlTabs",
+    path: "Tabs/AtlTabs.svelte",
+    props: { items: [{ label: "General", href: "#", selected: true }, { label: "Layers", href: "#" }] },
+    expectedMarkup: /role="tablist"/,
+  },
 ];
 
 for (const { name, path, props, expectedMarkup } of SSR_COMPONENTS) {

@@ -13,7 +13,7 @@ export { AtlMenu, AtlMenuItem, AtlMenuDivider, AtlMenuButton } from "./Menu/inde
 export { AtlMultiSelect } from "./MultiSelect/index.js";
 export { AtlRadio, AtlRadioGroup } from "./Radio/index.js";
 export { AtlSelect } from "./Select/index.js";
-export { default as AtlTabs } from "./AtlTabs.svelte";
+export { AtlTabs, AtlTab, AtlTabContent } from "./Tabs/index.js";
 export { AtlTextArea } from "./TextArea/index.js";
 export { AtlTextInput } from "./TextInput/index.js";
 export { AtlToggleSwitch } from "./ToggleSwitch/index.js";

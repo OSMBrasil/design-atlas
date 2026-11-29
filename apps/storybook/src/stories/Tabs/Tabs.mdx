@@ -1,0 +1,74 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TabsStories from "./Tabs.stories.svelte";
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+## Overview
+
+Accessible tabbed navigation (`AtlTabs`, `AtlTab`, and `AtlTabContent`) supporting both declarative `items` and compositional tab panels with RTL-aware arrow navigation and SSR-safe `aria-controls` / `aria-labelledby` wiring.
+
+<Canvas of={TabsStories.Default} />
+
+<Controls of={TabsStories.Default} />
+
+## Examples
+
+### With Icons
+
+<Canvas of={TabsStories.WithIcons} />
+
+### Compositional with Panels (`AtlTab` + `AtlTabContent`)
+
+<Canvas of={TabsStories.CompositionalWithPanels} />
+
+## Technical implementation
+
+### Events
+
+| Component | Callback | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlTabs` | `onchange` | `{ selected: number }` | Called when the active tab index changes. |
+
+### Props
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlTabs` | `items` | `TabItem[]` | `[]` | Declarative tab items (omit when composing `AtlTab` children). |
+| `AtlTabs` | `selected` | `number` (bindable) | `0` | Zero-based index of the active tab. |
+| `AtlTabs` | `ariaLabel` | `string` | `""` | Accessible label for `role="tablist"` (falls back to `AtlLocaleProvider` `tabs.navigationLabel`). |
+| `AtlTabs` | `class` | `string` | `""` | Additional CSS classes on the root wrapper. |
+| `AtlTabs` | `ref` | `HTMLDivElement \| null` (bindable) | `null` | Reference to the `role="tablist"` element. |
+| `AtlTab` | `label` | `string` | `""` | Visible tab label (when `children` is omitted). |
+| `AtlTab` | `href` | `string \| undefined` | `undefined` | Renders `<a>` when set; `<button type="button">` otherwise. |
+| `AtlTab` | `icon` | `IconDefinition \| string \| null` | `null` | Optional leading icon. |
+| `AtlTab` | `disabled` | `boolean` | `false` | Disables the tab. |
+| `AtlTabContent` | `flush` | `boolean` | `false` | Removes default padding inside the tab panel. |
+
+### Slots / Snippets
+
+| Component | Snippet | Description |
+| --- | --- | --- |
+| `AtlTabs` | `children` | Compositional `AtlTab` items. |
+| `AtlTabs` | `content` | Associated `AtlTabContent` panels. |
+| `AtlTab` | `children` | Custom tab label content. |
+| `AtlTabContent` | `children` | Tab panel body content. |
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `ArrowRight` / `ArrowLeft` | Moves selection and focus to the next/previous enabled tab (automatically flips in RTL). |
+| `Home` / `End` | Moves selection and focus to the first/last enabled tab. |
+
+## Accessibility
+
+| Check | Status | Notes |
+| --- | --- | --- |
+| Keyboard navigation | Verified | RTL-aware roving focus across `role="tab"`, skips disabled tabs |
+| Screen reader / ARIA | Verified | `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`, `aria-controls`, `aria-labelledby` |
+| Color contrast | Verified | Automated via Storybook axe addon |
+| Forced colors | Pending | Manual high-contrast verification pending |
+| RTL | Verified | `ArrowLeft` / `ArrowRight` automatically invert when `dir="rtl"` |
+| Reduced motion | Verified | No animations |
