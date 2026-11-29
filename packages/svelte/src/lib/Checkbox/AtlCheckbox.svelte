@@ -49,12 +49,18 @@
 		 */
 		value?: unknown;
 		/**
-		 * Indeterminate mixed visual state (automatically cleared on user toggle).
+		 * Indeterminate mixed visual state (automatically cleared on user toggle unless `tristate` is `true`).
 		 * @bindable
 		 * @default false
 		 * @since 0.1.0
 		 */
 		indeterminate?: boolean;
+		/**
+		 * Enables 3-state cycling on click: `unchecked → indeterminate → checked → unchecked`.
+		 * @default false
+		 * @since 0.2.0
+		 */
+		tristate?: boolean;
 		/**
 		 * Disables pointer and keyboard interaction.
 		 * @default false
@@ -198,6 +204,7 @@
 		group = $bindable(undefined),
 		value = undefined,
 		indeterminate = $bindable(false),
+		tristate = false,
 		disabled = false,
 		readonly = false,
 		required = false,
@@ -328,6 +335,37 @@
 			event.currentTarget.checked = isChecked;
 			event.currentTarget.indeterminate = indeterminate;
 			return;
+		}
+
+		if (tristate) {
+			if (!isChecked && !indeterminate) {
+				// unchecked -> indeterminate
+				indeterminate = true;
+				checked = false;
+				event.currentTarget.checked = false;
+				event.currentTarget.indeterminate = true;
+				oncheck?.(false);
+				onchange?.(event);
+				return;
+			} else if (indeterminate) {
+				// indeterminate -> checked
+				indeterminate = false;
+				checked = true;
+				event.currentTarget.checked = true;
+				event.currentTarget.indeterminate = false;
+				oncheck?.(true);
+				onchange?.(event);
+				return;
+			} else {
+				// checked -> unchecked
+				indeterminate = false;
+				checked = false;
+				event.currentTarget.checked = false;
+				event.currentTarget.indeterminate = false;
+				oncheck?.(false);
+				onchange?.(event);
+				return;
+			}
 		}
 
 		const nextChecked = event.currentTarget.checked;

@@ -77,7 +77,8 @@ Set `orientation="horizontal"` on `<AtlCheckboxGroup>` to align checkboxes horiz
 | `AtlCheckbox` | `checked` | `boolean` (bindable) | `false` | Checked state for standalone usage (`bind:checked`). |
 | `AtlCheckbox` | `group` | `Array<string \| number> \| undefined` (bindable) | `undefined` | Array of selected values for grouped binding (`bind:group`). |
 | `AtlCheckbox` | `value` | `string \| number \| undefined` | `undefined` | Option value tracked by `bind:group` and native form submission. |
-| `AtlCheckbox` | `indeterminate` | `boolean` (bindable) | `false` | Mixed state; cleared on user toggle. |
+| `AtlCheckbox` | `indeterminate` | `boolean` (bindable) | `false` | Mixed state; cleared on user toggle unless `tristate` is `true`. |
+| `AtlCheckbox` | `tristate` | `boolean` | `false` | Enables 3-state cycling on click: `unchecked → indeterminate → checked → unchecked`. |
 | `AtlCheckbox` | `disabled` | `boolean` | `false` | Disables interaction (also inherited from parent `AtlField`). |
 | `AtlCheckbox` | `readonly` | `boolean` | `false` | Focusable read-only state (`aria-readonly="true"`). |
 | `AtlCheckbox` | `required` | `boolean` | `false` | Marks the input as required. |

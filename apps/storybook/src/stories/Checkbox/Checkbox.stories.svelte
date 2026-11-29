@@ -109,6 +109,28 @@
 />
 
 <Story
+  name="Tristate"
+  args={{ tristate: true, label: "Tri-state filter" }}
+  play={async ({ canvas, userEvent }) => {
+    const checkbox = canvas.getByRole("checkbox", { name: "Tri-state filter" }) as HTMLInputElement;
+    await expect(checkbox.checked).toBe(false);
+    await expect(checkbox.indeterminate).toBe(false);
+    await userEvent.click(checkbox);
+    await expect(checkbox.checked).toBe(false);
+    await expect(checkbox.indeterminate).toBe(true);
+    await userEvent.click(checkbox);
+    await expect(checkbox.checked).toBe(true);
+    await expect(checkbox.indeterminate).toBe(false);
+    await userEvent.click(checkbox);
+    await expect(checkbox.checked).toBe(false);
+    await expect(checkbox.indeterminate).toBe(false);
+    await userEvent.click(checkbox);
+    await expect(checkbox.checked).toBe(false);
+    await expect(checkbox.indeterminate).toBe(true);
+  }}
+/>
+
+<Story
   name="WithDescription"
   args={{
     label: "Enable offline tiles",

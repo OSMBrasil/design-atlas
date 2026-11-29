@@ -1421,7 +1421,7 @@
           "column": 0
         },
         "end": {
-          "line": 626,
+          "line": 664,
           "column": 0
         }
       },
@@ -1454,11 +1454,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 197,
+              "line": 203,
               "column": 2
             },
             "end": {
-              "line": 197,
+              "line": 203,
               "column": 28
             }
           }
@@ -1488,11 +1488,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 198,
+              "line": 204,
               "column": 2
             },
             "end": {
-              "line": 198,
+              "line": 204,
               "column": 30
             }
           }
@@ -1521,11 +1521,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 199,
+              "line": 205,
               "column": 2
             },
             "end": {
-              "line": 199,
+              "line": 205,
               "column": 19
             }
           }
@@ -1533,7 +1533,7 @@
         {
           "name": "indeterminate",
           "kind": "let",
-          "description": "Indeterminate mixed visual state (automatically cleared on user toggle).",
+          "description": "Indeterminate mixed visual state (automatically cleared on user toggle unless `tristate` is `true`).",
           "tags": [
             {
               "name": "since",
@@ -1556,12 +1556,46 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 200,
+              "line": 206,
               "column": 2
             },
             "end": {
-              "line": 200,
+              "line": 206,
               "column": 34
+            }
+          }
+        },
+        {
+          "name": "tristate",
+          "kind": "let",
+          "description": "Enables 3-state cycling on click: `unchecked → indeterminate → checked → unchecked`.",
+          "tags": [
+            {
+              "name": "since",
+              "body": "0.2.0"
+            }
+          ],
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 207,
+              "column": 2
+            },
+            "end": {
+              "line": 207,
+              "column": 18
             }
           }
         },
@@ -1590,11 +1624,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 201,
+              "line": 208,
               "column": 2
             },
             "end": {
-              "line": 201,
+              "line": 208,
               "column": 18
             }
           }
@@ -1624,11 +1658,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 202,
+              "line": 209,
               "column": 2
             },
             "end": {
-              "line": 202,
+              "line": 209,
               "column": 18
             }
           }
@@ -1658,11 +1692,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 203,
+              "line": 210,
               "column": 2
             },
             "end": {
-              "line": 203,
+              "line": 210,
               "column": 18
             }
           }
@@ -1692,11 +1726,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 204,
+              "line": 211,
               "column": 2
             },
             "end": {
-              "line": 204,
+              "line": 211,
               "column": 17
             }
           }
@@ -1726,11 +1760,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 205,
+              "line": 212,
               "column": 2
             },
             "end": {
-              "line": 205,
+              "line": 212,
               "column": 18
             }
           }
@@ -1761,11 +1795,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 206,
+              "line": 213,
               "column": 2
             },
             "end": {
-              "line": 206,
+              "line": 213,
               "column": 15
             }
           }
@@ -1796,11 +1830,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 207,
+              "line": 214,
               "column": 2
             },
             "end": {
-              "line": 207,
+              "line": 214,
               "column": 19
             }
           }
@@ -1830,11 +1864,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 208,
+              "line": 215,
               "column": 2
             },
             "end": {
-              "line": 208,
+              "line": 215,
               "column": 12
             }
           }
@@ -1864,11 +1898,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 210,
+              "line": 217,
               "column": 2
             },
             "end": {
-              "line": 210,
+              "line": 217,
               "column": 19
             }
           }
@@ -1898,11 +1932,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 211,
+              "line": 218,
               "column": 2
             },
             "end": {
-              "line": 211,
+              "line": 218,
               "column": 24
             }
           }
@@ -1932,11 +1966,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 212,
+              "line": 219,
               "column": 2
             },
             "end": {
-              "line": 212,
+              "line": 219,
               "column": 9
             }
           }
@@ -1966,11 +2000,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 213,
+              "line": 220,
               "column": 2
             },
             "end": {
-              "line": 213,
+              "line": 220,
               "column": 11
             }
           }
@@ -2001,11 +2035,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 214,
+              "line": 221,
               "column": 2
             },
             "end": {
-              "line": 214,
+              "line": 221,
               "column": 23
             }
           }
@@ -2036,11 +2070,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 215,
+              "line": 222,
               "column": 2
             },
             "end": {
-              "line": 215,
+              "line": 222,
               "column": 23
             }
           }
@@ -2069,11 +2103,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 216,
+              "line": 223,
               "column": 2
             },
             "end": {
-              "line": 216,
+              "line": 223,
               "column": 21
             }
           }
@@ -2102,11 +2136,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 217,
+              "line": 224,
               "column": 2
             },
             "end": {
-              "line": 217,
+              "line": 224,
               "column": 22
             }
           }
@@ -2135,11 +2169,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 218,
+              "line": 225,
               "column": 2
             },
             "end": {
-              "line": 218,
+              "line": 225,
               "column": 21
             }
           }
@@ -2168,11 +2202,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 219,
+              "line": 226,
               "column": 2
             },
             "end": {
-              "line": 219,
+              "line": 226,
               "column": 23
             }
           }
@@ -2201,11 +2235,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 220,
+              "line": 227,
               "column": 2
             },
             "end": {
-              "line": 220,
+              "line": 227,
               "column": 21
             }
           }
@@ -2234,11 +2268,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 221,
+              "line": 228,
               "column": 2
             },
             "end": {
-              "line": 221,
+              "line": 228,
               "column": 20
             }
           }
@@ -2252,11 +2286,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 428,
+              "line": 466,
               "column": 5
             },
             "end": {
-              "line": 428,
+              "line": 466,
               "column": 25
             }
           }
@@ -2267,11 +2301,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 444,
+              "line": 482,
               "column": 6
             },
             "end": {
-              "line": 444,
+              "line": 482,
               "column": 29
             }
           }
