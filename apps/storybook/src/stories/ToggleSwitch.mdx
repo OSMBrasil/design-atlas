@@ -1,0 +1,164 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ToggleSwitchStories from "./ToggleSwitch.stories.svelte";
+
+<Meta of={ToggleSwitchStories} />
+
+# ToggleSwitch
+
+## Overview
+
+A **ToggleSwitch** (`AtlToggleSwitch`) lets users switch a single setting immediately between on and off states. It renders a native `<button type="button" role="switch">` paired with an associated `<AtlLabel>`, separated `aria-describedby` helper descriptions, `"md"` and `"sm"` sizes, optional `labelA`/`labelB` visual state text, focusable `readonly` mode, optional hidden `<input type="hidden">` form submission, and loop-safe synchronization between `toggled` (`boolean`) and `value` (`"on" | "off"`).
+
+<Canvas of={ToggleSwitchStories.BasicUsage} />
+
+<Controls of={ToggleSwitchStories.BasicUsage} />
+
+## Examples
+
+### Toggled On
+
+Set `toggled={true}` (or `value="on"`) to render the switch initially active.
+
+<Canvas of={ToggleSwitchStories.ToggledOn} />
+
+### Value Synchronization & Events
+
+`AtlToggleSwitch` initializes cleanly from either `toggled` or legacy `value` (`"on" | "off"`), keeps `bind:toggled`, `bind:value`, and an optional hidden `<input name={...}>` synchronized, and dispatches `toggle` and `change` events on user interaction.
+
+<Canvas of={ToggleSwitchStories.ValueSync} />
+
+### Sizes
+
+Use `size="md"` (default) for standard form controls or `size="sm"` for compact toolbars and dense panels.
+
+<Canvas of={ToggleSwitchStories.Sizes} />
+
+### With State Labels
+
+Provide `labelA` (off) and `labelB` (on) props or slots to display visual state text next to the switch track (`aria-hidden="true"` so the button accessible name stays concise).
+
+<Canvas of={ToggleSwitchStories.WithStateLabels} />
+
+### With Description
+
+Provide `description` (or the named `description` slot) to render supporting helper text linked to the switch button via `aria-describedby`, separate from its accessible name.
+
+<Canvas of={ToggleSwitchStories.WithDescription} />
+
+### Disabled
+
+Set `disabled={true}` to block pointer and keyboard interaction, apply disabled tokens, and remove the switch from tab order.
+
+<Canvas of={ToggleSwitchStories.Disabled} />
+
+### Read-only
+
+Set `readonly={true}` to apply `aria-readonly="true"` and block toggling on click, `Space`, and `Enter` while keeping the switch focusable in tab order.
+
+<Canvas of={ToggleSwitchStories.ReadOnly} />
+
+### Visually Hidden Label
+
+Set `hideLabel={true}` (or `visuallyHidden={true}`) to hide `<AtlLabel>` visually with `.sr-only` while keeping its accessible name active for assistive technologies.
+
+<Canvas of={ToggleSwitchStories.VisuallyHiddenLabel} />
+
+### `aria-label` Only
+
+When `label` and the `default` slot are omitted, pass `aria-label` (or `aria-labelledby`) directly on `<AtlToggleSwitch>`. No fallback `<AtlLabel>` is rendered.
+
+<Canvas of={ToggleSwitchStories.AriaLabelOnly} />
+
+## Technical implementation
+
+### Events
+
+| Component | Event | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlToggleSwitch` | `toggle` | `CustomEvent<{ toggled: boolean, value: "on" \| "off" }>` | Dispatched when the user toggles the switch. |
+| `AtlToggleSwitch` | `change` | `CustomEvent<{ toggled: boolean, value: "on" \| "off" }>` | Dispatched alongside `toggle` with the updated `{ toggled, value }` payload. |
+| `AtlToggleSwitch` | `click`, `focus`, `blur`, `keydown` | Native DOM event | Forwarded from the inner `<button role="switch">` element (`click` and `Space`/`Enter` `keydown` are prevented when `readonly` is `true`). |
+| `AtlToggleSwitch` | `mouseenter`, `mouseleave`, `mouseover` | Native `MouseEvent` | Forwarded from the root `<div class="atl-toggle-switch">` wrapper. |
+
+### Props
+
+`aria-label`, `aria-labelledby`, and `aria-describedby` passed via `$$restProps` are extracted by `splitAriaNaming` and forwarded directly to the inner `<button role="switch">`, while remaining HTML attributes (`class`, `style`, `data-*`) apply to the root `<div class="atl-toggle-switch">` wrapper.
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlToggleSwitch` | `toggled` | `boolean` (bindable) | `false` | Checked state of the switch (synchronized with `value`). |
+| `AtlToggleSwitch` | `value` | `"on" \| "off"` (bindable) | `"off"` | String representation of the switch state (synchronized with `toggled`). |
+| `AtlToggleSwitch` | `size` | `"md" \| "sm"` | `"md"` | Visual size of the switch track and thumb. |
+| `AtlToggleSwitch` | `label` | `string` | `""` | Plain-text label fallback rendered via `<AtlLabel>` when the `default` slot is not provided. |
+| `AtlToggleSwitch` | `description` | `string` | `""` | Plain-text helper description linked via `aria-describedby` when the `description` slot is not provided. |
+| `AtlToggleSwitch` | `labelA` | `string` | `""` | Visual state text displayed next to the switch when toggled off. |
+| `AtlToggleSwitch` | `labelB` | `string` | `""` | Visual state text displayed next to the switch when toggled on. |
+| `AtlToggleSwitch` | `hideLabel` | `boolean` | `false` | Visually hides the `<AtlLabel>` (and standalone description) using `.sr-only`. |
+| `AtlToggleSwitch` | `visuallyHidden` | `boolean` | `false` | Alias for `hideLabel`: visually hides `<AtlLabel>` using `.sr-only`. |
+| `AtlToggleSwitch` | `disabled` | `boolean` | `false` | Disables the switch button and removes it from tab order. |
+| `AtlToggleSwitch` | `readonly` | `boolean` | `false` | Applies `aria-readonly="true"` and blocks toggling while remaining focusable. |
+| `AtlToggleSwitch` | `id` | `string` | auto-generated (`useId("toggle")`) | Unique ID for `<button role="switch">` and `<label for={...}>` association. |
+| `AtlToggleSwitch` | `name` | `string` | `""` | Optional form field name; renders `<input type="hidden">` with `"on"` or `"off"` when non-empty. |
+| `AtlToggleSwitch` | `ref` | `HTMLButtonElement \| null` (bindable) | `null` | Reference to the underlying `<button type="button" role="switch">` element. |
+| `AtlToggleSwitch` | `onchange` | `((value: "on" \| "off") => void) \| undefined` | `undefined` | Optional legacy callback invoked with `"on"` or `"off"` on user toggle. |
+
+### Slots
+
+| Component | Slot | Description |
+| --- | --- | --- |
+| `AtlToggleSwitch` | `default` | Custom label text or markup inside `<AtlLabel>` (falls back to the `label` prop). |
+| `AtlToggleSwitch` | `description` | Custom helper description markup linked via `aria-describedby` (falls back to the `description` prop). |
+| `AtlToggleSwitch` | `labelA` | Custom visual state markup shown when the switch is off (falls back to the `labelA` prop). |
+| `AtlToggleSwitch` | `labelB` | Custom visual state markup shown when the switch is on (falls back to the `labelB` prop). |
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus into or out of the switch button (includes `readonly` switches and skips `disabled` switches). |
+| `Space` | Toggles the focused switch between off (`aria-checked="false"`) and on (`aria-checked="true"`); ignored when `disabled` or `readonly`. |
+| `Enter` | Toggles the focused switch between off (`aria-checked="false"`) and on (`aria-checked="true"`); ignored when `disabled` or `readonly`. |
+
+## Accessibility
+
+### Keyboard interaction
+
+Refer to the Keyboard Navigation table above. `AtlToggleSwitch` renders a native `<button type="button" role="switch">` so `Space`, `Enter`, and `Tab` work natively, with explicit `click` and `Space`/`Enter` `keydown` guards when `readonly={true}`.
+
+### ARIA roles and attributes
+
+- Uses `<button type="button" role="switch" aria-checked={isToggled}>` so assistive technologies announce the switch role and `"on"`/`"off"` (`true`/`false`) state accurately.
+- Applies `aria-readonly="true"` when `readonly={true}` while keeping the button in keyboard tab order.
+- Links helper descriptions (`description` prop or `description` slot) via `aria-describedby`, separate from `<label for={resolvedId}>`.
+- Marks optional `labelA` / `labelB` visual state text with `aria-hidden="true"` so screen readers rely on `aria-checked` rather than duplicate state announcements.
+- Uses `splitAriaNaming` to forward `aria-label`, `aria-labelledby`, and `aria-describedby` passed on `<AtlToggleSwitch>` directly to `<button role="switch">`.
+
+### Accessible name and label
+
+- Associates `<AtlLabel inputId={resolvedId}>` (`<label for={resolvedId}>`) with `<button id={resolvedId}>` only when `label` or the `default` slot is provided, keeping the description outside the button's accessible name.
+- Supports `hideLabel={true}` / `visuallyHidden={true}` with `.sr-only`, or direct `aria-label` / `aria-labelledby` without rendering a visible `<AtlLabel>`.
+
+### Focus management
+
+- Native `<button>` tab order is preserved (`disabled` buttons are skipped; `readonly` buttons remain focusable).
+- `:focus-visible` renders a `var(--border-width-2) solid var(--border-color-focus)` outline with `var(--border-width-2)` offset.
+
+### Visual and motion adaptation
+
+- Styled with `@design-atlas/css` and `@design-atlas/tokens` (`--bgn-surface`, `--bgn-surface-hover`, `--bgn-accent`, `--bgn-accent-hover`, `--bgn-disable`, `--border-color-base`, `--border-color-accent`, `--border-color-disable`, `--border-color-focus`, `--color-base`, `--color-inverse`, `--color-subtle`) for automatic light/dark theme adaptation.
+- Mirrors checked thumb translation in RTL layouts for both `"md"` and `"sm"` sizes under `[dir="rtl"]` and `[data-atl-dir="rtl"]`.
+- Respects `@media (prefers-reduced-motion: reduce)` by disabling track and thumb CSS transitions.
+
+### Known limitations
+
+- Native `<button>` does not support an HTML `readonly` attribute, so read-only behavior is enforced via `aria-readonly="true"` plus `click` and `Space`/`Enter` `keydown` guards.
+- When `disabled={true}`, track and state colors intentionally use muted tokens (`--bgn-disable`, `--color-subtle`) which do not meet active-control contrast ratios by design.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Default state, click, label-click, `Space` & `Enter` toggle (`BasicUsage`) | Automated | Tested | 2026-11-29 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `ToggleSwitch.stories.svelte` 10/10 passed; `@storybook/addon-a11y` informative mode) |
+| Pre-toggled state, `value`/`toggled` sync, hidden `<input>`, `Sizes` & state labels (`ToggledOn`, `ValueSync`, `Sizes`, `WithStateLabels`) | Automated | Tested | 2026-11-29 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `ToggleSwitch.stories.svelte` 10/10 passed; `@storybook/addon-a11y` informative mode) |
+| Description, `Disabled`, `ReadOnly`, `VisuallyHiddenLabel` & `AriaLabelOnly` (`WithDescription`, `Disabled`, `ReadOnly`, `VisuallyHiddenLabel`, `AriaLabelOnly`) | Automated | Tested | 2026-11-29 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `ToggleSwitch.stories.svelte` 10/10 passed) |
+| Screen reader (NVDA / VoiceOver) | Manual | Not tested | No manual screen reader pass recorded |

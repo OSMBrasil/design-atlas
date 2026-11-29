@@ -36,6 +36,14 @@
     "./Radio": {
       "svelte": "./dist/Radio/index.js",
       "import": "./dist/Radio/index.js"
+    },
+    "./ToggleSwitch": {
+      "svelte": "./dist/ToggleSwitch/index.js",
+      "import": "./dist/ToggleSwitch/index.js"
+    },
+    "./Truncate": {
+      "svelte": "./dist/Truncate/index.js",
+      "import": "./dist/Truncate/index.js"
     }
   },
   "files": [

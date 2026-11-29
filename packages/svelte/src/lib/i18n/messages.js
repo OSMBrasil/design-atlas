@@ -31,6 +31,10 @@ export const defaultMessagesEn = Object.freeze({
 	label: {
 		optional: '(optional)',
 	},
+	truncate: {
+		expand: 'View more',
+		collapse: 'View less',
+	},
 });
 
 /**
@@ -62,6 +66,10 @@ export const exampleMessagesPtBr = Object.freeze({
 	label: {
 		optional: '(opcional)',
 	},
+	truncate: {
+		expand: 'Ver mais',
+		collapse: 'Ver menos',
+	},
 });
 
 /**
@@ -76,6 +84,7 @@ export function mergeMessages(overrides = {}) {
 		menu: { ...defaultMessagesEn.menu, ...(overrides.menu || {}) },
 		container: { ...defaultMessagesEn.container, ...(overrides.container || {}) },
 		label: { ...defaultMessagesEn.label, ...(overrides.label || {}) },
+		truncate: { ...defaultMessagesEn.truncate, ...(overrides.truncate || {}) },
 	};
 }
 

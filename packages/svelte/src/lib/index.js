@@ -15,5 +15,6 @@ export { default as AtlSelect } from "./AtlSelect.svelte";
 export { default as AtlTabs } from "./AtlTabs.svelte";
 export { default as AtlTextArea } from "./AtlTextArea.svelte";
 export { default as AtlTextInput } from "./AtlTextInput.svelte";
-export { default as AtlToggleSwitch } from "./AtlToggleSwitch.svelte";
+export { AtlToggleSwitch } from "./ToggleSwitch/index.js";
 export { default as AtlTooltip } from "./AtlTooltip.svelte";
+export { AtlTruncate, truncate } from "./Truncate/index.js";

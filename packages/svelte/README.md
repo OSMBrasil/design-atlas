@@ -33,7 +33,9 @@ npm install @design-atlas/svelte
 - `AtlSelect` - Select dropdown component
 - `AtlTextArea` - Multi-line text input
 - `AtlTextInput` - Single-line text input
+- `AtlToggleSwitch` - Binary toggle switch component
 - `AtlTooltip` - Tooltip component
+- `AtlTruncate` - Overflow text clipping component (with `truncate` action)
 
 ## Requirements
 

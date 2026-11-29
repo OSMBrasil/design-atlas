@@ -97,7 +97,8 @@
 	 */
 	export let ref = null;
 
-	$: resolvedOptionalLabel = optionalLabel || atlLocale.messages.label.optional;
+	$: resolvedOptionalLabel =
+		optionalLabel || atlLocale.messages.label.optional;
 	$: resolvedFor = inputId || id || undefined;
 	$: hasDescription = Boolean($$slots.description) || Boolean(description);
 </script>
@@ -112,7 +113,9 @@
 	>
 		<span class="atl-label__text">
 			{#if icon}
-				<span class="atl-label__icon" aria-hidden="true"><AtlIcon {icon} size="1rem" /></span>
+				<span class="atl-label__icon" aria-hidden="true"
+					><AtlIcon {icon} size="1rem" /></span
+				>
 			{/if}
 			<slot>{label}</slot>
 			{#if required}
@@ -124,7 +127,10 @@
 		</span>
 
 		{#if hasDescription}
-			<span id={descriptionId || undefined} class="atl-label__description">
+			<span
+				id={descriptionId || undefined}
+				class="atl-label__description"
+			>
 				<slot name="description">{description}</slot>
 			</span>
 		{/if}
@@ -139,7 +145,9 @@
 	>
 		<label class="atl-label__text" for={resolvedFor}>
 			{#if icon}
-				<span class="atl-label__icon" aria-hidden="true"><AtlIcon {icon} size="1rem" /></span>
+				<span class="atl-label__icon" aria-hidden="true"
+					><AtlIcon {icon} size="1rem" /></span
+				>
 			{/if}
 			<slot>{label}</slot>
 			{#if required}
@@ -162,7 +170,7 @@
 	.atl-label {
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-4);
+		gap: 2px;
 		width: fit-content;
 		color: var(--color-emphasized);
 		padding: 0;
@@ -190,7 +198,6 @@
 		& .atl-label__text {
 			display: inline-flex;
 			align-items: center;
-			gap: var(--spacing-4);
 			font-size: var(--font-size-16);
 			font-weight: var(--font-weight-semibold);
 			line-height: var(--line-height-label);
@@ -208,12 +215,11 @@
 
 		& .atl-label__required {
 			color: var(--color-error);
-			margin-inline-start: var(--spacing-4);
 		}
 
 		& .atl-label__optional {
 			color: var(--color-base);
-			font-weight: var(--font-weight-regular);
+			font-weight: var(--font-weight-light);
 			line-height: var(--line-height-label);
 			margin-inline-start: var(--spacing-4);
 		}
