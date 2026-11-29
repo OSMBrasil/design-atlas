@@ -303,8 +303,8 @@
     },
   }}
   play={async ({ canvas }) => {
-    const legend = canvas.getByText("Plan");
-    await expect(legend.tagName).toBe("LEGEND");
+    const labelText = canvas.getByText("Plan");
+    await expect(labelText.closest("legend")).not.toBeNull();
     await expect(canvas.getByRole("radio", { name: "Free" })).toBeVisible();
     await expect(canvas.getByRole("radio", { name: "Pro" })).toBeVisible();
   }}
