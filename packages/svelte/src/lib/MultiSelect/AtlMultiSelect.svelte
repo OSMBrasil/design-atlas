@@ -234,7 +234,7 @@
 	let dropdownRef = $state<HTMLDivElement | null>(null);
 	let activeIndex = $state(-1);
 
-	const fallbackId = useId("atl-multi-select", "", uid);
+	const fallbackId = useId("multi-select", uid);
 	const showOwnLabel = $derived(Boolean(label) && !fieldContext);
 	const resolvedPlaceholder = $derived(
 		placeholder || atlLocale.messages.select.placeholder,

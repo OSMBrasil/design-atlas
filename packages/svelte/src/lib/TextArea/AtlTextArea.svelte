@@ -103,6 +103,36 @@
 		 */
 		id?: string;
 		/**
+		 * Name attribute for native form submission.
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		name?: string;
+		/**
+		 * Native `autocomplete` hint (e.g., `"off"`, `"street-address"`).
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		autocomplete?: string;
+		/**
+		 * Minimum character length for native constraint validation.
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		minlength?: number;
+		/**
+		 * Maximum character length (overridden by `maxCount` when set).
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		maxlength?: number;
+		/**
+		 * Associates the textarea with a `<form>` element by its `id`.
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		form?: string;
+		/**
 		 * Label text rendered when used standalone (suppressed inside `AtlField`).
 		 * @default ""
 		 * @since 0.1.0
@@ -188,6 +218,14 @@
 		/** @type {number | undefined} */
 		maxCount = undefined,
 		id = "",
+		name = "",
+		/** @type {string | undefined} */
+		autocomplete = undefined,
+		/** @type {number | undefined} */
+		minlength = undefined,
+		/** @type {number | undefined} */
+		maxlength = undefined,
+		form = "",
 		label = "",
 		optional = false,
 		optionalText = "",
@@ -237,7 +275,7 @@
 	let baseHeight = $state(0);
 	let minThreeRowsHeight = $state(0);
 
-	const fallbackId = useId("atl-textarea", "", uid);
+	const fallbackId = useId("textarea", uid);
 	const showOwnLabel = $derived(Boolean(label) && !fieldContext);
 	const textareaId = $derived(
 		id || (fieldContext && !fieldContext.isFieldset && ctxFieldId ? ctxFieldId : "") || fallbackId,
@@ -365,6 +403,7 @@
 	<textarea
 		{...restProps}
 		id={textareaId}
+		name={name || undefined}
 		class="atl-textarea__input"
 		class:success={isSuccess}
 		class:error={isError}
@@ -376,7 +415,10 @@
 		{readonly}
 		required={resolvedRequired}
 		{rows}
-		maxlength={maxCount ?? (restProps.maxlength as number | undefined)}
+		autocomplete={autocomplete as any}
+		{minlength}
+		maxlength={maxCount ?? maxlength}
+		form={form || undefined}
 		aria-invalid={isError || undefined}
 		aria-describedby={describedBy}
 		oninput={handleInput}

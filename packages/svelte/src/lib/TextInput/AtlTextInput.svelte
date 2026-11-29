@@ -123,6 +123,60 @@
 		 */
 		maxCount?: number;
 		/**
+		 * Native `autocomplete` hint (e.g., `"email"`, `"username"`, `"off"`).
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		autocomplete?: string;
+		/**
+		 * Native `inputmode` hint for virtual keyboards (e.g., `"numeric"`, `"email"`, `"tel"`).
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		inputmode?: "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search";
+		/**
+		 * Regular expression pattern for native constraint validation.
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		pattern?: string;
+		/**
+		 * Minimum value for numeric/date/time input types.
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		min?: string | number;
+		/**
+		 * Maximum value for numeric/date/time input types.
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		max?: string | number;
+		/**
+		 * Step granularity for numeric/date/time input types.
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		step?: string | number;
+		/**
+		 * Minimum character length for native constraint validation.
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		minlength?: number;
+		/**
+		 * Maximum character length (overridden by `maxCount` when set).
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		maxlength?: number;
+		/**
+		 * Associates the input with a `<form>` element by its `id`.
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		form?: string;
+		/**
 		 * Space-separated IDs of elements describing the input.
 		 * @default ""
 		 * @deprecated Pass `aria-describedby` directly instead.
@@ -179,6 +233,23 @@
 		required = false,
 		/** @type {number | undefined} */
 		maxCount = undefined,
+		/** @type {string | undefined} */
+		autocomplete = undefined,
+		/** @type {"none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search" | undefined} */
+		inputmode = undefined,
+		/** @type {string | undefined} */
+		pattern = undefined,
+		/** @type {string | number | undefined} */
+		min = undefined,
+		/** @type {string | number | undefined} */
+		max = undefined,
+		/** @type {string | number | undefined} */
+		step = undefined,
+		/** @type {number | undefined} */
+		minlength = undefined,
+		/** @type {number | undefined} */
+		maxlength = undefined,
+		form = "",
 		ariaDescribedby = "",
 		class: className = "",
 		ref = $bindable<HTMLInputElement | null>(null),
@@ -237,7 +308,7 @@
 		return val;
 	}
 
-	const fallbackId = useId("atl-text-input", "", uid);
+	const fallbackId = useId("text-input", uid);
 	const resolvedType = $derived(inputType || type || "text");
 	const resolvedClearLabel = $derived(
 		clearText || clearButtonLabel || atlLocale.messages.textInput.clear,
@@ -318,7 +389,15 @@
 		disabled={resolvedDisabled}
 		{readonly}
 		required={resolvedRequired}
-		maxlength={maxCount ?? (restProps.maxlength as number | undefined)}
+		autocomplete={autocomplete as any}
+		{inputmode}
+		{pattern}
+		{min}
+		{max}
+		{step}
+		{minlength}
+		maxlength={maxCount ?? maxlength}
+		form={form || undefined}
 		aria-invalid={isError || undefined}
 		aria-describedby={describedBy}
 	/>

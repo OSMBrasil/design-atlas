@@ -221,6 +221,9 @@
 | `display_func` | `(a: unknown) => string` | `(a: unknown) => String(a ?? "")` | — |
 | `value` | `any[]` | `[]` | — |
 | `disabled` | `boolean` | `false` | — |
+| `required` | `boolean` | `false` | — |
+| `name` | `string` | `""` | — |
+| `form` | `string` | `""` | — |
 | `invalid` | `boolean` | `false` | — |
 | `placeholder` | `string` | `""` | — |
 | `clearable` | `boolean` | `true` | — |
@@ -317,6 +320,9 @@
 | `index` | `number` | `-1` | — |
 | `value` | `unknown` | `undefined` | — |
 | `disabled` | `boolean` | `false` | — |
+| `required` | `boolean` | `false` | — |
+| `name` | `string` | `""` | — |
+| `form` | `string` | `""` | — |
 | `invalid` | `boolean` | `false` | — |
 | `placeholder` | `string` | `""` | — |
 | `variant` | `string` | `"default"` | — |
@@ -358,6 +364,11 @@
 | `useRowsHeight` | `boolean` | `true` | — |
 | `maxCount` | `number \| undefined` | `undefined` | — |
 | `id` | `string` | `""` | — |
+| `name` | `string` | `""` | — |
+| `autocomplete` | `string \| undefined` | `undefined` | — |
+| `minlength` | `number \| undefined` | `undefined` | — |
+| `maxlength` | `number \| undefined` | `undefined` | — |
+| `form` | `string` | `""` | — |
 | `label` | `string` | `""` | — |
 | `optional` | `boolean` | `false` | — |
 | `optionalText` | `string` | `""` | — |
@@ -398,6 +409,15 @@
 | `readonly` | `boolean` | `false` | — |
 | `required` | `boolean` | `false` | — |
 | `maxCount` | `number \| undefined` | `undefined` | — |
+| `autocomplete` | `string \| undefined` | `undefined` | — |
+| `inputmode` | `"none" \| "text" \| "tel" \| "url" \| "email" \| "numeric" \| "decimal" \| "search" \| undefined` | `undefined` | — |
+| `pattern` | `string \| undefined` | `undefined` | — |
+| `min` | `string \| number \| undefined` | `undefined` | — |
+| `max` | `string \| number \| undefined` | `undefined` | — |
+| `step` | `string \| number \| undefined` | `undefined` | — |
+| `minlength` | `number \| undefined` | `undefined` | — |
+| `maxlength` | `number \| undefined` | `undefined` | — |
+| `form` | `string` | `""` | — |
 | `ariaDescribedby` | `string` | `""` | — |
 | `class` | `string` | `""` | — |
 | `ref` | `null \| HTMLInputElement` | `null` | — |
