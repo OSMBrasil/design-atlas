@@ -379,10 +379,41 @@
 			/>
 			{#if isChecked || indeterminate}
 				<span class="atl-checkbox__icon" aria-hidden="true">
-					<AtlIcon
-						icon={indeterminate ? removeIcon : checkIcon}
-						size="12px"
-					/>
+					{#if indeterminate}
+						<svg
+							width="12"
+							height="12"
+							viewBox="0 0 12 12"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<line
+								x1="2.25"
+								y1="6"
+								x2="9.75"
+								y2="6"
+								stroke="currentColor"
+								stroke-width="2.2"
+								stroke-linecap="round"
+							/>
+						</svg>
+					{:else}
+						<svg
+							width="12"
+							height="12"
+							viewBox="0 0 12 12"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="M2.25 6.25L4.75 8.75L9.75 3.25"
+								stroke="currentColor"
+								stroke-width="2.2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					{/if}
 				</span>
 			{/if}
 		</span>
