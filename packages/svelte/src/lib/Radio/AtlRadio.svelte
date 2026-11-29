@@ -10,6 +10,7 @@
 	 *
 	 * @component
 	 */
+	import { getContext } from "svelte";
 	import { reportFill } from "@design-atlas/ms-icons";
 	import AtlIcon from "../AtlIcon.svelte";
 	import { useId } from "../utils/id-scope.js";
@@ -17,6 +18,7 @@
 	import { getFieldContext } from "../utils/field-context.js";
 
 	const fallbackId = useId("radio");
+	const groupContext = getContext("atl-radio-group");
 	const fieldContext = getFieldContext();
 
 	let {
@@ -30,7 +32,7 @@
 		required = false,
 		error = false,
 		errorMessage = "",
-		labelPosition = "end",
+		labelPosition = undefined,
 		hideLabel = false,
 		visuallyHidden = false,
 		id = "",
@@ -70,12 +72,31 @@
 
 	const ariaSplit = $derived(splitAriaNaming(restProps));
 	const resolvedId = $derived(id || fallbackId);
-	const isDisabled = $derived(disabled || fieldDisabled);
-	const isError = $derived(!isDisabled && !readonly && (error || fieldError));
+	const isDisabled = $derived(
+		disabled || Boolean(groupContext?.disabled) || fieldDisabled,
+	);
+	const isReadonly = $derived(readonly || Boolean(groupContext?.readonly));
+	const isRequired = $derived(required || Boolean(groupContext?.required));
+	const isError = $derived(
+		!isDisabled &&
+			!isReadonly &&
+			(error || Boolean(groupContext?.error) || fieldError),
+	);
 	const useGroup = $derived(group !== undefined && value !== undefined);
-	const isChecked = $derived(useGroup ? group === value : checked);
+	const useContextGroup = $derived(
+		!useGroup && Boolean(groupContext) && value !== undefined,
+	);
+	const isChecked = $derived(
+		useGroup
+			? group === value
+			: useContextGroup
+				? groupContext.selected === value
+				: checked,
+	);
 	const resolvedLabelPosition = $derived(
-		labelPosition === "start" ? "start" : "end",
+		labelPosition === "start" || labelPosition === "end"
+			? labelPosition
+			: (groupContext?.labelPosition ?? "end"),
 	);
 
 	const isLabelHidden = $derived(hideLabel || visuallyHidden);
@@ -91,14 +112,14 @@
 			.filter(Boolean)
 			.join(" ") || undefined,
 	);
-	const resolvedName = $derived(name || undefined);
+	const resolvedName = $derived(name || groupContext?.name || undefined);
 
 	const resolvedClasses = $derived(
 		[
 			"atl-radio",
 			isChecked && "atl-radio--checked",
 			isDisabled && "atl-radio--disabled",
-			readonly && "atl-radio--readonly",
+			isReadonly && "atl-radio--readonly",
 			isError && "atl-radio--error",
 			resolvedLabelPosition === "start" && "atl-radio--label-start",
 			className,
@@ -109,7 +130,7 @@
 
 	function handleClick(event) {
 		if (isDisabled) return;
-		if (readonly) {
+		if (isReadonly) {
 			event.preventDefault();
 		}
 		onclick?.(event);
@@ -125,20 +146,23 @@
 			"ArrowRight",
 		].includes(event.key);
 
-		if (readonly && (isSpace || isArrow)) {
+		if (isReadonly && (isSpace || isArrow)) {
 			event.preventDefault();
 		}
 		onkeydown?.(event);
 	}
 
 	function handleChange(event) {
-		if (isDisabled || readonly) {
+		if (isDisabled || isReadonly) {
 			event.currentTarget.checked = isChecked;
 			return;
 		}
 
 		if (useGroup) {
 			group = value;
+			onselect?.(value);
+		} else if (useContextGroup) {
+			groupContext.selectValue(value);
 			onselect?.(value);
 		} else {
 			checked = event.currentTarget.checked;
@@ -161,8 +185,8 @@
 				value={value !== undefined ? value : undefined}
 				checked={isChecked}
 				disabled={isDisabled}
-				required={required || undefined}
-				aria-readonly={readonly ? "true" : undefined}
+				required={isRequired || undefined}
+				aria-readonly={isReadonly ? "true" : undefined}
 				aria-invalid={isError ? "true" : undefined}
 				aria-label={ariaSplit.ariaLabel}
 				aria-labelledby={ariaSplit.ariaLabelledBy}

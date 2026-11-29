@@ -10,6 +10,7 @@
 	 *
 	 * @component
 	 */
+	import { getContext } from "svelte";
 	import {
 		check as checkIcon,
 		remove as removeIcon,
@@ -21,6 +22,7 @@
 	import { getFieldContext } from "../utils/field-context.js";
 
 	const fallbackId = useId("checkbox");
+	const groupContext = getContext("atl-checkbox-group");
 	const fieldContext = getFieldContext();
 
 	let {
@@ -74,14 +76,29 @@
 
 	const ariaSplit = $derived(splitAriaNaming(restProps));
 	const resolvedId = $derived(id || fallbackId);
-	const isDisabled = $derived(disabled || fieldDisabled);
-	const isError = $derived(!isDisabled && !readonly && (error || fieldError));
+	const isDisabled = $derived(
+		disabled || Boolean(groupContext?.disabled) || fieldDisabled,
+	);
+	const isReadonly = $derived(readonly || Boolean(groupContext?.readonly));
+	const isError = $derived(
+		!isDisabled &&
+			!isReadonly &&
+			(error || Boolean(groupContext?.error) || fieldError),
+	);
 
 	const useStandaloneGroup = $derived(
 		Array.isArray(group) && value !== undefined,
 	);
+	const useContextGroup = $derived(
+		!useStandaloneGroup && Boolean(groupContext) && value !== undefined,
+	);
 	const isChecked = $derived(
-		useStandaloneGroup ? group.includes(value) : checked,
+		useStandaloneGroup
+			? group.includes(value)
+			: useContextGroup
+				? Array.isArray(groupContext.selected) &&
+					groupContext.selected.includes(value)
+				: checked,
 	);
 
 	$effect(() => {
@@ -103,7 +120,7 @@
 			.filter(Boolean)
 			.join(" ") || undefined,
 	);
-	const resolvedName = $derived(name || undefined);
+	const resolvedName = $derived(name || groupContext?.name || undefined);
 
 	const resolvedClasses = $derived(
 		[
@@ -111,7 +128,7 @@
 			isChecked && "atl-checkbox--checked",
 			indeterminate && "atl-checkbox--indeterminate",
 			isDisabled && "atl-checkbox--disabled",
-			readonly && "atl-checkbox--readonly",
+			isReadonly && "atl-checkbox--readonly",
 			isError && "atl-checkbox--error",
 			className,
 		]
@@ -121,7 +138,7 @@
 
 	function handleClick(event) {
 		if (isDisabled) return;
-		if (readonly) {
+		if (isReadonly) {
 			event.preventDefault();
 		}
 		onclick?.(event);
@@ -129,14 +146,14 @@
 
 	function handleKeyDown(event) {
 		if (isDisabled) return;
-		if (readonly && (event.key === " " || event.key === "Spacebar")) {
+		if (isReadonly && (event.key === " " || event.key === "Spacebar")) {
 			event.preventDefault();
 		}
 		onkeydown?.(event);
 	}
 
 	function handleChange(event) {
-		if (isDisabled || readonly) {
+		if (isDisabled || isReadonly) {
 			event.currentTarget.checked = isChecked;
 			event.currentTarget.indeterminate = indeterminate;
 			return;
@@ -154,6 +171,8 @@
 					? currentGroup
 					: [...currentGroup, value]
 				: currentGroup.filter((item) => item !== value);
+		} else if (useContextGroup) {
+			groupContext.toggleValue(value, nextChecked);
 		} else {
 			checked = nextChecked;
 		}
@@ -176,7 +195,7 @@
 				checked={isChecked}
 				disabled={isDisabled}
 				required={required || undefined}
-				aria-readonly={readonly ? "true" : undefined}
+				aria-readonly={isReadonly ? "true" : undefined}
 				aria-invalid={isError ? "true" : undefined}
 				aria-label={ariaSplit.ariaLabel}
 				aria-labelledby={ariaSplit.ariaLabelledBy}

@@ -3,6 +3,7 @@
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { expect } from "storybook/test";
   import AtlRadio from "@atlas/Radio/AtlRadio.svelte";
+  import AtlRadioGroup from "@atlas/Radio/AtlRadioGroup.svelte";
   import AtlField from "@atlas/Field/AtlField.svelte";
 
   const { Story } = defineMeta({
@@ -149,24 +150,33 @@
       label="Base map style"
       labelDescription="Choose the default basemap for this project."
     >
-      <AtlRadio
-        bind:group={mapStyle}
-        name="base-map-style"
-        value="standard"
-        label="Standard"
-      />
-      <AtlRadio
-        bind:group={mapStyle}
-        name="base-map-style"
-        value="satellite"
-        label="Satellite"
-      />
-      <AtlRadio
-        bind:group={mapStyle}
-        name="base-map-style"
-        value="terrain"
-        label="Terrain"
-      />
+      <AtlRadioGroup bind:selected={mapStyle}>
+        <AtlRadio value="standard" label="Standard" />
+        <AtlRadio value="satellite" label="Satellite" />
+        <AtlRadio value="terrain" label="Terrain" />
+      </AtlRadioGroup>
+    </AtlField>
+  {/snippet}
+</Story>
+
+<Story
+  name="HorizontalGroup"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'Set `orientation="horizontal"` on `<AtlRadioGroup>` inside `<AtlField isFieldset>` to arrange radio options side-by-side.',
+      },
+    },
+  }}
+>
+  {#snippet template()}
+    <AtlField isFieldset label="Base map style (horizontal)">
+      <AtlRadioGroup orientation="horizontal" bind:selected={mapStyle}>
+        <AtlRadio value="standard" label="Standard" />
+        <AtlRadio value="satellite" label="Satellite" />
+        <AtlRadio value="terrain" label="Terrain" />
+      </AtlRadioGroup>
     </AtlField>
   {/snippet}
 </Story>
@@ -177,7 +187,7 @@
     docs: {
       description: {
         story:
-          'Wrapping `<AtlRadio>` options in `<AtlField isFieldset status="error">` propagates error styling to enabled options and displays the inline validation message.',
+          'Wrapping `<AtlRadioGroup>` in `<AtlField isFieldset status="error">` propagates error styling to enabled options and displays the inline validation message.',
       },
     },
   }}
@@ -189,25 +199,11 @@
       status="error"
       messages={{ error: "Select a plan compatible with your workspace." }}
     >
-      <AtlRadio
-        bind:group={errorPlan}
-        name="error-plan"
-        value="free"
-        label="Free"
-      />
-      <AtlRadio
-        bind:group={errorPlan}
-        name="error-plan"
-        value="pro"
-        label="Pro"
-      />
-      <AtlRadio
-        bind:group={errorPlan}
-        name="error-plan"
-        value="enterprise"
-        label="Enterprise (disabled)"
-        disabled
-      />
+      <AtlRadioGroup bind:selected={errorPlan}>
+        <AtlRadio value="free" label="Free" />
+        <AtlRadio value="pro" label="Pro" />
+        <AtlRadio value="enterprise" label="Enterprise (disabled)" disabled />
+      </AtlRadioGroup>
     </AtlField>
   {/snippet}
 </Story>

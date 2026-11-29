@@ -7,6 +7,7 @@
   import AtlTextArea from "@atlas/AtlTextArea.svelte";
   import AtlSelect from "@atlas/AtlSelect.svelte";
   import AtlToggleSwitch from "@atlas/ToggleSwitch/AtlToggleSwitch.svelte";
+  import AtlRadioGroup from "@atlas/Radio/AtlRadioGroup.svelte";
   import AtlRadio from "@atlas/Radio/AtlRadio.svelte";
 
   const { Story } = defineMeta({
@@ -310,8 +311,10 @@
 >
   {#snippet template()}
     <AtlField isFieldset label="Plan">
-      <AtlRadio bind:group={plan} name="field-plan" value="free">Free</AtlRadio>
-      <AtlRadio bind:group={plan} name="field-plan" value="pro">Pro</AtlRadio>
+      <AtlRadioGroup bind:selected={plan}>
+        <AtlRadio value="free">Free</AtlRadio>
+        <AtlRadio value="pro">Pro</AtlRadio>
+      </AtlRadioGroup>
     </AtlField>
   {/snippet}
 </Story>

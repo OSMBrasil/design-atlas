@@ -43,11 +43,17 @@ Focusable read-only guard (`aria-readonly="true"`) that blocks pointer and keybo
 
 <Canvas of={CheckboxStories.Error} />
 
-### Grouped with `AtlField`
+### Grouped with `AtlField` + `AtlCheckboxGroup`
 
-Compose multiple `<AtlCheckbox>` inputs with `bind:group` inside `<AtlField isFieldset>` for a semantic `<fieldset>` + `<legend>`.
+Compose `<AtlCheckbox value="..." />` items inside `<AtlCheckboxGroup bind:selected={...}>` wrapped by `<AtlField isFieldset>` for a semantic `<fieldset>` + `<legend>`.
 
 <Canvas of={CheckboxStories.GroupedWithField} />
+
+### Horizontal Group
+
+Set `orientation="horizontal"` on `<AtlCheckboxGroup>` to align checkboxes horizontally.
+
+<Canvas of={CheckboxStories.HorizontalGroup} />
 
 ### Grouped Field Error
 

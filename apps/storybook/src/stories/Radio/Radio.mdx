@@ -39,11 +39,17 @@ A **Radio** (`AtlRadio`) lets users choose a single option from a mutually exclu
 
 <Canvas of={RadioStories.Error} />
 
-### Grouped with `AtlField`
+### Grouped with `AtlField` + `AtlRadioGroup`
 
-Compose `<AtlRadio>` options with `bind:group` and a shared `name` inside `<AtlField isFieldset>`.
+Compose `<AtlRadio value="..." />` options inside `<AtlRadioGroup bind:selected={...}>` wrapped by `<AtlField isFieldset>`.
 
 <Canvas of={RadioStories.GroupedWithField} />
+
+### Horizontal Group
+
+Set `orientation="horizontal"` on `<AtlRadioGroup>` to arrange radio buttons side-by-side.
+
+<Canvas of={RadioStories.HorizontalGroup} />
 
 ### Grouped Field Error
 

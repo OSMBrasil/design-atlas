@@ -3,6 +3,7 @@
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { expect } from "storybook/test";
   import AtlCheckbox from "@atlas/Checkbox/AtlCheckbox.svelte";
+  import AtlCheckboxGroup from "@atlas/Checkbox/AtlCheckboxGroup.svelte";
   import AtlField from "@atlas/Field/AtlField.svelte";
 
   const { Story } = defineMeta({
@@ -162,17 +163,33 @@
       label="Map layers"
       labelDescription="Select the overlays to display on the map."
     >
-      <AtlCheckbox bind:group={fieldSelected} value="roads" label="Roads" />
-      <AtlCheckbox
-        bind:group={fieldSelected}
-        value="buildings"
-        label="Buildings"
-      />
-      <AtlCheckbox
-        bind:group={fieldSelected}
-        value="waterways"
-        label="Waterways"
-      />
+      <AtlCheckboxGroup bind:selected={fieldSelected}>
+        <AtlCheckbox value="roads" label="Roads" />
+        <AtlCheckbox value="buildings" label="Buildings" />
+        <AtlCheckbox value="waterways" label="Waterways" />
+      </AtlCheckboxGroup>
+    </AtlField>
+  {/snippet}
+</Story>
+
+<Story
+  name="HorizontalGroup"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'Set `orientation="horizontal"` on `<AtlCheckboxGroup>` inside `<AtlField isFieldset>` to arrange checkboxes side-by-side.',
+      },
+    },
+  }}
+>
+  {#snippet template()}
+    <AtlField isFieldset label="Map layers (horizontal)">
+      <AtlCheckboxGroup orientation="horizontal" bind:selected={fieldSelected}>
+        <AtlCheckbox value="roads" label="Roads" />
+        <AtlCheckbox value="buildings" label="Buildings" />
+        <AtlCheckbox value="waterways" label="Waterways" />
+      </AtlCheckboxGroup>
     </AtlField>
   {/snippet}
 </Story>
@@ -183,7 +200,7 @@
     docs: {
       description: {
         story:
-          'Wrapping `<AtlCheckbox>` items in `<AtlField isFieldset status="error">` propagates error styling to enabled checkboxes and displays the inline validation message.',
+          'Wrapping `<AtlCheckboxGroup>` in `<AtlField isFieldset status="error">` propagates error styling to enabled checkboxes and displays the inline validation message.',
       },
     },
   }}
@@ -195,18 +212,11 @@
       status="error"
       messages={{ error: "Select at least one permission." }}
     >
-      <AtlCheckbox bind:group={errorSelected} value="read" label="Read maps" />
-      <AtlCheckbox
-        bind:group={errorSelected}
-        value="write"
-        label="Edit features"
-      />
-      <AtlCheckbox
-        bind:group={errorSelected}
-        value="admin"
-        label="Admin (disabled)"
-        disabled
-      />
+      <AtlCheckboxGroup bind:selected={errorSelected}>
+        <AtlCheckbox value="read" label="Read maps" />
+        <AtlCheckbox value="write" label="Edit features" />
+        <AtlCheckbox value="admin" label="Admin (disabled)" disabled />
+      </AtlCheckboxGroup>
     </AtlField>
   {/snippet}
 </Story>
