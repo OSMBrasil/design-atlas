@@ -10,7 +10,7 @@ export { default as AtlIcon } from "./lib/AtlIcon.svelte";
 export { default as AtlLink } from "./lib/AtlLink.svelte";
 export { default as AtlLocaleProvider } from "./lib/AtlLocaleProvider.svelte";
 export { default as AtlMenu } from "./lib/AtlMenu.svelte";
-export { default as AtlRadio } from "./lib/AtlRadio.svelte";
+export { AtlRadio, AtlRadioGroup } from "./lib/Radio/index.js";
 export { default as AtlSelect } from "./lib/AtlSelect.svelte";
 export { default as AtlTabs } from "./lib/AtlTabs.svelte";
 export { default as AtlTextArea } from "./lib/AtlTextArea.svelte";

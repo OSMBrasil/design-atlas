@@ -29,7 +29,7 @@ npm install @design-atlas/svelte
 - `AtlLabel` - Form label component
 - `AtlLink` - Link component
 - `AtlMessage` - Contextual static message and inline validation component
-- `AtlRadio` - Radio button component
+- `AtlRadio` / `AtlRadioGroup` - Radio button and group components
 - `AtlSelect` - Select dropdown component
 - `AtlTextArea` - Multi-line text input
 - `AtlTextInput` - Single-line text input

@@ -1,0 +1,193 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as RadioStories from "./Radio.stories.svelte";
+
+<Meta of={RadioStories} />
+
+# Radio
+
+## Overview
+
+A **Radio** (`AtlRadioGroup` and `AtlRadio`) lets users choose a single option from a mutually exclusive set. Compose `<AtlRadio>` options inside `<AtlRadioGroup>` (`<fieldset>` + `<AtlLabel isLegend={true}>`) to share `selected` / `value`, `name`, `disabled`, `readonly`, `required`, `error`, `orientation`, and `labelPosition` via Svelte context, or render `<AtlRadio>` standalone with `checked` and `name`.
+
+<Canvas of={RadioStories.BasicUsage} />
+
+<Controls of={RadioStories.BasicUsage} />
+
+## Examples
+
+### Horizontal
+
+Use the default `orientation="horizontal"` layout for short, compact sets of options. Press `ArrowRight` and `ArrowLeft` to move focus and selection with wrap-around.
+
+<Canvas of={RadioStories.Horizontal} />
+
+### Vertical
+
+Set `orientation="vertical"` to stack radio options vertically for longer labels or options with descriptions. `AtlRadioGroup` supports both `bind:selected` and `bind:value` and dispatches `select` and `change` once per selection change.
+
+<Canvas of={RadioStories.Vertical} />
+
+### Label Start
+
+Set `labelPosition="start"` on `<AtlRadioGroup>` (or an individual `<AtlRadio>`) to place the label before the radio control.
+
+<Canvas of={RadioStories.LabelStart} />
+
+### With Descriptions
+
+Provide `description` (or the named `description` slot) on `<AtlRadioGroup>` and `<AtlRadio>` options to link helper text automatically via `aria-describedby`.
+
+<Canvas of={RadioStories.WithDescriptions} />
+
+### Disabled
+
+Set `disabled={true}` on `<AtlRadioGroup>` to disable the `<fieldset>`, apply muted tokens, and remove all child radio buttons from keyboard tab order.
+
+<Canvas of={RadioStories.Disabled} />
+
+### Disabled Option
+
+Set `disabled={true}` on an individual `<AtlRadio>` option to prevent selection while allowing Arrow-key navigation to skip over it automatically.
+
+<Canvas of={RadioStories.DisabledOption} />
+
+### Read-only
+
+Set `readonly={true}` to apply `aria-readonly="true"` and block selection changes on click, `Space`, and Arrow keys while keeping options focusable.
+
+<Canvas of={RadioStories.ReadOnly} />
+
+### Error
+
+Set `error={true}` with `errorMessage` on `<AtlRadioGroup>` to mark active options `aria-invalid="true"` and link the alert message via `aria-describedby`. Disabled and read-only child options are automatically exempted.
+
+<Canvas of={RadioStories.Error} />
+
+### Visually Hidden Legend
+
+Set `visuallyHidden={true}` on `<AtlRadioGroup>` to hide the `<legend>` visually with `.sr-only` while preserving the `<fieldset>` accessible name.
+
+<Canvas of={RadioStories.VisuallyHiddenLegend} />
+
+### Standalone
+
+Use `<AtlRadio>` outside `<AtlRadioGroup>` with `bind:checked` or a shared `name` and `on:change` handler when custom layout markup is needed.
+
+<Canvas of={RadioStories.Standalone} />
+
+## Technical implementation
+
+### Events
+
+| Component | Event | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlRadioGroup` | `select` | `CustomEvent<string \| number>` | Dispatched when the selected option changes, with the newly selected value. |
+| `AtlRadioGroup` | `change` | `CustomEvent<string \| number>` | Dispatched when the selected option changes, with the newly selected value. |
+| `AtlRadio` | `select` | `CustomEvent<string \| number \| boolean>` | Dispatched when this option is selected, with its `value` (or `checked` boolean when `value` is omitted). |
+| `AtlRadio` | `change` | `Event` | Dispatched after user selection with the native `<input>` change event. |
+| `AtlRadio` | `click`, `focus`, `blur`, `keydown` | Native DOM event | Forwarded from the inner `<input type="radio">` element (`click`, `Space`, and standalone Arrow keys are prevented when `readonly` is `true`). |
+| `AtlRadio` | `mouseenter`, `mouseleave`, `mouseover` | Native `MouseEvent` | Forwarded from the root `<div class="atl-radio">` wrapper. |
+
+### Props
+
+On `AtlRadio`, `aria-label`, `aria-labelledby`, and `aria-describedby` passed via `$$restProps` are forwarded to the inner `<input type="radio">` via `splitAriaNaming`, while remaining HTML attributes (`class`, `style`, `data-*`) apply to the root `<div class="atl-radio">` wrapper. On `AtlRadioGroup`, `$$restProps` are forwarded to `<fieldset>` with `aria-describedby` merged automatically.
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlRadioGroup` | `selected` | `string \| number \| undefined` (bindable) | `undefined` | Currently selected child `<AtlRadio>` value (synchronized with `value`). |
+| `AtlRadioGroup` | `value` | `string \| number \| undefined` (bindable) | `undefined` | Synced alias for `selected` supporting `bind:value`. |
+| `AtlRadioGroup` | `name` | `string` | `""` (falls back to `${id}-radio`) | Shared `name` attribute inherited by child `<AtlRadio>` elements. |
+| `AtlRadioGroup` | `label` | `string` | `""` | Group legend text rendered via `<AtlLabel {isLegend}>`. |
+| `AtlRadioGroup` | `description` | `string` | `""` | Plain-text helper description displayed below the group legend. |
+| `AtlRadioGroup` | `optional` | `boolean` | `false` | Displays the localized `(optional)` indicator on the group legend. |
+| `AtlRadioGroup` | `optionalLabel` | `string` | `""` | Custom optional indicator text when `optional` is `true`. |
+| `AtlRadioGroup` | `visuallyHidden` | `boolean` | `false` | Visually hides the group legend with `.sr-only`. |
+| `AtlRadioGroup` | `isLegend` | `boolean` | `true` | Renders the group label as a semantic `<legend>` inside `<fieldset>` when `true`. |
+| `AtlRadioGroup` | `required` | `boolean` | `false` | Displays a decorative required asterisk (`*`) on the group legend and marks child radio inputs as required. |
+| `AtlRadioGroup` | `disabled` | `boolean` | `false` | Disables the `<fieldset>` and propagates disabled state to all child radios. |
+| `AtlRadioGroup` | `readonly` | `boolean` | `false` | Propagates read-only state (`aria-readonly="true"` and click/Space/Arrow guard) to all child radios. |
+| `AtlRadioGroup` | `error` | `boolean` | `false` | Propagates error state to enabled, non-read-only child radios. |
+| `AtlRadioGroup` | `errorMessage` | `string` | `""` | Group validation error message displayed below the radio options. |
+| `AtlRadioGroup` | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Layout direction of grouped radio options. |
+| `AtlRadioGroup` | `labelPosition` | `"end" \| "start"` | `"end"` | Placement of option labels relative to each radio control. |
+| `AtlRadioGroup` | `id` | `string` | auto-generated (`createIdScope`) | Unique ID for `<fieldset>` and scoped child radio IDs. |
+| `AtlRadioGroup` | `ref` | `HTMLFieldSetElement \| null` (bindable) | `null` | Reference to the root `<fieldset>` element. |
+| `AtlRadio` | `value` | `string \| number \| undefined` | `undefined` | Option value tracked by `<AtlRadioGroup>` or native form submission. |
+| `AtlRadio` | `checked` | `boolean` (bindable) | `false` | Checked state for standalone usage (ignored inside `<AtlRadioGroup>` with a defined `value`). |
+| `AtlRadio` | `label` | `string` | `""` | Plain-text label fallback rendered when the `default` slot is not provided. |
+| `AtlRadio` | `description` | `string` | `""` | Plain-text helper description rendered below the radio option when the `description` slot is not provided. |
+| `AtlRadio` | `disabled` | `boolean` | `false` | Disables this radio option and removes it from tab order. |
+| `AtlRadio` | `readonly` | `boolean` | `false` | Applies `aria-readonly="true"` and blocks user selection while remaining focusable. |
+| `AtlRadio` | `required` | `boolean` | `false` | Marks the `<input type="radio">` as required (inherits from `<AtlRadioGroup>` when omitted). |
+| `AtlRadio` | `error` | `boolean` | `false` | Applies error styling and `aria-invalid="true"` (exempted when `disabled` or `readonly`). |
+| `AtlRadio` | `errorMessage` | `string` | `""` | Inline validation message displayed below the standalone radio when error state is active. |
+| `AtlRadio` | `labelPosition` | `"end" \| "start" \| undefined` | `undefined` (inherits group `"end"`) | Placement of the label relative to the radio circle. |
+| `AtlRadio` | `hideLabel` | `boolean` | `false` | Visually hides the `<label>` element using `.sr-only`. |
+| `AtlRadio` | `visuallyHidden` | `boolean` | `false` | Alias for `hideLabel`: visually hides the `<label>` element using `.sr-only`. |
+| `AtlRadio` | `id` | `string` | auto-generated (`useId("radio")`) | Unique ID for `<input>` and `<label for={...}>` association. |
+| `AtlRadio` | `name` | `string` | `""` (inherits group `${id}-radio`) | Native `name` attribute for `<input type="radio">`. |
+| `AtlRadio` | `ref` | `HTMLInputElement \| null` (bindable) | `null` | Reference to the underlying `<input type="radio">` element. |
+
+### Slots
+
+| Component | Slot | Description |
+| --- | --- | --- |
+| `AtlRadioGroup` | `default` | Composed `<AtlRadio>` child components. |
+| `AtlRadioGroup` | `description` | Custom helper description markup for the group legend (falls back to the `description` prop). |
+| `AtlRadio` | `default` | Custom label text or markup inside `<label>` (falls back to the `label` prop). |
+| `AtlRadio` | `description` | Custom helper description markup below the radio option (falls back to the `description` prop). |
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus into or out of the radio group (focusing the checked radio, or the first enabled radio when none is checked; includes `readonly` radios and skips `disabled` radios). |
+| `ArrowDown` / `ArrowRight` | Moves focus and selection to the next enabled radio in the group (wraps to the first option; skips `disabled` options; mirrors horizontally in RTL; moves focus without mutating selection when `readonly` is `true`). |
+| `ArrowUp` / `ArrowLeft` | Moves focus and selection to the previous enabled radio in the group (wraps to the last option; skips `disabled` options; mirrors horizontally in RTL; moves focus without mutating selection when `readonly` is `true`). |
+| `Space` | Selects the focused unchecked radio (ignored when `disabled` or `readonly`). |
+
+## Accessibility
+
+### Keyboard interaction
+
+Refer to the Keyboard Navigation table above. Same-`name` `<input type="radio">` controls rely on native browser radio-group navigation for single-tab-stop `Tab` behavior and Arrow-key cycling, while `AtlRadioGroup` and `AtlRadio` intercept `click`, `Space`, and Arrow-key events when `readonly={true}` so focus can still inspect options without altering selection.
+
+### ARIA roles and attributes
+
+- Uses native `<input type="radio">` controls inside a `<fieldset>` with `<AtlLabel isLegend={true}>` so assistive technologies announce the group legend, radio role, position in set, and checked state natively.
+- Propagates `required` to child `<input type="radio">` elements (with a decorative `*` on `<AtlLabel>`) when `required={true}`.
+- Applies `aria-readonly="true"` when `readonly` is active.
+- Applies `aria-invalid="true"` when `error` is active (automatically omitted on `disabled` and `readonly` options, even inside an errored group).
+- Links group and option descriptions and error messages (`role="alert"` on the group error container) via `aria-describedby`.
+- Uses `splitAriaNaming` on `AtlRadio` to forward `aria-label`, `aria-labelledby`, and `aria-describedby` directly to `<input type="radio">`.
+
+### Accessible name and label
+
+- Provides an explicit `<label for={resolvedId}>` wrapping only the option label text (keeping descriptions and error messages outside `<label>` so the accessible name remains concise).
+- Supports `hideLabel={true}` / `visuallyHidden={true}` on `AtlRadio` and `visuallyHidden={true}` on `AtlRadioGroup` with `.sr-only`.
+
+### Focus management
+
+- Same-`name` radios share a single `Tab` stop in document tab order.
+- `:focus-visible` renders a `2px solid var(--border-color-focus)` outline with `2px` offset.
+- `readonly` options stay focusable via `Tab` and Arrow keys, whereas `disabled` options are excluded natively.
+
+### Visual and motion adaptation
+
+- Styled with `@design-atlas/css` tokens (`--bgn-surface`, `--bgn-foreground`, `--bgn-disable`, `--bgn-error`, `--color-accent`, `--color-accent-hover`, `--color-base`, `--color-subtle`, `--color-error`, `--border-color-base`, `--border-color-error`, `--border-color-focus`) for automatic light/dark theme adaptation.
+- Uses logical CSS (`padding-inline-start`, `margin-block-start`, `flex-direction: row-reverse` for `labelPosition="start"`) and `getComputedStyle(ref).direction === "rtl"` Arrow-key mirroring for RTL layouts.
+- Reflows cleanly at 200% zoom with minimal border-width/color transitions.
+
+### Known limitations
+
+- Native HTML `<input type="radio">` ignores the HTML `readonly` attribute, so read-only enforcement relies on `aria-readonly="true"` combined with `click`, `keydown` (`Space` and Arrow keys), and `change` event guards.
+- When `disabled={true}`, background and label colors intentionally use muted tokens (`--bgn-disable`, `--color-subtle`) which do not meet active-control contrast ratios by design.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Default selection, click, Tab & Arrow navigation (`BasicUsage`) | Automated | Tested | 2026-11-28 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `Radio.stories.svelte` 11/11 passed; `@storybook/addon-a11y` informative mode) |
+| Layout & label variants (`Horizontal`, `Vertical`, `LabelStart`, `WithDescriptions`, `VisuallyHiddenLegend`) | Automated | Tested | 2026-11-28 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `Radio.stories.svelte` 11/11 passed; `@storybook/addon-a11y` informative mode) |
+| States, guards & standalone usage (`Disabled`, `DisabledOption`, `ReadOnly`, `Error`, `Standalone`) | Automated | Tested | 2026-11-28 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `Radio.stories.svelte` 11/11 passed) |
+| Screen reader (NVDA / VoiceOver) | Manual | Not tested | No manual screen reader pass recorded |

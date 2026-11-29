@@ -32,6 +32,10 @@
     "./Message": {
       "svelte": "./dist/Message/index.js",
       "import": "./dist/Message/index.js"
+    },
+    "./Radio": {
+      "svelte": "./dist/Radio/index.js",
+      "import": "./dist/Radio/index.js"
     }
   },
   "files": [
