@@ -15,6 +15,8 @@ test("ARIA & restProps forwarding across scoped components", async () => {
     ["Message/AtlMessage.svelte", { class: "custom-msg", "data-testid": "msg", subtitle: "Saved" }],
     ["Radio/AtlRadio.svelte", { class: "custom-rad", "data-testid": "rad", label: "Yes" }],
     ["Radio/AtlRadioGroup.svelte", { class: "custom-radg", "data-testid": "radg", ariaLabel: "Choices" }],
+    ["TextArea/AtlTextArea.svelte", { class: "custom-ta", "data-testid": "ta", label: "Bio" }],
+    ["TextInput/AtlTextInput.svelte", { class: "custom-ti", "data-testid": "ti", "aria-label": "Search" }],
     ["ToggleSwitch/AtlToggleSwitch.svelte", { class: "custom-tgl", "data-testid": "tgl", label: "Dark mode" }],
     ["Truncate/AtlTruncate.svelte", { class: "custom-trc", "data-testid": "trc" }],
   ];
@@ -100,4 +102,27 @@ test("No hardcoded English defaults in AtlLabel and localized *Text props work",
     closeText: "Fechar alerta",
   });
   assert.match(customClose.body, /aria-label="Fechar alerta"/);
+});
+
+test("TextInput and TextArea contract: maxCount, invalid, and no hardcoded English defaults", async () => {
+  const ti = await renderSsr("TextInput/AtlTextInput.svelte", {
+    value: "Hello",
+    maxCount: 20,
+    invalid: true,
+  });
+  assert.match(ti.body, /maxlength="20"/);
+  assert.match(ti.body, /5\/20/);
+  assert.match(ti.body, /aria-invalid="true"/);
+  assert.doesNotMatch(ti.body, /placeholder="Placeholder"/);
+
+  const ta = await renderSsr("TextArea/AtlTextArea.svelte", {
+    value: "Note",
+    maxCount: 100,
+    invalid: true,
+  });
+  assert.match(ta.body, /maxlength="100"/);
+  assert.match(ta.body, /4\/100/);
+  assert.match(ta.body, /aria-invalid="true"/);
+  assert.doesNotMatch(ta.body, />Label</);
+  assert.doesNotMatch(ta.body, /placeholder="Placeholder"/);
 });

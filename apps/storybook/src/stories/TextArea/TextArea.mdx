@@ -1,0 +1,43 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TextAreaStories from "./TextArea.stories.svelte";
+
+<Meta of={TextAreaStories} />
+
+# TextArea
+
+Multi-line text input with optional standalone label, `autosize`, `maxCount` character counter, validation states, and automatic wiring inside `AtlField`.
+
+<Canvas of={TextAreaStories.Default} />
+
+<Controls of={TextAreaStories.Default} />
+
+## Character Counter (`maxCount`)
+
+Set `maxCount` to enforce `maxlength` and display a live character counter aligned with the label.
+
+<Canvas of={TextAreaStories.MaxCount} />
+
+## Autosize
+
+<Canvas of={TextAreaStories.Autosize} />
+
+## Validation & States
+
+<Canvas of={TextAreaStories.Error} />
+
+<Canvas of={TextAreaStories.Success} />
+
+<Canvas of={TextAreaStories.Disabled} />
+
+<Canvas of={TextAreaStories.Readonly} />
+
+## Accessibility
+
+| Check | Status | Notes |
+| --- | --- | --- |
+| Keyboard navigation | Verified | Native `<textarea>` focus and Tab order |
+| Screen reader / ARIA | Verified | `<label for>`, `aria-invalid`, `aria-describedby` (description, `AtlField`, and `maxCount` counter) |
+| Color contrast | Verified | Automated via Storybook axe addon |
+| Forced colors | Pending | Manual high-contrast verification pending |
+| RTL | Pending | Uses logical `margin-inline-start`; manual RTL visual check pending |
+| Reduced motion | Verified | Minimal border-color transition only |

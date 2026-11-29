@@ -7381,28 +7381,29 @@
     },
     {
       "moduleName": "AtlTextArea",
-      "filePath": "dist/AtlTextArea.svelte",
+      "filePath": "dist/TextArea/AtlTextArea.svelte",
       "source": {
         "start": {
           "line": 1,
           "column": 0
         },
         "end": {
-          "line": 222,
+          "line": 473,
           "column": 0
         }
       },
-      "syntaxMode": "legacy",
+      "syntaxMode": "runes",
       "scriptLanguage": "ts",
       "props": [
         {
           "name": "value",
           "kind": "let",
+          "bindable": true,
           "type": "string",
-          "typeSource": "typescript",
-          "value": "''",
+          "typeSource": "default",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -7413,12 +7414,12 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 20,
-              "column": 1
+              "line": 174,
+              "column": 2
             },
             "end": {
-              "line": 20,
-              "column": 31
+              "line": 174,
+              "column": 23
             }
           }
         },
@@ -7426,12 +7427,12 @@
           "name": "placeholder",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "'Placeholder'",
+          "typeSource": "default",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "'Placeholder'",
+            "raw": "\"\"",
             "kind": "literal",
-            "value": "Placeholder"
+            "value": ""
           },
           "isFunction": false,
           "isFunctionDeclaration": false,
@@ -7440,12 +7441,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 21,
-              "column": 1
+              "line": 175,
+              "column": 2
             },
             "end": {
-              "line": 21,
-              "column": 48
+              "line": 175,
+              "column": 18
             }
           }
         },
@@ -7453,7 +7454,7 @@
           "name": "disabled",
           "kind": "let",
           "type": "boolean",
-          "typeSource": "typescript",
+          "typeSource": "default",
           "value": "false",
           "defaultValue": {
             "raw": "false",
@@ -7467,12 +7468,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 22,
-              "column": 1
+              "line": 176,
+              "column": 2
             },
             "end": {
-              "line": 22,
-              "column": 38
+              "line": 176,
+              "column": 18
             }
           }
         },
@@ -7480,7 +7481,7 @@
           "name": "readonly",
           "kind": "let",
           "type": "boolean",
-          "typeSource": "typescript",
+          "typeSource": "default",
           "value": "false",
           "defaultValue": {
             "raw": "false",
@@ -7494,23 +7495,50 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 23,
-              "column": 1
+              "line": 177,
+              "column": 2
             },
             "end": {
-              "line": 23,
-              "column": 38
+              "line": 177,
+              "column": 18
+            }
+          }
+        },
+        {
+          "name": "invalid",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 178,
+              "column": 2
+            },
+            "end": {
+              "line": 178,
+              "column": 17
             }
           }
         },
         {
           "name": "status",
           "kind": "let",
-          "type": "Status",
-          "typeSource": "typescript",
-          "value": "'default'",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"default\"",
           "defaultValue": {
-            "raw": "'default'",
+            "raw": "\"default\"",
             "kind": "literal",
             "value": "default"
           },
@@ -7521,12 +7549,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 24,
-              "column": 1
+              "line": 179,
+              "column": 2
             },
             "end": {
-              "line": 24,
-              "column": 39
+              "line": 179,
+              "column": 20
             }
           }
         },
@@ -7534,7 +7562,7 @@
           "name": "resizable",
           "kind": "let",
           "type": "boolean",
-          "typeSource": "typescript",
+          "typeSource": "default",
           "value": "true",
           "defaultValue": {
             "raw": "true",
@@ -7548,23 +7576,23 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 25,
-              "column": 1
+              "line": 180,
+              "column": 2
             },
             "end": {
-              "line": 25,
-              "column": 38
+              "line": 180,
+              "column": 18
             }
           }
         },
         {
           "name": "resize",
           "kind": "let",
-          "type": "Resize",
-          "typeSource": "typescript",
-          "value": "'both'",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"both\"",
           "defaultValue": {
-            "raw": "'both'",
+            "raw": "\"both\"",
             "kind": "literal",
             "value": "both"
           },
@@ -7575,12 +7603,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 26,
-              "column": 1
+              "line": 181,
+              "column": 2
             },
             "end": {
-              "line": 26,
-              "column": 36
+              "line": 181,
+              "column": 17
             }
           }
         },
@@ -7588,7 +7616,7 @@
           "name": "rows",
           "kind": "let",
           "type": "number",
-          "typeSource": "typescript",
+          "typeSource": "default",
           "value": "3",
           "defaultValue": {
             "raw": "3",
@@ -7602,12 +7630,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 27,
-              "column": 1
+              "line": 182,
+              "column": 2
             },
             "end": {
-              "line": 27,
-              "column": 29
+              "line": 182,
+              "column": 10
             }
           }
         },
@@ -7615,7 +7643,7 @@
           "name": "width",
           "kind": "let",
           "type": "number | undefined",
-          "typeSource": "typescript",
+          "typeSource": "jsdoc",
           "value": "undefined",
           "defaultValue": {
             "raw": "undefined",
@@ -7628,12 +7656,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 28,
-              "column": 1
+              "line": 184,
+              "column": 2
             },
             "end": {
-              "line": 28,
-              "column": 50
+              "line": 184,
+              "column": 19
             }
           }
         },
@@ -7641,7 +7669,7 @@
           "name": "height",
           "kind": "let",
           "type": "number",
-          "typeSource": "typescript",
+          "typeSource": "default",
           "value": "208",
           "defaultValue": {
             "raw": "208",
@@ -7655,12 +7683,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 29,
-              "column": 1
+              "line": 185,
+              "column": 2
             },
             "end": {
-              "line": 29,
-              "column": 33
+              "line": 185,
+              "column": 14
             }
           }
         },
@@ -7668,7 +7696,7 @@
           "name": "autosize",
           "kind": "let",
           "type": "boolean",
-          "typeSource": "typescript",
+          "typeSource": "default",
           "value": "false",
           "defaultValue": {
             "raw": "false",
@@ -7682,12 +7710,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 30,
-              "column": 1
+              "line": 186,
+              "column": 2
             },
             "end": {
-              "line": 30,
-              "column": 38
+              "line": 186,
+              "column": 18
             }
           }
         },
@@ -7695,7 +7723,7 @@
           "name": "useRowsHeight",
           "kind": "let",
           "type": "boolean",
-          "typeSource": "typescript",
+          "typeSource": "default",
           "value": "true",
           "defaultValue": {
             "raw": "true",
@@ -7709,12 +7737,38 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 31,
-              "column": 1
+              "line": 187,
+              "column": 2
             },
             "end": {
-              "line": 31,
-              "column": 42
+              "line": 187,
+              "column": 22
+            }
+          }
+        },
+        {
+          "name": "maxCount",
+          "kind": "let",
+          "type": "number | undefined",
+          "typeSource": "jsdoc",
+          "value": "undefined",
+          "defaultValue": {
+            "raw": "undefined",
+            "kind": "expression"
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 189,
+              "column": 2
+            },
+            "end": {
+              "line": 189,
+              "column": 22
             }
           }
         },
@@ -7722,10 +7776,10 @@
           "name": "id",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "''",
+          "typeSource": "default",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -7736,12 +7790,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 34,
-              "column": 1
+              "line": 190,
+              "column": 2
             },
             "end": {
-              "line": 34,
-              "column": 28
+              "line": 190,
+              "column": 9
             }
           }
         },
@@ -7749,145 +7803,10 @@
           "name": "label",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "'Label'",
+          "typeSource": "default",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "'Label'",
-            "kind": "literal",
-            "value": "Label"
-          },
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": false,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 35,
-              "column": 1
-            },
-            "end": {
-              "line": 35,
-              "column": 36
-            }
-          }
-        },
-        {
-          "name": "optional",
-          "kind": "let",
-          "type": "boolean",
-          "typeSource": "typescript",
-          "value": "false",
-          "defaultValue": {
-            "raw": "false",
-            "kind": "literal",
-            "value": false
-          },
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": false,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 36,
-              "column": 1
-            },
-            "end": {
-              "line": 36,
-              "column": 38
-            }
-          }
-        },
-        {
-          "name": "visuallyHidden",
-          "kind": "let",
-          "type": "boolean",
-          "typeSource": "typescript",
-          "value": "false",
-          "defaultValue": {
-            "raw": "false",
-            "kind": "literal",
-            "value": false
-          },
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": false,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 37,
-              "column": 1
-            },
-            "end": {
-              "line": 37,
-              "column": 44
-            }
-          }
-        },
-        {
-          "name": "isLegend",
-          "kind": "let",
-          "type": "boolean",
-          "typeSource": "typescript",
-          "value": "false",
-          "defaultValue": {
-            "raw": "false",
-            "kind": "literal",
-            "value": false
-          },
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": false,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 38,
-              "column": 1
-            },
-            "end": {
-              "line": 38,
-              "column": 38
-            }
-          }
-        },
-        {
-          "name": "required",
-          "kind": "let",
-          "type": "boolean",
-          "typeSource": "typescript",
-          "value": "false",
-          "defaultValue": {
-            "raw": "false",
-            "kind": "literal",
-            "value": false
-          },
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": false,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 39,
-              "column": 1
-            },
-            "end": {
-              "line": 39,
-              "column": 38
-            }
-          }
-        },
-        {
-          "name": "description",
-          "kind": "let",
-          "type": "string",
-          "typeSource": "typescript",
-          "value": "''",
-          "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -7898,12 +7817,272 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 40,
-              "column": 1
+              "line": 191,
+              "column": 2
             },
             "end": {
-              "line": 40,
-              "column": 37
+              "line": 191,
+              "column": 12
+            }
+          }
+        },
+        {
+          "name": "optional",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 192,
+              "column": 2
+            },
+            "end": {
+              "line": 192,
+              "column": 18
+            }
+          }
+        },
+        {
+          "name": "optionalText",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 193,
+              "column": 2
+            },
+            "end": {
+              "line": 193,
+              "column": 19
+            }
+          }
+        },
+        {
+          "name": "visuallyHidden",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 194,
+              "column": 2
+            },
+            "end": {
+              "line": 194,
+              "column": 24
+            }
+          }
+        },
+        {
+          "name": "isLegend",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 195,
+              "column": 2
+            },
+            "end": {
+              "line": 195,
+              "column": 18
+            }
+          }
+        },
+        {
+          "name": "required",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 196,
+              "column": 2
+            },
+            "end": {
+              "line": 196,
+              "column": 18
+            }
+          }
+        },
+        {
+          "name": "description",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 197,
+              "column": 2
+            },
+            "end": {
+              "line": 197,
+              "column": 18
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "className",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 198,
+              "column": 2
+            },
+            "end": {
+              "line": 198,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "ref",
+          "kind": "let",
+          "bindable": true,
+          "type": "null | HTMLTextAreaElement",
+          "typeSource": "inferred",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 199,
+              "column": 2
+            },
+            "end": {
+              "line": 199,
+              "column": 51
+            }
+          }
+        },
+        {
+          "name": "oninput",
+          "kind": "let",
+          "type": "((detail: { value: string; originalEvent: Event }) => void) | undefined",
+          "typeSource": "jsdoc",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 201,
+              "column": 2
+            },
+            "end": {
+              "line": 201,
+              "column": 9
+            }
+          }
+        },
+        {
+          "name": "onchange",
+          "kind": "let",
+          "type": "((detail: { value: string; originalEvent: Event }) => void) | undefined",
+          "typeSource": "jsdoc",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 203,
+              "column": 2
+            },
+            "end": {
+              "line": 203,
+              "column": 10
             }
           }
         }
@@ -7921,28 +8100,28 @@
     },
     {
       "moduleName": "AtlTextInput",
-      "filePath": "dist/AtlTextInput.svelte",
+      "filePath": "dist/TextInput/AtlTextInput.svelte",
       "source": {
         "start": {
           "line": 1,
           "column": 0
         },
         "end": {
-          "line": 243,
+          "line": 474,
           "column": 0
         }
       },
-      "syntaxMode": "legacy",
-      "scriptLanguage": "js",
+      "syntaxMode": "runes",
+      "scriptLanguage": "ts",
       "props": [
         {
           "name": "id",
           "kind": "let",
           "type": "string",
           "typeSource": "default",
-          "value": "''",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -7953,12 +8132,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 22,
-              "column": 1
+              "line": 163,
+              "column": 2
             },
             "end": {
-              "line": 22,
-              "column": 20
+              "line": 163,
+              "column": 9
             }
           }
         },
@@ -7967,9 +8146,9 @@
           "kind": "let",
           "type": "string",
           "typeSource": "default",
-          "value": "''",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -7980,12 +8159,121 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 23,
-              "column": 1
+              "line": 164,
+              "column": 2
             },
             "end": {
-              "line": 23,
-              "column": 22
+              "line": 164,
+              "column": 11
+            }
+          }
+        },
+        {
+          "name": "type",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"text\"",
+          "defaultValue": {
+            "raw": "\"text\"",
+            "kind": "literal",
+            "value": "text"
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 165,
+              "column": 2
+            },
+            "end": {
+              "line": 165,
+              "column": 15
+            }
+          }
+        },
+        {
+          "name": "inputType",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 166,
+              "column": 2
+            },
+            "end": {
+              "line": 166,
+              "column": 16
+            }
+          }
+        },
+        {
+          "name": "value",
+          "kind": "let",
+          "bindable": true,
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 167,
+              "column": 2
+            },
+            "end": {
+              "line": 167,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "placeholder",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 168,
+              "column": 2
+            },
+            "end": {
+              "line": 168,
+              "column": 18
             }
           }
         },
@@ -7994,9 +8282,9 @@
           "kind": "let",
           "type": "string",
           "typeSource": "default",
-          "value": "''",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -8007,12 +8295,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 24,
-              "column": 1
+              "line": 169,
+              "column": 2
             },
             "end": {
-              "line": 24,
-              "column": 27
+              "line": 169,
+              "column": 16
             }
           }
         },
@@ -8021,9 +8309,9 @@
           "kind": "let",
           "type": "string",
           "typeSource": "default",
-          "value": "''",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -8034,12 +8322,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 25,
-              "column": 1
+              "line": 170,
+              "column": 2
             },
             "end": {
-              "line": 25,
-              "column": 25
+              "line": 170,
+              "column": 14
             }
           }
         },
@@ -8061,23 +8349,23 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 26,
-              "column": 1
+              "line": 171,
+              "column": 2
             },
             "end": {
-              "line": 26,
-              "column": 30
+              "line": 171,
+              "column": 19
             }
           }
         },
         {
-          "name": "clearButtonLabel",
+          "name": "clearText",
           "kind": "let",
           "type": "string",
           "typeSource": "default",
-          "value": "''",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -8088,25 +8376,25 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 27,
-              "column": 1
+              "line": 172,
+              "column": 2
             },
             "end": {
-              "line": 27,
-              "column": 34
+              "line": 172,
+              "column": 16
             }
           }
         },
         {
-          "name": "inputType",
+          "name": "clearButtonLabel",
           "kind": "let",
           "type": "string",
           "typeSource": "default",
-          "value": "'text'",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "'text'",
+            "raw": "\"\"",
             "kind": "literal",
-            "value": "text"
+            "value": ""
           },
           "isFunction": false,
           "isFunctionDeclaration": false,
@@ -8115,12 +8403,39 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 28,
-              "column": 1
+              "line": 173,
+              "column": 2
             },
             "end": {
-              "line": 28,
-              "column": 31
+              "line": 173,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "invalid",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 174,
+              "column": 2
+            },
+            "end": {
+              "line": 174,
+              "column": 17
             }
           }
         },
@@ -8129,9 +8444,9 @@
           "kind": "let",
           "type": "string",
           "typeSource": "default",
-          "value": "'default'",
+          "value": "\"default\"",
           "defaultValue": {
-            "raw": "'default'",
+            "raw": "\"default\"",
             "kind": "literal",
             "value": "default"
           },
@@ -8142,12 +8457,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 29,
-              "column": 1
+              "line": 175,
+              "column": 2
             },
             "end": {
-              "line": 29,
-              "column": 31
+              "line": 175,
+              "column": 20
             }
           }
         },
@@ -8169,12 +8484,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 30,
-              "column": 1
+              "line": 176,
+              "column": 2
             },
             "end": {
-              "line": 30,
-              "column": 29
+              "line": 176,
+              "column": 18
             }
           }
         },
@@ -8196,12 +8511,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 31,
-              "column": 1
+              "line": 177,
+              "column": 2
             },
             "end": {
-              "line": 31,
-              "column": 29
+              "line": 177,
+              "column": 18
             }
           }
         },
@@ -8223,25 +8538,24 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 32,
-              "column": 1
+              "line": 178,
+              "column": 2
             },
             "end": {
-              "line": 32,
-              "column": 29
+              "line": 178,
+              "column": 18
             }
           }
         },
         {
-          "name": "placeholder",
+          "name": "maxCount",
           "kind": "let",
-          "type": "string",
-          "typeSource": "default",
-          "value": "'Placeholder'",
+          "type": "number | undefined",
+          "typeSource": "jsdoc",
+          "value": "undefined",
           "defaultValue": {
-            "raw": "'Placeholder'",
-            "kind": "literal",
-            "value": "Placeholder"
+            "raw": "undefined",
+            "kind": "expression"
           },
           "isFunction": false,
           "isFunctionDeclaration": false,
@@ -8250,39 +8564,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 33,
-              "column": 1
+              "line": 180,
+              "column": 2
             },
             "end": {
-              "line": 33,
-              "column": 40
-            }
-          }
-        },
-        {
-          "name": "value",
-          "kind": "let",
-          "type": "string",
-          "typeSource": "default",
-          "value": "''",
-          "defaultValue": {
-            "raw": "''",
-            "kind": "literal",
-            "value": ""
-          },
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": false,
-          "constant": false,
-          "reactive": true,
-          "source": {
-            "start": {
-              "line": 34,
-              "column": 1
-            },
-            "end": {
-              "line": 34,
-              "column": 23
+              "line": 180,
+              "column": 22
             }
           }
         },
@@ -8291,9 +8578,9 @@
           "kind": "let",
           "type": "string",
           "typeSource": "default",
-          "value": "''",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -8304,12 +8591,131 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 35,
-              "column": 1
+              "line": 181,
+              "column": 2
             },
             "end": {
-              "line": 35,
-              "column": 33
+              "line": 181,
+              "column": 22
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "className",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 182,
+              "column": 2
+            },
+            "end": {
+              "line": 182,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "ref",
+          "kind": "let",
+          "bindable": true,
+          "type": "null | HTMLInputElement",
+          "typeSource": "inferred",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 183,
+              "column": 2
+            },
+            "end": {
+              "line": 183,
+              "column": 48
+            }
+          }
+        },
+        {
+          "name": "oninput",
+          "kind": "let",
+          "type": "((detail: { value: string; originalEvent: Event }) => void) | undefined",
+          "typeSource": "jsdoc",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 185,
+              "column": 2
+            },
+            "end": {
+              "line": 185,
+              "column": 9
+            }
+          }
+        },
+        {
+          "name": "onchange",
+          "kind": "let",
+          "type": "((detail: { value: string; originalEvent: Event }) => void) | undefined",
+          "typeSource": "jsdoc",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 187,
+              "column": 2
+            },
+            "end": {
+              "line": 187,
+              "column": 10
+            }
+          }
+        },
+        {
+          "name": "onclear",
+          "kind": "let",
+          "type": "(() => void) | undefined",
+          "typeSource": "jsdoc",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 189,
+              "column": 2
+            },
+            "end": {
+              "line": 189,
+              "column": 9
             }
           }
         }
@@ -8334,7 +8740,7 @@
           "column": 0
         },
         "end": {
-          "line": 548,
+          "line": 552,
           "column": 0
         }
       },
@@ -8958,11 +9364,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 331,
+              "line": 335,
               "column": 4
             },
             "end": {
-              "line": 331,
+              "line": 335,
               "column": 24
             }
           }
@@ -8973,11 +9379,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 343,
+              "line": 347,
               "column": 4
             },
             "end": {
-              "line": 343,
+              "line": 347,
               "column": 27
             }
           }
@@ -8988,11 +9394,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 378,
+              "line": 382,
               "column": 5
             },
             "end": {
-              "line": 378,
+              "line": 382,
               "column": 23
             }
           }
@@ -9003,11 +9409,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 373,
+              "line": 377,
               "column": 6
             },
             "end": {
-              "line": 373,
+              "line": 377,
               "column": 24
             }
           }

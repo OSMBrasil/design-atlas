@@ -33,6 +33,18 @@ const SSR_COMPONENTS = [
     props: { label: "Notifications", toggled: true },
     expectedMarkup: /<button\b[^>]*role="switch"/,
   },
+  {
+    name: "AtlTextInput",
+    path: "TextInput/AtlTextInput.svelte",
+    props: { value: "Atlas", maxCount: 20, clearable: true },
+    expectedMarkup: /<input\b[^>]*class="[^"]*atl-text-input__input/,
+  },
+  {
+    name: "AtlTextArea",
+    path: "TextArea/AtlTextArea.svelte",
+    props: { label: "Bio", value: "Hello", maxCount: 120 },
+    expectedMarkup: /<textarea\b[^>]*class="[^"]*atl-textarea__input/,
+  },
 ];
 
 for (const { name, path, props, expectedMarkup } of SSR_COMPONENTS) {

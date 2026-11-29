@@ -272,6 +272,79 @@
 | --- | --- | --- |
 | `onchange` | `(selected: unknown) => void` | Fired with the newly selected value when the selection changes. |
 
+## `AtlTextArea`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `""` | — |
+| `placeholder` | `string` | `""` | — |
+| `disabled` | `boolean` | `false` | — |
+| `readonly` | `boolean` | `false` | — |
+| `invalid` | `boolean` | `false` | — |
+| `status` | `string` | `"default"` | — |
+| `resizable` | `boolean` | `true` | — |
+| `resize` | `string` | `"both"` | — |
+| `rows` | `number` | `3` | — |
+| `width` | `number \| undefined` | `undefined` | — |
+| `height` | `number` | `208` | — |
+| `autosize` | `boolean` | `false` | — |
+| `useRowsHeight` | `boolean` | `true` | — |
+| `maxCount` | `number \| undefined` | `undefined` | — |
+| `id` | `string` | `""` | — |
+| `label` | `string` | `""` | — |
+| `optional` | `boolean` | `false` | — |
+| `optionalText` | `string` | `""` | — |
+| `visuallyHidden` | `boolean` | `false` | — |
+| `isLegend` | `boolean` | `false` | — |
+| `required` | `boolean` | `false` | — |
+| `description` | `string` | `""` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLTextAreaElement` | `null` | — |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `oninput` | `((detail: { value: string; originalEvent: Event }) => void) \| undefined` | — |
+| `onchange` | `((detail: { value: string; originalEvent: Event }) => void) \| undefined` | — |
+
+## `AtlTextInput`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | `""` | — |
+| `name` | `string` | `""` | — |
+| `type` | `string` | `"text"` | — |
+| `inputType` | `string` | `""` | — |
+| `value` | `string` | `""` | — |
+| `placeholder` | `string` | `""` | — |
+| `startIcon` | `string` | `""` | — |
+| `endIcon` | `string` | `""` | — |
+| `clearable` | `boolean` | `false` | — |
+| `clearText` | `string` | `""` | — |
+| `clearButtonLabel` | `string` | `""` | — |
+| `invalid` | `boolean` | `false` | — |
+| `status` | `string` | `"default"` | — |
+| `disabled` | `boolean` | `false` | — |
+| `readonly` | `boolean` | `false` | — |
+| `required` | `boolean` | `false` | — |
+| `maxCount` | `number \| undefined` | `undefined` | — |
+| `ariaDescribedby` | `string` | `""` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLInputElement` | `null` | — |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `oninput` | `((detail: { value: string; originalEvent: Event }) => void) \| undefined` | — |
+| `onchange` | `((detail: { value: string; originalEvent: Event }) => void) \| undefined` | — |
+| `onclear` | `(() => void) \| undefined` | — |
+
 ## `AtlToggleSwitch`
 
 ### Props

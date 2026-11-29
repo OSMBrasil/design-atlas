@@ -1,0 +1,45 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TextInputStories from "./TextInput.stories.svelte";
+
+<Meta of={TextInputStories} />
+
+# TextInput
+
+Single-line text input supporting icons, clearable action, validation states, `maxCount` character counter, and automatic wiring inside `AtlField`.
+
+<Canvas of={TextInputStories.Default} />
+
+<Controls of={TextInputStories.Default} />
+
+## Character Counter (`maxCount`)
+
+Set `maxCount` to enforce `maxlength` and display a live character counter (`current/max`).
+
+<Canvas of={TextInputStories.MaxCount} />
+
+## Clearable & Icons
+
+<Canvas of={TextInputStories.Clearable} />
+
+<Canvas of={TextInputStories.WithIcons} />
+
+## Validation & States
+
+<Canvas of={TextInputStories.Error} />
+
+<Canvas of={TextInputStories.Success} />
+
+<Canvas of={TextInputStories.Disabled} />
+
+<Canvas of={TextInputStories.Readonly} />
+
+## Accessibility
+
+| Check | Status | Notes |
+| --- | --- | --- |
+| Keyboard navigation | Verified | Native `<input>` focus and Tab order; clear button focusable and returns focus to input |
+| Screen reader / ARIA | Verified | `aria-invalid`, `aria-describedby` (merges `AtlField` and `maxCount` counter), localized `clearText` |
+| Color contrast | Verified | Automated via Storybook axe addon |
+| Forced colors | Pending | Manual high-contrast verification pending |
+| RTL | Pending | Uses logical `padding-inline`; manual RTL visual check pending |
+| Reduced motion | Verified | Minimal border-color transition only |
