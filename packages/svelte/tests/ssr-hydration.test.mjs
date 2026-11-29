@@ -111,6 +111,12 @@ const SSR_COMPONENTS = [
     props: { label: "Actions", items: [{ label: "Edit" }] },
     expectedMarkup: /aria-haspopup="menu"/,
   },
+  {
+    name: "AtlTooltip",
+    path: "Tooltip/AtlTooltip.svelte",
+    props: { text: "Helpful hint", open: true },
+    expectedMarkup: /role="tooltip"/,
+  },
 ];
 
 for (const { name, path, props, expectedMarkup } of SSR_COMPONENTS) {

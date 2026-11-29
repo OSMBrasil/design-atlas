@@ -17,5 +17,5 @@ export { default as AtlTabs } from "./lib/AtlTabs.svelte";
 export { AtlTextArea } from "./lib/TextArea/index.js";
 export { AtlTextInput } from "./lib/TextInput/index.js";
 export { AtlToggleSwitch } from "./lib/ToggleSwitch/index.js";
-export { default as AtlTooltip } from "./lib/AtlTooltip.svelte";
+export { AtlTooltip } from "./lib/Tooltip/index.js";
 export { AtlTruncate, truncate } from "./lib/Truncate/index.js";

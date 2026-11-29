@@ -73,6 +73,10 @@
       "svelte": "./dist/ToggleSwitch/index.js",
       "import": "./dist/ToggleSwitch/index.js"
     },
+    "./Tooltip": {
+      "svelte": "./dist/Tooltip/index.js",
+      "import": "./dist/Tooltip/index.js"
+    },
     "./Truncate": {
       "svelte": "./dist/Truncate/index.js",
       "import": "./dist/Truncate/index.js"

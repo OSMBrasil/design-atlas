@@ -223,7 +223,6 @@
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `ATL_MENU_CONTEXT_KEY` | `unknown` | `Symbol.for("design-atlas:menu")` | — |
 | `items` | `any[]` | `[]` | — |
 | `moreThan99ItemsText` | `string` | `""` | — |
 | `moreThan99ItemsLabel` | `string` | `""` | — |
@@ -577,6 +576,23 @@
 | `onkeydown` | `(event: KeyboardEvent) => void` | Native keydown event callback. |
 | `onfocus` | `(event: FocusEvent) => void` | Native focus event callback. |
 | `onblur` | `(event: FocusEvent) => void` | Native blur event callback. |
+
+## `AtlTooltip`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | `""` | — |
+| `direction` | `string` | `"bottom"` | — |
+| `variant` | `string` | `"default"` | — |
+| `icon` | `import("@design-atlas/ms-icons").IconDefinition \| string \| null` | `null` | — |
+| `iconSize` | `string` | `"20px"` | — |
+| `open` | `boolean` | `false` | — |
+| `disabled` | `boolean` | `false` | — |
+| `id` | `string` | `""` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLButtonElement \| HTMLSpanElement` | `null` | — |
 
 ## `AtlTruncate`
 

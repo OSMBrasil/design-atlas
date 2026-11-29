@@ -29,6 +29,7 @@ const SCOPED_COMPONENTS = new Set([
   "AtlTextArea",
   "AtlTextInput",
   "AtlToggleSwitch",
+  "AtlTooltip",
   "AtlTruncate",
 ]);
 

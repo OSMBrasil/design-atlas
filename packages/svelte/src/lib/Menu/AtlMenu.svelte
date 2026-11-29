@@ -3,7 +3,7 @@
 	import { setContext } from "svelte";
 	import { chevronRight, type IconDefinition } from "@design-atlas/ms-icons";
 	import AtlIcon from "../Icon/AtlIcon.svelte";
-	import AtlTooltip from "../AtlTooltip.svelte";
+	import AtlTooltip from "../Tooltip/AtlTooltip.svelte";
 	import { getAtlLocale } from "../i18n/messages.js";
 
 	const ATL_MENU_CONTEXT_KEY = Symbol.for("design-atlas:menu");

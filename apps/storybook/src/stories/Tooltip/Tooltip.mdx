@@ -1,0 +1,78 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TooltipStories from "./Tooltip.stories.svelte";
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+## Overview
+
+Accessible tooltip component (`AtlTooltip`) unifying standard hover/focus tooltips (`variant="default"`), dotted-underline term definitions (`variant="definition"`), and icon button triggers (`variant="icon"`) with 12 physical placement directions and `Escape` dismissal.
+
+<Canvas of={TooltipStories.Default} />
+
+<Controls of={TooltipStories.Default} />
+
+## Examples
+
+### Definition (`variant="definition"`)
+
+<Canvas of={TooltipStories.Definition} />
+
+### Icon Trigger (`variant="icon"`)
+
+<Canvas of={TooltipStories.Icon} />
+
+### Placements & Long Text
+
+<Canvas of={TooltipStories.Top} />
+
+<Canvas of={TooltipStories.Right} />
+
+<Canvas of={TooltipStories.Left} />
+
+<Canvas of={TooltipStories.LongText} />
+
+## Technical implementation
+
+### Props
+
+Extra `class` applies to the root `.atl-tooltip` wrapper, while remaining attributes (`...restProps`, including `aria-*` and `data-*`) forward directly to the trigger element.
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlTooltip` | `text` | `string` | `""` | Plain-text tooltip message. |
+| `AtlTooltip` | `direction` | `"top" \| "top-start" \| "top-end" \| "bottom" \| "bottom-start" \| "bottom-end" \| "left" \| "left-start" \| "left-end" \| "right" \| "right-start" \| "right-end"` | `"bottom"` | Physical placement direction. |
+| `AtlTooltip` | `variant` | `"default" \| "definition" \| "icon"` | `"default"` | Visual trigger pattern. |
+| `AtlTooltip` | `icon` | `IconDefinition \| string \| null` | `null` | Icon definition or name (used when `variant="icon"`). |
+| `AtlTooltip` | `iconSize` | `string` | `"20px"` | Size of the icon in `variant="icon"`. |
+| `AtlTooltip` | `open` | `boolean` (bindable) | `false` | Controls whether the tooltip popup is visible. |
+| `AtlTooltip` | `disabled` | `boolean` | `false` | Disables showing the tooltip. |
+| `AtlTooltip` | `id` | `string` | auto-generated | Custom ID for `<span role="tooltip">`. |
+| `AtlTooltip` | `class` | `string` | `""` | Additional CSS classes applied to the root wrapper. |
+| `AtlTooltip` | `ref` | `HTMLElement \| null` (bindable) | `null` | Reference to the trigger element. |
+
+### Slots / Snippets
+
+| Component | Snippet | Description |
+| --- | --- | --- |
+| `AtlTooltip` | `children` | Trigger content for `default` and `definition` variants. |
+| `AtlTooltip` | `content` | Optional rich tooltip popup content (overrides `text`). |
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Focuses the trigger and opens the tooltip; moving focus away closes it. |
+| `Escape` | Dismisses the open tooltip immediately. |
+
+## Accessibility
+
+| Check | Status | Notes |
+| --- | --- | --- |
+| Keyboard navigation | Verified | Opens on focus, dismisses on `Escape` and blur |
+| Screen reader / ARIA | Verified | `role="tooltip"` linked via `aria-describedby`; `variant="icon"` sets `aria-label` |
+| Color contrast | Verified | Automated via Storybook axe addon |
+| Forced colors | Pending | Manual high-contrast verification pending |
+| RTL | Pending | Placement directions are physical; manual RTL check pending |
+| Reduced motion | Verified | Subtle opacity transition only |

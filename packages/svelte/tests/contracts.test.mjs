@@ -26,6 +26,7 @@ test("ARIA & restProps forwarding across scoped components", async () => {
     ["TextArea/AtlTextArea.svelte", { class: "custom-ta", "data-testid": "ta", label: "Bio" }],
     ["TextInput/AtlTextInput.svelte", { class: "custom-ti", "data-testid": "ti", "aria-label": "Search" }],
     ["ToggleSwitch/AtlToggleSwitch.svelte", { class: "custom-tgl", "data-testid": "tgl", label: "Dark mode" }],
+    ["Tooltip/AtlTooltip.svelte", { class: "custom-tip", "data-testid": "tip", text: "Help info" }],
     ["Truncate/AtlTruncate.svelte", { class: "custom-trc", "data-testid": "trc" }],
   ];
 
