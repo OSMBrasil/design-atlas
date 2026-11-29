@@ -234,7 +234,7 @@
 	function openDropdown() {
 		if (resolvedDisabled) return;
 		isOpen = true;
-		activeIndex = index >= 0 ? index : options.length > 0 ? 0 : -1;
+		activeIndex = -1;
 	}
 
 	function closeDropdown() {
@@ -268,25 +268,28 @@
 			case " ":
 				event.preventDefault();
 				if (isOpen) {
-					if (activeIndex >= 0) {
+					if (activeIndex >= 0 && activeIndex < options.length) {
 						selectOption(activeIndex);
 					} else {
 						closeDropdown();
 					}
 				} else {
 					openDropdown();
+					if (options.length > 0) activeIndex = index >= 0 ? index : 0;
 				}
 				break;
 			case "Escape":
 				if (isOpen) {
 					event.preventDefault();
 					closeDropdown();
+					ref?.focus();
 				}
 				break;
 			case "ArrowDown":
 				event.preventDefault();
 				if (!isOpen) {
 					openDropdown();
+					if (options.length > 0) activeIndex = index >= 0 ? index : 0;
 				} else if (activeIndex < options.length - 1) {
 					activeIndex = activeIndex + 1;
 				}
@@ -295,6 +298,7 @@
 				event.preventDefault();
 				if (!isOpen) {
 					openDropdown();
+					if (options.length > 0) activeIndex = index >= 0 ? index : options.length - 1;
 				} else if (activeIndex > 0) {
 					activeIndex = activeIndex - 1;
 				}
@@ -540,20 +544,13 @@
 			&:focus,
 			&.atl-select__item--active {
 				outline: none;
-				background-color: var(--bgn-accent);
-				color: var(--color-inverse);
+				background-color: var(--bgn-base);
 			}
 
 			&.atl-select__item--selected {
-				background-color: var(--bgn-accent);
-				color: var(--color-inverse);
+				background-color: var(--bgn-base);
+				font-weight: var(--font-weight-medium);
 			}
-		}
-
-		& .atl-select__menu:has(.atl-select__item:hover)
-			.atl-select__item--selected:not(:hover) {
-			background-color: transparent;
-			color: var(--color-base);
 		}
 	}
 
