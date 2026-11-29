@@ -123,6 +123,18 @@ const SSR_COMPONENTS = [
     props: { items: [{ label: "General", href: "#", selected: true }, { label: "Layers", href: "#" }] },
     expectedMarkup: /role="tablist"/,
   },
+  {
+    name: "AtlContainer",
+    path: "Container/AtlContainer.svelte",
+    props: { size: "md", variant: "close" },
+    expectedMarkup: /class="[^"]*atl-container/,
+  },
+  {
+    name: "AtlLocaleProvider",
+    path: "LocaleProvider/AtlLocaleProvider.svelte",
+    props: { locale: "pt-BR", dir: "ltr" },
+    expectedMarkup: /class="[^"]*atl-locale-provider/,
+  },
 ];
 
 for (const { name, path, props, expectedMarkup } of SSR_COMPONENTS) {

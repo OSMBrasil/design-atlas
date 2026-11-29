@@ -139,6 +139,30 @@
 | --- | --- | --- |
 | `onchange` | `(selected: unknown[]) => void` | Fired with the updated array of selected values when any option toggles. |
 
+## `AtlContainer`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `string` | `"md"` | — |
+| `variant` | `string` | `"default"` | — |
+| `open` | `boolean` | `true` | — |
+| `minimized` | `boolean` | `false` | — |
+| `closeText` | `string` | `""` | — |
+| `closeLabel` | `string` | `""` | — |
+| `toggleSheetText` | `string` | `""` | — |
+| `toggleSheetLabel` | `string` | `""` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLDivElement` | `null` | — |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `onclose` | `(() => void) \| undefined` | — |
+| `ontoggle` | `((detail: { minimized: boolean }) => void) \| undefined` | — |
+
 ## `AtlField`
 
 ### Props
@@ -216,6 +240,18 @@
 | `class` | `string` | `""` | — |
 | `className` | `string` | `""` | — |
 | `ref` | `null \| HTMLAnchorElement` | `null` | — |
+
+## `AtlLocaleProvider`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `locale` | `string` | `"en"` | — |
+| `dir` | `string` | `"ltr"` | — |
+| `messages` | `{}` | `{}` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLDivElement` | `null` | — |
 
 ## `AtlMenu`
 

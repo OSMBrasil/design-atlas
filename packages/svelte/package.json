@@ -25,6 +25,10 @@
       "svelte": "./dist/Checkbox/index.js",
       "import": "./dist/Checkbox/index.js"
     },
+    "./Container": {
+      "svelte": "./dist/Container/index.js",
+      "import": "./dist/Container/index.js"
+    },
     "./Field": {
       "svelte": "./dist/Field/index.js",
       "import": "./dist/Field/index.js"
@@ -40,6 +44,10 @@
     "./Link": {
       "svelte": "./dist/Link/index.js",
       "import": "./dist/Link/index.js"
+    },
+    "./LocaleProvider": {
+      "svelte": "./dist/LocaleProvider/index.js",
+      "import": "./dist/LocaleProvider/index.js"
     },
     "./Menu": {
       "svelte": "./dist/Menu/index.js",

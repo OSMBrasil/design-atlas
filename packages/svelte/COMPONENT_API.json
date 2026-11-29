@@ -2823,28 +2823,28 @@
     },
     {
       "moduleName": "AtlContainer",
-      "filePath": "dist/AtlContainer.svelte",
+      "filePath": "dist/Container/AtlContainer.svelte",
       "source": {
         "start": {
           "line": 1,
           "column": 0
         },
         "end": {
-          "line": 117,
-          "column": 8
+          "line": 250,
+          "column": 0
         }
       },
-      "syntaxMode": "legacy",
+      "syntaxMode": "runes",
       "scriptLanguage": "ts",
       "props": [
         {
           "name": "size",
           "kind": "let",
-          "type": "'sm' | 'md' | 'lg' | 'xl'",
-          "typeSource": "typescript",
-          "value": "'md'",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"md\"",
           "defaultValue": {
-            "raw": "'md'",
+            "raw": "\"md\"",
             "kind": "literal",
             "value": "md"
           },
@@ -2855,23 +2855,23 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 8,
-              "column": 4
+              "line": 97,
+              "column": 2
             },
             "end": {
-              "line": 8,
-              "column": 54
+              "line": 97,
+              "column": 13
             }
           }
         },
         {
           "name": "variant",
           "kind": "let",
-          "type": "'default' | 'close' | 'sheet'",
-          "typeSource": "typescript",
-          "value": "'default'",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"default\"",
           "defaultValue": {
-            "raw": "'default'",
+            "raw": "\"default\"",
             "kind": "literal",
             "value": "default"
           },
@@ -2882,12 +2882,95 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 9,
-              "column": 4
+              "line": 98,
+              "column": 2
             },
             "end": {
-              "line": 9,
-              "column": 66
+              "line": 98,
+              "column": 21
+            }
+          }
+        },
+        {
+          "name": "open",
+          "kind": "let",
+          "bindable": true,
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "true",
+          "defaultValue": {
+            "raw": "true",
+            "kind": "literal",
+            "value": true
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 99,
+              "column": 2
+            },
+            "end": {
+              "line": 99,
+              "column": 24
+            }
+          }
+        },
+        {
+          "name": "minimized",
+          "kind": "let",
+          "bindable": true,
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 100,
+              "column": 2
+            },
+            "end": {
+              "line": 100,
+              "column": 30
+            }
+          }
+        },
+        {
+          "name": "closeText",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 101,
+              "column": 2
+            },
+            "end": {
+              "line": 101,
+              "column": 16
             }
           }
         },
@@ -2895,10 +2978,10 @@
           "name": "closeLabel",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "''",
+          "typeSource": "default",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -2909,12 +2992,39 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 10,
-              "column": 4
+              "line": 102,
+              "column": 2
             },
             "end": {
-              "line": 10,
-              "column": 39
+              "line": 102,
+              "column": 17
+            }
+          }
+        },
+        {
+          "name": "toggleSheetText",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 103,
+              "column": 2
+            },
+            "end": {
+              "line": 103,
+              "column": 22
             }
           }
         },
@@ -2922,10 +3032,10 @@
           "name": "toggleSheetLabel",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "''",
+          "typeSource": "default",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -2936,12 +3046,110 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 11,
-              "column": 4
+              "line": 104,
+              "column": 2
             },
             "end": {
-              "line": 11,
-              "column": 45
+              "line": 104,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "className",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 105,
+              "column": 2
+            },
+            "end": {
+              "line": 105,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "ref",
+          "kind": "let",
+          "bindable": true,
+          "type": "null | HTMLDivElement",
+          "typeSource": "inferred",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 106,
+              "column": 2
+            },
+            "end": {
+              "line": 106,
+              "column": 46
+            }
+          }
+        },
+        {
+          "name": "onclose",
+          "kind": "let",
+          "type": "(() => void) | undefined",
+          "typeSource": "jsdoc",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 108,
+              "column": 2
+            },
+            "end": {
+              "line": 108,
+              "column": 9
+            }
+          }
+        },
+        {
+          "name": "ontoggle",
+          "kind": "let",
+          "type": "((detail: { minimized: boolean }) => void) | undefined",
+          "typeSource": "jsdoc",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 110,
+              "column": 2
+            },
+            "end": {
+              "line": 110,
+              "column": 10
             }
           }
         }
@@ -2954,12 +3162,12 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 41,
-              "column": 8
+              "line": 163,
+              "column": 3
             },
             "end": {
-              "line": 41,
-              "column": 21
+              "line": 163,
+              "column": 25
             }
           }
         }
@@ -2967,6 +3175,10 @@
       "events": [],
       "typedefs": [],
       "generics": null,
+      "rest_props": {
+        "type": "Element",
+        "name": "div"
+      },
       "contexts": []
     },
     {
@@ -4796,28 +5008,28 @@
     },
     {
       "moduleName": "AtlLocaleProvider",
-      "filePath": "dist/AtlLocaleProvider.svelte",
+      "filePath": "dist/LocaleProvider/AtlLocaleProvider.svelte",
       "source": {
         "start": {
           "line": 1,
           "column": 0
         },
         "end": {
-          "line": 33,
+          "line": 92,
           "column": 0
         }
       },
-      "syntaxMode": "legacy",
+      "syntaxMode": "runes",
       "scriptLanguage": "ts",
       "props": [
         {
           "name": "locale",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "'en'",
+          "typeSource": "default",
+          "value": "\"en\"",
           "defaultValue": {
-            "raw": "'en'",
+            "raw": "\"en\"",
             "kind": "literal",
             "value": "en"
           },
@@ -4828,23 +5040,23 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 5,
-              "column": 1
+              "line": 52,
+              "column": 2
             },
             "end": {
-              "line": 5,
-              "column": 34
+              "line": 52,
+              "column": 15
             }
           }
         },
         {
           "name": "dir",
           "kind": "let",
-          "type": "'ltr' | 'rtl'",
-          "typeSource": "typescript",
-          "value": "'ltr'",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"ltr\"",
           "defaultValue": {
-            "raw": "'ltr'",
+            "raw": "\"ltr\"",
             "kind": "literal",
             "value": "ltr"
           },
@@ -4855,20 +5067,20 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 6,
-              "column": 1
+              "line": 53,
+              "column": 2
             },
             "end": {
-              "line": 6,
-              "column": 39
+              "line": 53,
+              "column": 13
             }
           }
         },
         {
           "name": "messages",
           "kind": "let",
-          "type": "Record<string, Record<string, unknown>>",
-          "typeSource": "typescript",
+          "type": "{}",
+          "typeSource": "default",
           "value": "{}",
           "defaultValue": {
             "raw": "{}",
@@ -4882,12 +5094,68 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 7,
-              "column": 1
+              "line": 54,
+              "column": 2
             },
             "end": {
-              "line": 7,
-              "column": 67
+              "line": 54,
+              "column": 15
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "className",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 55,
+              "column": 2
+            },
+            "end": {
+              "line": 55,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "ref",
+          "kind": "let",
+          "bindable": true,
+          "type": "null | HTMLDivElement",
+          "typeSource": "inferred",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 56,
+              "column": 2
+            },
+            "end": {
+              "line": 56,
+              "column": 46
             }
           }
         }
@@ -4900,12 +5168,12 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 25,
+              "line": 84,
               "column": 1
             },
             "end": {
-              "line": 25,
-              "column": 9
+              "line": 84,
+              "column": 23
             }
           }
         }
@@ -4913,6 +5181,10 @@
       "events": [],
       "typedefs": [],
       "generics": null,
+      "rest_props": {
+        "type": "Element",
+        "name": "div"
+      },
       "contexts": [
         {
           "key": "design-atlas:locale",
@@ -4925,7 +5197,7 @@
             },
             {
               "name": "dir",
-              "type": "'ltr' | 'rtl'",
+              "type": "LocaleDirection",
               "optional": false
             },
             {
@@ -4936,11 +5208,11 @@
           ],
           "source": {
             "start": {
-              "line": 21,
+              "line": 74,
               "column": 1
             },
             "end": {
-              "line": 21,
+              "line": 74,
               "column": 49
             }
           }
