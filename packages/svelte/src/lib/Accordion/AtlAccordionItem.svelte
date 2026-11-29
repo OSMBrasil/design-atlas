@@ -64,7 +64,10 @@
          * Fired before the item toggles open/closed; call `detail.preventDefault()` to cancel.
          * @since 0.1.0
          */
-        ontoggle?: (detail: { open: boolean; preventDefault: () => void }) => void;
+        ontoggle?: (detail: {
+            open: boolean;
+            preventDefault: () => void;
+        }) => void;
         /**
          * Fired when the heading button is clicked.
          * @since 0.1.0
@@ -286,8 +289,10 @@
 
     .atl-accordion__content {
         padding: var(--spacing-8) var(--spacing-16);
-        border-top: var(--border-width-04, 0.4px) solid
-            var(--border-color-subtle);
+        border-top: var(--border-width-04) solid var(--border-color-subtle);
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
 
         &[hidden] {
             display: none;

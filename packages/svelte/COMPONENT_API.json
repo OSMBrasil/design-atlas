@@ -16,7 +16,7 @@
           "column": 0
         },
         "end": {
-          "line": 173,
+          "line": 172,
           "column": 0
         }
       },
@@ -315,7 +315,7 @@
           "column": 0
         },
         "end": {
-          "line": 297,
+          "line": 302,
           "column": 0
         }
       },
@@ -348,11 +348,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 84,
+              "line": 87,
               "column": 8
             },
             "end": {
-              "line": 84,
+              "line": 87,
               "column": 31
             }
           }
@@ -382,11 +382,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 85,
+              "line": 88,
               "column": 8
             },
             "end": {
-              "line": 85,
+              "line": 88,
               "column": 24
             }
           }
@@ -415,11 +415,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 86,
+              "line": 89,
               "column": 8
             },
             "end": {
-              "line": 86,
+              "line": 89,
               "column": 29
             }
           }
@@ -450,11 +450,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 87,
+              "line": 90,
               "column": 8
             },
             "end": {
-              "line": 87,
+              "line": 90,
               "column": 29
             }
           }
@@ -483,11 +483,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 88,
+              "line": 91,
               "column": 8
             },
             "end": {
-              "line": 88,
+              "line": 91,
               "column": 41
             }
           }
@@ -502,7 +502,7 @@
               "body": "0.1.0"
             }
           ],
-          "type": "(detail: { open: boolean; preventDefault: () => void }) => void",
+          "type": "(detail: {\r\n            open: boolean;\r\n            preventDefault: () => void;\r\n        }) => void",
           "typeSource": "typescript",
           "value": "undefined",
           "defaultValue": {
@@ -516,11 +516,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 89,
+              "line": 92,
               "column": 8
             },
             "end": {
-              "line": 89,
+              "line": 92,
               "column": 28
             }
           }
@@ -549,11 +549,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 90,
+              "line": 93,
               "column": 8
             },
             "end": {
-              "line": 90,
+              "line": 93,
               "column": 27
             }
           }
@@ -567,11 +567,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 214,
+              "line": 217,
               "column": 8
             },
             "end": {
-              "line": 214,
+              "line": 217,
               "column": 30
             }
           }
@@ -582,11 +582,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 194,
+              "line": 197,
               "column": 16
             },
             "end": {
-              "line": 194,
+              "line": 197,
               "column": 33
             }
           }
@@ -12328,7 +12328,7 @@
           "column": 0
         },
         "end": {
-          "line": 552,
+          "line": 553,
           "column": 0
         }
       },
