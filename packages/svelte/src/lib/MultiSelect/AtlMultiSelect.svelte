@@ -22,7 +22,14 @@
 		options?: unknown[];
 		/**
 		 * Formatter function returning the display label for each option.
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		formatOption?: (item: unknown) => string;
+		/**
+		 * Formatter function returning the display label for each option.
 		 * @default (a) => String(a ?? "")
+		 * @deprecated Use `formatOption` instead.
 		 * @since 0.2.0
 		 */
 		display_func?: (item: unknown) => string;
@@ -63,6 +70,12 @@
 		 * @since 0.2.0
 		 */
 		invalid?: boolean;
+		/**
+		 * Inline error message displayed below the multi-select when `invalid` is `true` and used standalone (suppressed inside `AtlField`).
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		invalidText?: string;
 		/**
 		 * Placeholder text shown when no options are selected. Falls back to `AtlLocaleProvider` (`select.placeholder`).
 		 * @default ""
@@ -158,7 +171,7 @@
 		 * Called whenever the selected values array changes.
 		 * @since 0.2.0
 		 */
-		onchange?: (detail: { value: unknown[] }) => void;
+		onchange?: (detail: { value: unknown[]; originalEvent?: Event }) => void;
 		/**
 		 * Called when the clear-all button is clicked.
 		 * @since 0.2.0
@@ -169,6 +182,8 @@
 
 	let {
 		options = [],
+		/** @type {((item: unknown) => string) | undefined} */
+		formatOption = undefined,
 		display_func = (a: unknown) => String(a ?? ""),
 		value = $bindable<unknown[]>([]),
 		disabled = false,
@@ -176,6 +191,7 @@
 		name = "",
 		form = "",
 		invalid = false,
+		invalidText = "",
 		placeholder = "",
 		clearable = true,
 		clearText = "",
@@ -192,7 +208,7 @@
 		description = "",
 		class: className = "",
 		ref = $bindable<HTMLButtonElement | null>(null),
-		/** @type {((detail: { value: unknown[] }) => void) | undefined} */
+		/** @type {((detail: { value: unknown[]; originalEvent?: Event }) => void) | undefined} */
 		onchange,
 		/** @type {(() => void) | undefined} */
 		onclear,
@@ -277,12 +293,16 @@
 		ownerForm.addEventListener("reset", handleReset);
 		return () => ownerForm.removeEventListener("reset", handleReset);
 	});
+	const formatter = $derived(formatOption ?? display_func);
+	const showOwnInvalidText = $derived(!fieldContext && isError && Boolean(invalidText));
+	const invalidId = $derived(showOwnInvalidText ? `${resolvedId}-error` : "");
 	const describedBy = $derived(
 		[
 			typeof restProps["aria-describedby"] === "string"
 				? restProps["aria-describedby"]
 				: "",
 			ctxDescribedBy,
+			invalidId,
 		]
 			.filter(Boolean)
 			.join(" ") || undefined,
@@ -311,7 +331,7 @@
 			? resolvedPlaceholder
 			: allSelected
 				? `(${value.length}) ${resolvedAllText}`
-				: value.map((item) => display_func(item)).join(", "),
+				: value.map((item) => formatter(item)).join(", "),
 	);
 
 	function isSelected(option: unknown): boolean {
@@ -338,28 +358,28 @@
 		}
 	}
 
-	function toggleOption(i: number) {
+	function toggleOption(i: number, originalEvent?: Event) {
 		if (i < 0 || i >= options.length) return;
 		const option = options[i];
 		const next = isSelected(option)
 			? value.filter((item) => item !== option)
 			: [...value, option];
 		value = next;
-		onchange?.({ value: next });
+		onchange?.({ value: next, originalEvent });
 	}
 
-	function toggleSelectAll() {
+	function toggleSelectAll(originalEvent?: Event) {
 		if (resolvedDisabled || options.length === 0) return;
 		const next = allSelected ? [] : [...options];
 		value = next;
-		onchange?.({ value: next });
+		onchange?.({ value: next, originalEvent });
 	}
 
 	function clearSelection(event: MouseEvent) {
 		event.stopPropagation();
 		if (resolvedDisabled) return;
 		value = [];
-		onchange?.({ value: [] });
+		onchange?.({ value: [], originalEvent: event });
 		onclear?.();
 		ref?.focus();
 	}
@@ -566,9 +586,9 @@
 						class:atl-multi-select__item--active={navIndex === activeIndex}
 						role="option"
 						aria-selected={selected}
-						onclick={() => toggleOption(i)}
+						onclick={(e) => toggleOption(i, e)}
 						onmouseenter={() => (activeIndex = navIndex)}
-						onkeydown={(e) => (e.key === "Enter" || e.key === " ") && toggleOption(i)}
+						onkeydown={(e) => (e.key === "Enter" || e.key === " ") && toggleOption(i, e)}
 						tabindex="-1"
 					>
 						<span
@@ -580,12 +600,16 @@
 								<AtlIcon icon={checkIcon} size="14px" />
 							{/if}
 						</span>
-						<span class="atl-multi-select__option-label">{display_func(option)}</span>
+						<span class="atl-multi-select__option-label">{formatter(option)}</span>
 					</li>
 				{/each}
 			</ul>
 		{/if}
 	</div>
+
+	{#if showOwnInvalidText}
+		<p id={invalidId} class="atl-multi-select__error" role="alert">{invalidText}</p>
+	{/if}
 </div>
 
 <style>
@@ -766,6 +790,14 @@
 				background-color: var(--bgn-accent);
 				border-color: var(--bgn-accent);
 			}
+		}
+
+		& .atl-multi-select__error {
+			margin: 0;
+			font-family: var(--font-family-sans-serif);
+			font-size: var(--font-size-12);
+			line-height: var(--line-height-label);
+			color: var(--border-color-error);
 		}
 	}
 

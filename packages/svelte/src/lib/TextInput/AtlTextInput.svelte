@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as msIcons from "@design-atlas/ms-icons";
 	import {
 		infoFill,
 		checkCircleFill,
@@ -92,6 +93,12 @@
 		 * @since 0.2.0
 		 */
 		invalid?: boolean;
+		/**
+		 * Inline error message displayed below the input when `invalid` is `true` and used standalone (suppressed inside `AtlField`).
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		invalidText?: string;
 		/**
 		 * Visual validation status. Prefer `invalid` for error state; `"success"` remains supported.
 		 * @default "default"
@@ -227,6 +234,7 @@
 		clearText = "",
 		clearButtonLabel = "",
 		invalid = false,
+		invalidText = "",
 		status = "default",
 		disabled = false,
 		readonly = false,
@@ -302,9 +310,19 @@
 		person,
 	};
 
+	const iconRegistry = msIcons as unknown as Record<string, string>;
+
 	function resolveInputIcon(val: string): string | null {
 		if (!val) return null;
-		if (typeof val === "string" && namedIcons[val]) return namedIcons[val];
+		if (typeof val === "string") {
+			if (namedIcons[val]) return namedIcons[val];
+			if (typeof iconRegistry[val] === "string") return iconRegistry[val];
+			if (import.meta.env?.DEV && /^M[\d\s.,-]+/i.test(val.trim())) {
+				console.warn(
+					"[AtlTextInput] Passing raw SVG path data to startIcon/endIcon is deprecated. Pass an icon name from @design-atlas/ms-icons instead.",
+				);
+			}
+		}
 		return val;
 	}
 
@@ -329,6 +347,8 @@
 	const currentLength = $derived(String(value ?? "").length);
 	const isAtLimit = $derived(maxCount !== undefined && currentLength >= maxCount);
 	const counterId = $derived(maxCount !== undefined ? `${resolvedId}-counter` : "");
+	const showOwnInvalidText = $derived(!fieldContext && isError && Boolean(invalidText));
+	const invalidId = $derived(showOwnInvalidText ? `${resolvedId}-error` : "");
 
 	const describedBy = $derived(
 		[
@@ -338,6 +358,7 @@
 			ariaDescribedby,
 			ctxDescribedBy,
 			counterId,
+			invalidId,
 		]
 			.filter(Boolean)
 			.join(" ") || undefined,
@@ -427,6 +448,10 @@
 		</span>
 	{/if}
 </div>
+
+{#if showOwnInvalidText}
+	<p id={invalidId} class="atl-text-input__error" role="alert">{invalidText}</p>
+{/if}
 
 <style>
 	.atl-text-input {
@@ -546,5 +571,13 @@
 				outline-offset: 1px;
 			}
 		}
+	}
+
+	.atl-text-input__error {
+		margin: var(--spacing-4) 0 0;
+		font-family: var(--font-family-sans-serif);
+		font-size: var(--font-size-12);
+		line-height: var(--line-height-label);
+		color: var(--border-color-error);
 	}
 </style>

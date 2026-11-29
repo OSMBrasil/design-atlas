@@ -5502,7 +5502,7 @@
           "column": 0
         },
         "end": {
-          "line": 785,
+          "line": 817,
           "column": 0
         }
       },
@@ -5527,12 +5527,38 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 171,
+              "line": 184,
               "column": 2
             },
             "end": {
-              "line": 171,
+              "line": 184,
               "column": 14
+            }
+          }
+        },
+        {
+          "name": "formatOption",
+          "kind": "let",
+          "type": "((item: unknown) => string) | undefined",
+          "typeSource": "jsdoc",
+          "value": "undefined",
+          "defaultValue": {
+            "raw": "undefined",
+            "kind": "expression"
+          },
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 186,
+              "column": 2
+            },
+            "end": {
+              "line": 186,
+              "column": 26
             }
           }
         },
@@ -5553,11 +5579,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 172,
+              "line": 187,
               "column": 2
             },
             "end": {
-              "line": 172,
+              "line": 187,
               "column": 48
             }
           }
@@ -5581,11 +5607,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 173,
+              "line": 188,
               "column": 2
             },
             "end": {
-              "line": 173,
+              "line": 188,
               "column": 34
             }
           }
@@ -5608,11 +5634,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 174,
+              "line": 189,
               "column": 2
             },
             "end": {
-              "line": 174,
+              "line": 189,
               "column": 18
             }
           }
@@ -5635,11 +5661,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 175,
+              "line": 190,
               "column": 2
             },
             "end": {
-              "line": 175,
+              "line": 190,
               "column": 18
             }
           }
@@ -5662,11 +5688,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 176,
+              "line": 191,
               "column": 2
             },
             "end": {
-              "line": 176,
+              "line": 191,
               "column": 11
             }
           }
@@ -5689,11 +5715,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 177,
+              "line": 192,
               "column": 2
             },
             "end": {
-              "line": 177,
+              "line": 192,
               "column": 11
             }
           }
@@ -5716,12 +5742,39 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 178,
+              "line": 193,
               "column": 2
             },
             "end": {
-              "line": 178,
+              "line": 193,
               "column": 17
+            }
+          }
+        },
+        {
+          "name": "invalidText",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 194,
+              "column": 2
+            },
+            "end": {
+              "line": 194,
+              "column": 18
             }
           }
         },
@@ -5743,11 +5796,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 179,
+              "line": 195,
               "column": 2
             },
             "end": {
-              "line": 179,
+              "line": 195,
               "column": 18
             }
           }
@@ -5770,11 +5823,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 180,
+              "line": 196,
               "column": 2
             },
             "end": {
-              "line": 180,
+              "line": 196,
               "column": 18
             }
           }
@@ -5797,11 +5850,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 181,
+              "line": 197,
               "column": 2
             },
             "end": {
-              "line": 181,
+              "line": 197,
               "column": 16
             }
           }
@@ -5824,11 +5877,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 182,
+              "line": 198,
               "column": 2
             },
             "end": {
-              "line": 182,
+              "line": 198,
               "column": 18
             }
           }
@@ -5851,11 +5904,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 183,
+              "line": 199,
               "column": 2
             },
             "end": {
-              "line": 183,
+              "line": 199,
               "column": 20
             }
           }
@@ -5878,11 +5931,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 185,
+              "line": 201,
               "column": 2
             },
             "end": {
-              "line": 185,
+              "line": 201,
               "column": 13
             }
           }
@@ -5905,11 +5958,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 186,
+              "line": 202,
               "column": 2
             },
             "end": {
-              "line": 186,
+              "line": 202,
               "column": 9
             }
           }
@@ -5932,11 +5985,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 187,
+              "line": 203,
               "column": 2
             },
             "end": {
-              "line": 187,
+              "line": 203,
               "column": 12
             }
           }
@@ -5959,11 +6012,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 188,
+              "line": 204,
               "column": 2
             },
             "end": {
-              "line": 188,
+              "line": 204,
               "column": 18
             }
           }
@@ -5986,11 +6039,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 189,
+              "line": 205,
               "column": 2
             },
             "end": {
-              "line": 189,
+              "line": 205,
               "column": 19
             }
           }
@@ -6013,11 +6066,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 190,
+              "line": 206,
               "column": 2
             },
             "end": {
-              "line": 190,
+              "line": 206,
               "column": 24
             }
           }
@@ -6040,11 +6093,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 191,
+              "line": 207,
               "column": 2
             },
             "end": {
-              "line": 191,
+              "line": 207,
               "column": 18
             }
           }
@@ -6067,11 +6120,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 192,
+              "line": 208,
               "column": 2
             },
             "end": {
-              "line": 192,
+              "line": 208,
               "column": 18
             }
           }
@@ -6095,11 +6148,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 193,
+              "line": 209,
               "column": 2
             },
             "end": {
-              "line": 193,
+              "line": 209,
               "column": 23
             }
           }
@@ -6123,11 +6176,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 194,
+              "line": 210,
               "column": 2
             },
             "end": {
-              "line": 194,
+              "line": 210,
               "column": 49
             }
           }
@@ -6135,7 +6188,7 @@
         {
           "name": "onchange",
           "kind": "let",
-          "type": "((detail: { value: unknown[] }) => void) | undefined",
+          "type": "((detail: { value: unknown[]; originalEvent?: Event }) => void) | undefined",
           "typeSource": "jsdoc",
           "isFunction": true,
           "isFunctionDeclaration": false,
@@ -6144,11 +6197,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 196,
+              "line": 212,
               "column": 2
             },
             "end": {
-              "line": 196,
+              "line": 212,
               "column": 10
             }
           }
@@ -6165,11 +6218,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 198,
+              "line": 214,
               "column": 2
             },
             "end": {
-              "line": 198,
+              "line": 214,
               "column": 9
             }
           }
@@ -7610,7 +7663,7 @@
           "column": 0
         },
         "end": {
-          "line": 635,
+          "line": 671,
           "column": 0
         }
       },
@@ -7635,12 +7688,38 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 153,
+              "line": 166,
               "column": 2
             },
             "end": {
-              "line": 153,
+              "line": 166,
               "column": 14
+            }
+          }
+        },
+        {
+          "name": "formatOption",
+          "kind": "let",
+          "type": "((item: unknown) => string) | undefined",
+          "typeSource": "jsdoc",
+          "value": "undefined",
+          "defaultValue": {
+            "raw": "undefined",
+            "kind": "expression"
+          },
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 168,
+              "column": 2
+            },
+            "end": {
+              "line": 168,
+              "column": 26
             }
           }
         },
@@ -7661,11 +7740,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 154,
+              "line": 169,
               "column": 2
             },
             "end": {
-              "line": 154,
+              "line": 169,
               "column": 48
             }
           }
@@ -7689,11 +7768,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 155,
+              "line": 170,
               "column": 2
             },
             "end": {
-              "line": 155,
+              "line": 170,
               "column": 23
             }
           }
@@ -7716,11 +7795,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 157,
+              "line": 172,
               "column": 2
             },
             "end": {
-              "line": 157,
+              "line": 172,
               "column": 39
             }
           }
@@ -7743,11 +7822,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 158,
+              "line": 173,
               "column": 2
             },
             "end": {
-              "line": 158,
+              "line": 173,
               "column": 18
             }
           }
@@ -7770,11 +7849,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 159,
+              "line": 174,
               "column": 2
             },
             "end": {
-              "line": 159,
+              "line": 174,
               "column": 18
             }
           }
@@ -7797,11 +7876,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 160,
+              "line": 175,
               "column": 2
             },
             "end": {
-              "line": 160,
+              "line": 175,
               "column": 11
             }
           }
@@ -7824,11 +7903,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 161,
+              "line": 176,
               "column": 2
             },
             "end": {
-              "line": 161,
+              "line": 176,
               "column": 11
             }
           }
@@ -7851,12 +7930,39 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 162,
+              "line": 177,
               "column": 2
             },
             "end": {
-              "line": 162,
+              "line": 177,
               "column": 17
+            }
+          }
+        },
+        {
+          "name": "invalidText",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 178,
+              "column": 2
+            },
+            "end": {
+              "line": 178,
+              "column": 18
             }
           }
         },
@@ -7878,11 +7984,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 163,
+              "line": 179,
               "column": 2
             },
             "end": {
-              "line": 163,
+              "line": 179,
               "column": 18
             }
           }
@@ -7905,11 +8011,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 164,
+              "line": 180,
               "column": 2
             },
             "end": {
-              "line": 164,
+              "line": 180,
               "column": 21
             }
           }
@@ -7932,11 +8038,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 166,
+              "line": 182,
               "column": 2
             },
             "end": {
-              "line": 166,
+              "line": 182,
               "column": 13
             }
           }
@@ -7959,11 +8065,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 167,
+              "line": 183,
               "column": 2
             },
             "end": {
-              "line": 167,
+              "line": 183,
               "column": 9
             }
           }
@@ -7986,11 +8092,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 168,
+              "line": 184,
               "column": 2
             },
             "end": {
-              "line": 168,
+              "line": 184,
               "column": 12
             }
           }
@@ -8013,11 +8119,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 169,
+              "line": 185,
               "column": 2
             },
             "end": {
-              "line": 169,
+              "line": 185,
               "column": 18
             }
           }
@@ -8040,11 +8146,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 170,
+              "line": 186,
               "column": 2
             },
             "end": {
-              "line": 170,
+              "line": 186,
               "column": 19
             }
           }
@@ -8067,11 +8173,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 171,
+              "line": 187,
               "column": 2
             },
             "end": {
-              "line": 171,
+              "line": 187,
               "column": 24
             }
           }
@@ -8094,11 +8200,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 172,
+              "line": 188,
               "column": 2
             },
             "end": {
-              "line": 172,
+              "line": 188,
               "column": 18
             }
           }
@@ -8121,11 +8227,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 173,
+              "line": 189,
               "column": 2
             },
             "end": {
-              "line": 173,
+              "line": 189,
               "column": 18
             }
           }
@@ -8149,11 +8255,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 174,
+              "line": 190,
               "column": 2
             },
             "end": {
-              "line": 174,
+              "line": 190,
               "column": 23
             }
           }
@@ -8177,11 +8283,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 175,
+              "line": 191,
               "column": 2
             },
             "end": {
-              "line": 175,
+              "line": 191,
               "column": 49
             }
           }
@@ -8189,7 +8295,7 @@
         {
           "name": "onchange",
           "kind": "let",
-          "type": "((detail: { value: unknown; index: number }) => void) | undefined",
+          "type": "((detail: { value: unknown; index: number; originalEvent?: Event }) => void) | undefined",
           "typeSource": "jsdoc",
           "isFunction": true,
           "isFunctionDeclaration": false,
@@ -8198,11 +8304,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 177,
+              "line": 193,
               "column": 2
             },
             "end": {
-              "line": 177,
+              "line": 193,
               "column": 10
             }
           }
@@ -8306,7 +8412,7 @@
           "column": 0
         },
         "end": {
-          "line": 521,
+          "line": 543,
           "column": 0
         }
       },
@@ -8332,11 +8438,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 204,
+              "line": 210,
               "column": 2
             },
             "end": {
-              "line": 204,
+              "line": 210,
               "column": 23
             }
           }
@@ -8359,11 +8465,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 205,
+              "line": 211,
               "column": 2
             },
             "end": {
-              "line": 205,
+              "line": 211,
               "column": 18
             }
           }
@@ -8386,11 +8492,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 206,
+              "line": 212,
               "column": 2
             },
             "end": {
-              "line": 206,
+              "line": 212,
               "column": 18
             }
           }
@@ -8413,11 +8519,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 207,
+              "line": 213,
               "column": 2
             },
             "end": {
-              "line": 207,
+              "line": 213,
               "column": 18
             }
           }
@@ -8440,12 +8546,39 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 208,
+              "line": 214,
               "column": 2
             },
             "end": {
-              "line": 208,
+              "line": 214,
               "column": 17
+            }
+          }
+        },
+        {
+          "name": "invalidText",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 215,
+              "column": 2
+            },
+            "end": {
+              "line": 215,
+              "column": 18
             }
           }
         },
@@ -8467,11 +8600,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 209,
+              "line": 216,
               "column": 2
             },
             "end": {
-              "line": 209,
+              "line": 216,
               "column": 20
             }
           }
@@ -8494,11 +8627,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 210,
+              "line": 217,
               "column": 2
             },
             "end": {
-              "line": 210,
+              "line": 217,
               "column": 18
             }
           }
@@ -8521,11 +8654,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 211,
+              "line": 218,
               "column": 2
             },
             "end": {
-              "line": 211,
+              "line": 218,
               "column": 17
             }
           }
@@ -8548,11 +8681,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 212,
+              "line": 219,
               "column": 2
             },
             "end": {
-              "line": 212,
+              "line": 219,
               "column": 10
             }
           }
@@ -8574,11 +8707,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 214,
+              "line": 221,
               "column": 2
             },
             "end": {
-              "line": 214,
+              "line": 221,
               "column": 19
             }
           }
@@ -8601,11 +8734,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 215,
+              "line": 222,
               "column": 2
             },
             "end": {
-              "line": 215,
+              "line": 222,
               "column": 14
             }
           }
@@ -8628,11 +8761,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 216,
+              "line": 223,
               "column": 2
             },
             "end": {
-              "line": 216,
+              "line": 223,
               "column": 18
             }
           }
@@ -8655,11 +8788,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 217,
+              "line": 224,
               "column": 2
             },
             "end": {
-              "line": 217,
+              "line": 224,
               "column": 22
             }
           }
@@ -8681,11 +8814,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 219,
+              "line": 226,
               "column": 2
             },
             "end": {
-              "line": 219,
+              "line": 226,
               "column": 22
             }
           }
@@ -8708,11 +8841,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 220,
+              "line": 227,
               "column": 2
             },
             "end": {
-              "line": 220,
+              "line": 227,
               "column": 9
             }
           }
@@ -8735,11 +8868,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 221,
+              "line": 228,
               "column": 2
             },
             "end": {
-              "line": 221,
+              "line": 228,
               "column": 11
             }
           }
@@ -8761,11 +8894,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 223,
+              "line": 230,
               "column": 2
             },
             "end": {
-              "line": 223,
+              "line": 230,
               "column": 26
             }
           }
@@ -8787,11 +8920,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 225,
+              "line": 232,
               "column": 2
             },
             "end": {
-              "line": 225,
+              "line": 232,
               "column": 23
             }
           }
@@ -8813,11 +8946,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 227,
+              "line": 234,
               "column": 2
             },
             "end": {
-              "line": 227,
+              "line": 234,
               "column": 23
             }
           }
@@ -8840,11 +8973,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 228,
+              "line": 235,
               "column": 2
             },
             "end": {
-              "line": 228,
+              "line": 235,
               "column": 11
             }
           }
@@ -8867,11 +9000,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 229,
+              "line": 236,
               "column": 2
             },
             "end": {
-              "line": 229,
+              "line": 236,
               "column": 12
             }
           }
@@ -8894,11 +9027,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 230,
+              "line": 237,
               "column": 2
             },
             "end": {
-              "line": 230,
+              "line": 237,
               "column": 18
             }
           }
@@ -8921,11 +9054,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 231,
+              "line": 238,
               "column": 2
             },
             "end": {
-              "line": 231,
+              "line": 238,
               "column": 19
             }
           }
@@ -8948,11 +9081,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 232,
+              "line": 239,
               "column": 2
             },
             "end": {
-              "line": 232,
+              "line": 239,
               "column": 24
             }
           }
@@ -8975,11 +9108,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 233,
+              "line": 240,
               "column": 2
             },
             "end": {
-              "line": 233,
+              "line": 240,
               "column": 18
             }
           }
@@ -9002,11 +9135,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 234,
+              "line": 241,
               "column": 2
             },
             "end": {
-              "line": 234,
+              "line": 241,
               "column": 18
             }
           }
@@ -9029,11 +9162,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 235,
+              "line": 242,
               "column": 2
             },
             "end": {
-              "line": 235,
+              "line": 242,
               "column": 18
             }
           }
@@ -9057,11 +9190,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 236,
+              "line": 243,
               "column": 2
             },
             "end": {
-              "line": 236,
+              "line": 243,
               "column": 23
             }
           }
@@ -9085,11 +9218,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 237,
+              "line": 244,
               "column": 2
             },
             "end": {
-              "line": 237,
+              "line": 244,
               "column": 51
             }
           }
@@ -9106,11 +9239,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 239,
+              "line": 246,
               "column": 2
             },
             "end": {
-              "line": 239,
+              "line": 246,
               "column": 9
             }
           }
@@ -9127,11 +9260,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 241,
+              "line": 248,
               "column": 2
             },
             "end": {
-              "line": 241,
+              "line": 248,
               "column": 10
             }
           }
@@ -9157,7 +9290,7 @@
           "column": 0
         },
         "end": {
-          "line": 551,
+          "line": 584,
           "column": 0
         }
       },
@@ -9182,11 +9315,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 218,
+              "line": 225,
               "column": 2
             },
             "end": {
-              "line": 218,
+              "line": 225,
               "column": 9
             }
           }
@@ -9209,11 +9342,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 219,
+              "line": 226,
               "column": 2
             },
             "end": {
-              "line": 219,
+              "line": 226,
               "column": 11
             }
           }
@@ -9236,11 +9369,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 220,
+              "line": 227,
               "column": 2
             },
             "end": {
-              "line": 220,
+              "line": 227,
               "column": 15
             }
           }
@@ -9263,11 +9396,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 221,
+              "line": 228,
               "column": 2
             },
             "end": {
-              "line": 221,
+              "line": 228,
               "column": 16
             }
           }
@@ -9291,11 +9424,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 222,
+              "line": 229,
               "column": 2
             },
             "end": {
-              "line": 222,
+              "line": 229,
               "column": 23
             }
           }
@@ -9318,11 +9451,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 223,
+              "line": 230,
               "column": 2
             },
             "end": {
-              "line": 223,
+              "line": 230,
               "column": 18
             }
           }
@@ -9345,11 +9478,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 224,
+              "line": 231,
               "column": 2
             },
             "end": {
-              "line": 224,
+              "line": 231,
               "column": 16
             }
           }
@@ -9372,11 +9505,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 225,
+              "line": 232,
               "column": 2
             },
             "end": {
-              "line": 225,
+              "line": 232,
               "column": 14
             }
           }
@@ -9399,11 +9532,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 226,
+              "line": 233,
               "column": 2
             },
             "end": {
-              "line": 226,
+              "line": 233,
               "column": 19
             }
           }
@@ -9426,11 +9559,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 227,
+              "line": 234,
               "column": 2
             },
             "end": {
-              "line": 227,
+              "line": 234,
               "column": 16
             }
           }
@@ -9453,11 +9586,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 228,
+              "line": 235,
               "column": 2
             },
             "end": {
-              "line": 228,
+              "line": 235,
               "column": 23
             }
           }
@@ -9480,12 +9613,39 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 229,
+              "line": 236,
               "column": 2
             },
             "end": {
-              "line": 229,
+              "line": 236,
               "column": 17
+            }
+          }
+        },
+        {
+          "name": "invalidText",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 237,
+              "column": 2
+            },
+            "end": {
+              "line": 237,
+              "column": 18
             }
           }
         },
@@ -9507,11 +9667,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 230,
+              "line": 238,
               "column": 2
             },
             "end": {
-              "line": 230,
+              "line": 238,
               "column": 20
             }
           }
@@ -9534,11 +9694,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 231,
+              "line": 239,
               "column": 2
             },
             "end": {
-              "line": 231,
+              "line": 239,
               "column": 18
             }
           }
@@ -9561,11 +9721,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 232,
+              "line": 240,
               "column": 2
             },
             "end": {
-              "line": 232,
+              "line": 240,
               "column": 18
             }
           }
@@ -9588,11 +9748,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 233,
+              "line": 241,
               "column": 2
             },
             "end": {
-              "line": 233,
+              "line": 241,
               "column": 18
             }
           }
@@ -9614,11 +9774,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 235,
+              "line": 243,
               "column": 2
             },
             "end": {
-              "line": 235,
+              "line": 243,
               "column": 22
             }
           }
@@ -9640,11 +9800,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 237,
+              "line": 245,
               "column": 2
             },
             "end": {
-              "line": 237,
+              "line": 245,
               "column": 26
             }
           }
@@ -9666,11 +9826,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 239,
+              "line": 247,
               "column": 2
             },
             "end": {
-              "line": 239,
+              "line": 247,
               "column": 23
             }
           }
@@ -9692,11 +9852,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 241,
+              "line": 249,
               "column": 2
             },
             "end": {
-              "line": 241,
+              "line": 249,
               "column": 21
             }
           }
@@ -9718,11 +9878,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 243,
+              "line": 251,
               "column": 2
             },
             "end": {
-              "line": 243,
+              "line": 251,
               "column": 17
             }
           }
@@ -9744,11 +9904,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 245,
+              "line": 253,
               "column": 2
             },
             "end": {
-              "line": 245,
+              "line": 253,
               "column": 17
             }
           }
@@ -9770,11 +9930,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 247,
+              "line": 255,
               "column": 2
             },
             "end": {
-              "line": 247,
+              "line": 255,
               "column": 18
             }
           }
@@ -9796,11 +9956,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 249,
+              "line": 257,
               "column": 2
             },
             "end": {
-              "line": 249,
+              "line": 257,
               "column": 23
             }
           }
@@ -9822,11 +9982,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 251,
+              "line": 259,
               "column": 2
             },
             "end": {
-              "line": 251,
+              "line": 259,
               "column": 23
             }
           }
@@ -9849,11 +10009,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 252,
+              "line": 260,
               "column": 2
             },
             "end": {
-              "line": 252,
+              "line": 260,
               "column": 11
             }
           }
@@ -9876,11 +10036,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 253,
+              "line": 261,
               "column": 2
             },
             "end": {
-              "line": 253,
+              "line": 261,
               "column": 22
             }
           }
@@ -9904,11 +10064,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 254,
+              "line": 262,
               "column": 2
             },
             "end": {
-              "line": 254,
+              "line": 262,
               "column": 23
             }
           }
@@ -9932,11 +10092,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 255,
+              "line": 263,
               "column": 2
             },
             "end": {
-              "line": 255,
+              "line": 263,
               "column": 48
             }
           }
@@ -9953,11 +10113,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 257,
+              "line": 265,
               "column": 2
             },
             "end": {
-              "line": 257,
+              "line": 265,
               "column": 9
             }
           }
@@ -9974,11 +10134,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 259,
+              "line": 267,
               "column": 2
             },
             "end": {
-              "line": 259,
+              "line": 267,
               "column": 10
             }
           }
@@ -9995,11 +10155,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 261,
+              "line": 269,
               "column": 2
             },
             "end": {
-              "line": 261,
+              "line": 269,
               "column": 9
             }
           }

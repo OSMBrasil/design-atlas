@@ -218,6 +218,7 @@
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `options` | `any[]` | `[]` | — |
+| `formatOption` | `((item: unknown) => string) \| undefined` | `undefined` | — |
 | `display_func` | `(a: unknown) => string` | `(a: unknown) => String(a ?? "")` | — |
 | `value` | `any[]` | `[]` | — |
 | `disabled` | `boolean` | `false` | — |
@@ -225,6 +226,7 @@
 | `name` | `string` | `""` | — |
 | `form` | `string` | `""` | — |
 | `invalid` | `boolean` | `false` | — |
+| `invalidText` | `string` | `""` | — |
 | `placeholder` | `string` | `""` | — |
 | `clearable` | `boolean` | `true` | — |
 | `clearText` | `string` | `""` | — |
@@ -245,7 +247,7 @@
 
 | Callback | Type | Description |
 | --- | --- | --- |
-| `onchange` | `((detail: { value: unknown[] }) => void) \| undefined` | — |
+| `onchange` | `((detail: { value: unknown[]; originalEvent?: Event }) => void) \| undefined` | — |
 | `onclear` | `(() => void) \| undefined` | — |
 
 ## `AtlRadio`
@@ -316,6 +318,7 @@
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `options` | `any[]` | `[]` | — |
+| `formatOption` | `((item: unknown) => string) \| undefined` | `undefined` | — |
 | `display_func` | `(a: unknown) => string` | `(a: unknown) => String(a ?? "")` | — |
 | `index` | `number` | `-1` | — |
 | `value` | `unknown` | `undefined` | — |
@@ -324,6 +327,7 @@
 | `name` | `string` | `""` | — |
 | `form` | `string` | `""` | — |
 | `invalid` | `boolean` | `false` | — |
+| `invalidText` | `string` | `""` | — |
 | `placeholder` | `string` | `""` | — |
 | `variant` | `string` | `"default"` | — |
 | `icon` | `string \| null` | `null` | — |
@@ -341,7 +345,7 @@
 
 | Callback | Type | Description |
 | --- | --- | --- |
-| `onchange` | `((detail: { value: unknown; index: number }) => void) \| undefined` | — |
+| `onchange` | `((detail: { value: unknown; index: number; originalEvent?: Event }) => void) \| undefined` | — |
 
 ## `AtlTextArea`
 
@@ -354,6 +358,7 @@
 | `disabled` | `boolean` | `false` | — |
 | `readonly` | `boolean` | `false` | — |
 | `invalid` | `boolean` | `false` | — |
+| `invalidText` | `string` | `""` | — |
 | `status` | `string` | `"default"` | — |
 | `resizable` | `boolean` | `true` | — |
 | `resize` | `string` | `"both"` | — |
@@ -404,6 +409,7 @@
 | `clearText` | `string` | `""` | — |
 | `clearButtonLabel` | `string` | `""` | — |
 | `invalid` | `boolean` | `false` | — |
+| `invalidText` | `string` | `""` | — |
 | `status` | `string` | `"default"` | — |
 | `disabled` | `boolean` | `false` | — |
 | `readonly` | `boolean` | `false` | — |

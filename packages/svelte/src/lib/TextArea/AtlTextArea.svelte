@@ -43,6 +43,12 @@
 		 */
 		invalid?: boolean;
 		/**
+		 * Inline error message displayed below the textarea when `invalid` is `true` and used standalone (suppressed inside `AtlField`).
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		invalidText?: string;
+		/**
 		 * Visual validation status. Prefer `invalid` for error state; `"success"` remains supported.
 		 * @default "default"
 		 * @since 0.1.0
@@ -206,6 +212,7 @@
 		disabled = false,
 		readonly = false,
 		invalid = false,
+		invalidText = "",
 		status = "default",
 		resizable = true,
 		resize = "both",
@@ -293,6 +300,11 @@
 	const isAtLimit = $derived(maxCount !== undefined && currentLength >= maxCount);
 	const counterId = $derived(maxCount !== undefined ? `${textareaId}-counter` : "");
 
+	const isSuccess = $derived(resolvedStatus === "success");
+	const isError = $derived(resolvedStatus === "error");
+	const showOwnInvalidText = $derived(!fieldContext && isError && Boolean(invalidText));
+	const invalidId = $derived(showOwnInvalidText ? `${textareaId}-error` : "");
+
 	const describedBy = $derived(
 		[
 			typeof restProps["aria-describedby"] === "string"
@@ -301,13 +313,11 @@
 			descriptionId,
 			ctxDescribedBy,
 			counterId,
+			invalidId,
 		]
 			.filter(Boolean)
 			.join(" ") || undefined,
 	);
-
-	const isSuccess = $derived(resolvedStatus === "success");
-	const isError = $derived(resolvedStatus === "error");
 
 	function calculateBaseHeight() {
 		if (!ref) return;
@@ -434,6 +444,10 @@
 					: `height: ${height}px;`}
 		"
 	></textarea>
+
+	{#if showOwnInvalidText}
+		<p id={invalidId} class="atl-textarea__error" role="alert">{invalidText}</p>
+	{/if}
 </div>
 
 <style>
@@ -515,6 +529,14 @@
 				background: var(--bgn-base);
 				cursor: not-allowed;
 			}
+		}
+
+		& .atl-textarea__error {
+			margin: 0;
+			font-family: var(--font-family-sans-serif);
+			font-size: var(--font-size-12);
+			line-height: var(--line-height-label);
+			color: var(--border-color-error);
 		}
 	}
 </style>

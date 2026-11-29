@@ -20,7 +20,14 @@
 		options?: unknown[];
 		/**
 		 * Formatter function returning the display label for each option.
+		 * @default undefined
+		 * @since 0.2.0
+		 */
+		formatOption?: (item: unknown) => string;
+		/**
+		 * Formatter function returning the display label for each option.
 		 * @default (a) => String(a ?? "")
+		 * @deprecated Use `formatOption` instead.
 		 * @since 0.1.0
 		 */
 		display_func?: (item: unknown) => string;
@@ -68,6 +75,12 @@
 		 * @since 0.2.0
 		 */
 		invalid?: boolean;
+		/**
+		 * Inline error message displayed below the select when `invalid` is `true` and used standalone (suppressed inside `AtlField`).
+		 * @default ""
+		 * @since 0.2.0
+		 */
+		invalidText?: string;
 		/**
 		 * Placeholder text shown when no option is selected. Falls back to `AtlLocaleProvider` (`select.placeholder`).
 		 * @default ""
@@ -145,12 +158,14 @@
 		 * Called when the user selects an option.
 		 * @since 0.2.0
 		 */
-		onchange?: (detail: { value: unknown; index: number }) => void;
+		onchange?: (detail: { value: unknown; index: number; originalEvent?: Event }) => void;
 		[key: string]: unknown;
 	}
 
 	let {
 		options = [],
+		/** @type {((item: unknown) => string) | undefined} */
+		formatOption = undefined,
 		display_func = (a: unknown) => String(a ?? ""),
 		index = $bindable(-1),
 		/** @type {unknown} */
@@ -160,6 +175,7 @@
 		name = "",
 		form = "",
 		invalid = false,
+		invalidText = "",
 		placeholder = "",
 		variant = "default",
 		/** @type {string | null} */
@@ -173,7 +189,7 @@
 		description = "",
 		class: className = "",
 		ref = $bindable<HTMLButtonElement | null>(null),
-		/** @type {((detail: { value: unknown; index: number }) => void) | undefined} */
+		/** @type {((detail: { value: unknown; index: number; originalEvent?: Event }) => void) | undefined} */
 		onchange,
 		...restProps
 	}: AtlSelectProps = $props();
@@ -252,12 +268,16 @@
 		ownerForm.addEventListener("reset", handleReset);
 		return () => ownerForm.removeEventListener("reset", handleReset);
 	});
+	const formatter = $derived(formatOption ?? display_func);
+	const showOwnInvalidText = $derived(!fieldContext && isError && Boolean(invalidText));
+	const invalidId = $derived(showOwnInvalidText ? `${resolvedId}-error` : "");
 	const describedBy = $derived(
 		[
 			typeof restProps["aria-describedby"] === "string"
 				? restProps["aria-describedby"]
 				: "",
 			ctxDescribedBy,
+			invalidId,
 		]
 			.filter(Boolean)
 			.join(" ") || undefined,
@@ -279,9 +299,13 @@
 	);
 
 	$effect(() => {
-		const nextVal = index >= 0 && index < options.length ? options[index] : undefined;
-		if (value !== nextVal) {
-			value = nextVal;
+		if (value !== undefined) {
+			const foundIdx = options.indexOf(value);
+			if (foundIdx !== index) {
+				index = foundIdx;
+			}
+		} else if (index >= 0 && index < options.length) {
+			value = options[index];
 		}
 	});
 
@@ -305,11 +329,11 @@
 		}
 	}
 
-	function selectOption(i: number) {
+	function selectOption(i: number, originalEvent?: Event) {
 		if (i < 0 || i >= options.length) return;
 		index = i;
 		value = options[i];
-		onchange?.({ value: options[i], index: i });
+		onchange?.({ value: options[i], index: i, originalEvent });
 		closeDropdown();
 		ref?.focus();
 	}
@@ -433,7 +457,7 @@
 				class="atl-select__text"
 				class:atl-select__text--placeholder={index === -1}
 			>
-				{index >= 0 ? display_func(value) : resolvedPlaceholder}
+				{index >= 0 ? formatter(value) : resolvedPlaceholder}
 			</span>
 
 			<span class="atl-select__arrow" class:atl-select__arrow--open={isOpen} aria-hidden="true">
@@ -466,17 +490,21 @@
 						class:atl-select__item--active={i === activeIndex}
 						role="option"
 						aria-selected={i === index}
-						onclick={() => selectOption(i)}
+						onclick={(e) => selectOption(i, e)}
 						onmouseenter={() => (activeIndex = i)}
-						onkeydown={(e) => e.key === "Enter" && selectOption(i)}
+						onkeydown={(e) => e.key === "Enter" && selectOption(i, e)}
 						tabindex="-1"
 					>
-						{display_func(option)}
+						{formatter(option)}
 					</li>
 				{/each}
 			</ul>
 		{/if}
 	</div>
+
+	{#if showOwnInvalidText}
+		<p id={invalidId} class="atl-select__error" role="alert">{invalidText}</p>
+	{/if}
 </div>
 
 <style>
@@ -616,6 +644,14 @@
 				background-color: var(--bgn-base);
 				font-weight: var(--font-weight-medium);
 			}
+		}
+
+		& .atl-select__error {
+			margin: 0;
+			font-family: var(--font-family-sans-serif);
+			font-size: var(--font-size-12);
+			line-height: var(--line-height-label);
+			color: var(--border-color-error);
 		}
 	}
 
