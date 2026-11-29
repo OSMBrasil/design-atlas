@@ -24,7 +24,7 @@
     }: AtlAccordionProps = $props();
 
     let ref = $state<HTMLUListElement | null>(null);
-    let openId = $state<object | null>(null);
+    let openId = $state.raw<object | null>(null);
     let mounted = $state(false);
 
     function getHeadings(): HTMLElement[] {

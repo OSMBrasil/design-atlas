@@ -417,12 +417,12 @@
   {#snippet template()}
     <AtlLabel inputId="tags-field" descriptionId="tags-desc">
       OSM Tags
-      <svelte:fragment slot="description">
+      {#snippet description()}
         Follow the
         <AtlLink href="https://wiki.openstreetmap.org" size="sm" external>
           OpenStreetMap tagging guidelines
         </AtlLink>.
-      </svelte:fragment>
+      {/snippet}
     </AtlLabel>
   {/snippet}
 </Story>

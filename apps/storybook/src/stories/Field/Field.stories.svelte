@@ -124,7 +124,7 @@
 
 {#snippet template(args: ComponentProps<typeof AtlField>)}
   <AtlField {...args}>
-    <AtlTextInput placeholder="Enter your username" bind:value={username} />
+    <AtlTextInput placeholder="Enter your username" />
   </AtlField>
 {/snippet}
 
