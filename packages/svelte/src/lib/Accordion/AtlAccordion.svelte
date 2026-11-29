@@ -3,13 +3,52 @@
     import { createIdScope } from "../utils/id-scope.js";
     import { rovingFocus } from "../utils/roving-focus.js";
 
+    /**
+     * Props for `AtlAccordion`.
+     * Provides `"atl-accordion"` context to child `<AtlAccordionItem>` components.
+     */
     interface AtlAccordionProps {
+        /**
+         * Horizontal alignment of the expand/collapse chevron icon.
+         * @default "end"
+         * @since 0.1.0
+         */
         align?: "start" | "end";
+        /**
+         * Renders an outer border with rounded corners around the accordion list.
+         * @default true
+         * @since 0.1.0
+         */
         outline?: boolean;
+        /**
+         * Disables all descendant accordion items.
+         * @default false
+         * @since 0.1.0
+         */
         disabled?: boolean;
+        /**
+         * Controls whether one (`"single"`) or multiple (`"multiple"`) items can be open simultaneously.
+         * @default "multiple"
+         * @since 0.1.0
+         */
         type?: "single" | "multiple";
+        /**
+         * Reference to the underlying `<ul>` list element.
+         * @bindable
+         * @default null
+         * @since 0.1.0
+         */
         ref?: HTMLUListElement | null;
+        /**
+         * Additional CSS classes merged onto the root element.
+         * @default ""
+         * @since 0.1.0
+         */
         class?: string;
+        /**
+         * Accordion item children (`<AtlAccordionItem>`).
+         * @since 0.1.0
+         */
         children?: Snippet;
         [key: string]: unknown;
     }
@@ -80,7 +119,7 @@
         },
         notifyOpen,
         claimSingle,
-        isMounted: () => mounted,
+        isMounted: (): boolean => mounted,
     });
 
     const rootClass = $derived(

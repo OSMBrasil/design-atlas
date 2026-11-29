@@ -12,11 +12,37 @@
 	import { getAtlLocale } from "../i18n/messages.js";
 
 	interface AtlCloseButtonProps {
+		/**
+		 * Accessible `aria-label` text; defaults to `AtlLocaleProvider` (`common.close`).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		closeText?: string;
-		/** @deprecated Use `closeText` instead. */
+		/**
+		 * Accessible label override.
+		 * @deprecated Use `closeText` instead.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		label?: string;
+		/**
+		 * Disables the close button.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		disabled?: boolean;
+		/**
+		 * Reference to the underlying `<button>` element.
+		 * @bindable
+		 * @default null
+		 * @since 0.1.0
+		 */
 		ref?: HTMLButtonElement | null;
+		/**
+		 * Additional CSS classes merged onto the root element.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		class?: string;
 		[key: string]: unknown;
 	}

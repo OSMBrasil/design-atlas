@@ -31,28 +31,133 @@
 
 	type AtlFieldStatus = "default" | "error" | "warning" | "success";
 
+	/**
+	 * Props for `AtlField`.
+	 * Provides `"atl-field"` context (`fieldId`, `describedBy`, `disabled`, `required`, `status`, `isFieldset`) to descendant controls.
+	 */
 	interface AtlFieldProps {
+		/**
+		 * Base ID for the field and its associated control; auto-generated via `$props.id()` when omitted.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		id?: string;
+		/**
+		 * Visible label or legend text for the field.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		label?: string;
+		/**
+		 * Optional leading icon passed to `<AtlLabel>`.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		labelIcon?: unknown;
+		/**
+		 * Plain-text description below the label (overridden by `description`).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		labelDescription?: string;
+		/**
+		 * Helper description string or snippet rendered below the label.
+		 * @since 0.1.0
+		 */
 		description?: string | Snippet;
+		/**
+		 * Displays the localized optional indicator next to the label.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		optional?: boolean;
+		/**
+		 * Custom optional indicator text; defaults to `AtlLocaleProvider` (`label.optional`).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		optionalText?: string;
-		/** @deprecated Use `optionalText` instead. */
+		/**
+		 * Custom optional indicator text.
+		 * @deprecated Use `optionalText` instead.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		optionalLabel?: string;
+		/**
+		 * Visually hides the label while preserving screen-reader access.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		hideLabel?: boolean;
+		/**
+		 * Renders a `<fieldset>` with `<legend>` instead of `<div>` + `<label>`.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		isFieldset?: boolean;
+		/**
+		 * Disables the field and propagates disabled state to descendant controls.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		disabled?: boolean;
+		/**
+		 * Marks the field as required and propagates required state via context.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		required?: boolean;
+		/**
+		 * Validation status of the field; `"error"` propagates invalid state to controls.
+		 * @default "default"
+		 * @since 0.1.0
+		 */
 		status?: AtlFieldStatus;
+		/**
+		 * Map of inline validation message strings keyed by status (`error`, `warning`, `success`).
+		 * @default {}
+		 * @since 0.1.0
+		 */
 		messages?: Partial<Record<"error" | "warning" | "success", string>>;
+		/**
+		 * Supplementary help text displayed below the form control.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		helpText?: string;
+		/**
+		 * Custom snippet rendered when `status === "error"`.
+		 * @since 0.1.0
+		 */
 		error?: Snippet;
+		/**
+		 * Custom snippet rendered when `status === "warning"`.
+		 * @since 0.1.0
+		 */
 		warning?: Snippet;
+		/**
+		 * Custom snippet rendered when `status === "success"`.
+		 * @since 0.1.0
+		 */
 		success?: Snippet;
+		/**
+		 * Reference to the root `<div>` or `<fieldset>` element.
+		 * @bindable
+		 * @default null
+		 * @since 0.1.0
+		 */
 		ref?: HTMLDivElement | HTMLFieldSetElement | null;
+		/**
+		 * Additional CSS classes merged onto the root element.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		class?: string;
+		/**
+		 * Form control content rendered inside the field.
+		 * @since 0.1.0
+		 */
 		children?: Snippet;
 		[key: string]: unknown;
 	}

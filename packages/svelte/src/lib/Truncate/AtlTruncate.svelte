@@ -19,21 +19,92 @@
 	import { getAtlLocale } from "../i18n/messages.js";
 
 	interface AtlTruncateProps {
+		/**
+		 * Side where text is clipped with an ellipsis (`"front"` is single-line only).
+		 * @default "end"
+		 * @since 0.1.0
+		 */
 		clamp?: "end" | "front";
+		/**
+		 * Maximum number of visible lines before clipping.
+		 * @default 1
+		 * @since 0.1.0
+		 */
 		lines?: number;
+		/**
+		 * HTML tag used for the text wrapper element.
+		 * @default "p"
+		 * @since 0.1.0
+		 */
 		tag?: string;
+		/**
+		 * Strategy for revealing clipped text (`"none"`, `"tooltip"`, or `"expand"`).
+		 * @default "none"
+		 * @since 0.1.0
+		 */
 		reveal?: "none" | "tooltip" | "expand";
+		/**
+		 * Whether truncated text is currently expanded when `reveal="expand"`.
+		 * @bindable
+		 * @default false
+		 * @since 0.1.0
+		 */
 		expanded?: boolean;
+		/**
+		 * Label for the expand toggle button; defaults to `AtlLocaleProvider` (`truncate.expand`).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		expandText?: string;
+		/**
+		 * Label for the collapse toggle button; defaults to `AtlLocaleProvider` (`truncate.collapse`).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		collapseText?: string;
-		/** @deprecated Use `expandText` instead. */
+		/**
+		 * Label for the expand toggle button.
+		 * @deprecated Use `expandText` instead.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		expandLabel?: string;
-		/** @deprecated Use `collapseText` instead. */
+		/**
+		 * Label for the collapse toggle button.
+		 * @deprecated Use `collapseText` instead.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		collapseLabel?: string;
+		/**
+		 * Placement of the reveal tooltip when `reveal="tooltip"`.
+		 * @default "top"
+		 * @since 0.1.0
+		 */
 		tooltipAlign?: string;
+		/**
+		 * Base ID for the component and tooltip; auto-generated via `$props.id()` when omitted.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		id?: string;
+		/**
+		 * Reference to the root wrapper element.
+		 * @bindable
+		 * @default null
+		 * @since 0.1.0
+		 */
 		ref?: HTMLElement | null;
+		/**
+		 * Additional CSS classes merged onto the root element.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		class?: string;
+		/**
+		 * Text content to truncate.
+		 * @since 0.1.0
+		 */
 		children?: Snippet;
 		[key: string]: unknown;
 	}

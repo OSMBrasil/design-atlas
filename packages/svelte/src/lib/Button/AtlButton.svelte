@@ -23,19 +23,86 @@
 	}
 
 	interface AtlButtonProps {
+		/**
+		 * Visual style variant. Inherits from `<AtlButtonGroup>` when omitted.
+		 * @default "primary"
+		 * @since 0.1.0
+		 */
 		kind?: AtlButtonKind;
+		/**
+		 * Native button `type` attribute (ignored when `href` is set).
+		 * @default "button"
+		 * @since 0.1.0
+		 */
 		type?: "button" | "submit" | "reset";
+		/**
+		 * Disables pointer and keyboard interaction.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		disabled?: boolean;
+		/**
+		 * Option value used when coordinated by `<AtlButtonGroup>`.
+		 * @since 0.1.0
+		 */
 		value?: unknown;
+		/**
+		 * Standalone pressed/selected visual state.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		selected?: boolean;
+		/**
+		 * Optional icon definition from `@design-atlas/ms-icons`.
+		 * @default null
+		 * @since 0.1.0
+		 */
 		icon?: unknown;
+		/**
+		 * Placement of the icon relative to the label.
+		 * @default "start"
+		 * @since 0.1.0
+		 */
 		iconPosition?: "start" | "end";
+		/**
+		 * Renders a compact square icon-only button; requires `iconDescription` or `aria-label`.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		iconOnly?: boolean;
+		/**
+		 * Accessible label and tooltip title for `iconOnly` buttons.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		iconDescription?: string;
+		/**
+		 * Renders an `<a>` anchor element instead of `<button>` when provided.
+		 * @since 0.1.0
+		 */
 		href?: string;
+		/**
+		 * Reference to the underlying `<button>` or `<a>` element.
+		 * @bindable
+		 * @default null
+		 * @since 0.1.0
+		 */
 		ref?: HTMLButtonElement | HTMLAnchorElement | null;
+		/**
+		 * Additional CSS classes merged onto the root element.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		class?: string;
+		/**
+		 * Fired when the button is clicked (not called when `disabled`).
+		 * @since 0.1.0
+		 */
 		onclick?: (event: MouseEvent) => void;
+		/**
+		 * Button label content.
+		 * @since 0.1.0
+		 */
 		children?: Snippet;
 		[key: string]: unknown;
 	}

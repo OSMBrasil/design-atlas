@@ -23,23 +23,107 @@
 	type AtlMessageKind = "neutral" | "info" | "success" | "warning" | "error";
 
 	interface AtlMessageProps {
+		/**
+		 * Semantic severity and visual style of the message.
+		 * @default "info"
+		 * @since 0.1.0
+		 */
 		kind?: AtlMessageKind;
+		/**
+		 * Compact borderless inline layout for form validation messages.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		inline?: boolean;
+		/**
+		 * Controls visibility of the message; set to `false` when dismissed.
+		 * @bindable
+		 * @default true
+		 * @since 0.1.0
+		 */
 		open?: boolean;
+		/**
+		 * Optional heading text displayed above the message body.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		title?: string;
+		/**
+		 * Hides the title heading even when `title` is provided.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		hideTitle?: boolean;
+		/**
+		 * Plain-text body content (used when `children` snippet is not provided).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		subtitle?: string;
+		/**
+		 * Custom icon override (only applied for `kind="info"` or `kind="neutral"`).
+		 * @default null
+		 * @since 0.1.0
+		 */
 		icon?: unknown;
+		/**
+		 * Renders an `<AtlCloseButton>` so the user can dismiss the message.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		allowUserDismiss?: boolean;
+		/**
+		 * Accessible label for the dismiss button; defaults to `AtlLocaleProvider` (`common.close`).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		dismissText?: string;
-		/** @deprecated Use `dismissText` instead. */
+		/**
+		 * Accessible label for the dismiss button.
+		 * @deprecated Use `dismissText` instead.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		dismissButtonLabel?: string;
+		/**
+		 * Enables a subtle fade-in transition (automatically skipped under `prefers-reduced-motion`).
+		 * @default false
+		 * @since 0.1.0
+		 */
 		fadeIn?: boolean;
+		/**
+		 * Auto-dismiss duration in milliseconds (`true` uses 4000ms; ignored for `kind="error"`).
+		 * @default false
+		 * @since 0.1.0
+		 */
 		timeout?: boolean | number;
+		/**
+		 * Explicit ARIA role override (`"alert"` for error/warning, `"status"` otherwise).
+		 * @since 0.1.0
+		 */
 		role?: string | null;
+		/**
+		 * Reference to the root `<div>` element.
+		 * @bindable
+		 * @default null
+		 * @since 0.1.0
+		 */
 		ref?: HTMLDivElement | null;
+		/**
+		 * Additional CSS classes merged onto the root element.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		class?: string;
+		/**
+		 * Fired before the message closes; call `detail.preventDefault()` to keep it open.
+		 * @since 0.1.0
+		 */
 		onclose?: (detail: { timeout: boolean; preventDefault: () => void }) => void;
+		/**
+		 * Rich body content for the message.
+		 * @since 0.1.0
+		 */
 		children?: Snippet;
 		[key: string]: unknown;
 	}

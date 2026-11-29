@@ -204,6 +204,9 @@ importers:
       rimraf:
         specifier: ^5.0.0
         version: 5.0.10
+      sveld:
+        specifier: ^0.41.1
+        version: 0.41.1
       svelte:
         specifier: ^5.0.0
         version: 5.38.1
@@ -3014,6 +3017,10 @@ packages:
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
     engines: {node: '>=8'}
+
+  sveld@0.41.1:
+    resolution: {integrity: sha512-0z+h9NvHbBY4bomh3SMKtpOk+vFI3IoOD3R3SxCwZHwGCkajxzNol8Xk90tfptueC2+d4172RYgi76ZVkWW5cw==}
+    hasBin: true
 
   svelte-ast-print@0.4.2:
     resolution: {integrity: sha512-hRHHufbJoArFmDYQKCpCvc0xUuIEfwYksvyLYEQyH+1xb5LD5sM/IthfooCdXZQtOIqXz6xm7NmaqdfwG4kh6w==}
@@ -6355,6 +6362,8 @@ snapshots:
   supports-color@7.2.0:
     dependencies:
       has-flag: 4.0.0
+
+  sveld@0.41.1: {}
 
   svelte-ast-print@0.4.2(svelte@5.38.1):
     dependencies:

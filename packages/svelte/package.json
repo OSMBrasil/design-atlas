@@ -63,6 +63,7 @@
   },
   "scripts": {
     "build": "node build.js",
+    "check:api": "sveld --entry ./dist/index.js --strict --types=false",
     "clean": "rimraf dist",
     "prepack": "pnpm build"
   },
@@ -73,8 +74,9 @@
     "svelte": "^5.20.0"
   },
   "devDependencies": {
-    "svelte": "^5.0.0",
-    "rimraf": "^5.0.0"
+    "rimraf": "^5.0.0",
+    "sveld": "^0.41.1",
+    "svelte": "^5.0.0"
   },
   "keywords": [
     "svelte",

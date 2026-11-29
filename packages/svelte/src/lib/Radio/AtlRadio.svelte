@@ -29,33 +29,157 @@
 	}
 
 	interface AtlRadioProps {
+		/**
+		 * Option value associated with this radio button.
+		 * @since 0.1.0
+		 */
 		value?: unknown;
+		/**
+		 * Bound selected value for standalone radio groups.
+		 * @bindable
+		 * @since 0.1.0
+		 */
 		group?: unknown;
+		/**
+		 * Checked state for standalone usage.
+		 * @bindable
+		 * @default false
+		 * @since 0.1.0
+		 */
 		checked?: boolean;
+		/**
+		 * Visible label text (overridden by `children` snippet when provided).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		label?: string;
+		/**
+		 * Optional helper description rendered below the label.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		description?: string;
+		/**
+		 * Disables pointer and keyboard interaction.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		disabled?: boolean;
+		/**
+		 * Keeps the radio focusable while preventing selection changes (`aria-readonly="true"`).
+		 * @default false
+		 * @since 0.1.0
+		 */
 		readonly?: boolean;
+		/**
+		 * Marks the radio button as required.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		required?: boolean;
+		/**
+		 * Marks the radio button as invalid (`aria-invalid="true"`).
+		 * @default false
+		 * @since 0.1.0
+		 */
 		invalid?: boolean;
+		/**
+		 * Inline validation error message displayed when `invalid` is true.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		invalidText?: string;
-		/** @deprecated Use `invalid` instead. */
+		/**
+		 * Marks the radio button as invalid.
+		 * @deprecated Use `invalid` instead.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		error?: boolean;
-		/** @deprecated Use `invalidText` instead. */
+		/**
+		 * Inline validation error message.
+		 * @deprecated Use `invalidText` instead.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		errorMessage?: string;
+		/**
+		 * Position of the label relative to the radio indicator.
+		 * @default "end"
+		 * @since 0.1.0
+		 */
 		labelPosition?: "start" | "end";
+		/**
+		 * Visually hides the label while keeping it accessible to screen readers.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		hideLabel?: boolean;
+		/**
+		 * Alias for visually hiding the label (`.sr-only`).
+		 * @default false
+		 * @since 0.1.0
+		 */
 		visuallyHidden?: boolean;
+		/**
+		 * Unique ID for the `<input>`; auto-generated via `$props.id()` when omitted.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		id?: string;
+		/**
+		 * Native `name` attribute grouping radio buttons for Arrow-key navigation.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		name?: string;
+		/**
+		 * Reference to the underlying `<input type="radio">` element.
+		 * @bindable
+		 * @default null
+		 * @since 0.1.0
+		 */
 		ref?: HTMLInputElement | null;
+		/**
+		 * Additional CSS classes merged onto the root element.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		class?: string;
+		/**
+		 * Fired with the option's `value` when selected.
+		 * @since 0.1.0
+		 */
 		onselect?: (value: unknown) => void;
+		/**
+		 * Native change event callback.
+		 * @since 0.1.0
+		 */
 		onchange?: (event: Event) => void;
+		/**
+		 * Native click event callback.
+		 * @since 0.1.0
+		 */
 		onclick?: (event: MouseEvent) => void;
+		/**
+		 * Native keydown event callback.
+		 * @since 0.1.0
+		 */
 		onkeydown?: (event: KeyboardEvent) => void;
+		/**
+		 * Native focus event callback.
+		 * @since 0.1.0
+		 */
 		onfocus?: (event: FocusEvent) => void;
+		/**
+		 * Native blur event callback.
+		 * @since 0.1.0
+		 */
 		onblur?: (event: FocusEvent) => void;
+		/**
+		 * Custom rich label content.
+		 * @since 0.1.0
+		 */
 		children?: Snippet;
 		[key: string]: unknown;
 	}

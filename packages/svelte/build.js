@@ -2,11 +2,13 @@ import {
   readdirSync,
   copyFileSync,
   writeFileSync,
+  readFileSync,
   mkdirSync,
   existsSync,
   statSync,
 } from "fs";
 import { join, relative } from "path";
+import { sveld } from "sveld";
 
 const srcLibDir = "./src/lib";
 const distDir = "./dist";
@@ -59,7 +61,7 @@ if (existsSync(srcLibDir)) {
 
 componentExports.sort((a, b) => a.name.localeCompare(b.name));
 
-// Generate index.js that exports all components and i18n helpers
+// Generate dist/index.js that exports all components, i18n helpers, and truncate action
 let indexContent = "";
 for (const { name, relPath } of componentExports) {
   indexContent += `export { default as ${name} } from './${relPath}';\n`;
@@ -69,20 +71,43 @@ indexContent += `export { truncate } from './Truncate/truncate.js';\n`;
 
 writeFileSync(join(distDir, "index.js"), indexContent);
 
-// Generate index.d.ts
-let typesContent = "";
-for (const { name } of componentExports) {
-  typesContent += `declare const ${name}: any;\nexport { ${name} };\n`;
-}
-typesContent += `export declare const ATL_LOCALE_CONTEXT_KEY: symbol;\n`;
-typesContent += `export declare const defaultMessagesEn: Record<string, any>;\n`;
-typesContent += `export declare const exampleMessagesPtBr: Record<string, any>;\n`;
-typesContent += `export declare function mergeMessages(overrides?: Record<string, any>): Record<string, any>;\n`;
-typesContent += `export declare function getAtlLocale(): { locale: string; dir: 'ltr' | 'rtl'; messages: Record<string, any> };\n`;
-typesContent += `export declare function truncate(node: HTMLElement, params?: { clamp?: 'end' | 'front'; lines?: number; disabled?: boolean }): { update(params: { clamp?: 'end' | 'front'; lines?: number; disabled?: boolean }): void; destroy(): void };\n`;
+// Run sveld to generate TypeScript declarations (dist/*.d.ts) and COMPONENT_API.json
+await sveld({
+  entry: "./dist/index.js",
+  types: true,
+  typesOptions: {
+    outDir: "./dist",
+  },
+  json: true,
+  jsonOptions: {
+    outFile: "./COMPONENT_API.json",
+  },
+  glob: false,
+});
 
-writeFileSync(join(distDir, "index.d.ts"), typesContent);
+// Emit TypeScript declarations for i18n helpers and truncate action
+writeFileSync(
+  join(distDir, "i18n/messages.d.ts"),
+  `export declare const ATL_LOCALE_CONTEXT_KEY: symbol;
+export declare const defaultMessagesEn: Readonly<Record<string, unknown>>;
+export declare const exampleMessagesPtBr: Readonly<Record<string, unknown>>;
+export declare function mergeMessages(overrides?: Record<string, unknown>): Record<string, unknown>;
+export declare function getAtlLocale(): { locale: string; dir: "ltr" | "rtl"; messages: Record<string, any> };
+`,
+);
+
+writeFileSync(
+  join(distDir, "Truncate/truncate.d.ts"),
+  `export declare function truncate(
+  node: HTMLElement,
+  params?: { clamp?: "end" | "front"; lines?: number; disabled?: boolean }
+): {
+  update(params: { clamp?: "end" | "front"; lines?: number; disabled?: boolean }): void;
+  destroy(): void;
+};
+`,
+);
 
 console.log("✅ Svelte package built successfully!");
-console.log("📁 Generated files in ./dist/");
+console.log("📁 Generated files in ./dist/ and ./COMPONENT_API.json");
 console.log(`📦 Built ${componentExports.length} Svelte components`);

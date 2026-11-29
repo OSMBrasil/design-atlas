@@ -15,15 +15,63 @@
 	type AtlButtonGroupMode = "none" | "single" | "multiple";
 
 	interface AtlButtonGroupProps {
+		/**
+		 * Visual style propagated to child `<AtlButton>` elements.
+		 * @default "primary"
+		 * @since 0.1.0
+		 */
 		kind?: AtlButtonGroupKind;
+		/**
+		 * Selection behavior for child buttons with a `value` prop.
+		 * @default "none"
+		 * @since 0.1.0
+		 */
 		selectionMode?: AtlButtonGroupMode;
+		/**
+		 * Currently selected value (single mode) or array of values (multiple mode).
+		 * @bindable
+		 * @since 0.1.0
+		 */
 		selected?: unknown;
+		/**
+		 * Stacks buttons vertically instead of horizontally.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		stacked?: boolean;
+		/**
+		 * Accessible label for the button group container.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		ariaLabel?: string;
+		/**
+		 * Reference to the root `<div>` element.
+		 * @bindable
+		 * @default null
+		 * @since 0.1.0
+		 */
 		ref?: HTMLDivElement | null;
+		/**
+		 * Additional CSS classes merged onto the root element.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		class?: string;
+		/**
+		 * Fired when the group selection changes.
+		 * @since 0.1.0
+		 */
 		onchange?: (detail: { selected: unknown; value: unknown }) => void;
+		/**
+		 * Fired on keyboard navigation inside the group.
+		 * @since 0.1.0
+		 */
 		onkeydown?: (event: KeyboardEvent) => void;
+		/**
+		 * Child `<AtlButton>` elements.
+		 * @since 0.1.0
+		 */
 		children?: Snippet;
 		[key: string]: unknown;
 	}
@@ -60,7 +108,7 @@
 			.join(" "),
 	);
 
-	function toggle(value) {
+	function toggle(value: unknown): void {
 		if (value === undefined || activeMode === "none") return;
 
 		if (activeMode === "single") {

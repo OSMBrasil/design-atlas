@@ -16,21 +16,96 @@
 	import { getAtlLocale } from "../i18n/messages.js";
 
 	interface AtlLabelProps {
+		/**
+		 * Fallback `for` target id when `inputId` is omitted.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		id?: string;
+		/**
+		 * ID of the associated form control (`for` attribute on `<label>`).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		inputId?: string;
+		/**
+		 * ID applied to the helper description element for `aria-describedby`.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		descriptionId?: string;
+		/**
+		 * Visible label text (overridden by `children` snippet when provided).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		label?: string;
+		/**
+		 * Optional leading icon from `@design-atlas/ms-icons`.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		icon?: unknown;
+		/**
+		 * Appends a localized optional indicator next to the label text.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		optional?: boolean;
+		/**
+		 * Custom optional indicator text; defaults to `AtlLocaleProvider` (`label.optional`).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		optionalText?: string;
-		/** @deprecated Use `optionalText` instead. */
+		/**
+		 * Custom optional indicator text.
+		 * @deprecated Use `optionalText` instead.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		optionalLabel?: string;
+		/**
+		 * Visually hides the label while keeping it accessible to screen readers (`.sr-only`).
+		 * @default false
+		 * @since 0.1.0
+		 */
 		visuallyHidden?: boolean;
+		/**
+		 * Renders a semantic `<legend>` instead of `<div><label>` for `<fieldset>` usage.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		isLegend?: boolean;
+		/**
+		 * Applies disabled visual styling to the label.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		disabled?: boolean;
+		/**
+		 * Optional helper description string or snippet rendered below the label text.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		description?: string | Snippet;
+		/**
+		 * Reference to the root `<div>` or `<legend>` element.
+		 * @bindable
+		 * @default null
+		 * @since 0.1.0
+		 */
 		ref?: HTMLDivElement | HTMLLegendElement | null;
+		/**
+		 * Additional CSS classes merged onto the root element.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		class?: string;
+		/**
+		 * Custom rich label content (takes precedence over `label`).
+		 * @since 0.1.0
+		 */
 		children?: Snippet;
 		[key: string]: unknown;
 	}

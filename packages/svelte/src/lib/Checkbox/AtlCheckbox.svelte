@@ -31,33 +31,158 @@
 	}
 
 	interface AtlCheckboxProps {
+		/**
+		 * Checked state for standalone usage.
+		 * @bindable
+		 * @default false
+		 * @since 0.1.0
+		 */
 		checked?: boolean;
+		/**
+		 * Bound array of selected values for native-style checkbox groups.
+		 * @bindable
+		 * @since 0.1.0
+		 */
 		group?: unknown[];
+		/**
+		 * Value associated with this checkbox when used in a group.
+		 * @since 0.1.0
+		 */
 		value?: unknown;
+		/**
+		 * Indeterminate mixed visual state (automatically cleared on user toggle).
+		 * @bindable
+		 * @default false
+		 * @since 0.1.0
+		 */
 		indeterminate?: boolean;
+		/**
+		 * Disables pointer and keyboard interaction.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		disabled?: boolean;
+		/**
+		 * Keeps the checkbox focusable while preventing state changes (`aria-readonly="true"`).
+		 * @default false
+		 * @since 0.1.0
+		 */
 		readonly?: boolean;
+		/**
+		 * Marks the checkbox as required.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		required?: boolean;
+		/**
+		 * Marks the checkbox as invalid (`aria-invalid="true"`).
+		 * @default false
+		 * @since 0.1.0
+		 */
 		invalid?: boolean;
+		/**
+		 * Inline validation error message displayed when `invalid` is true.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		invalidText?: string;
-		/** @deprecated Use `invalid` instead. */
+		/**
+		 * Marks the checkbox as invalid.
+		 * @deprecated Use `invalid` instead.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		error?: boolean;
-		/** @deprecated Use `invalidText` instead. */
+		/**
+		 * Inline validation error message.
+		 * @deprecated Use `invalidText` instead.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		errorMessage?: string;
+		/**
+		 * Visible label text (overridden by `children` snippet when provided).
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		label?: string;
+		/**
+		 * Optional helper description rendered below the label.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		description?: string;
+		/**
+		 * Visually hides the label while keeping it accessible to screen readers.
+		 * @default false
+		 * @since 0.1.0
+		 */
 		hideLabel?: boolean;
+		/**
+		 * Alias for visually hiding the label (`.sr-only`).
+		 * @default false
+		 * @since 0.1.0
+		 */
 		visuallyHidden?: boolean;
+		/**
+		 * Unique ID for the `<input>`; auto-generated via `$props.id()` when omitted.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		id?: string;
+		/**
+		 * Native `name` attribute for form submission.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		name?: string;
+		/**
+		 * Reference to the underlying `<input type="checkbox">` element.
+		 * @bindable
+		 * @default null
+		 * @since 0.1.0
+		 */
 		ref?: HTMLInputElement | null;
+		/**
+		 * Additional CSS classes merged onto the root element.
+		 * @default ""
+		 * @since 0.1.0
+		 */
 		class?: string;
+		/**
+		 * Fired with the new boolean checked state on user toggle.
+		 * @since 0.1.0
+		 */
 		oncheck?: (checked: boolean) => void;
+		/**
+		 * Native change event callback.
+		 * @since 0.1.0
+		 */
 		onchange?: (event: Event) => void;
+		/**
+		 * Native click event callback.
+		 * @since 0.1.0
+		 */
 		onclick?: (event: MouseEvent) => void;
+		/**
+		 * Native keydown event callback.
+		 * @since 0.1.0
+		 */
 		onkeydown?: (event: KeyboardEvent) => void;
+		/**
+		 * Native focus event callback.
+		 * @since 0.1.0
+		 */
 		onfocus?: (event: FocusEvent) => void;
+		/**
+		 * Native blur event callback.
+		 * @since 0.1.0
+		 */
 		onblur?: (event: FocusEvent) => void;
+		/**
+		 * Custom rich label content.
+		 * @since 0.1.0
+		 */
 		children?: Snippet;
 		[key: string]: unknown;
 	}

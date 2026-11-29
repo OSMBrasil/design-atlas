@@ -20,15 +20,60 @@
         isMounted: () => boolean;
     }
 
+    /**
+     * Props for `AtlAccordionItem`.
+     * Consumes `"atl-accordion"` context from a parent `<AtlAccordion>`.
+     */
     interface AtlAccordionItemProps {
+        /**
+         * Heading label text or custom snippet rendered inside the toggle button.
+         * @since 0.1.0
+         */
         title?: string | Snippet;
+        /**
+         * Whether the accordion panel is expanded.
+         * @bindable
+         * @default false
+         * @since 0.1.0
+         */
         open?: boolean;
+        /**
+         * Disables this individual accordion item.
+         * @default false
+         * @since 0.1.0
+         */
         disabled?: boolean;
+        /**
+         * Accessible label override for the heading button.
+         * @since 0.1.0
+         */
         ariaLabel?: string;
+        /**
+         * Reference to the heading `<button>` element.
+         * @bindable
+         * @default null
+         * @since 0.1.0
+         */
         ref?: HTMLButtonElement | null;
+        /**
+         * Unique identifier for the item; auto-generated via `$props.id()` when omitted.
+         * @since 0.1.0
+         */
         id?: string;
+        /**
+         * Fired before the item toggles open/closed; call `detail.preventDefault()` to cancel.
+         * @since 0.1.0
+         */
         ontoggle?: (detail: { open: boolean; preventDefault: () => void }) => void;
+        /**
+         * Fired when the heading button is clicked.
+         * @since 0.1.0
+         */
         onclick?: (event: MouseEvent) => void;
+        /**
+         * Collapsible panel body content.
+         * @since 0.1.0
+         */
         children?: Snippet;
         [key: string]: unknown;
     }
