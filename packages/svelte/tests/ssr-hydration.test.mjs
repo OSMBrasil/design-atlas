@@ -99,6 +99,18 @@ const SSR_COMPONENTS = [
     props: { href: "https://openstreetmap.org", external: true },
     expectedMarkup: /<a\b[^>]*class="[^"]*atl-link/,
   },
+  {
+    name: "AtlMenu",
+    path: "Menu/AtlMenu.svelte",
+    props: { items: [{ label: "Map", href: "#" }] },
+    expectedMarkup: /role="menu"/,
+  },
+  {
+    name: "AtlMenuButton",
+    path: "Menu/AtlMenuButton.svelte",
+    props: { label: "Actions", items: [{ label: "Edit" }] },
+    expectedMarkup: /aria-haspopup="menu"/,
+  },
 ];
 
 for (const { name, path, props, expectedMarkup } of SSR_COMPONENTS) {

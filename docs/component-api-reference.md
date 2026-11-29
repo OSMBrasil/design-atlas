@@ -217,6 +217,85 @@
 | `className` | `string` | `""` | — |
 | `ref` | `null \| HTMLAnchorElement` | `null` | — |
 
+## `AtlMenu`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ATL_MENU_CONTEXT_KEY` | `unknown` | `Symbol.for("design-atlas:menu")` | — |
+| `items` | `any[]` | `[]` | — |
+| `moreThan99ItemsText` | `string` | `""` | — |
+| `moreThan99ItemsLabel` | `string` | `""` | — |
+| `itemsCountLabel` | `((count: number) => string) \| undefined` | `undefined` | — |
+| `linkAriaLabel` | `string` | `""` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLDivElement` | `null` | — |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `onclose` | `(() => void) \| undefined` | — |
+
+## `AtlMenuButton`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `""` | — |
+| `iconOnly` | `boolean` | `false` | — |
+| `icon` | `import("@design-atlas/ms-icons").IconDefinition \| string \| null` | `null` | — |
+| `items` | `any[]` | `[]` | — |
+| `open` | `boolean` | `false` | — |
+| `disabled` | `boolean` | `false` | — |
+| `align` | `string` | `"start"` | — |
+| `direction` | `string` | `"bottom"` | — |
+| `menuToggleLabel` | `string` | `"More actions"` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLButtonElement` | `null` | — |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `onaction` | `((event: MouseEvent) => void) \| undefined` | — |
+
+## `AtlMenuDivider`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLHRElement` | `null` | — |
+
+## `AtlMenuItem`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `""` | — |
+| `href` | `string \| undefined` | `undefined` | — |
+| `icon` | `import("@design-atlas/ms-icons").IconDefinition \| string \| null` | `null` | — |
+| `badgeNumber` | `number \| undefined` | `undefined` | — |
+| `chevron` | `boolean` | `false` | — |
+| `shortcut` | `string` | `""` | — |
+| `disabled` | `boolean` | `false` | — |
+| `danger` | `boolean` | `false` | — |
+| `target` | `"_blank" \| "_self" \| "_parent" \| "_top" \| undefined` | `undefined` | — |
+| `rel` | `string \| undefined` | `undefined` | — |
+| `class` | `string` | `""` | — |
+| `ref` | `null \| HTMLAnchorElement \| HTMLButtonElement` | `null` | — |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `onclick` | `((event: MouseEvent) => void) \| undefined` | — |
+
 ## `AtlMessage`
 
 ### Props

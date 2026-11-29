@@ -9,7 +9,7 @@ export { AtlField } from "./lib/Field/index.js";
 export { AtlIcon } from "./lib/Icon/index.js";
 export { AtlLink } from "./lib/Link/index.js";
 export { default as AtlLocaleProvider } from "./lib/AtlLocaleProvider.svelte";
-export { default as AtlMenu } from "./lib/AtlMenu.svelte";
+export { AtlMenu, AtlMenuItem, AtlMenuDivider, AtlMenuButton } from "./lib/Menu/index.js";
 export { AtlMultiSelect } from "./lib/MultiSelect/index.js";
 export { AtlRadio, AtlRadioGroup } from "./lib/Radio/index.js";
 export { AtlSelect } from "./lib/Select/index.js";

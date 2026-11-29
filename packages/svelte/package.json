@@ -41,6 +41,10 @@
       "svelte": "./dist/Link/index.js",
       "import": "./dist/Link/index.js"
     },
+    "./Menu": {
+      "svelte": "./dist/Menu/index.js",
+      "import": "./dist/Menu/index.js"
+    },
     "./Message": {
       "svelte": "./dist/Message/index.js",
       "import": "./dist/Message/index.js"
