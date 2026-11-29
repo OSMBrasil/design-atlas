@@ -18,7 +18,7 @@
 	import { getAtlLocale } from "../i18n/messages.js";
 
 	const atlLocale = getAtlLocale();
-	const fallbackId = useId("truncate");
+	const fallbackId = useId("truncate", $props.id());
 
 	const VALID_ALIGNS = new Set([
 		"top",

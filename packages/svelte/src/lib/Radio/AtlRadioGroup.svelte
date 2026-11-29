@@ -15,7 +15,7 @@
 	import { useId } from "../utils/id-scope.js";
 	import { getFieldContext } from "../utils/field-context.js";
 
-	const fallbackName = useId("radio-group");
+	const fallbackName = useId("radio-group", $props.id());
 	const fieldContext = getFieldContext();
 
 	let {

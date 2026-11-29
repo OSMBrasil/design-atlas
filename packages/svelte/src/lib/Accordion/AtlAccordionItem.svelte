@@ -39,7 +39,7 @@
         disabled = false,
         ariaLabel = undefined,
         ref = $bindable(null),
-        id = useId("accordion-item"),
+        id = useId("accordion-item", $props.id()),
         ontoggle = undefined,
         onclick = undefined,
         children,

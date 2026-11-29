@@ -21,7 +21,7 @@
 	import { splitAriaNaming } from "../utils/aria-naming.js";
 	import { getFieldContext } from "../utils/field-context.js";
 
-	const fallbackId = useId("checkbox");
+	const fallbackId = useId("checkbox", $props.id());
 	const groupContext = getContext("atl-checkbox-group");
 	const fieldContext = getFieldContext();
 

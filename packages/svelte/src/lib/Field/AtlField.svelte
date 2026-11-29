@@ -54,7 +54,7 @@
 	} = $props();
 
 	const parentField = getFieldContext();
-	const baseId = createIdScope(id || undefined, "field");
+	const baseId = createIdScope(id || undefined, "field", $props.id());
 
 	let parentDisabled = $state(false);
 

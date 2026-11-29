@@ -17,7 +17,7 @@
 	import { splitAriaNaming } from "../utils/aria-naming.js";
 	import { getFieldContext } from "../utils/field-context.js";
 
-	const fallbackId = useId("radio");
+	const fallbackId = useId("radio", $props.id());
 	const groupContext = getContext("atl-radio-group");
 	const fieldContext = getFieldContext();
 

@@ -70,7 +70,7 @@
     "@design-atlas/ms-icons": "workspace:*"
   },
   "peerDependencies": {
-    "svelte": "^4 || ^5"
+    "svelte": "^5.20.0"
   },
   "devDependencies": {
     "svelte": "^5.0.0",

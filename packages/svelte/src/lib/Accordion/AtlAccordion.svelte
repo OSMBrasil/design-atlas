@@ -63,7 +63,7 @@
         mounted = true;
     });
 
-    createIdScope(restProps.id as string | undefined, "accordion");
+    createIdScope(restProps.id as string | undefined, "accordion", $props.id());
     setContext("atl-accordion", {
         get disabled() {
             return disabled;
