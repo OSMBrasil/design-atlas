@@ -1,6 +1,6 @@
 # Field
 
-A form field with a label, an input or control, and an optional validation message. 
+A form field wrapper that adds a label, description, help text, and validation message around any form control.
 
 ::: warning Working in progress
 This component is still under development. It is not yet available in releases of Atlas.
@@ -10,180 +10,159 @@ This component is still under development. It is not yet available in releases o
 
 ### When to use Field
 
-Use the Field component to create form layouts with a variety of form inputs, such as:
+Use Field to build form layouts that collect user input with a variety of controls:
 
-*     TextInput and TextArea  
-*     Select  
-*     Combobox  
-*     Checkbox, Radio groups, and ToggleSwitch  
-*     ChipInput  
-*     Lookup and MultiselectLookup
+* TextInput and TextArea
+* Select
+* Checkbox and Radio groups
+* ToggleSwitch
 
-If you do not need to collect user input, do not use Field. For example, Field is not necessary to display a SearchInput. Although SearchInput is built with a TextInput component, it triggers an action and is not a form item.
+Field is a pure wrapper: it does not render an input itself. If you do not need to collect user input, do not use Field. For example, a search box that triggers an action rather than collecting a form value does not need Field.
 
-### About Field
+### When not to use Field
 
-Field provides features for building a form field to collect user input. Field includes the following elements.
+* Do not use Field for non-input actions (for example a standalone search trigger).
+* Do not use a fieldset (`isFieldset`) merely for layout or to group unrelated inputs.
 
-#### Label 
-A label serves as a precise and informative title for the form field, indicating the type of information to be entered. Explore Label to check its different properties.
+## About Field
 
-* **Do:** Keep the Field’s label short, clear, and easy to scan. Consistent & Clear  
-* **Do:** Label text is bold by default, but the label of nested fields should use the regular font weight to make the hierarchy clear.  
-* **Do:** Use a start icon next to the label to emphasize the required input in the form field.  
-* **Don't:** Avoid using an icon next to the label if the input already contains an icon.
+Field includes the following elements.
 
-#### Optional indicator (optional)  
-Fields are assumed to be required by default. If a field is optional, it can be labeled as such.
+#### Label
 
-* **Do:** Only indicate the optional Fields in the form, ensuring that the entire word "optional" is displayed for translation purposes.  
-* **Don't:** Don't mark required labels with an asterisk or use abbreviations in the optional indicator.
+A precise, informative title for the control. Keep it short, clear, and easy to scan. Labels are bold by default; nested-field labels use a regular font weight for hierarchy. You can add a start icon with `labelIcon`, but avoid it when the control already shows an icon.
 
-#### Description (optional)  
-A description can also be added below the label to provide more information about it. This description can include plain text and links.
+#### Optional indicator
 
-### Input(s)  
-The input element, or a group of inputs, where the user enters information. Field can use any form input such as TextInput, Select, Checkbox, etc.
+Fields are assumed required by default. Flag optional fields with `optional={true}`, which shows the full localized word "(optional)". Required fields are not marked with an asterisk.
 
-#### Placeholder (when applicable)
-Labels indicate what the input should be. Placeholder text provides an example of what type of information is being requested in the input.
+#### Description (optional)
 
-* **Do:** Placeholder text should further illustrate and support the label. Clear  
-* **Don't:** Placeholder text should never replace the label nor be the input's only description. Accessible
+Extra information below the label, via `labelDescription` or the `description` snippet. It can include plain text and links, and is linked to the control with `aria-describedby`.
 
-#### Help text (optional)  
-Help text provides supplementary information or instructions to guide users in completing the field correctly. This text often clarifies formatting or indicates input restrictions. Help text can include plain text and links.
+#### Input(s)
 
-* **Do:** Give clear information about input restrictions. Clear & Accessible  
-* **Don't:** Highlight what users should avoid when using this element.
+The control or group of controls, placed in the `children` snippet. Field shares its `id`, `aria-describedby`, `disabled`, `required`, and validation `status` with wired controls through context, so they pick it up automatically.
 
-#### Validation mensages 
-An inline validation message will appear to provide feedback about the status of the field.
+#### Help text (optional)
+
+Supplementary guidance below the control via the `helpText` snippet. It accepts markup (for example a character counter) and is linked with `aria-describedby`.
+
+#### Validation message
+
+An inline message reflecting the current `status` (`error`, `warning`, or `success`), from `messages` or the matching snippet. Inputs do not display a visual warning or success state—only the message appears. Error styling is propagated to the control.
 
 ## Examples
 
-For more detailed information about form fields, consult the guidelines for [constructing forms](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form).
+### Single control
 
-### Validation messages
+```svelte
+<script>
+  import { AtlField, AtlTextInput } from "@design-atlas/svelte";
+  let username = "";
+</script>
 
-You can display a validation message based on the current status of the field.
+<AtlField label="Username" labelDescription="Choose a unique public name.">
+  <AtlTextInput placeholder="Enter your username" bind:value={username} />
+</AtlField>
+```
 
-#### Error
+### Validation
 
-Try entering a username into the field below that's longer than a single character to trigger the error state and error message.
-``` svelte
+Set `status` and the matching `messages` entry. Validation timing (input, change, or blur) is up to you.
+
+```svelte
 <AtlField
   label="Username"
-  placeholder="Enter your username"
-  required={true}
   status="error"
-  alertMessage="Username must be at least 2 characters."
-/>
-
+  messages={{ error: "Username must be at least 2 characters." }}
+>
+  <AtlTextInput bind:value={username} />
+</AtlField>
 ```
-* **Do:** Let a reader know exactly what to do to fix the issue. Relevant & Trustworthy  
-* **Don't:** Don't give multiple options for fixing the issue. Concise.
 
-#### Warning
+### Help text with a character counter
 
-This example shows a warning message on blur if the username doesn't meet the criteria written in the help text. Note that form inputs do not display a "warning" state.
-``` svelte
-<AtlField
-  label="Username"
-  placeholder="Enter your username"
-  status="warning"
-  alertMessage="Usernames are case-sensitive. Be careful!"
-/>
-
+```svelte
+<AtlField label="Bio">
+  <AtlTextArea label="" rows={3} bind:value={bio} />
+  {#snippet helpText()}
+    <span>{bio.length} / 160 characters</span>
+  {/snippet}
+</AtlField>
 ```
-* **Do:** Keep messages short and precise. Concise & Accessible.  
-* **Don't:** Don't write in a way that might cause a reader to panic or worry. Trustworthy
 
-#### Success
+### Fieldset with a radio group
 
-This example shows a success message on blur when the username is unique. Note that form inputs do not display a "success" state.
-``` svelte
-<AtlField
-  label="Username"
-  placeholder="Enter your username"
-  status="success"
-  alertMessage="This username is available."
-/>
-
+```svelte
+<AtlField isFieldset label="Plan">
+  <AtlRadioGroup label="" bind:selected={plan}>
+    <AtlRadio value="free">Free</AtlRadio>
+    <AtlRadio value="pro">Pro</AtlRadio>
+  </AtlRadioGroup>
+</AtlField>
 ```
-* **Do:** Use clear, positive, short messages. Accessible & Concise  
-* **Don't:**     Don't include too much information. Relevant
 
-<!-- ### Fieldset with radio group
+### Nested fields
 
-Groups of [Radio](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio) or [Checkbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox) components are considered fieldsets.
+Nest fields inside a fieldset when each input needs its own label and validation. Nested fields inherit `disabled` from the parent.
 
-* **Do:** Use a fieldset for groups of binary inputs. -->
+```svelte
+<AtlField isFieldset label="Full name">
+  <AtlField label="First name">
+    <AtlTextInput bind:value={firstName} />
+  </AtlField>
+  <AtlField label="Last name">
+    <AtlTextInput bind:value={lastName} />
+  </AtlField>
+</AtlField>
+```
 
-<!-- ### Field with multiple inputs
+## Variants and states
 
-The following example is a fieldset with two inputs that depend on one another. Each input needs its own individual label, but in this case, the individual labels can be visually-hidden.
+| Variant | Props | Behavior |
+| :---- | :---- | :---- |
+| Single control | default | `<div>` + `<label for>`; control inherits id/description. |
+| Fieldset | `isFieldset={true}` | `<fieldset>` + `<legend>` for a group of inputs. |
+| Optional | `optional={true}` | Localized "(optional)" indicator; no asterisk. |
+| Error | `status="error"` | Inline `role="alert"` message; control gets error styling. |
+| Warning | `status="warning"` | Inline message only; no visual input state. |
+| Success | `status="success"` | Inline `role="status"` message; no visual input state. |
+| Disabled | `disabled={true}` | Disables the field and propagates to controls/nested fields. |
+| Hidden label | `hideLabel={true}` | `.sr-only` label/description, still accessible. |
 
-* **Do:** Use a fieldset for any field that contains multiple inputs or controls that depend on one another to form a single meaningful value or dataset.  
-* **Don't:** Don't use a fieldset to group separate inputs or for layout purposes.
+## Styling
 
-### Fieldset with nested Fields
+Field uses the following `@design-atlas/css` tokens:
 
-Nest Fields within a Field when each input needs its own visible label, description, validation status, and validation message.
+- Layout: `--spacing-8`, `--size-272`, `--size-416`.
+- Help text: `--font-size-12`, `--font-weight-regular`, `--line-height-paragraph`, `--color-base`.
+- Disabled: `--opacity-50`.
+- Nested label weight: `--font-weight-regular`.
 
-* **Do:** Use a fieldset to group Fields that depend on one another to form a single meaningful value or dataset.  
-* **Don't:** Don't use a fieldset to group separate Fields or for layout purposes. -->
+The validation message inherits all `AtlMessage` inline tokens.
 
-<!-- ### Custom help text content
+## Content guidelines
 
-The `help-text` slot can contain markup, including other components and dynamic text. This is an example of a custom character counter embedded inside a Field.
+- Keep the label short, clear, and scannable.
+- Use the placeholder to illustrate the expected input, never to replace the label.
+- Error messages: tell the reader exactly how to fix the issue; do not offer multiple options.
+- Warning messages: short and precise; do not cause panic.
+- Success messages: clear, positive, and short.
 
-* **Do:** Use a character counter only when it's necessary to limit the number of characters in a form input.  
-* **Do:** Display an inline error message if the character limit is exceeded. -->
+* **Do:** Use a fieldset for groups of binary inputs or multiple inputs that form a single value.
+* **Do:** Use nested fields when each input needs its own label and validation.
+* **Don't:** Mark required fields with an asterisk; flag optional fields instead.
+* **Don't:** Use a fieldset to group separate inputs or for layout.
 
-# Technical implementation
-## Props
-| **Prop Name**      | **Description**                                                                                                    | **Type**                                         | **Default**       |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ | ----------------- |
-| `label`            | Label text for the field.                                                                                          | `string`                                         | `''`              |
-| `labelIcon`        | Icon displayed before the label text. <br> Do not use if the input already has a `startIcon`.                    | `string`                                         | `''`              |
-| `labelDescription` | Short descriptive text displayed below the label (optional).                                                       | `string`                                         | `''`              |
-| `optional`         | Displays an optional flag next to the label when `true`.                                                           | `boolean`                                        | `false`           |
-| `optionalFlag`     | Text to indicate the field is optional. <br> Defaults to "(optional)".                                           | `string`                                         | `'(optional)'`    |
-| `hideLabel`        | Visually hides the label and description. <br> The label remains accessible for screen readers.                  | `boolean`                                        | `false`           |
-| `isFieldset`       | Wraps the field in a semantic `<fieldset>` and `<legend>` when `true`. Otherwise, uses a `<div>` with a `<label>`. | `boolean`                                        | `false`           |
-| `disabled`         | Disables the entire field group, including label, input, and any alerts.                                           | `boolean`                                        | `false`           |
-| `required`         | Marks the field as required (for native validation or visual indication).                                          | `boolean`                                        | `false`           |
-| `inlineAlert`      | Whether the alert appears inline (without padding, background, or border).                                         | `boolean`                                        | `false`           |
-| `status`           | Validation status for the field and input. Controls the style and the alert visibility.                            | `'default' \| 'error' \| 'warning' \| 'success'` | `'default'`       |
-| `alertMessage`     | The alert message displayed when the `status` is not `'default'`.                                                  | `string`                                         | `'Alert Message'` |
+## Technical implementation
 
-<!-- ## Input Related Props (Passed to AtlTextInput)
-| **Prop Name** | **Description**                                | **Type**           | **Default**     |
-| ------------- | ---------------------------------------------- | ------------------ | --------------- |
-| `startIcon`   | Icon before the input.                         | `string`           | `''`            |
-| `endIcon`     | Icon after the input.                          | `string`           | `''`            |
-| `clearable`   | Shows a clear button when there is input text. | `boolean`          | `true`          |
-| `inputType`   | HTML input type.                               | `'text' \| ...`    | `'text'`        |
-| `readonly`    | Makes the input read-only.                     | `boolean`          | `false`         |
-| `placeholder` | Placeholder text in the input.                 | `string`           | `'Placeholder'` |
-| `value`       | Bound value for the input.                     | `string \| number` | `''`            |
-
-## Slots
-| **Slot Name** | **Description**                                                                         | **Bindings** |
-| ------------- | --------------------------------------------------------------------------------------- | ------------ |
-| `label`       | Custom label content (overrides the `label` prop).                                      | —            |
-| `description` | A short description or instruction below the label.                                     | —            |
-| `default`     | The input field or control itself.                                                      | —            |
-| `help-text`   | Additional guidance or notes below the input.                                           | —            |
-| `warning`     | Custom warning message. Used when `status` is `'warning'` and can contain rich content. | —            |
-| `error`       | Custom error message. Used when `status` is `'error'` and can contain rich content.     | —            |
-| `success`     | Custom success message. Used when `status` is `'success'` and can contain rich content. | —            | -->
+See the [Field Storybook page](http://localhost:6006/?path=/docs/components-field--docs) for the full props, snippets, context wiring, and accessibility tables (run `pnpm --filter @design-atlas/storybook dev` locally). Source code lives in [`packages/svelte/src/lib/Field/`](https://github.com/OSMBrasil/design-atlas/tree/main/packages/svelte/src/lib/Field).
 
 ## Keyboard navigation
+
 | Key | Function |
 | :---- | :---- |
-| <kbd>Tab</kbd> | It moves the focus to the next interactive element in tab order. |
-| <kbd>Shift</kbd> \+ <kbd>Tab</kbd> | It moves the focus to the previous interactive element. |
-| <kbd>Enter</kbd> | If the focus is placed on one of the interactive elements within the Field, it activates them. |
-
+| <kbd>Tab</kbd> | Moves focus to the next interactive element in tab order (the wrapped control). |
+| <kbd>Shift</kbd> \+ <kbd>Tab</kbd> | Moves focus to the previous interactive element. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activates the focused control within the Field (native control behavior). |

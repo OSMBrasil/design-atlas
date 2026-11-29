@@ -22,9 +22,14 @@
 	import AtlLabel from "../Label/AtlLabel.svelte";
 	import { useId } from "../utils/id-scope.js";
 	import { splitAriaNaming } from "../utils/aria-naming.js";
+	import { getFieldContext } from "../utils/field-context.js";
 
 	const dispatch = createEventDispatcher();
 	const fallbackId = useId("toggle");
+	const fieldContext = getFieldContext();
+	const fieldIdStore = fieldContext?.fieldId;
+	const fieldDisabledStore = fieldContext?.disabled;
+	const fieldDescribedByStore = fieldContext?.describedBy;
 
 	/**
 	 * Checked state of the toggle switch. Bindable via `bind:toggled`.
@@ -165,14 +170,29 @@
 		rest: wrapperProps,
 	} = splitAriaNaming($$restProps));
 
-	$: resolvedId = id || fallbackId;
+	$: resolvedId =
+		id ||
+		(fieldContext && !fieldContext.isFieldset && fieldIdStore
+			? $fieldIdStore
+			: "") ||
+		fallbackId;
+	$: resolvedDisabled =
+		disabled || Boolean(fieldDisabledStore && $fieldDisabledStore);
 	$: resolvedSize = size === "sm" ? "sm" : "md";
 	$: isLabelHidden = hideLabel || visuallyHidden;
-	$: hasLabel = Boolean($$slots.default) || Boolean(label);
-	$: hasDescription = Boolean($$slots.description) || Boolean(description);
+	$: hasLabel =
+		(Boolean($$slots.default) || Boolean(label)) && !fieldContext;
+	$: hasDescription =
+		(Boolean($$slots.description) || Boolean(description)) && !fieldContext;
 	$: descriptionId = hasDescription ? `${resolvedId}-description` : "";
 	$: resolvedDescribedBy =
-		[ariaDescribedBy, descriptionId].filter(Boolean).join(" ") || undefined;
+		[
+			ariaDescribedBy,
+			descriptionId,
+			fieldDescribedByStore ? $fieldDescribedByStore : "",
+		]
+			.filter(Boolean)
+			.join(" ") || undefined;
 	$: hasStateLabels = Boolean(
 		$$slots.labelA || labelA || $$slots.labelB || labelB,
 	);
@@ -181,7 +201,7 @@
 		"atl-toggle-switch",
 		`atl-toggle-switch--${resolvedSize}`,
 		isToggled && "atl-toggle-switch--checked",
-		disabled && "atl-toggle-switch--disabled",
+		resolvedDisabled && "atl-toggle-switch--disabled",
 		readonly && "atl-toggle-switch--readonly",
 		wrapperProps.class,
 	]
@@ -189,7 +209,7 @@
 		.join(" ");
 
 	function handleClick(event) {
-		if (disabled) return;
+		if (resolvedDisabled) return;
 		if (readonly) {
 			event.preventDefault();
 			dispatch("click", event);
@@ -211,7 +231,7 @@
 	}
 
 	function handleKeyDown(event) {
-		if (disabled) return;
+		if (resolvedDisabled) return;
 		if (
 			readonly &&
 			(event.key === " " || event.key === "Spacebar" || event.key === "Enter")
@@ -235,7 +255,7 @@
 			<AtlLabel
 				inputId={resolvedId}
 				{descriptionId}
-				{disabled}
+				disabled={resolvedDisabled}
 				visuallyHidden={isLabelHidden}
 			>
 				<slot />
@@ -247,7 +267,7 @@
 			<AtlLabel
 				inputId={resolvedId}
 				{descriptionId}
-				{disabled}
+				disabled={resolvedDisabled}
 				visuallyHidden={isLabelHidden}
 				{description}
 			>
@@ -258,7 +278,7 @@
 				inputId={resolvedId}
 				{descriptionId}
 				{label}
-				{disabled}
+				disabled={resolvedDisabled}
 				visuallyHidden={isLabelHidden}
 			>
 				<svelte:fragment slot="description">
@@ -270,7 +290,7 @@
 				inputId={resolvedId}
 				{descriptionId}
 				{label}
-				{disabled}
+				disabled={resolvedDisabled}
 				visuallyHidden={isLabelHidden}
 				{description}
 			/>
@@ -293,7 +313,7 @@
 			role="switch"
 			class="atl-toggle-switch__control"
 			aria-checked={isToggled}
-			{disabled}
+			disabled={resolvedDisabled}
 			aria-readonly={readonly ? "true" : undefined}
 			aria-label={restAriaLabel}
 			aria-labelledby={ariaLabelledBy}
@@ -316,7 +336,7 @@
 	</div>
 
 	{#if name}
-		<input type="hidden" {name} value={resolvedValue} {disabled} />
+		<input type="hidden" {name} value={resolvedValue} disabled={resolvedDisabled} />
 	{/if}
 </div>
 

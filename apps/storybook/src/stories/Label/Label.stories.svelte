@@ -30,7 +30,6 @@
       visuallyHidden: false,
       isLegend: false,
       disabled: false,
-      required: false,
       description: "",
     },
     argTypes: {
@@ -65,12 +64,6 @@
       optional: {
         control: "boolean",
         description: "Displays the optional indicator next to the label text.",
-        table: { category: "Appearance" },
-      },
-      required: {
-        control: "boolean",
-        description:
-          'Displays a decorative required asterisk ("*", aria-hidden="true") next to the label text.',
         table: { category: "Appearance" },
       },
       isLegend: {
@@ -190,33 +183,6 @@
     const svg = iconWrapper?.querySelector("svg");
     await expect(svg).not.toBeNull();
     await expect(svg).toHaveAttribute("aria-hidden", "true");
-  }}
-/>
-
-<Story
-  name="Required"
-  args={{
-    inputId: "required-input",
-    label: "Full name",
-    required: true,
-  }}
-  parameters={{
-    docs: {
-      description: {
-        story:
-          'Marks the field as required with a decorative asterisk (`*`, `aria-hidden="true"`).',
-      },
-    },
-  }}
-  play={async ({ canvas }) => {
-    const labelEl = canvas.getByText("Full name");
-    await expect(labelEl).toBeVisible();
-
-    const requiredMark = labelEl.querySelector(".atl-label__required");
-    await expect(requiredMark).not.toBeNull();
-    await expect(requiredMark).toBeVisible();
-    await expect(requiredMark).toHaveTextContent("*");
-    await expect(requiredMark).toHaveAttribute("aria-hidden", "true");
   }}
 />
 

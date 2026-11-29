@@ -19,8 +19,13 @@
 	import AtlIcon from "../AtlIcon.svelte";
 	import AtlLabel from "../Label/AtlLabel.svelte";
 	import { createIdScope } from "../utils/id-scope.js";
+	import { getFieldContext } from "../utils/field-context.js";
 
 	const dispatch = createEventDispatcher();
+	const fieldContext = getFieldContext();
+	const fieldDisabledStore = fieldContext?.disabled;
+	const fieldStatusStore = fieldContext?.status;
+	const fieldDescribedByStore = fieldContext?.describedBy;
 
 	/**
 	 * Array of currently selected child checkbox values. Bindable via `bind:selected`.
@@ -57,12 +62,6 @@
 	 * @type {boolean}
 	 */
 	export let visuallyHidden = false;
-
-	/**
-	 * Displays a decorative required asterisk (`*`) on the group legend.
-	 * @type {boolean}
-	 */
-	export let required = false;
 
 	/**
 	 * Disables the entire `<fieldset>` and propagates disabled state to all child checkboxes.
@@ -121,13 +120,13 @@
 	const nameStore = writable(name);
 
 	$: selectedStore.set(selected);
-	$: disabledStore.set(disabled);
+	$: disabledStore.set(resolvedDisabled);
 	$: readonlyStore.set(readonly);
 	$: errorStore.set(error);
 	$: nameStore.set(name);
 
 	function toggleValue(itemValue, nextChecked) {
-		if (disabled || readonly || itemValue === undefined) return;
+		if (resolvedDisabled || readonly || itemValue === undefined) return;
 		const current = Array.isArray(selected) ? selected : [];
 		const next = nextChecked
 			? current.includes(itemValue)
@@ -148,23 +147,32 @@
 	});
 
 	$: resolvedId = id || baseId;
+	$: resolvedDisabled =
+		disabled || Boolean(fieldDisabledStore && $fieldDisabledStore);
+	$: fieldError = Boolean(fieldStatusStore && $fieldStatusStore === "error");
 	$: resolvedOrientation =
 		orientation === "horizontal" ? "horizontal" : "vertical";
-	$: isError = !disabled && !readonly && error;
-	$: hasLabel = Boolean(label);
-	$: hasDescription = Boolean($$slots.description) || Boolean(description);
+	$: isError = !resolvedDisabled && !readonly && (error || fieldError);
+	$: hasLabel = Boolean(label) && !fieldContext;
+	$: hasDescription =
+		(Boolean($$slots.description) || Boolean(description)) && !fieldContext;
 	$: descriptionId = hasDescription ? `${resolvedId}-description` : "";
-	$: hasErrorMessage = isError && Boolean(errorMessage);
+	$: hasErrorMessage = isError && Boolean(errorMessage) && !fieldContext;
 	$: errorId = hasErrorMessage ? `${resolvedId}-error` : "";
 	$: resolvedDescribedBy =
-		[$$restProps["aria-describedby"], descriptionId, errorId]
+		[
+			$$restProps["aria-describedby"],
+			descriptionId,
+			errorId,
+			fieldDescribedByStore ? $fieldDescribedByStore : "",
+		]
 			.filter(Boolean)
 			.join(" ") || undefined;
 
 	$: resolvedClasses = [
 		"atl-checkbox-group",
 		`atl-checkbox-group--${resolvedOrientation}`,
-		disabled && "atl-checkbox-group--disabled",
+		resolvedDisabled && "atl-checkbox-group--disabled",
 		readonly && "atl-checkbox-group--readonly",
 		isError && "atl-checkbox-group--error",
 		$$restProps.class,
@@ -178,7 +186,7 @@
 	{...$$restProps}
 	id={resolvedId}
 	class={resolvedClasses}
-	{disabled}
+	disabled={resolvedDisabled}
 	aria-describedby={resolvedDescribedBy}
 >
 	{#if hasLabel}
@@ -191,8 +199,7 @@
 				{optional}
 				{optionalLabel}
 				{visuallyHidden}
-				{required}
-				{disabled}
+				disabled={resolvedDisabled}
 			>
 				<svelte:fragment slot="description">
 					<slot name="description" />
@@ -207,8 +214,7 @@
 				{optional}
 				{optionalLabel}
 				{visuallyHidden}
-				{required}
-				{disabled}
+				disabled={resolvedDisabled}
 				{description}
 			/>
 		{/if}

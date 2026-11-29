@@ -9,8 +9,15 @@
 	} from '@design-atlas/ms-icons';
 	import AtlIcon from './AtlIcon.svelte';
 	import { getAtlLocale } from './i18n/messages.js';
+	import { getFieldContext } from './utils/field-context.js';
 
 	const atlLocale = getAtlLocale();
+	const fieldContext = getFieldContext();
+	const fieldIdStore = fieldContext?.fieldId;
+	const fieldDisabledStore = fieldContext?.disabled;
+	const fieldRequiredStore = fieldContext?.required;
+	const fieldStatusStore = fieldContext?.status;
+	const fieldDescribedByStore = fieldContext?.describedBy;
 
 	export let id = '';
 	export let name = '';
@@ -28,7 +35,27 @@
 	export let ariaDescribedby = '';
 
 	$: resolvedClearLabel = clearButtonLabel || atlLocale.messages.textInput.clear;
-	$: describedBy = $$restProps['aria-describedby'] || ariaDescribedby || undefined;
+	$: resolvedId =
+		id ||
+		(fieldContext && !fieldContext.isFieldset && fieldIdStore
+			? $fieldIdStore
+			: '') ||
+		undefined;
+	$: resolvedDisabled =
+		disabled || Boolean(fieldDisabledStore && $fieldDisabledStore);
+	$: resolvedRequired =
+		required || Boolean(fieldRequiredStore && $fieldRequiredStore);
+	$: inheritedStatus =
+		fieldStatusStore && $fieldStatusStore === 'error' ? 'error' : 'default';
+	$: resolvedStatus = status !== 'default' ? status : inheritedStatus;
+	$: describedBy =
+		[
+			$$restProps['aria-describedby'],
+			ariaDescribedby,
+			fieldDescribedByStore ? $fieldDescribedByStore : '',
+		]
+			.filter(Boolean)
+			.join(' ') || undefined;
 
 	const namedIcons = {
 		info: infoFill,
@@ -47,8 +74,8 @@
 
 	$: resolvedStartIcon = resolveInputIcon(startIcon);
 	$: resolvedEndIcon = resolveInputIcon(endIcon);
-	$: isSuccess = status === 'success';
-	$: isError = status === 'error';
+	$: isSuccess = resolvedStatus === 'success';
+	$: isError = resolvedStatus === 'error';
 
 	function handleInput(event) {
 		value = event.target.value;
@@ -60,10 +87,10 @@
 </script>
 
 <div
-	class="atl-text-input {status}"
+	class="atl-text-input {resolvedStatus}"
 	class:success={isSuccess}
 	class:error={isError}
-	class:disabled
+	class:disabled={resolvedDisabled}
 	class:readonly
 >
 	{#if resolvedStartIcon}
@@ -74,21 +101,21 @@
 
 	<input
 		{...$$restProps}
-		id={id || undefined}
+		id={resolvedId}
 		name={name || undefined}
 		type={inputType}
 		class="atl-text-input__input"
 		{value}
 		on:input={handleInput}
 		{placeholder}
-		{disabled}
+		disabled={resolvedDisabled}
 		{readonly}
-		{required}
+		required={resolvedRequired}
 		aria-invalid={isError || undefined}
 		aria-describedby={describedBy}
 	/>
 
-	{#if clearable && value && !readonly && !disabled}
+	{#if clearable && value && !readonly && !resolvedDisabled}
 		<button
 			class="atl-text-input__clear"
 			type="button"

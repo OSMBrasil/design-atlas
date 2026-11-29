@@ -7,7 +7,7 @@ import * as LabelStories from "./Label.stories.svelte";
 
 ## Overview
 
-A **Label** (`AtlLabel`) provides an accessible name and optional helper description for a form control or a group of controls inside a `<fieldset>`. By default it renders a `<label for={...}>` element linked to `inputId` (or `id`). Set `isLegend={true}` to render a semantic `<legend>` instead, and use optional leading icons, required/optional indicators, or `.sr-only` visual hiding as needed.
+A **Label** (`AtlLabel`) provides an accessible name and optional helper description for a form control or a group of controls inside a `<fieldset>`. By default it renders a `<label for={...}>` element linked to `inputId` (or `id`). Set `isLegend={true}` to render a semantic `<legend>` instead, and use optional leading icons, the optional indicator, or `.sr-only` visual hiding as needed.
 
 <Canvas of={LabelStories.BasicUsage} />
 
@@ -26,12 +26,6 @@ Add supporting helper text below the label with `description` and expose `descri
 Pass any icon name or `IconDefinition` from `@design-atlas/ms-icons` to display a decorative leading icon (`aria-hidden="true"`).
 
 <Canvas of={LabelStories.WithIcon} />
-
-### Required
-
-Set `required={true}` to display a visual asterisk (`*`, marked `aria-hidden="true"`) next to the label text.
-
-<Canvas of={LabelStories.Required} />
 
 ### Optional
 
@@ -99,7 +93,6 @@ Extra HTML attributes (such as `class`, `style`, or `data-*`) are forwarded to t
 | `AtlLabel` | `visuallyHidden` | `boolean` | `false` | Visually hides the label and description (`.sr-only`) while keeping them available to screen readers. |
 | `AtlLabel` | `isLegend` | `boolean` | `false` | Renders a semantic `<legend>` element (with no `for` attribute) instead of `<div>` + `<label>` for use inside a `<fieldset>`. |
 | `AtlLabel` | `disabled` | `boolean` | `false` | Applies disabled visual styling to match a disabled form control. |
-| `AtlLabel` | `required` | `boolean` | `false` | Displays a decorative required asterisk (`*`, `aria-hidden="true"`) next to the label text. |
 | `AtlLabel` | `description` | `string` | `""` | Plain-text helper description displayed below the label when the `description` slot is not provided. |
 | `AtlLabel` | `ref` | `HTMLDivElement \| HTMLLegendElement \| null` (bindable) | `null` | Reference to the root `<div>` element (or `<legend>` when `isLegend` is `true`). |
 
@@ -126,7 +119,7 @@ Refer to the Keyboard Navigation table above. `AtlLabel` is non-interactive unle
 ### ARIA roles and attributes
 
 - Renders a native `<label for={inputId || id}>` when `isLegend={false}`, or a `<legend>` (with no `for` attribute) when `isLegend={true}` for grouping controls inside a `<fieldset>`.
-- Applies `aria-hidden="true"` to the decorative leading icon wrapper (`.atl-label__icon`) and the required asterisk (`.atl-label__required`) so screen readers do not announce redundant symbols.
+- Applies `aria-hidden="true"` to the decorative leading icon wrapper (`.atl-label__icon`) so screen readers do not announce redundant symbols.
 - Applies `id={descriptionId}` to `.atl-label__description` so the associated control can reference it via `aria-describedby`.
 
 ### Accessible name and label
@@ -141,14 +134,13 @@ Refer to the Keyboard Navigation table above. `AtlLabel` is non-interactive unle
 
 ### Visual and motion adaptation
 
-- Styled with `@design-atlas/css` tokens (`--color-emphasized`, `--color-base`, `--color-error`, `--font-size-16`, `--font-size-12`, `--line-height-label`, `--line-height-paragraph`), adapting to light/dark themes and 200% text scaling.
+- Styled with `@design-atlas/css` tokens (`--color-emphasized`, `--color-base`, `--font-size-16`, `--font-size-12`, `--line-height-label`, `--line-height-paragraph`), adapting to light/dark themes and 200% text scaling.
 - Localized `(optional)` copy is resolved automatically via `AtlLocaleProvider`.
 - Static component with no animations or transitions.
 
 ### Known limitations
 
 - `disabled={true}` applies `opacity: var(--opacity-50)` (`0.5`), which lowers text contrast in disabled state.
-- `required={true}` marks the `*` indicator `aria-hidden="true"`, so you must still set `required` or `aria-required="true"` on the associated form control.
 - `visuallyHidden={true}` hides the entire `.atl-label` container (both the label text and description); standalone consumers must bind `descriptionId` to `aria-describedby` on the control manually.
 
 ### Testing status
@@ -156,6 +148,6 @@ Refer to the Keyboard Navigation table above. `AtlLabel` is non-interactive unle
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
 | Default state (`BasicUsage`) | Automated | Tested | 2026-11-28 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `Label.stories.svelte` 11/11 passed; `@storybook/addon-a11y` informative mode) |
-| Variant and state coverage (description, icon, required, optional, disabled, legend, visually hidden, slots) | Automated | Tested | 2026-11-28 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `Label.stories.svelte` 11/11 passed; `@storybook/addon-a11y` informative mode) |
+| Variant and state coverage (description, icon, optional, disabled, legend, visually hidden, slots) | Automated | Not tested | Pending re-run after `required` prop removal (2026-11-29); prior 2026-11-28 run covered the now-removed `Required` story |
 | Label-click focus delegation & keyboard navigation (`AssociatedControl`, `WithSlots`) | Automated | Tested | 2026-11-28 — `@storybook/addon-vitest` + Playwright Chromium (`pnpm test:storybook`: `Label.stories.svelte` 11/11 passed) |
 | Screen reader (NVDA / VoiceOver) | Manual | Not tested | No manual screen reader pass recorded |

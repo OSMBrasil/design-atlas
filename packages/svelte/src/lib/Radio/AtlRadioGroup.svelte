@@ -22,8 +22,13 @@
 	import AtlIcon from "../AtlIcon.svelte";
 	import AtlLabel from "../Label/AtlLabel.svelte";
 	import { createIdScope } from "../utils/id-scope.js";
+	import { getFieldContext } from "../utils/field-context.js";
 
 	const dispatch = createEventDispatcher();
+	const fieldContext = getFieldContext();
+	const fieldDisabledStore = fieldContext?.disabled;
+	const fieldStatusStore = fieldContext?.status;
+	const fieldDescribedByStore = fieldContext?.describedBy;
 
 	/**
 	 * Currently selected child `<AtlRadio>` value. Bindable via `bind:selected`.
@@ -81,7 +86,8 @@
 	export let isLegend = true;
 
 	/**
-	 * Displays a decorative required asterisk (`*`) on the group legend and marks the group as required.
+	 * Marks the group as required (`required` on child radio inputs for native
+	 * validation). No visual asterisk is shown.
 	 * @type {boolean}
 	 */
 	export let required = false;
@@ -156,6 +162,9 @@
 	}
 
 	$: resolvedId = id || baseId;
+	$: resolvedDisabled =
+		disabled || Boolean(fieldDisabledStore && $fieldDisabledStore);
+	$: fieldError = Boolean(fieldStatusStore && $fieldStatusStore === "error");
 	$: resolvedName = name || `${resolvedId}-radio`;
 	$: resolvedOrientation =
 		orientation === "vertical" ? "vertical" : "horizontal";
@@ -171,14 +180,14 @@
 
 	$: selectedStore.set(selected);
 	$: nameStore.set(resolvedName);
-	$: disabledStore.set(disabled);
+	$: disabledStore.set(resolvedDisabled);
 	$: readonlyStore.set(readonly);
 	$: errorStore.set(error);
 	$: requiredStore.set(required);
 	$: labelPositionStore.set(resolvedLabelPosition);
 
 	function selectValue(itemValue) {
-		if (disabled || readonly || itemValue === undefined) return;
+		if (resolvedDisabled || readonly || itemValue === undefined) return;
 		if (selected === itemValue) return;
 		selected = itemValue;
 		value = itemValue;
@@ -200,14 +209,20 @@
 		selectValue,
 	});
 
-	$: isError = !disabled && !readonly && error;
-	$: hasLabel = Boolean(label);
-	$: hasDescription = Boolean($$slots.description) || Boolean(description);
+	$: isError = !resolvedDisabled && !readonly && (error || fieldError);
+	$: hasLabel = Boolean(label) && !fieldContext;
+	$: hasDescription =
+		(Boolean($$slots.description) || Boolean(description)) && !fieldContext;
 	$: descriptionId = hasDescription ? `${resolvedId}-description` : "";
-	$: hasErrorMessage = isError && Boolean(errorMessage);
+	$: hasErrorMessage = isError && Boolean(errorMessage) && !fieldContext;
 	$: errorId = hasErrorMessage ? `${resolvedId}-error` : "";
 	$: resolvedDescribedBy =
-		[$$restProps["aria-describedby"], descriptionId, errorId]
+		[
+			$$restProps["aria-describedby"],
+			descriptionId,
+			errorId,
+			fieldDescribedByStore ? $fieldDescribedByStore : "",
+		]
 			.filter(Boolean)
 			.join(" ") || undefined;
 
@@ -215,7 +230,7 @@
 		"atl-radio-group",
 		`atl-radio-group--${resolvedOrientation}`,
 		resolvedLabelPosition === "start" && "atl-radio-group--label-start",
-		disabled && "atl-radio-group--disabled",
+		resolvedDisabled && "atl-radio-group--disabled",
 		readonly && "atl-radio-group--readonly",
 		isError && "atl-radio-group--error",
 		$$restProps.class,
@@ -279,7 +294,7 @@
 	{...$$restProps}
 	id={resolvedId}
 	class={resolvedClasses}
-	{disabled}
+	disabled={resolvedDisabled}
 	aria-describedby={resolvedDescribedBy}
 	on:keydown={handleKeyDown}
 >
@@ -293,8 +308,7 @@
 				{optional}
 				{optionalLabel}
 				{visuallyHidden}
-				{required}
-				{disabled}
+				disabled={resolvedDisabled}
 			>
 				<svelte:fragment slot="description">
 					<slot name="description" />
@@ -309,8 +323,7 @@
 				{optional}
 				{optionalLabel}
 				{visuallyHidden}
-				{required}
-				{disabled}
+				disabled={resolvedDisabled}
 				{description}
 			/>
 		{/if}

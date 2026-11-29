@@ -5,6 +5,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import AtlLabel from './Label/AtlLabel.svelte';
+	import { getFieldContext } from './utils/field-context.js';
+
+	const fieldContext = getFieldContext();
+	const fieldIdStore = fieldContext?.fieldId;
+	const fieldDisabledStore = fieldContext?.disabled;
+	const fieldRequiredStore = fieldContext?.required;
+	const fieldStatusStore = fieldContext?.status;
+	const fieldDescribedByStore = fieldContext?.describedBy;
 
 	type Status = 'default' | 'success' | 'error';
 	type Resize = 'none' | 'vertical' | 'horizontal' | 'both';
@@ -35,10 +43,28 @@
 	let baseHeight: number = 0;
 
 	const fallbackId = `atl-textarea-${++textareaCounter}`;
-	$: textareaId = id || fallbackId;
-	$: descriptionId = description ? `${textareaId}-description` : '';
-	$: isSuccess = status === 'success';
-	$: isError = status === 'error';
+	$: showOwnLabel = Boolean(label) && !fieldContext;
+	$: textareaId =
+		id ||
+		(fieldContext && !fieldContext.isFieldset && fieldIdStore
+			? $fieldIdStore
+			: '') ||
+		fallbackId;
+	$: resolvedDisabled =
+		disabled || Boolean(fieldDisabledStore && $fieldDisabledStore);
+	$: resolvedRequired =
+		required || Boolean(fieldRequiredStore && $fieldRequiredStore);
+	$: inheritedStatus =
+		fieldStatusStore && $fieldStatusStore === 'error' ? 'error' : 'default';
+	$: resolvedStatus = status !== 'default' ? status : inheritedStatus;
+	$: descriptionId =
+		description && showOwnLabel ? `${textareaId}-description` : '';
+	$: describedBy =
+		[descriptionId, fieldDescribedByStore ? $fieldDescribedByStore : '']
+			.filter(Boolean)
+			.join(' ') || undefined;
+	$: isSuccess = resolvedStatus === 'success';
+	$: isError = resolvedStatus === 'error';
 
 	function calculateBaseHeight() {
 		if (!textareaEl) return;
@@ -88,8 +114,8 @@
 	}
 </script>
 
-<div class="atl-textarea {status}">
-	{#if label}
+<div class="atl-textarea {resolvedStatus}">
+	{#if showOwnLabel}
 		<AtlLabel
 			inputId={textareaId}
 			{descriptionId}
@@ -97,8 +123,7 @@
 			{optional}
 			{visuallyHidden}
 			{isLegend}
-			{required}
-			{disabled}
+			disabled={resolvedDisabled}
 			{description}
 		/>
 	{/if}
@@ -113,12 +138,12 @@
 		bind:this={textareaEl}
 		bind:value
 		{placeholder}
-		{disabled}
+		disabled={resolvedDisabled}
 		{readonly}
-		{required}
+		required={resolvedRequired}
 		{rows}
 		aria-invalid={isError || undefined}
-		aria-describedby={descriptionId || undefined}
+		aria-describedby={describedBy}
 		on:input={handleInput}
 		style="
 			resize: {autosize ? 'vertical' : resizable ? resize : 'none'};

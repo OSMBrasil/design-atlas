@@ -6,8 +6,8 @@
 	 * default, or a semantic `<legend class="atl-label">` (with no `for`
 	 * attribute) when `isLegend` is `true`. Supports an optional leading icon
 	 * from `@design-atlas/ms-icons`, localized `(optional)` indicator via
-	 * `AtlLocaleProvider`, required visual asterisk, visually-hidden `.sr-only`
-	 * mode, and helper description text or slotted markup.
+	 * `AtlLocaleProvider`, visually-hidden `.sr-only` mode, and helper
+	 * description text or slotted markup.
 	 *
 	 * @component
 	 * @slot default - Custom label markup inside `<label>` or `<legend>` (falls back to the `label` prop).
@@ -80,12 +80,6 @@
 	export let disabled = false;
 
 	/**
-	 * Displays a decorative required asterisk (`*`, `aria-hidden="true"`) next to the label text.
-	 * @type {boolean}
-	 */
-	export let required = false;
-
-	/**
 	 * Plain-text helper description displayed below the label when the `description` slot is not provided.
 	 * @type {string}
 	 */
@@ -118,9 +112,6 @@
 				>
 			{/if}
 			<slot>{label}</slot>
-			{#if required}
-				<span aria-hidden="true" class="atl-label__required">*</span>
-			{/if}
 			{#if optional}
 				<span class="atl-label__optional">{resolvedOptionalLabel}</span>
 			{/if}
@@ -150,9 +141,6 @@
 				>
 			{/if}
 			<slot>{label}</slot>
-			{#if required}
-				<span aria-hidden="true" class="atl-label__required">*</span>
-			{/if}
 			{#if optional}
 				<span class="atl-label__optional">{resolvedOptionalLabel}</span>
 			{/if}
@@ -170,7 +158,7 @@
 	.atl-label {
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: 0.125rem;
 		width: fit-content;
 		color: var(--color-emphasized);
 		padding: 0;
@@ -213,13 +201,9 @@
 			flex-shrink: 0;
 		}
 
-		& .atl-label__required {
-			color: var(--color-error);
-		}
-
 		& .atl-label__optional {
 			color: var(--color-base);
-			font-weight: var(--font-weight-light);
+			font-weight: var(--font-weight-regular);
 			line-height: var(--line-height-label);
 			margin-inline-start: var(--spacing-4);
 		}

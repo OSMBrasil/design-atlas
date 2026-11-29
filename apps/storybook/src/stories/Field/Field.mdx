@@ -1,0 +1,183 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as FieldStories from "./Field.stories.svelte";
+
+<Meta of={FieldStories} />
+
+# Field
+
+## Overview
+
+**Field** (`AtlField`) is a pure wrapper for form controls. It adds an accessible label, an optional description, help text, and an inline validation message around any control (TextInput, TextArea, Select, Checkbox/Radio groups, ToggleSwitch, and so on). It does not render an input itself. Field state (`id`, `aria-describedby`, `disabled`, `required`, and validation `status`) is shared with descendant controls through Svelte context (`"atl-field"`), so wired controls pick it up automatically. Set `isFieldset={true}` to wrap a group of inputs in a semantic `<fieldset>` + `<legend>`.
+
+<Canvas of={FieldStories.BasicUsage} />
+
+<Controls of={FieldStories.BasicUsage} />
+
+## Examples
+
+### Optional
+
+Fields are assumed required by default. Set `optional={true}` to flag an optional field with the localized `(optional)` indicator. No asterisk is used.
+
+<Canvas of={FieldStories.Optional} />
+
+### Help text
+
+The `helpText` snippet adds guidance below the control and accepts markup (for example a character counter). It is linked to the control via `aria-describedby`.
+
+<Canvas of={FieldStories.HelpText} />
+
+### Validation: error
+
+Set `status="error"` and `messages.error` to show an inline error message (`role="alert"`). The wrapped control receives error styling automatically.
+
+<Canvas of={FieldStories.ValidationError} />
+
+### Validation: warning
+
+A warning shows only the message—inputs do not display a visual warning state.
+
+<Canvas of={FieldStories.ValidationWarning} />
+
+### Validation: success
+
+A success message uses `role="status"`. Inputs do not display a visual success state from the field.
+
+<Canvas of={FieldStories.ValidationSuccess} />
+
+### Rich validation message
+
+The `error` snippet overrides `messages.error` with rich markup (links, emphasis). The `warning` and `success` snippets work the same way.
+
+<Canvas of={FieldStories.RichErrorMessage} />
+
+### Fieldset with a radio group
+
+Set `isFieldset={true}` for a group of inputs: the wrapper becomes a `<fieldset>` with a `<legend>`. The group inherits disabled and error state from the field.
+
+<Canvas of={FieldStories.FieldsetRadioGroup} />
+
+### Nested fields
+
+Nest fields inside a fieldset when each input needs its own label and validation. Nested labels use a regular font weight and inherit `disabled` from the parent.
+
+<Canvas of={FieldStories.NestedFields} />
+
+### Disabled
+
+`disabled={true}` disables the whole field and propagates to the wrapped control and nested fields.
+
+<Canvas of={FieldStories.Disabled} />
+
+### Hidden label
+
+`hideLabel={true}` visually hides the label and description while keeping the accessible name for screen readers.
+
+<Canvas of={FieldStories.HiddenLabel} />
+
+### Wrapping a Select
+
+Field wraps any control. A Select inherits the field id and description; its own label is suppressed inside the field.
+
+<Canvas of={FieldStories.WithSelect} />
+
+### Wrapping a ToggleSwitch
+
+A ToggleSwitch inside Field takes the field label as its accessible name and inherits disabled state.
+
+<Canvas of={FieldStories.WithToggleSwitch} />
+
+## Technical implementation
+
+### Events
+
+`AtlField` does not dispatch custom events. It forwards native events from the wrapped control (which dispatches its own events, such as `AtlTextInput`'s `input`). Validation timing is up to you: set `status` and `messages` on input, change, or blur.
+
+### Props
+
+`$$restProps` (including `class`, `style`, and `data-*`) are spread to the root `<div>` (or `<fieldset>` when `isFieldset`).
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlField` | `id` | `string` | auto-generated (`createIdScope`) | ID base for the control association and the description/help-text/message ID prefixes. |
+| `AtlField` | `label` | `string` | `""` | Plain-text label rendered via `<AtlLabel>` when the `label` slot is not provided. |
+| `AtlField` | `labelIcon` | `IconDefinition \| string \| null` | `""` | Decorative icon before the label text. Avoid when the control already has a start icon. |
+| `AtlField` | `labelDescription` | `string` | `""` | Helper description below the label, linked via `aria-describedby`. |
+| `AtlField` | `optional` | `boolean` | `false` | Displays the localized optional indicator. |
+| `AtlField` | `optionalLabel` | `string` | `""` (`"(optional)"` via locale) | Custom optional indicator text. |
+| `AtlField` | `hideLabel` | `boolean` | `false` | Visually hides the label and description (`.sr-only`). |
+| `AtlField` | `isFieldset` | `boolean` | `false` | Wraps the field in a semantic `<fieldset>` + `<legend>` for a group of inputs. |
+| `AtlField` | `disabled` | `boolean` | `false` | Disables the field and propagates to descendant controls and nested fields. |
+| `AtlField` | `required` | `boolean` | `false` | Propagates `required` to descendant controls for native validation. No visual asterisk. |
+| `AtlField` | `status` | `"default" \| "error" \| "warning" \| "success"` | `"default"` | Validation status; controls which message shows and propagates error styling. |
+| `AtlField` | `messages` | `{ error?: string, warning?: string, success?: string }` | `{}` | Validation message text keyed by status. |
+| `AtlField` | `ref` | `HTMLDivElement \| HTMLFieldSetElement \| null` (bindable) | `null` | Reference to the root element. |
+
+### Slots
+
+`AtlField` is a legacy-syntax component that exposes slots. In Svelte 5 you fill them with snippets (`{#snippet name()}…{/snippet}`), which map to the slots of the same name; the default content maps to the default slot.
+
+| Component | Slot | Description |
+| --- | --- | --- |
+| `AtlField` | `default` | The form control or group. Receives `{ fieldId, describedBy, disabled, required, status }` slot props for manual wiring. |
+| `AtlField` | `label` | Custom label markup (falls back to the `label` prop). |
+| `AtlField` | `description` | Custom helper description below the label (falls back to `labelDescription`). |
+| `AtlField` | `helpText` | Supplementary guidance below the control (accepts markup). |
+| `AtlField` | `error` | Rich error message content (used when `status` is `"error"`; falls back to `messages.error`). |
+| `AtlField` | `warning` | Rich warning message content (used when `status` is `"warning"`). |
+| `AtlField` | `success` | Rich success message content (used when `status` is `"success"`). |
+
+### Context wiring
+
+`AtlField` provides `"atl-field"` context with stores (`fieldId`, `describedBy`, `disabled`, `required`, `status`) and a static `isFieldset`. Wired controls (`AtlTextInput`, `AtlTextArea`, `AtlSelect`, `AtlToggleSwitch`, `AtlCheckboxGroup`, `AtlRadioGroup`) consume it: they adopt `fieldId` as their own id only when `isFieldset` is `false`, merge `describedBy`, OR `disabled`/`required`, and apply error styling when `status` is `"error"`. A control's own label/description is suppressed inside a field so the field is the single source of labeling.
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to the next/previous interactive element within the field (the wrapped control). |
+| `Enter` / `Space` | Activates the focused control (native behavior of the wrapped control). |
+
+## Accessibility
+
+### Keyboard interaction
+
+Field adds no interactive element of its own; keyboard behavior comes from the wrapped control. Refer to the Keyboard Navigation table above.
+
+### ARIA roles and attributes
+
+- The label is associated with the control via `<label for={fieldId}>` (single control) or a `<legend>` (fieldset).
+- Description, help text, and the validation message are linked to the control via `aria-describedby` (IDs `{id}-description`, `{id}-help-text`, `{id}-message`).
+- The validation message uses `<AtlMessage inline>`, which sets `role="alert"` for error/warning and `role="status"` for success.
+- Error state sets `aria-invalid="true"` on wired controls.
+
+### Accessible name and label
+
+- The accessible name comes from the `label` prop or the `label` slot. With `hideLabel={true}`, `.sr-only` keeps it available to screen readers.
+- Inside a field, a control's own label is suppressed so there is a single accessible name.
+
+### Focus management
+
+- Field does not enter the tab order. Clicking the `<label>` moves focus natively to the control matching `for`.
+- Disabled fields remove their controls from the tab order (native `disabled`).
+
+### Visual and motion adaptation
+
+- Styled with `@design-atlas/css` tokens (`--spacing-8`, `--size-272`, `--size-416`, `--font-family-sans-serif`, `--font-size-12`, `--font-weight-regular`, `--line-height-paragraph`, `--color-base`, `--opacity-50`).
+- Nested fields use a regular-weight label (`--font-weight-regular`) for hierarchy.
+- Validation message animation respects `prefers-reduced-motion` via `AtlMessage`.
+
+### Known limitations
+
+- Controls must be wired to the field context to inherit state automatically; arbitrary third-party controls need the default slot props (`fieldId`, `describedBy`, etc.) for manual wiring.
+- Inputs do not display a visual warning or success state—only the message appears (error styling is propagated).
+- A fieldset applies error styling to all contained controls; for per-input states use nested fields.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Label/description wiring, optional, help text (`BasicUsage`, `Optional`, `HelpText`) | Automated | Not tested | Pending `pnpm test:storybook` run |
+| Validation error/warning/success and rich message (`ValidationError`, `ValidationWarning`, `ValidationSuccess`, `RichErrorMessage`) | Automated | Not tested | Pending `pnpm test:storybook` run |
+| Fieldset, nested fields, disabled, hidden label, Select/ToggleSwitch wrapping (`FieldsetRadioGroup`, `NestedFields`, `Disabled`, `HiddenLabel`, `WithSelect`, `WithToggleSwitch`) | Automated | Not tested | Pending `pnpm test:storybook` run |
+| Screen reader (NVDA / VoiceOver) | Manual | Not tested | No manual screen reader pass recorded |

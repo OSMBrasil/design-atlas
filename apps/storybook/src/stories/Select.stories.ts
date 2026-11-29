@@ -11,7 +11,6 @@ const meta = {
     options: ["Brazil", "Argentina", "Chile"],
     placeholder: "Select an option",
     disabled: false,
-    required: false,
     optional: false,
     description: "",
     variant: "default",
@@ -23,7 +22,6 @@ const meta = {
     placeholder: { control: "text" },
     description: { control: "text" },
     disabled: { control: "boolean" },
-    required: { control: "boolean" },
     optional: { control: "boolean" },
     visuallyHidden: { control: "boolean" },
     isLegend: { control: "boolean" },
@@ -50,7 +48,6 @@ export const Default: Story = {
   },
 };
 export const Disabled: Story = { args: { disabled: true } };
-export const Required: Story = { args: { required: true } };
 export const WithIcon: Story = {
   args: {
     icon: publicIcon,

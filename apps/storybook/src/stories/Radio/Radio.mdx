@@ -103,7 +103,7 @@ On `AtlRadio`, `aria-label`, `aria-labelledby`, and `aria-describedby` passed vi
 | `AtlRadioGroup` | `optionalLabel` | `string` | `""` | Custom optional indicator text when `optional` is `true`. |
 | `AtlRadioGroup` | `visuallyHidden` | `boolean` | `false` | Visually hides the group legend with `.sr-only`. |
 | `AtlRadioGroup` | `isLegend` | `boolean` | `true` | Renders the group label as a semantic `<legend>` inside `<fieldset>` when `true`. |
-| `AtlRadioGroup` | `required` | `boolean` | `false` | Displays a decorative required asterisk (`*`) on the group legend and marks child radio inputs as required. |
+| `AtlRadioGroup` | `required` | `boolean` | `false` | Marks child radio inputs as required for native validation. No visual asterisk is shown. |
 | `AtlRadioGroup` | `disabled` | `boolean` | `false` | Disables the `<fieldset>` and propagates disabled state to all child radios. |
 | `AtlRadioGroup` | `readonly` | `boolean` | `false` | Propagates read-only state (`aria-readonly="true"` and click/Space/Arrow guard) to all child radios. |
 | `AtlRadioGroup` | `error` | `boolean` | `false` | Propagates error state to enabled, non-read-only child radios. |
@@ -155,7 +155,7 @@ Refer to the Keyboard Navigation table above. Same-`name` `<input type="radio">`
 ### ARIA roles and attributes
 
 - Uses native `<input type="radio">` controls inside a `<fieldset>` with `<AtlLabel isLegend={true}>` so assistive technologies announce the group legend, radio role, position in set, and checked state natively.
-- Propagates `required` to child `<input type="radio">` elements (with a decorative `*` on `<AtlLabel>`) when `required={true}`.
+- Propagates `required` to child `<input type="radio">` elements for native validation when `required={true}` (no visual asterisk).
 - Applies `aria-readonly="true"` when `readonly` is active.
 - Applies `aria-invalid="true"` when `error` is active (automatically omitted on `disabled` and `readonly` options, even inside an errored group).
 - Links group and option descriptions and error messages (`role="alert"` on the group error container) via `aria-describedby`.

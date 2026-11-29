@@ -25,7 +25,7 @@ npm install @design-atlas/svelte
 - `AtlAccordion` / `AtlAccordionItem` - Compositional accordion component
 - `AtlButton` / `AtlButtonGroup` - Button and grouped button set components
 - `AtlCheckbox` / `AtlCheckboxGroup` - Checkbox input and group components
-- `AtlField` - Form field wrapper
+- `AtlField` - Form field wrapper (label, description, help text, validation) for form controls
 - `AtlLabel` - Form label component
 - `AtlLink` - Link component
 - `AtlMessage` - Contextual static message and inline validation component

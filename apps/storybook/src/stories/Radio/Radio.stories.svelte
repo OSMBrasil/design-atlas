@@ -75,7 +75,7 @@
       required: {
         control: "boolean",
         description:
-          "Displays a decorative required asterisk (*) on the group legend and marks the group required.",
+          "Marks the group as required (required on child radio inputs for native validation). No visual asterisk is shown.",
         table: { category: "Appearance" },
       },
       selected: {

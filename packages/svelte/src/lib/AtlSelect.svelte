@@ -3,8 +3,14 @@
 	import AtlIcon from './AtlIcon.svelte';
 	import AtlLabel from './Label/AtlLabel.svelte';
 	import { getAtlLocale } from './i18n/messages.js';
+	import { getFieldContext } from './utils/field-context.js';
 
 	const atlLocale = getAtlLocale();
+	const fieldContext = getFieldContext();
+	const fieldIdStore = fieldContext?.fieldId;
+	const fieldDisabledStore = fieldContext?.disabled;
+	const fieldStatusStore = fieldContext?.status;
+	const fieldDescribedByStore = fieldContext?.describedBy;
 
 	// Select props
 	export let options = [];
@@ -22,7 +28,6 @@
 	export let optional = false;
 	export let visuallyHidden = false;
 	export let isLegend = false;
-	export let required = false;
 	export let description = '';
 
 	let isOpen = false;
@@ -30,8 +35,24 @@
 	const buttonId = `atl-select-${Math.random().toString(36).slice(2, 11)}`;
 	let activeIndex = -1;
 
+	$: showOwnLabel = Boolean(label) && !fieldContext;
 	$: resolvedPlaceholder = placeholder || atlLocale.messages.select.placeholder;
-	$: resolvedId = id || buttonId;
+	$: resolvedId =
+		id ||
+		(fieldContext && !fieldContext.isFieldset && fieldIdStore
+			? $fieldIdStore
+			: '') ||
+		buttonId;
+	$: resolvedDisabled =
+		disabled || Boolean(fieldDisabledStore && $fieldDisabledStore);
+	$: isError = Boolean(fieldStatusStore && $fieldStatusStore === 'error');
+	$: describedBy =
+		[
+			$$restProps['aria-describedby'],
+			fieldDescribedByStore ? $fieldDescribedByStore : '',
+		]
+			.filter(Boolean)
+			.join(' ') || undefined;
 	$: labelId = `${resolvedId}-label`;
 	$: valueId = `${resolvedId}-value`;
 	$: listboxId = `${resolvedId}-listbox`;
@@ -45,7 +66,7 @@
 	}
 
 	function openDropdown() {
-		if (disabled) return;
+		if (resolvedDisabled) return;
 		isOpen = true;
 		activeIndex = index >= 0 ? index : options.length > 0 ? 0 : -1;
 	}
@@ -56,7 +77,7 @@
 	}
 
 	function toggleDropdown() {
-		if (disabled) return;
+		if (resolvedDisabled) return;
 		if (isOpen) {
 			closeDropdown();
 		} else {
@@ -71,7 +92,7 @@
 	}
 
 	function handleKeydown(event) {
-		if (disabled) return;
+		if (resolvedDisabled) return;
 
 		switch (event.key) {
 			case 'Enter':
@@ -136,7 +157,7 @@
 <svelte:window on:click={handleClickOutside} />
 
 <div class="atl-select">
-	{#if label}
+	{#if showOwnLabel}
 		<div id={labelId}>
 			<AtlLabel
 				id={resolvedId}
@@ -144,9 +165,8 @@
 				{optional}
 				{visuallyHidden}
 				{isLegend}
-				{required}
 				{description}
-				{disabled}
+				disabled={resolvedDisabled}
 			/>
 		</div>
 	{/if}
@@ -159,14 +179,17 @@
 			class="atl-select__trigger"
 			class:atl-select__trigger--active={variant === 'active'}
 			class:atl-select__trigger--open={isOpen}
-			{disabled}
+			class:error={isError}
+			disabled={resolvedDisabled}
 			on:click={toggleDropdown}
 			on:keydown={handleKeydown}
 			aria-haspopup="listbox"
 			aria-expanded={isOpen}
 			aria-controls={isOpen ? listboxId : undefined}
 			aria-activedescendant={activeOptionId}
-			aria-labelledby={label ? `${labelId} ${valueId}` : valueId}
+			aria-describedby={describedBy}
+			aria-invalid={isError || undefined}
+			aria-labelledby={showOwnLabel ? `${labelId} ${valueId}` : valueId}
 		>
 			{#if icon}
 				<span class="atl-select__icon">
@@ -192,7 +215,7 @@
 				id={listboxId}
 				class="atl-select__menu"
 				role="listbox"
-				aria-labelledby={label ? labelId : resolvedId}
+				aria-labelledby={showOwnLabel ? labelId : resolvedId}
 			>
 				{#each options as option, i}
 					<li
@@ -259,6 +282,10 @@
 			&.atl-select__trigger--open,
 			&.atl-select__trigger--active {
 				border-color: var(--border-color-accent);
+			}
+
+			&.error {
+				border-color: var(--border-color-error);
 			}
 
 			&:disabled {

@@ -28,8 +28,8 @@ Inspect the current repository structure before taking action. Current monorepo 
 - **Icons:** `packages/ms-icons` (`@design-atlas/ms-icons`, rendered via `AtlIcon`).
 
 Also detect:
-- Which Svelte syntax the component uses (Svelte 4 or 5—check before writing comments or stories).
-- Whether the component is single-part or compositional (parent + subcomponents, context stores, slots).
+- Which Svelte syntax the component uses. The project runs **Svelte 5**, which compiles both runes mode (`$props()`/`$bindable()`, `$derived`, `$state`, `$effect`, `{#snippet}`/`{@render}`) and legacy mode (`export let`, `$:`, `<slot>`, `$$slots`, `$$restProps`). **The existing library is legacy — match the surrounding code.** Prefer runes only for greenfield components that do not compose legacy slot-based children; when a component renders legacy children (`AtlLabel`, `AtlMessage`, …) and must pass them content, use legacy syntax to avoid `snippet_conflict` / `snippet_shadowing_prop` errors (`AtlField` was reverted to legacy for this reason). Never use a dynamic `<slot name={...}>`; use static `<slot>` branches. Check the actual file before writing comments or stories.
+- Whether the component is single-part or compositional (parent + subcomponents, context stores, slots/snippets).
 - The language of existing documentation (English—all docs, comments, skills, and code must be in English per `AGENTS.md`).
 - Whether a verification script already exists (for example, `docs:check`).
 
@@ -49,6 +49,7 @@ Also detect:
    - Pass the shared `#snippet template` via `defineMeta({ render: template })`—**never** pass `render={...}` on individual `<Story>` tags (v5 ignores it and falls back to rendering `<AtlComponent {...args} />` without slotted children).
    - Type the template parameter with `ComponentProps<typeof Atl<Name>>` from `"svelte"`—**never** `Args<typeof Story>`, which causes a circular TypeScript error when `defineMeta` references `template`.
    - Do **not** create `.svelte` wrapper components for slotted/compositional components; compose `<AtlParent>` and `<AtlChild>` directly inside `#snippet template`.
+   - Stories files are always runes mode (`#snippet template` is required by `addon-svelte-csf` v5), so pass component content as snippets — implicit children for the default content and `{#snippet name()}…{/snippet}` for named content. Snippets map to legacy `<slot name="…">` of the same name when the target component is legacy, so this works for both runes and legacy components. Do **not** use `<svelte:fragment slot="…">` / `slot=` in a stories file. In the MDX, document a legacy component's content API as a "Slots" table and a runes component's as "Snippets".
    - Omit `subcomponents` from `defineMeta` when pairing with an attached `<Component>.mdx` page so Controls does not display a redundant subcomponent tab.
    - Use `BasicUsage` as the primary story name, plus one story per variant, layout option, and relevant state (`SingleMode`, `SingleItem`, `AlignStart`, `NoOutline`, `Disabled`, `DisabledItemKeyboardSkip`, `WithComponents`, `Error`, icon-only, etc.).
    - Group `argTypes` by category (`Content`, `Appearance`, `Behavior`, `State`, `Events`) with clear descriptions.

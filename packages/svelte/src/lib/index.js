@@ -5,7 +5,7 @@ export { AtlButton, AtlButtonGroup } from "./Button/index.js";
 export { AtlLabel } from "./Label/index.js";
 export { AtlCheckbox, AtlCheckboxGroup } from "./Checkbox/index.js";
 export { default as AtlContainer } from "./AtlContainer.svelte";
-export { default as AtlField } from "./AtlField.svelte";
+export { AtlField } from "./Field/index.js";
 export { default as AtlIcon } from "./AtlIcon.svelte";
 export { default as AtlLink } from "./AtlLink.svelte";
 export { default as AtlLocaleProvider } from "./AtlLocaleProvider.svelte";
