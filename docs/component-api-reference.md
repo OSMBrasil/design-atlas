@@ -47,8 +47,6 @@
 | `selected` | `boolean` | `false` | Standalone pressed/selected visual state. |
 | `icon` | `unknown` | `null` | Optional icon definition from `@design-atlas/ms-icons`. |
 | `iconPosition` | `"start" \| "end"` | `"start"` | Placement of the icon relative to the label. |
-| `iconOnly` | `boolean` | `false` | Renders a compact square icon-only button; requires `iconDescription` or `aria-label`. |
-| `iconDescription` | `string` | `""` | Accessible label and tooltip title for `iconOnly` buttons. |
 | `href` | `string` | `undefined` | Renders an `<a>` anchor element instead of `<button>` when provided. |
 | `ref` | `HTMLButtonElement \| HTMLAnchorElement \| null` | `null` | Reference to the underlying `<button>` or `<a>` element. |
 | `class` | `string` | `""` | Additional CSS classes merged onto the root element. |
@@ -200,6 +198,29 @@
 | `class` | `string` | `""` | — |
 | `className` | `string` | `""` | — |
 | `ref` | `null \| HTMLSpanElement \| SVGSVGElement` | `null` | — |
+
+## `AtlIconButton`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `import("@design-atlas/ms-icons").IconDefinition \| string \| null` | `null` | — |
+| `label` | `string` | `""` | — |
+| `kind` | `AtlIconButtonKind \| undefined` | `undefined` | — |
+| `type` | `string` | `"button"` | — |
+| `disabled` | `boolean` | `false` | — |
+| `value` | `unknown` | `undefined` | — |
+| `selected` | `boolean` | `false` | — |
+| `href` | `string \| undefined` | `undefined` | — |
+| `ref` | `null \| HTMLAnchorElement \| HTMLButtonElement` | `null` | — |
+| `class` | `string` | `""` | — |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `onclick` | `((event: MouseEvent) => void) \| undefined` | — |
 
 ## `AtlLabel`
 

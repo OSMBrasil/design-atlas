@@ -3,6 +3,7 @@
   import { defineMeta } from "@storybook/addon-svelte-csf";
   import { expect } from "storybook/test";
   import AtlButton from "@atlas/Button/AtlButton.svelte";
+  import AtlIconButton from "@atlas/Button/AtlIconButton.svelte";
   import AtlButtonGroup from "@atlas/Button/AtlButtonGroup.svelte";
 
   const { Story } = defineMeta({
@@ -259,24 +260,9 @@
       bind:selected={activeTool}
       ariaLabel="Map editing tools"
     >
-      <AtlButton
-        value="pan"
-        icon="explore-fill"
-        iconOnly
-        iconDescription="Explore map"
-      />
-      <AtlButton
-        value="pin"
-        icon="pin_drop-fill"
-        iconOnly
-        iconDescription="Drop pin"
-      />
-      <AtlButton
-        value="edit"
-        icon="edit-fill"
-        iconOnly
-        iconDescription="Edit feature"
-      />
+      <AtlIconButton value="pan" icon="explore-fill" label="Explore map" />
+      <AtlIconButton value="pin" icon="pin_drop-fill" label="Drop pin" />
+      <AtlIconButton value="edit" icon="edit-fill" label="Edit feature" />
     </AtlButtonGroup>
   {/snippet}
 </Story>

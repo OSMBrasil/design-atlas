@@ -235,6 +235,7 @@
   --spacing-8: var(--dimension-8, 0.5rem);
   --spacing-12: var(--dimension-12, 0.75rem);
   --spacing-16: var(--dimension-16, 1rem);
+  --spacing-20: var(--dimension-20, 1.25rem);
   --spacing-24: var(--dimension-24, 1.5rem);
   --spacing-32: var(--dimension-32, 2rem);
   --spacing-40: var(--dimension-40, 2.5rem);

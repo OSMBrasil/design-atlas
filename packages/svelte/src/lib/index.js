@@ -1,7 +1,7 @@
 // Export all Svelte components
 export { AtlAccordion, AtlAccordionItem } from "./Accordion/index.js";
 export { AtlMessage } from "./Message/index.js";
-export { AtlButton, AtlButtonGroup } from "./Button/index.js";
+export { AtlButton, AtlButtonGroup, AtlIconButton } from "./Button/index.js";
 export { AtlLabel } from "./Label/index.js";
 export { AtlCheckbox, AtlCheckboxGroup } from "./Checkbox/index.js";
 export { AtlContainer } from "./Container/index.js";

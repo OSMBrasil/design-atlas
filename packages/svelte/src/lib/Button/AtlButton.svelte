@@ -3,10 +3,10 @@
 	 * Primary interactive action trigger (`AtlButton`).
 	 *
 	 * Supports four visual kinds (`primary`, `outline`, `ghost`, `danger`),
-	 * optional leading or trailing `@design-atlas/ms-icons` icons, `iconOnly`
-	 * mode with accessible `iconDescription`, toggle/switch selection (standalone
-	 * or coordinated by `<AtlButtonGroup>`), and link rendering when `href` is
-	 * provided.
+	 * optional leading or trailing `@design-atlas/ms-icons` icons with optical
+	 * edge padding (`--spacing-20` on the icon side), toggle/switch selection
+	 * (standalone or coordinated by `<AtlButtonGroup>`), and link rendering when
+	 * `href` is provided. For icon-only buttons, use `<AtlIconButton>`.
 	 *
 	 */
 	import { getContext, type Snippet } from "svelte";
@@ -64,18 +64,6 @@
 		 */
 		iconPosition?: "start" | "end";
 		/**
-		 * Renders a compact square icon-only button; requires `iconDescription` or `aria-label`.
-		 * @default false
-		 * @since 0.1.0
-		 */
-		iconOnly?: boolean;
-		/**
-		 * Accessible label and tooltip title for `iconOnly` buttons.
-		 * @default ""
-		 * @since 0.1.0
-		 */
-		iconDescription?: string;
-		/**
 		 * Renders an `<a>` anchor element instead of `<button>` when provided.
 		 * @since 0.1.0
 		 */
@@ -119,8 +107,6 @@
 		selected = false,
 		icon = null,
 		iconPosition = "start",
-		iconOnly = false,
-		iconDescription = "",
 		href = undefined,
 		ref = $bindable(null),
 		class: className = "",
@@ -152,22 +138,15 @@
 		[
 			"atl-button",
 			`atl-button--${activeKind}`,
-			hasIcon && !iconOnly && "atl-button--with-icon",
-			iconOnly && "atl-button--icon-only",
+			hasIcon && "atl-button--with-icon",
+			hasIcon && iconPosition === "start" && "atl-button--icon-start",
+			hasIcon && iconPosition === "end" && "atl-button--icon-end",
 			isSelected && "atl-button--selected",
 			disabled && "atl-button--disabled",
 			className,
 		]
 			.filter(Boolean)
 			.join(" "),
-	);
-	const resolvedAriaLabel = $derived(
-		restProps["aria-label"] ??
-			(iconOnly && iconDescription ? iconDescription : undefined),
-	);
-	const resolvedTitle = $derived(
-		restProps.title ??
-			(iconOnly && iconDescription ? iconDescription : undefined),
 	);
 	const resolvedAriaPressed = $derived(
 		restProps["aria-pressed"] ??
@@ -189,19 +168,15 @@
 		{...restProps}
 		href={disabled ? undefined : href}
 		class={resolvedClasses}
-		aria-label={resolvedAriaLabel}
 		aria-disabled={disabled ? "true" : undefined}
 		tabindex={disabled ? -1 : restProps.tabindex}
-		title={resolvedTitle}
 		onclick={handleClick}
 	>
-		{#if hasIcon && (iconOnly || iconPosition === "start")}
+		{#if hasIcon && iconPosition === "start"}
 			<AtlIcon {icon} size="20px" />
 		{/if}
-		{#if !iconOnly}
-			<span class="atl-button__label">{@render children?.()}</span>
-		{/if}
-		{#if hasIcon && !iconOnly && iconPosition === "end"}
+		<span class="atl-button__label">{@render children?.()}</span>
+		{#if hasIcon && iconPosition === "end"}
 			<AtlIcon {icon} size="20px" />
 		{/if}
 	</a>
@@ -212,18 +187,14 @@
 		class={resolvedClasses}
 		{type}
 		{disabled}
-		aria-label={resolvedAriaLabel}
 		aria-pressed={resolvedAriaPressed}
-		title={resolvedTitle}
 		onclick={handleClick}
 	>
-		{#if hasIcon && (iconOnly || iconPosition === "start")}
+		{#if hasIcon && iconPosition === "start"}
 			<AtlIcon {icon} size="20px" />
 		{/if}
-		{#if !iconOnly}
-			<span class="atl-button__label">{@render children?.()}</span>
-		{/if}
-		{#if hasIcon && !iconOnly && iconPosition === "end"}
+		<span class="atl-button__label">{@render children?.()}</span>
+		{#if hasIcon && iconPosition === "end"}
 			<AtlIcon {icon} size="20px" />
 		{/if}
 	</button>
@@ -330,9 +301,12 @@
 			padding-inline: var(--spacing-24);
 		}
 
-		&.atl-button--icon-only {
-			width: var(--dimension-36);
-			padding: 0;
+		&.atl-button--icon-start {
+			padding-inline-start: var(--spacing-20);
+		}
+
+		&.atl-button--icon-end {
+			padding-inline-end: var(--spacing-20);
 		}
 
 		&:disabled,

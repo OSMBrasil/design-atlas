@@ -10,6 +10,12 @@ const SSR_COMPONENTS = [
     expectedMarkup: /<button\b[^>]*class="[^"]*atl-button--primary/,
   },
   {
+    name: "AtlIconButton",
+    path: "Button/AtlIconButton.svelte",
+    props: { kind: "primary", icon: "edit-fill", label: "Edit" },
+    expectedMarkup: /<button\b[^>]*class="[^"]*atl-icon-button--primary/,
+  },
+  {
     name: "AtlCheckbox",
     path: "Checkbox/AtlCheckbox.svelte",
     props: { label: "Remember me", checked: true },

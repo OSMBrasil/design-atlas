@@ -7,6 +7,7 @@ test("ARIA & restProps forwarding across scoped components", async () => {
     ["Accordion/AtlAccordion.svelte", { class: "custom-acc", "data-testid": "acc" }],
     ["Button/AtlButton.svelte", { class: "custom-btn", "data-testid": "btn", "aria-label": "Save" }],
     ["Button/AtlButtonGroup.svelte", { class: "custom-grp", "data-testid": "grp", ariaLabel: "Actions" }],
+    ["Button/AtlIconButton.svelte", { class: "custom-ibtn", "data-testid": "ibtn", icon: "edit-fill", label: "Edit" }],
     ["Button/AtlCloseButton.svelte", { class: "custom-close", "data-testid": "close" }],
     ["Checkbox/AtlCheckbox.svelte", { class: "custom-chk", "data-testid": "chk", label: "Accept" }],
     ["Checkbox/AtlCheckboxGroup.svelte", { class: "custom-chkg", "data-testid": "chkg", ariaLabel: "Options" }],

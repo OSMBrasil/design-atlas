@@ -4,6 +4,7 @@
   import { expect } from "storybook/test";
   import { icons } from "@design-atlas/ms-icons";
   import AtlButton from "@atlas/Button/AtlButton.svelte";
+  import AtlIconButton from "@atlas/Button/AtlIconButton.svelte";
 
   const fillIconNames = Object.keys(icons).filter((name) =>
     name.endsWith("-fill"),
@@ -184,16 +185,12 @@
 
 <Story
   name="IconOnly"
-  args={{
-    icon: "edit-fill",
-    iconOnly: true,
-    iconDescription: "Edit feature",
-  }}
+  asChild
   parameters={{
     docs: {
       description: {
         story:
-          "Square icon-only button (`iconOnly={true}`). Always provide `iconDescription` so screen readers announce an accessible name.",
+          "Dedicated square icon-only button (`AtlIconButton`). Always provide `label` (or `aria-label`) so screen readers announce an accessible name.",
       },
     },
   }}
@@ -201,7 +198,9 @@
     const button = canvas.getByRole("button", { name: "Edit feature" });
     await expect(button).toBeVisible();
   }}
-/>
+>
+  <AtlIconButton icon="edit-fill" label="Edit feature" />
+</Story>
 
 <Story
   name="AsLink"

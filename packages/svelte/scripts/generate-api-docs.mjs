@@ -16,6 +16,7 @@ const SCOPED_COMPONENTS = new Set([
   "AtlContainer",
   "AtlField",
   "AtlIcon",
+  "AtlIconButton",
   "AtlLabel",
   "AtlLink",
   "AtlLocaleProvider",
