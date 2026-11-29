@@ -87,6 +87,18 @@ const SSR_COMPONENTS = [
     props: { kind: "info", subtitle: "Saved" },
     expectedMarkup: /class="[^"]*atl-message/,
   },
+  {
+    name: "AtlIcon",
+    path: "Icon/AtlIcon.svelte",
+    props: { icon: "info-fill", label: "Information" },
+    expectedMarkup: /<svg\b[^>]*class="[^"]*atl-icon/,
+  },
+  {
+    name: "AtlLink",
+    path: "Link/AtlLink.svelte",
+    props: { href: "https://openstreetmap.org", external: true },
+    expectedMarkup: /<a\b[^>]*class="[^"]*atl-link/,
+  },
 ];
 
 for (const { name, path, props, expectedMarkup } of SSR_COMPONENTS) {

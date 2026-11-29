@@ -1,7 +1,7 @@
 <script lang="ts">
     import { createEventDispatcher } from 'svelte';
     import { chevronRight, type IconDefinition } from '@design-atlas/ms-icons';
-    import AtlIcon from './AtlIcon.svelte';
+    import AtlIcon from './Icon/AtlIcon.svelte';
     import AtlTooltip from './AtlTooltip.svelte';
     import { getAtlLocale } from './i18n/messages.js';
 

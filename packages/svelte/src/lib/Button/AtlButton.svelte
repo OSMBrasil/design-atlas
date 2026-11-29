@@ -10,7 +10,7 @@
 	 *
 	 */
 	import { getContext, type Snippet } from "svelte";
-	import AtlIcon from "../AtlIcon.svelte";
+	import AtlIcon from "../Icon/AtlIcon.svelte";
 
 	type AtlButtonKind = "primary" | "outline" | "ghost" | "danger";
 

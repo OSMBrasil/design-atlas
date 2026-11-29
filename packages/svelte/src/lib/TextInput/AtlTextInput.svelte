@@ -8,7 +8,7 @@
 		close as closeIcon,
 		person,
 	} from "@design-atlas/ms-icons";
-	import AtlIcon from "../AtlIcon.svelte";
+	import AtlIcon from "../Icon/AtlIcon.svelte";
 	import AtlCloseButton from "../Button/AtlCloseButton.svelte";
 	import { getAtlLocale } from "../i18n/messages.js";
 	import { getFieldContext } from "../utils/field-context.js";

@@ -7,7 +7,7 @@
 <script lang="ts">
     import { getContext, onMount, type Snippet } from "svelte";
     import { keyboardArrowDown, keyboardArrowUp } from "@design-atlas/ms-icons";
-    import AtlIcon from "../AtlIcon.svelte";
+    import AtlIcon from "../Icon/AtlIcon.svelte";
     import { splitAriaNaming } from "../utils/aria-naming.js";
     import { useId } from "../utils/id-scope.js";
 

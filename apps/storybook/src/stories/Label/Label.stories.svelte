@@ -4,7 +4,7 @@
   import { expect } from "storybook/test";
   import { icons } from "@design-atlas/ms-icons";
   import AtlLabel from "@atlas/Label/AtlLabel.svelte";
-  import AtlLink from "@atlas/AtlLink.svelte";
+  import AtlLink from "@atlas/Link/AtlLink.svelte";
 
   const fillIconNames = Object.keys(icons).filter((name) =>
     name.endsWith("-fill"),

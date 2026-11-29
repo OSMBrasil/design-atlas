@@ -29,9 +29,17 @@
       "svelte": "./dist/Field/index.js",
       "import": "./dist/Field/index.js"
     },
+    "./Icon": {
+      "svelte": "./dist/Icon/index.js",
+      "import": "./dist/Icon/index.js"
+    },
     "./Label": {
       "svelte": "./dist/Label/index.js",
       "import": "./dist/Label/index.js"
+    },
+    "./Link": {
+      "svelte": "./dist/Link/index.js",
+      "import": "./dist/Link/index.js"
     },
     "./Message": {
       "svelte": "./dist/Message/index.js",

@@ -3704,26 +3704,25 @@
     },
     {
       "moduleName": "AtlIcon",
-      "filePath": "dist/AtlIcon.svelte",
+      "filePath": "dist/Icon/AtlIcon.svelte",
       "source": {
         "start": {
           "line": 1,
           "column": 0
         },
         "end": {
-          "line": 71,
+          "line": 128,
           "column": 0
         }
       },
-      "syntaxMode": "legacy",
+      "syntaxMode": "runes",
       "scriptLanguage": "ts",
       "props": [
         {
           "name": "icon",
           "kind": "let",
-          "description": "IconDefinition from `@design-atlas/ms-icons` or its string name (e.g. `\"info\"`, `\"info-fill\"`).\nPassing raw HTML/SVG strings is deprecated and kept temporarily for backwards compatibility.",
-          "type": "IconDefinition | string | null",
-          "typeSource": "typescript",
+          "type": "import(\"@design-atlas/ms-icons\").IconDefinition | string | null",
+          "typeSource": "jsdoc",
           "value": "null",
           "defaultValue": {
             "raw": "null",
@@ -3737,12 +3736,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 8,
-              "column": 1
+              "line": 52,
+              "column": 2
             },
             "end": {
-              "line": 8,
-              "column": 56
+              "line": 52,
+              "column": 13
             }
           }
         },
@@ -3750,10 +3749,10 @@
           "name": "size",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "'1.5rem'",
+          "typeSource": "default",
+          "value": "\"1.5rem\"",
           "defaultValue": {
-            "raw": "'1.5rem'",
+            "raw": "\"1.5rem\"",
             "kind": "literal",
             "value": "1.5rem"
           },
@@ -3764,12 +3763,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 9,
-              "column": 1
+              "line": 53,
+              "column": 2
             },
             "end": {
-              "line": 9,
-              "column": 36
+              "line": 53,
+              "column": 17
             }
           }
         },
@@ -3777,10 +3776,10 @@
           "name": "label",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "''",
+          "typeSource": "default",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -3791,12 +3790,40 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 10,
-              "column": 1
+              "line": 54,
+              "column": 2
             },
             "end": {
-              "line": 10,
-              "column": 31
+              "line": 54,
+              "column": 12
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "extraClass",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 55,
+              "column": 2
+            },
+            "end": {
+              "line": 55,
+              "column": 24
             }
           }
         },
@@ -3804,10 +3831,10 @@
           "name": "className",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "''",
+          "typeSource": "default",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "''",
+            "raw": "\"\"",
             "kind": "literal",
             "value": ""
           },
@@ -3818,12 +3845,40 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 11,
-              "column": 1
+              "line": 56,
+              "column": 2
             },
             "end": {
-              "line": 11,
-              "column": 35
+              "line": 56,
+              "column": 16
+            }
+          }
+        },
+        {
+          "name": "ref",
+          "kind": "let",
+          "bindable": true,
+          "type": "null | HTMLSpanElement | SVGSVGElement",
+          "typeSource": "inferred",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 57,
+              "column": 2
+            },
+            "end": {
+              "line": 57,
+              "column": 63
             }
           }
         }
@@ -3833,6 +3888,10 @@
       "events": [],
       "typedefs": [],
       "generics": null,
+      "rest_props": {
+        "type": "Element",
+        "name": "svg"
+      },
       "contexts": []
     },
     {
@@ -4341,25 +4400,25 @@
     },
     {
       "moduleName": "AtlLink",
-      "filePath": "dist/AtlLink.svelte",
+      "filePath": "dist/Link/AtlLink.svelte",
       "source": {
         "start": {
           "line": 1,
           "column": 0
         },
         "end": {
-          "line": 136,
+          "line": 277,
           "column": 0
         }
       },
-      "syntaxMode": "legacy",
+      "syntaxMode": "runes",
       "scriptLanguage": "ts",
       "props": [
         {
           "name": "href",
           "kind": "let",
           "type": "string | undefined",
-          "typeSource": "typescript",
+          "typeSource": "jsdoc",
           "value": "undefined",
           "defaultValue": {
             "raw": "undefined",
@@ -4372,12 +4431,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 5,
+              "line": 105,
               "column": 2
             },
             "end": {
-              "line": 5,
-              "column": 50
+              "line": 105,
+              "column": 18
             }
           }
         },
@@ -4385,7 +4444,7 @@
           "name": "external",
           "kind": "let",
           "type": "boolean",
-          "typeSource": "typescript",
+          "typeSource": "default",
           "value": "false",
           "defaultValue": {
             "raw": "false",
@@ -4399,20 +4458,20 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 6,
+              "line": 106,
               "column": 2
             },
             "end": {
-              "line": 6,
-              "column": 39
+              "line": 106,
+              "column": 18
             }
           }
         },
         {
-          "name": "asChild",
+          "name": "disabled",
           "kind": "let",
           "type": "boolean",
-          "typeSource": "typescript",
+          "typeSource": "default",
           "value": "false",
           "defaultValue": {
             "raw": "false",
@@ -4426,25 +4485,25 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 7,
+              "line": 107,
               "column": 2
             },
             "end": {
-              "line": 7,
-              "column": 38
+              "line": 107,
+              "column": 18
             }
           }
         },
         {
-          "name": "className",
+          "name": "inline",
           "kind": "let",
-          "type": "string",
-          "typeSource": "typescript",
-          "value": "''",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
           "defaultValue": {
-            "raw": "''",
+            "raw": "false",
             "kind": "literal",
-            "value": ""
+            "value": false
           },
           "isFunction": false,
           "isFunctionDeclaration": false,
@@ -4453,23 +4512,23 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 8,
+              "line": 108,
               "column": 2
             },
             "end": {
-              "line": 8,
-              "column": 36
+              "line": 108,
+              "column": 16
             }
           }
         },
         {
           "name": "variant",
           "kind": "let",
-          "type": "'underline' | 'basic'",
-          "typeSource": "typescript",
-          "value": "'underline'",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"underline\"",
           "defaultValue": {
-            "raw": "'underline'",
+            "raw": "\"underline\"",
             "kind": "literal",
             "value": "underline"
           },
@@ -4480,23 +4539,23 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 10,
+              "line": 109,
               "column": 2
             },
             "end": {
-              "line": 10,
-              "column": 58
+              "line": 109,
+              "column": 23
             }
           }
         },
         {
           "name": "size",
           "kind": "let",
-          "type": "'md' | 'sm'",
-          "typeSource": "typescript",
-          "value": "'md'",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"md\"",
           "defaultValue": {
-            "raw": "'md'",
+            "raw": "\"md\"",
             "kind": "literal",
             "value": "md"
           },
@@ -4507,20 +4566,20 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 11,
+              "line": 110,
               "column": 2
             },
             "end": {
-              "line": 11,
-              "column": 38
+              "line": 110,
+              "column": 13
             }
           }
         },
         {
           "name": "icon",
           "kind": "let",
-          "type": "IconDefinition | string | null",
-          "typeSource": "typescript",
+          "type": "import(\"@design-atlas/ms-icons\").IconDefinition | string | null",
+          "typeSource": "jsdoc",
           "value": "null",
           "defaultValue": {
             "raw": "null",
@@ -4534,12 +4593,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 12,
+              "line": 112,
               "column": 2
             },
             "end": {
-              "line": 12,
-              "column": 57
+              "line": 112,
+              "column": 13
             }
           }
         },
@@ -4547,7 +4606,7 @@
           "name": "leftIcon",
           "kind": "let",
           "type": "boolean",
-          "typeSource": "typescript",
+          "typeSource": "default",
           "value": "false",
           "defaultValue": {
             "raw": "false",
@@ -4561,25 +4620,25 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 13,
+              "line": 113,
               "column": 2
             },
             "end": {
-              "line": 13,
-              "column": 39
+              "line": 113,
+              "column": 18
             }
           }
         },
         {
-          "name": "externalLabel",
+          "name": "externalText",
           "kind": "let",
           "type": "string",
-          "typeSource": "typescript",
-          "value": "'(opens in a new tab)'",
+          "typeSource": "default",
+          "value": "\"\"",
           "defaultValue": {
-            "raw": "'(opens in a new tab)'",
+            "raw": "\"\"",
             "kind": "literal",
-            "value": "(opens in a new tab)"
+            "value": ""
           },
           "isFunction": false,
           "isFunctionDeclaration": false,
@@ -4588,12 +4647,122 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 14,
+              "line": 114,
               "column": 2
             },
             "end": {
-              "line": 14,
-              "column": 60
+              "line": 114,
+              "column": 19
+            }
+          }
+        },
+        {
+          "name": "externalLabel",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 115,
+              "column": 2
+            },
+            "end": {
+              "line": 115,
+              "column": 20
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "extraClass",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 116,
+              "column": 2
+            },
+            "end": {
+              "line": 116,
+              "column": 24
+            }
+          }
+        },
+        {
+          "name": "className",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 117,
+              "column": 2
+            },
+            "end": {
+              "line": 117,
+              "column": 16
+            }
+          }
+        },
+        {
+          "name": "ref",
+          "kind": "let",
+          "bindable": true,
+          "type": "null | HTMLAnchorElement",
+          "typeSource": "inferred",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 118,
+              "column": 2
+            },
+            "end": {
+              "line": 118,
+              "column": 49
             }
           }
         }
@@ -4603,15 +4772,15 @@
         {
           "name": null,
           "default": true,
-          "slot_props": "{ class: any }",
+          "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 39,
-              "column": 4
+              "line": 170,
+              "column": 1
             },
             "end": {
-              "line": 39,
-              "column": 12
+              "line": 170,
+              "column": 23
             }
           }
         }
@@ -4619,6 +4788,10 @@
       "events": [],
       "typedefs": [],
       "generics": null,
+      "rest_props": {
+        "type": "Element",
+        "name": "a"
+      },
       "contexts": []
     },
     {

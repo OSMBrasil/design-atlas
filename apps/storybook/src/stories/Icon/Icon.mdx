@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as IconStories from "./Icon.stories.svelte";
+
+<Meta of={IconStories} />
+
+# Icon
+
+## Overview
+
+Renders Material Symbols icons from `@design-atlas/ms-icons` (`AtlIcon`) with automatic decorative (`aria-hidden="true"`) vs informative (`role="img"` + `aria-label`) semantics and RTL mirroring for directional icons.
+
+<Canvas of={IconStories.Default} />
+
+<Controls of={IconStories.Default} />
+
+## Examples
+
+### Informative Icon (Accessible Label)
+
+<Canvas of={IconStories.Informative} />
+
+### Directional RTL Icon
+
+<Canvas of={IconStories.DirectionalRTL} />
+
+## Technical implementation
+
+### Props
+
+Extra `class` and remaining attributes (`...restProps`, including `data-*` and `style`) forward directly to the root `<svg>` element.
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlIcon` | `icon` | `IconDefinition \| string \| null` | `null` | Icon definition or string name from `@design-atlas/ms-icons`. |
+| `AtlIcon` | `size` | `string` | `"1.5rem"` | Width and height CSS size (e.g., `"20px"`, `"1em"`). |
+| `AtlIcon` | `label` | `string` | `""` | Accessible `aria-label`. Sets `role="img"` when non-empty; hides from screen readers when empty. |
+| `AtlIcon` | `class` | `string` | `""` | Additional CSS classes applied to the root `<svg>`. |
+| `AtlIcon` | `className` | `string` *(deprecated)* | `""` | Deprecated alias for `class`. |
+| `AtlIcon` | `ref` | `SVGSVGElement \| HTMLSpanElement \| null` (bindable) | `null` | Reference to the underlying `<svg>` element. |
+
+### Slots / Snippets
+
+`AtlIcon` does not expose slots or snippets.
+
+## Accessibility
+
+| Check | Status | Notes |
+| --- | --- | --- |
+| Keyboard navigation | Verified | Decorative icons set `focusable="false"` and `aria-hidden="true"` |
+| Screen reader / ARIA | Verified | Switches between `aria-hidden="true"` and `role="img"` + `aria-label` via `label` |
+| Color contrast | Verified | Inherits `currentColor`; automated via Storybook axe addon |
+| Forced colors | Pending | Manual high-contrast verification pending |
+| RTL | Verified | Mirrors directional icons automatically via `[dir="rtl"] .atl-icon--mirror` |
+| Reduced motion | Verified | Static SVG without animation |

@@ -164,6 +164,19 @@
 | `ref` | `HTMLDivElement \| HTMLFieldSetElement \| null` | `null` | Reference to the root `<div>` or `<fieldset>` element. |
 | `class` | `string` | `""` | Additional CSS classes merged onto the root element. |
 
+## `AtlIcon`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `import("@design-atlas/ms-icons").IconDefinition \| string \| null` | `null` | — |
+| `size` | `string` | `"1.5rem"` | — |
+| `label` | `string` | `""` | — |
+| `class` | `string` | `""` | — |
+| `className` | `string` | `""` | — |
+| `ref` | `null \| HTMLSpanElement \| SVGSVGElement` | `null` | — |
+
 ## `AtlLabel`
 
 ### Props
@@ -183,6 +196,26 @@
 | `disabled` | `boolean` | `false` | Applies disabled visual styling to the label. |
 | `ref` | `HTMLDivElement \| HTMLLegendElement \| null` | `null` | Reference to the root `<div>` or `<legend>` element. |
 | `class` | `string` | `""` | Additional CSS classes merged onto the root element. |
+
+## `AtlLink`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string \| undefined` | `undefined` | — |
+| `external` | `boolean` | `false` | — |
+| `disabled` | `boolean` | `false` | — |
+| `inline` | `boolean` | `false` | — |
+| `variant` | `string` | `"underline"` | — |
+| `size` | `string` | `"md"` | — |
+| `icon` | `import("@design-atlas/ms-icons").IconDefinition \| string \| null` | `null` | — |
+| `leftIcon` | `boolean` | `false` | — |
+| `externalText` | `string` | `""` | — |
+| `externalLabel` | `string` | `""` | — |
+| `class` | `string` | `""` | — |
+| `className` | `string` | `""` | — |
+| `ref` | `null \| HTMLAnchorElement` | `null` | — |
 
 ## `AtlMessage`
 

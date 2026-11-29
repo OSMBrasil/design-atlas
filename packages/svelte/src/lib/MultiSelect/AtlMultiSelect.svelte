@@ -3,7 +3,7 @@
 		keyboardArrowDown,
 		check as checkIcon,
 	} from "@design-atlas/ms-icons";
-	import AtlIcon from "../AtlIcon.svelte";
+	import AtlIcon from "../Icon/AtlIcon.svelte";
 	import AtlCloseButton from "../Button/AtlCloseButton.svelte";
 	import AtlLabel from "../Label/AtlLabel.svelte";
 	import { getAtlLocale } from "../i18n/messages.js";

@@ -15,7 +15,7 @@
 		remove as removeIcon,
 		reportFill,
 	} from "@design-atlas/ms-icons";
-	import AtlIcon from "../AtlIcon.svelte";
+	import AtlIcon from "../Icon/AtlIcon.svelte";
 	import { useId } from "../utils/id-scope.js";
 	import { splitAriaNaming } from "../utils/aria-naming.js";
 	import { getFieldContext } from "../utils/field-context.js";

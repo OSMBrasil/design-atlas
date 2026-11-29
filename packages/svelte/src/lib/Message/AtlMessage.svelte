@@ -16,7 +16,7 @@
 		warningFill,
 		reportFill,
 	} from "@design-atlas/ms-icons";
-	import AtlIcon from "../AtlIcon.svelte";
+	import AtlIcon from "../Icon/AtlIcon.svelte";
 	import AtlCloseButton from "../Button/AtlCloseButton.svelte";
 
 	type AtlMessageKind = "neutral" | "info" | "success" | "warning" | "error";

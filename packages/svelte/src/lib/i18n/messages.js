@@ -46,6 +46,9 @@ export const defaultMessagesEn = Object.freeze({
 		expand: 'View more',
 		collapse: 'View less',
 	},
+	link: {
+		opensInNewTab: '(opens in a new tab)',
+	},
 });
 
 /**
@@ -92,6 +95,9 @@ export const exampleMessagesPtBr = Object.freeze({
 		expand: 'Ver mais',
 		collapse: 'Ver menos',
 	},
+	link: {
+		opensInNewTab: '(abre em uma nova aba)',
+	},
 });
 
 /**
@@ -109,6 +115,7 @@ export function mergeMessages(overrides = {}) {
 		container: { ...defaultMessagesEn.container, ...(overrides.container || {}) },
 		label: { ...defaultMessagesEn.label, ...(overrides.label || {}) },
 		truncate: { ...defaultMessagesEn.truncate, ...(overrides.truncate || {}) },
+		link: { ...defaultMessagesEn.link, ...(overrides.link || {}) },
 	};
 }
 

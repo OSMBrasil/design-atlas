@@ -11,7 +11,7 @@
 	 *
 	 */
 	import type { Snippet } from "svelte";
-	import AtlIcon from "../AtlIcon.svelte";
+	import AtlIcon from "../Icon/AtlIcon.svelte";
 	import { getAtlLocale } from "../i18n/messages.js";
 
 	interface AtlLabelProps {

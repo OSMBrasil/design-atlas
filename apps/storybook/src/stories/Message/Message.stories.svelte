@@ -5,7 +5,7 @@
   import { icons } from "@design-atlas/ms-icons";
   import AtlMessage from "@atlas/Message/AtlMessage.svelte";
   import AtlButton from "@atlas/Button/AtlButton.svelte";
-  import AtlLink from "@atlas/AtlLink.svelte";
+  import AtlLink from "@atlas/Link/AtlLink.svelte";
 
   const fillIconNames = Object.keys(icons).filter((name) =>
     name.endsWith("-fill"),
