@@ -59,15 +59,9 @@ Set `visuallyHidden={true}` to hide the label and description visually with `.sr
 
 ### Associated Control
 
-Clicking `<label>` delegates focus natively to the control matching `inputId` (`for`), while `descriptionId` links the description via `aria-describedby`.
+Clicking `<label>` delegates focus natively to the control matching `inputId` (`for`), while `descriptionId` links the description via `aria-describedby`. For full form composition (label, description, help text, and validation messages together), use `AtlField` as a wrapper around your input.
 
 <Canvas of={LabelStories.AssociatedControl} />
-
-### With Slots
-
-Use the `default` slot and named `description` slot to pass custom markup or interactive Design Atlas components such as `AtlLink`.
-
-<Canvas of={LabelStories.WithSlots} />
 
 ## Technical implementation
 
@@ -86,35 +80,40 @@ Extra HTML attributes (such as `class`, `style`, or `data-*`) are forwarded to t
 | `AtlLabel` | `id` | `string` | `""` | Fallback ID used for `<label for={...}>` when `inputId` is not provided (not applied as a DOM `id` on the root wrapper). |
 | `AtlLabel` | `inputId` | `string` | `""` | ID of the associated form control, mapped to `<label for={...}>` (ignored when `isLegend` is `true`). |
 | `AtlLabel` | `descriptionId` | `string` | `""` | ID applied to `.atl-label__description` so the associated control can reference it via `aria-describedby`. |
-| `AtlLabel` | `label` | `string` | `"Label"` | Plain-text label content displayed when the `default` slot is not provided. |
+| `AtlLabel` | `label` | `string` | `"Label"` | Plain-text label content displayed inside `<label>` or `<legend>`. |
 | `AtlLabel` | `icon` | `IconDefinition \| string \| null` | `""` | Optional decorative icon from `@design-atlas/ms-icons` rendered before the label text. |
 | `AtlLabel` | `optional` | `boolean` | `false` | Displays the optional indicator next to the label text. |
 | `AtlLabel` | `optionalLabel` | `string` | `""` (`"(optional)"` via locale) | Custom text for the optional indicator when `optional` is `true`. |
 | `AtlLabel` | `visuallyHidden` | `boolean` | `false` | Visually hides the label and description (`.sr-only`) while keeping them available to screen readers. |
 | `AtlLabel` | `isLegend` | `boolean` | `false` | Renders a semantic `<legend>` element (with no `for` attribute) instead of `<div>` + `<label>` for use inside a `<fieldset>`. |
 | `AtlLabel` | `disabled` | `boolean` | `false` | Applies disabled visual styling to match a disabled form control. |
-| `AtlLabel` | `description` | `string` | `""` | Plain-text helper description displayed below the label when the `description` slot is not provided. |
+| `AtlLabel` | `description` | `string` | `""` | Plain-text helper description displayed below the label. |
 | `AtlLabel` | `ref` | `HTMLDivElement \| HTMLLegendElement \| null` (bindable) | `null` | Reference to the root `<div>` element (or `<legend>` when `isLegend` is `true`). |
 
-### Slots
+### Usage with `AtlField`
 
-| Component | Slot | Description |
-| --- | --- | --- |
-| `AtlLabel` | `default` | Custom label markup inside `<label>` or `<legend>` (falls back to the `label` prop). |
-| `AtlLabel` | `description` | Custom helper description markup below the label (falls back to the `description` prop). |
+For complete form fields with custom markup, help text, or validation messages, prefer wrapping your control with `AtlField`:
+
+```svelte
+<AtlField
+  label="Username"
+  labelDescription="Choose a unique public name."
+>
+  <AtlTextInput placeholder="Enter your username" />
+</AtlField>
+```
 
 ## Keyboard Navigation
 
 | Key | Action |
 | --- | --- |
-| `Tab` / `Shift + Tab` | `AtlLabel` itself is non-focusable. Moves focus to the associated form control or to any interactive elements (such as links) placed inside the `default` or `description` slots. |
-| `Enter` / `Space` | Activates focused interactive elements (such as `<AtlLink>`) placed inside slots. |
+| `Tab` / `Shift + Tab` | `AtlLabel` itself is non-focusable. Moves focus directly to the associated form control. |
 
 ## Accessibility
 
 ### Keyboard interaction
 
-Refer to the Keyboard Navigation table above. `AtlLabel` is non-interactive unless you place interactive elements inside the `default` or `description` slots.
+Refer to the Keyboard Navigation table above. `AtlLabel` is non-interactive; clicking `<label>` delegates focus natively to the associated control.
 
 ### ARIA roles and attributes
 
@@ -124,13 +123,12 @@ Refer to the Keyboard Navigation table above. `AtlLabel` is non-interactive unle
 
 ### Accessible name and label
 
-- Provides the accessible name via the `default` slot or `label` prop.
+- Provides the accessible name via the `label` prop.
 - When `visuallyHidden={true}` is set, `.sr-only` hides the label visually while preserving its accessible name and description for assistive technologies.
 
 ### Focus management
 
 - `AtlLabel` does not enter the tab order. Clicking the `<label>` element moves focus natively to the control matching `for`.
-- Interactive elements placed in slots (such as `<AtlLink>`) participate in normal DOM tab order.
 
 ### Visual and motion adaptation
 

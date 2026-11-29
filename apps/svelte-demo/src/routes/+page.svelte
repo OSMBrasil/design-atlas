@@ -10,7 +10,6 @@
 		AtlTextArea,
 		AtlSelect,
 		AtlRadio,
-		AtlRadioGroup,
 		AtlLink
 	} from '@design-atlas/svelte';
 	import { text } from '@sveltejs/kit';
@@ -112,16 +111,16 @@
 			bind:value={selected} 
 			icon={icons.person}
 		/>
-		<AtlRadioGroup optional={true} label="Radio Buttons" bind:value={radioValue}>
+		<AtlField isFieldset optional={true} label="Radio Buttons">
 			{#each options as option}
-				<AtlRadio value={option.key} disabled={option.disabled}>
+				<AtlRadio bind:group={radioValue} name="demo-radio" value={option.key} disabled={option.disabled}>
 					{option.text}
 				</AtlRadio>
 			{/each}
-		</AtlRadioGroup>
-		<AtlRadioGroup label="Disabled" bind:value={precheckedRadioValue}>
-			<AtlRadio value="prechecked" disabled={true}>Prechecked Radio</AtlRadio>
-		</AtlRadioGroup>
+		</AtlField>
+		<AtlField isFieldset label="Disabled">
+			<AtlRadio bind:group={precheckedRadioValue} name="demo-disabled-radio" value="prechecked" disabled={true}>Prechecked Radio</AtlRadio>
+		</AtlField>
 		<p>Click <AtlLink href={'https://github.com/OSMBrasil/design-atlas'} variant={'basic'} icon={icons.github} leftIcon={true} external>here</AtlLink> or <AtlLink href={'https://github.com/OSMBrasil/design-atlas'} variant={'underline'} icon={icons.github} external>here</AtlLink>.</p>
 	</div>
 </div>

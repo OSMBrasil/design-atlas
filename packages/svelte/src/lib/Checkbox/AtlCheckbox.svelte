@@ -3,19 +3,13 @@
 	 * Binary or indeterminate checkbox input (`AtlCheckbox`).
 	 *
 	 * Supports standalone `bind:checked`, native-style array `bind:group`,
-	 * compositional coordination inside `<AtlCheckboxGroup>` via context,
 	 * `indeterminate` mixed state (automatically cleared on user toggle),
 	 * `readonly` focusable guard (`aria-readonly="true"`), helper description,
 	 * validation error state with `errorMessage`, and visually hidden `.sr-only`
 	 * label support.
 	 *
 	 * @component
-	 * @slot default - Label text or markup for the checkbox (falls back to the `label` prop).
-	 * @slot description - Helper description markup below the checkbox (falls back to the `description` prop).
-	 * @event {CustomEvent<boolean>} check - Dispatched on user toggle with the next boolean checked state.
-	 * @event {Event} change - Dispatched after a user toggle with the native change event.
 	 */
-	import { createEventDispatcher, getContext } from "svelte";
 	import {
 		check as checkIcon,
 		remove as removeIcon,
@@ -24,183 +18,125 @@
 	import AtlIcon from "../AtlIcon.svelte";
 	import { useId } from "../utils/id-scope.js";
 	import { splitAriaNaming } from "../utils/aria-naming.js";
-
-	const dispatch = createEventDispatcher();
-	const groupContext = getContext("atl-checkbox-group");
-	const groupSelectedStore = groupContext?.selectedStore;
-	const groupDisabledStore = groupContext?.disabledStore;
-	const groupReadonlyStore = groupContext?.readonlyStore;
-	const groupErrorStore = groupContext?.errorStore;
-	const groupNameStore = groupContext?.nameStore;
+	import { getFieldContext } from "../utils/field-context.js";
 
 	const fallbackId = useId("checkbox");
+	const fieldContext = getFieldContext();
 
-	/**
-	 * Checked state for standalone usage. Bindable via `bind:checked`.
-	 * Ignored when `group` array binding or `<AtlCheckboxGroup>` context manages selection.
-	 * @type {boolean}
-	 */
-	export let checked = false;
+	let {
+		checked = $bindable(false),
+		group = $bindable(undefined),
+		value = undefined,
+		indeterminate = $bindable(false),
+		disabled = false,
+		readonly = false,
+		required = false,
+		error = false,
+		errorMessage = "",
+		label = "",
+		description = "",
+		hideLabel = false,
+		visuallyHidden = false,
+		id = "",
+		name = "",
+		ref = $bindable(null),
+		class: className = "",
+		oncheck = undefined,
+		onchange = undefined,
+		onclick = undefined,
+		onkeydown = undefined,
+		onfocus = undefined,
+		onblur = undefined,
+		children,
+		...restProps
+	} = $props();
 
-	/**
-	 * Bindable array of selected values for standalone multi-checkbox binding (`bind:group`).
-	 * Takes precedence over `checked` when `Array.isArray(group) && value !== undefined`.
-	 * @type {Array<string | number> | undefined}
-	 */
-	export let group = undefined;
+	let fieldDisabled = $state(false);
+	let fieldError = $state(false);
 
-	/**
-	 * Value associated with this checkbox when used with `bind:group` or inside `<AtlCheckboxGroup>`.
-	 * @type {string | number | undefined}
-	 */
-	export let value = undefined;
+	$effect(() => {
+		if (!fieldContext) {
+			fieldDisabled = false;
+			fieldError = false;
+			return;
+		}
+		const unsubDisabled = fieldContext.disabled.subscribe((v) => {
+			fieldDisabled = Boolean(v);
+		});
+		const unsubStatus = fieldContext.status.subscribe((v) => {
+			fieldError = v === "error";
+		});
+		return () => {
+			unsubDisabled();
+			unsubStatus();
+		};
+	});
 
-	/**
-	 * Visual and DOM indeterminate (mixed) state. Bindable via `bind:indeterminate`.
-	 * Automatically cleared to `false` when the user toggles the checkbox.
-	 * @type {boolean}
-	 */
-	export let indeterminate = false;
+	const ariaSplit = $derived(splitAriaNaming(restProps));
+	const resolvedId = $derived(id || fallbackId);
+	const isDisabled = $derived(disabled || fieldDisabled);
+	const isError = $derived(!isDisabled && !readonly && (error || fieldError));
 
-	/**
-	 * Disables interaction and removes the checkbox from tab order.
-	 * @type {boolean}
-	 */
-	export let disabled = false;
+	const useStandaloneGroup = $derived(
+		Array.isArray(group) && value !== undefined,
+	);
+	const isChecked = $derived(
+		useStandaloneGroup ? group.includes(value) : checked,
+	);
 
-	/**
-	 * Makes the checkbox read-only (`aria-readonly="true"`): remains focusable, but blocks user toggling.
-	 * @type {boolean}
-	 */
-	export let readonly = false;
+	$effect(() => {
+		if (ref) {
+			ref.indeterminate = indeterminate;
+		}
+	});
 
-	/**
-	 * Marks the checkbox input as required for form submission.
-	 * @type {boolean}
-	 */
-	export let required = false;
+	const isLabelHidden = $derived(hideLabel || visuallyHidden);
+	const hasLabel = $derived(Boolean(children) || Boolean(label));
+	const hasDescription = $derived(Boolean(description));
+	const descriptionId = $derived(
+		hasDescription ? `${resolvedId}-description` : "",
+	);
+	const hasErrorMessage = $derived(isError && Boolean(errorMessage));
+	const errorId = $derived(hasErrorMessage ? `${resolvedId}-error` : "");
+	const resolvedDescribedBy = $derived(
+		[ariaSplit.ariaDescribedBy, descriptionId, errorId]
+			.filter(Boolean)
+			.join(" ") || undefined,
+	);
+	const resolvedName = $derived(name || undefined);
 
-	/**
-	 * Applies error styling and sets `aria-invalid="true"` (exempted when `disabled` or `readonly`).
-	 * @type {boolean}
-	 */
-	export let error = false;
-
-	/**
-	 * Inline validation message displayed below the checkbox when error state is active, linked via `aria-describedby`.
-	 * @type {string}
-	 */
-	export let errorMessage = "";
-
-	/**
-	 * Plain-text label fallback rendered when the `default` slot is not provided.
-	 * @type {string}
-	 */
-	export let label = "";
-
-	/**
-	 * Plain-text helper description displayed below the checkbox when the `description` slot is not provided.
-	 * @type {string}
-	 */
-	export let description = "";
-
-	/**
-	 * Visually hides the `<label>` element with `.sr-only` while keeping its accessible name active.
-	 * @type {boolean}
-	 */
-	export let hideLabel = false;
-
-	/**
-	 * Alias for `hideLabel`: visually hides the `<label>` element with `.sr-only`.
-	 * @type {boolean}
-	 */
-	export let visuallyHidden = false;
-
-	/**
-	 * Unique ID for the `<input type="checkbox">` element (auto-generated via `useId("checkbox")` when omitted).
-	 * @type {string}
-	 */
-	export let id = "";
-
-	/**
-	 * Native `name` attribute for the `<input>` element (inherits from `<AtlCheckboxGroup>` when omitted).
-	 * @type {string}
-	 */
-	export let name = "";
-
-	/**
-	 * Bindable reference to the underlying `<input type="checkbox">` element.
-	 * @type {HTMLInputElement | null}
-	 */
-	export let ref = null;
-
-	$: ({
-		ariaLabel: restAriaLabel,
-		ariaLabelledBy,
-		ariaDescribedBy,
-		rest: wrapperProps,
-	} = splitAriaNaming($$restProps));
-
-	$: resolvedId = id || fallbackId;
-	$: isDisabled = disabled || Boolean(groupDisabledStore && $groupDisabledStore);
-	$: isReadonly = readonly || Boolean(groupReadonlyStore && $groupReadonlyStore);
-	$: rawError = error || Boolean(groupErrorStore && $groupErrorStore);
-	$: isError = !isDisabled && !isReadonly && rawError;
-
-	$: useStandaloneGroup = Array.isArray(group) && value !== undefined;
-	$: useContextGroup =
-		!useStandaloneGroup && Boolean(groupContext) && value !== undefined;
-	$: isChecked = useStandaloneGroup
-		? group.includes(value)
-		: useContextGroup
-			? Array.isArray($groupSelectedStore) && $groupSelectedStore.includes(value)
-			: checked;
-
-	$: if (ref) {
-		ref.indeterminate = indeterminate;
-	}
-
-	$: isLabelHidden = hideLabel || visuallyHidden;
-	$: hasLabel = Boolean($$slots.default) || Boolean(label);
-	$: hasDescription = Boolean($$slots.description) || Boolean(description);
-	$: descriptionId = hasDescription ? `${resolvedId}-description` : "";
-	$: hasErrorMessage = isError && Boolean(errorMessage);
-	$: errorId = hasErrorMessage ? `${resolvedId}-error` : "";
-	$: resolvedDescribedBy =
-		[ariaDescribedBy, descriptionId, errorId].filter(Boolean).join(" ") ||
-		undefined;
-	$: resolvedName = name || (groupNameStore ? $groupNameStore : "") || undefined;
-
-	$: resolvedClasses = [
-		"atl-checkbox",
-		isChecked && "atl-checkbox--checked",
-		indeterminate && "atl-checkbox--indeterminate",
-		isDisabled && "atl-checkbox--disabled",
-		isReadonly && "atl-checkbox--readonly",
-		isError && "atl-checkbox--error",
-		wrapperProps.class,
-	]
-		.filter(Boolean)
-		.join(" ");
+	const resolvedClasses = $derived(
+		[
+			"atl-checkbox",
+			isChecked && "atl-checkbox--checked",
+			indeterminate && "atl-checkbox--indeterminate",
+			isDisabled && "atl-checkbox--disabled",
+			readonly && "atl-checkbox--readonly",
+			isError && "atl-checkbox--error",
+			className,
+		]
+			.filter(Boolean)
+			.join(" "),
+	);
 
 	function handleClick(event) {
 		if (isDisabled) return;
-		if (isReadonly) {
+		if (readonly) {
 			event.preventDefault();
 		}
-		dispatch("click", event);
+		onclick?.(event);
 	}
 
 	function handleKeyDown(event) {
 		if (isDisabled) return;
-		if (isReadonly && (event.key === " " || event.key === "Spacebar")) {
+		if (readonly && (event.key === " " || event.key === "Spacebar")) {
 			event.preventDefault();
 		}
-		dispatch("keydown", event);
+		onkeydown?.(event);
 	}
 
 	function handleChange(event) {
-		if (isDisabled || isReadonly) {
+		if (isDisabled || readonly) {
 			event.currentTarget.checked = isChecked;
 			event.currentTarget.indeterminate = indeterminate;
 			return;
@@ -218,25 +154,16 @@
 					? currentGroup
 					: [...currentGroup, value]
 				: currentGroup.filter((item) => item !== value);
-		} else if (useContextGroup) {
-			groupContext.toggleValue(value, nextChecked);
 		} else {
 			checked = nextChecked;
 		}
 
-		dispatch("check", nextChecked);
-		dispatch("change", event);
+		oncheck?.(nextChecked);
+		onchange?.(event);
 	}
 </script>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
-<div
-	{...wrapperProps}
-	class={resolvedClasses}
-	on:mouseenter
-	on:mouseleave
-	on:mouseover
->
+<div {...ariaSplit.rest} class={resolvedClasses}>
 	<div class="atl-checkbox__field">
 		<span class="atl-checkbox__control">
 			<input
@@ -249,16 +176,16 @@
 				checked={isChecked}
 				disabled={isDisabled}
 				required={required || undefined}
-				aria-readonly={isReadonly ? "true" : undefined}
+				aria-readonly={readonly ? "true" : undefined}
 				aria-invalid={isError ? "true" : undefined}
-				aria-label={restAriaLabel}
-				aria-labelledby={ariaLabelledBy}
+				aria-label={ariaSplit.ariaLabel}
+				aria-labelledby={ariaSplit.ariaLabelledBy}
 				aria-describedby={resolvedDescribedBy}
-				on:click={handleClick}
-				on:change={handleChange}
-				on:keydown={handleKeyDown}
-				on:focus
-				on:blur
+				onclick={handleClick}
+				onchange={handleChange}
+				onkeydown={handleKeyDown}
+				{onfocus}
+				{onblur}
 			/>
 			{#if isChecked || indeterminate}
 				<span class="atl-checkbox__icon" aria-hidden="true">
@@ -276,7 +203,11 @@
 				class="atl-checkbox__label"
 				class:sr-only={isLabelHidden}
 			>
-				<slot>{label}</slot>
+				{#if children}
+					{@render children()}
+				{:else}
+					{label}
+				{/if}
 			</label>
 		{/if}
 	</div>
@@ -288,7 +219,11 @@
 		>
 			{#if hasDescription}
 				<div id={descriptionId} class="atl-checkbox__description">
-					<slot name="description">{description}</slot>
+					{#if typeof description === "function"}
+						{@render description()}
+					{:else}
+						{description}
+					{/if}
 				</div>
 			{/if}
 			{#if hasErrorMessage}

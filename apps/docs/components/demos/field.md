@@ -96,10 +96,8 @@ Set `status` and the matching `messages` entry. Validation timing (input, change
 
 ```svelte
 <AtlField isFieldset label="Plan">
-  <AtlRadioGroup label="" bind:selected={plan}>
-    <AtlRadio value="free">Free</AtlRadio>
-    <AtlRadio value="pro">Pro</AtlRadio>
-  </AtlRadioGroup>
+  <AtlRadio bind:group={plan} name="plan" value="free">Free</AtlRadio>
+  <AtlRadio bind:group={plan} name="plan" value="pro">Pro</AtlRadio>
 </AtlField>
 ```
 

@@ -40,7 +40,12 @@
 	const resolvedFor = $derived(inputId || id || undefined);
 	const hasDescription = $derived(Boolean(description));
 	const rootClass = $derived(
-		["atl-label", disabled && "disabled", visuallyHidden && "sr-only", className]
+		[
+			"atl-label",
+			disabled && "disabled",
+			visuallyHidden && "sr-only",
+			className,
+		]
 			.filter(Boolean)
 			.join(" "),
 	);
@@ -156,7 +161,7 @@
 
 		& .atl-label__optional {
 			color: var(--color-base);
-			font-weight: var(--font-weight-regular);
+			font-weight: var(--font-weight-light);
 			line-height: var(--line-height-label);
 			margin-inline-start: var(--spacing-4);
 		}

@@ -2,182 +2,117 @@
 	/**
 	 * Single radio button option (`AtlRadio`).
 	 *
-	 * Designed for composition inside `<AtlRadioGroup>` via Svelte context
-	 * (`"atl-radio-group"`), and also supports standalone usage with
-	 * `bind:checked`. Supports `disabled`, focusable `readonly`
-	 * (`aria-readonly="true"` with click, Space, and Arrow-key guards),
-	 * `error` + `errorMessage` (exempted when disabled or read-only),
+	 * Supports standalone usage with `bind:checked`, `disabled`, focusable
+	 * `readonly` (`aria-readonly="true"` with click, Space, and Arrow-key
+	 * guards), `error` + `errorMessage` (exempted when disabled or read-only),
 	 * `labelPosition` (`"end" | "start"`), helper `description`, and
 	 * `hideLabel` / `visuallyHidden` `.sr-only` labels.
 	 *
 	 * @component
-	 * @slot default - Label text or markup for the radio option (falls back to the `label` prop).
-	 * @slot description - Helper description markup below the option (falls back to the `description` prop).
-	 * @event {CustomEvent<string | number | boolean>} select - Dispatched when this radio option is selected, with its `value` (or `checked` boolean when `value` is omitted).
-	 * @event {Event} change - Dispatched after user selection with the native change event.
 	 */
-	import { createEventDispatcher, getContext } from "svelte";
 	import { reportFill } from "@design-atlas/ms-icons";
 	import AtlIcon from "../AtlIcon.svelte";
 	import { useId } from "../utils/id-scope.js";
 	import { splitAriaNaming } from "../utils/aria-naming.js";
-
-	const dispatch = createEventDispatcher();
-	const groupContext = getContext("atl-radio-group");
-	const groupSelectedStore = groupContext?.selectedStore;
-	const groupNameStore = groupContext?.nameStore;
-	const groupDisabledStore = groupContext?.disabledStore;
-	const groupReadonlyStore = groupContext?.readonlyStore;
-	const groupErrorStore = groupContext?.errorStore;
-	const groupRequiredStore = groupContext?.requiredStore;
-	const groupLabelPositionStore = groupContext?.labelPositionStore;
+	import { getFieldContext } from "../utils/field-context.js";
 
 	const fallbackId = useId("radio");
+	const fieldContext = getFieldContext();
 
-	/**
-	 * Option value associated with this radio button inside `<AtlRadioGroup>` or native form submission.
-	 * @type {string | number | undefined}
-	 */
-	export let value = undefined;
+	let {
+		value = undefined,
+		group = $bindable(undefined),
+		checked = $bindable(false),
+		label = "",
+		description = "",
+		disabled = false,
+		readonly = false,
+		required = false,
+		error = false,
+		errorMessage = "",
+		labelPosition = "end",
+		hideLabel = false,
+		visuallyHidden = false,
+		id = "",
+		name = "",
+		ref = $bindable(null),
+		class: className = "",
+		onselect = undefined,
+		onchange = undefined,
+		onclick = undefined,
+		onkeydown = undefined,
+		onfocus = undefined,
+		onblur = undefined,
+		children,
+		...restProps
+	} = $props();
 
-	/**
-	 * Checked state for standalone usage. Bindable via `bind:checked`.
-	 * Ignored when inside `<AtlRadioGroup>` with a defined `value`.
-	 * @type {boolean}
-	 */
-	export let checked = false;
+	let fieldDisabled = $state(false);
+	let fieldError = $state(false);
 
-	/**
-	 * Plain-text label fallback rendered when the `default` slot is not provided.
-	 * @type {string}
-	 */
-	export let label = "";
+	$effect(() => {
+		if (!fieldContext) {
+			fieldDisabled = false;
+			fieldError = false;
+			return;
+		}
+		const unsubDisabled = fieldContext.disabled.subscribe((v) => {
+			fieldDisabled = Boolean(v);
+		});
+		const unsubStatus = fieldContext.status.subscribe((v) => {
+			fieldError = v === "error";
+		});
+		return () => {
+			unsubDisabled();
+			unsubStatus();
+		};
+	});
 
-	/**
-	 * Plain-text helper description displayed below the radio option when the `description` slot is not provided.
-	 * @type {string}
-	 */
-	export let description = "";
+	const ariaSplit = $derived(splitAriaNaming(restProps));
+	const resolvedId = $derived(id || fallbackId);
+	const isDisabled = $derived(disabled || fieldDisabled);
+	const isError = $derived(!isDisabled && !readonly && (error || fieldError));
+	const useGroup = $derived(group !== undefined && value !== undefined);
+	const isChecked = $derived(useGroup ? group === value : checked);
+	const resolvedLabelPosition = $derived(
+		labelPosition === "start" ? "start" : "end",
+	);
 
-	/**
-	 * Disables interaction and removes the radio button from tab order.
-	 * @type {boolean}
-	 */
-	export let disabled = false;
+	const isLabelHidden = $derived(hideLabel || visuallyHidden);
+	const hasLabel = $derived(Boolean(children) || Boolean(label));
+	const hasDescription = $derived(Boolean(description));
+	const descriptionId = $derived(
+		hasDescription ? `${resolvedId}-description` : "",
+	);
+	const hasErrorMessage = $derived(isError && Boolean(errorMessage));
+	const errorId = $derived(hasErrorMessage ? `${resolvedId}-error` : "");
+	const resolvedDescribedBy = $derived(
+		[ariaSplit.ariaDescribedBy, descriptionId, errorId]
+			.filter(Boolean)
+			.join(" ") || undefined,
+	);
+	const resolvedName = $derived(name || undefined);
 
-	/**
-	 * Makes the radio button read-only (`aria-readonly="true"`): remains focusable, but blocks user selection.
-	 * @type {boolean}
-	 */
-	export let readonly = false;
-
-	/**
-	 * Marks the `<input type="radio">` as required (inherits from `<AtlRadioGroup>` when omitted).
-	 * @type {boolean}
-	 */
-	export let required = false;
-
-	/**
-	 * Applies error styling and sets `aria-invalid="true"` (exempted when `disabled` or `readonly`).
-	 * @type {boolean}
-	 */
-	export let error = false;
-
-	/**
-	 * Inline validation message displayed below the radio option when error state is active, linked via `aria-describedby`.
-	 * @type {string}
-	 */
-	export let errorMessage = "";
-
-	/**
-	 * Placement of the label relative to the radio circle (inherits from `<AtlRadioGroup>` when omitted).
-	 * @type {"end" | "start" | undefined}
-	 */
-	export let labelPosition = undefined;
-
-	/**
-	 * Visually hides the `<label>` element with `.sr-only` while keeping its accessible name active.
-	 * @type {boolean}
-	 */
-	export let hideLabel = false;
-
-	/**
-	 * Alias for `hideLabel`: visually hides the `<label>` element with `.sr-only`.
-	 * @type {boolean}
-	 */
-	export let visuallyHidden = false;
-
-	/**
-	 * Unique ID for the `<input type="radio">` element (auto-generated via `useId("radio")` when omitted).
-	 * @type {string}
-	 */
-	export let id = "";
-
-	/**
-	 * Native `name` attribute for the `<input type="radio">` element (inherits from `<AtlRadioGroup>` when omitted).
-	 * @type {string}
-	 */
-	export let name = "";
-
-	/**
-	 * Bindable reference to the underlying `<input type="radio">` element.
-	 * @type {HTMLInputElement | null}
-	 */
-	export let ref = null;
-
-	$: ({
-		ariaLabel: restAriaLabel,
-		ariaLabelledBy,
-		ariaDescribedBy,
-		rest: wrapperProps,
-	} = splitAriaNaming($$restProps));
-
-	$: resolvedId = id || fallbackId;
-	$: isDisabled = disabled || Boolean(groupDisabledStore && $groupDisabledStore);
-	$: isReadonly = readonly || Boolean(groupReadonlyStore && $groupReadonlyStore);
-	$: isRequired = required || Boolean(groupRequiredStore && $groupRequiredStore);
-	$: rawError = error || Boolean(groupErrorStore && $groupErrorStore);
-	$: isError = !isDisabled && !isReadonly && rawError;
-
-	$: isGrouped = Boolean(groupContext) && value !== undefined;
-	$: isChecked = isGrouped ? $groupSelectedStore === value : checked;
-
-	$: resolvedLabelPosition =
-		labelPosition === "start" || labelPosition === "end"
-			? labelPosition
-			: groupLabelPositionStore
-				? $groupLabelPositionStore
-				: "end";
-
-	$: isLabelHidden = hideLabel || visuallyHidden;
-	$: hasLabel = Boolean($$slots.default) || Boolean(label);
-	$: hasDescription = Boolean($$slots.description) || Boolean(description);
-	$: descriptionId = hasDescription ? `${resolvedId}-description` : "";
-	$: hasErrorMessage = isError && Boolean(errorMessage);
-	$: errorId = hasErrorMessage ? `${resolvedId}-error` : "";
-	$: resolvedDescribedBy =
-		[ariaDescribedBy, descriptionId, errorId].filter(Boolean).join(" ") ||
-		undefined;
-	$: resolvedName = name || (groupNameStore ? $groupNameStore : "") || undefined;
-
-	$: resolvedClasses = [
-		"atl-radio",
-		isChecked && "atl-radio--checked",
-		isDisabled && "atl-radio--disabled",
-		isReadonly && "atl-radio--readonly",
-		isError && "atl-radio--error",
-		resolvedLabelPosition === "start" && "atl-radio--label-start",
-		wrapperProps.class,
-	]
-		.filter(Boolean)
-		.join(" ");
+	const resolvedClasses = $derived(
+		[
+			"atl-radio",
+			isChecked && "atl-radio--checked",
+			isDisabled && "atl-radio--disabled",
+			readonly && "atl-radio--readonly",
+			isError && "atl-radio--error",
+			resolvedLabelPosition === "start" && "atl-radio--label-start",
+			className,
+		]
+			.filter(Boolean)
+			.join(" "),
+	);
 
 	function handleClick(event) {
 		if (isDisabled) return;
-		if (isReadonly) {
+		if (readonly) {
 			event.preventDefault();
 		}
-		dispatch("click", event);
+		onclick?.(event);
 	}
 
 	function handleKeyDown(event) {
@@ -190,41 +125,33 @@
 			"ArrowRight",
 		].includes(event.key);
 
-		if (isReadonly && (isSpace || (!isGrouped && isArrow))) {
+		if (readonly && (isSpace || isArrow)) {
 			event.preventDefault();
 		}
-		dispatch("keydown", event);
+		onkeydown?.(event);
 	}
 
 	function handleChange(event) {
-		if (isDisabled || isReadonly) {
+		if (isDisabled || readonly) {
 			event.currentTarget.checked = isChecked;
 			return;
 		}
 
-		if (isGrouped) {
-			groupContext.selectValue(value);
-			dispatch("select", value);
-			dispatch("change", event);
+		if (useGroup) {
+			group = value;
+			onselect?.(value);
 		} else {
 			checked = event.currentTarget.checked;
-			dispatch("select", value !== undefined ? value : checked);
-			dispatch("change", event);
+			onselect?.(value !== undefined ? value : checked);
 		}
+		onchange?.(event);
 	}
 </script>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
-<div
-	{...wrapperProps}
-	class={resolvedClasses}
-	on:mouseenter
-	on:mouseleave
-	on:mouseover
->
+<div {...ariaSplit.rest} class={resolvedClasses}>
 	<div class="atl-radio__field">
 		<span class="atl-radio__control">
-			<!-- svelte-ignore a11y-role-supports-aria-props-implicit -->
+			<!-- svelte-ignore a11y_role_supports_aria_props_implicit -->
 			<input
 				bind:this={ref}
 				id={resolvedId}
@@ -234,17 +161,17 @@
 				value={value !== undefined ? value : undefined}
 				checked={isChecked}
 				disabled={isDisabled}
-				required={isRequired || undefined}
-				aria-readonly={isReadonly ? "true" : undefined}
+				required={required || undefined}
+				aria-readonly={readonly ? "true" : undefined}
 				aria-invalid={isError ? "true" : undefined}
-				aria-label={restAriaLabel}
-				aria-labelledby={ariaLabelledBy}
+				aria-label={ariaSplit.ariaLabel}
+				aria-labelledby={ariaSplit.ariaLabelledBy}
 				aria-describedby={resolvedDescribedBy}
-				on:click={handleClick}
-				on:change={handleChange}
-				on:keydown={handleKeyDown}
-				on:focus
-				on:blur
+				onclick={handleClick}
+				onchange={handleChange}
+				onkeydown={handleKeyDown}
+				{onfocus}
+				{onblur}
 			/>
 		</span>
 
@@ -254,7 +181,11 @@
 				class="atl-radio__label"
 				class:sr-only={isLabelHidden}
 			>
-				<slot>{label}</slot>
+				{#if children}
+					{@render children()}
+				{:else}
+					{label}
+				{/if}
 			</label>
 		{/if}
 	</div>
@@ -268,7 +199,11 @@
 		>
 			{#if hasDescription}
 				<div id={descriptionId} class="atl-radio__description">
-					<slot name="description">{description}</slot>
+					{#if typeof description === "function"}
+						{@render description()}
+					{:else}
+						{description}
+					{/if}
 				</div>
 			{/if}
 			{#if hasErrorMessage}
