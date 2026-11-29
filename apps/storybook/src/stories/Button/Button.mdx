@@ -7,7 +7,7 @@ import * as ButtonStories from "./Button.stories.svelte";
 
 ## Overview
 
-A **Button** (`AtlButton`) triggers an action or navigates to a destination. It supports four visual kinds (`primary`, `outline`, `ghost`, `danger`), leading or trailing icons from `@design-atlas/ms-icons`, square `iconOnly` buttons with accessible descriptions, toggle/switch selection inside `<AtlButtonGroup>`, and anchor (`<a>`) rendering when `href` is provided.
+A **Button** (`AtlButton`) triggers an action or navigates to a destination. It supports four visual kinds (`primary`, `outline`, `ghost`, `danger`), leading or trailing icons from `@design-atlas/ms-icons` with optical edge padding (`--spacing-20` on the icon side), toggle/switch selection inside `<AtlButtonGroup>`, and anchor (`<a>`) rendering when `href` is provided. For square icon-only actions, use **`AtlIconButton`**.
 
 <Canvas of={ButtonStories.BasicUsage} />
 
@@ -45,9 +45,9 @@ Trailing directional icon (`iconPosition="end"`), automatically mirrored in RTL 
 
 <Canvas of={ButtonStories.IconEnd} />
 
-### Icon Only
+### Icon Only (`AtlIconButton`)
 
-Square icon-only button (`iconOnly={true}`). Always provide `iconDescription` for an accessible name.
+Dedicated square icon-only button (`AtlIconButton`). Always provide `label` (or `aria-label`) for an accessible name.
 
 <Canvas of={ButtonStories.IconOnly} />
 
@@ -80,18 +80,24 @@ Disabled button state (`disabled={true}`).
 | `AtlButton` | `disabled` | `boolean` | `false` | Disables interaction on the button or anchor element. |
 | `AtlButton` | `value` | `string \| undefined` | `undefined` | Value identifier used when inside a selectable `AtlButtonGroup`. |
 | `AtlButton` | `selected` | `boolean` | `false` | Selected/pressed state (automatically coordinated when inside a selectable `AtlButtonGroup`). |
-| `AtlButton` | `icon` | `IconDefinition \| string \| null` | `null` | Optional icon from `@design-atlas/ms-icons`. |
+| `AtlButton` | `icon` | `IconDefinition \| string \| null` | `null` | Optional icon from `@design-atlas/ms-icons` (applies `--spacing-20` optical padding on the icon edge). |
 | `AtlButton` | `iconPosition` | `"start" \| "end"` | `"start"` | Placement of the icon relative to the label (adapts in RTL). |
-| `AtlButton` | `iconOnly` | `boolean` | `false` | Renders a square icon-only button. |
-| `AtlButton` | `iconDescription` | `string` | `""` | Accessible label (`aria-label`) and tooltip used when `iconOnly` is `true`. |
 | `AtlButton` | `href` | `string \| undefined` | `undefined` | When provided, renders an `<a>` element styled as a button. |
+| `AtlButton` | `class` | `string` | `""` | Additional CSS classes merged onto the root element. |
 | `AtlButton` | `ref` | `HTMLButtonElement \| HTMLAnchorElement \| null` (bindable) | `null` | Reference to the underlying `<button>` or `<a>` element. |
+| `AtlIconButton` | `icon` | `IconDefinition \| string \| null` | `null` | Icon definition or name from `@design-atlas/ms-icons`. |
+| `AtlIconButton` | `label` | `string` | `""` | Accessible label (`aria-label`) and tooltip `title` describing the icon action. |
+| `AtlIconButton` | `kind` | `"primary" \| "outline" \| "ghost" \| "danger"` | `"primary"` | Visual style variant (inherits from `AtlButtonGroup`). |
+| `AtlIconButton` | `disabled` | `boolean` | `false` | Disables pointer and keyboard interaction. |
+| `AtlIconButton` | `href` | `string \| undefined` | `undefined` | Renders an `<a>` element when provided. |
+| `AtlIconButton` | `class` | `string` | `""` | Additional CSS classes merged onto the root element. |
+| `AtlIconButton` | `ref` | `HTMLButtonElement \| HTMLAnchorElement \| null` (bindable) | `null` | Reference to the underlying `<button>` or `<a>` element. |
 
-### Slots
+### Slots / Snippets
 
-| Component | Slot | Description |
+| Component | Snippet | Description |
 | --- | --- | --- |
-| `AtlButton` | `default` | Visible button label (not rendered when `iconOnly` is `true`). |
+| `AtlButton` | `children` | Visible button label content. |
 
 ## Keyboard Navigation
 
@@ -100,3 +106,14 @@ Disabled button state (`disabled={true}`).
 | `Tab` / `Shift + Tab` | Moves focus to and from the button. |
 | `Enter` | Activates the focused `<button>` or navigates the `<a>` link. |
 | `Space` | Activates the focused `<button>`. |
+
+## Accessibility
+
+| Check | Status | Notes |
+| --- | --- | --- |
+| Keyboard navigation | Verified | Native `<button>` / `<a>` activation (`Enter` / `Space`) and visible `focus-visible` ring |
+| Screen reader / ARIA | Verified | `aria-pressed` when selectable in `AtlButtonGroup`, `aria-disabled` on disabled links, and `aria-label` + `title` on `AtlIconButton` |
+| Color contrast | Verified | Automated via Storybook axe addon across all kinds (`primary`, `outline`, `ghost`, `danger`) |
+| Forced colors | Pending | Manual Windows High Contrast / forced-colors verification pending |
+| RTL | Verified | Logical `padding-inline-start` / `padding-inline-end` (`--spacing-20` optical alignment) and automatic RTL icon mirroring |
+| Reduced motion | Verified | No motion animations |
