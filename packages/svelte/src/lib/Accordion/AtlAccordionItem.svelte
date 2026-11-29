@@ -1,112 +1,97 @@
 <!--
   @component
   Subcomponent of `AtlAccordion` representing a single expandable/collapsible section.
-  Must be rendered inside `<AtlAccordion>`. Use the `title` prop or `title` named slot
-  for the heading, and the default slot for arbitrary panel content or components.
+  Must be rendered inside `<AtlAccordion>`. Use the `title` prop (string or snippet)
+  for the heading, and `children` for arbitrary panel content or components.
 -->
 <script lang="ts">
-    import { createEventDispatcher, getContext, onMount } from "svelte";
-    import { get, type Writable } from "svelte/store";
+    import { getContext, onMount, type Snippet } from "svelte";
     import { keyboardArrowDown, keyboardArrowUp } from "@design-atlas/ms-icons";
     import AtlIcon from "../AtlIcon.svelte";
     import { splitAriaNaming } from "../utils/aria-naming.js";
     import { useId } from "../utils/id-scope.js";
 
     interface AtlAccordionContext {
-        disableItems: Writable<boolean>;
-        openId: Writable<object | null>;
-        typeStore: Writable<"single" | "multiple">;
+        readonly disabled: boolean;
+        openId: object | null;
+        readonly type: "single" | "multiple";
         notifyOpen: (itemKey: object) => void;
         claimSingle: (itemKey: object) => boolean;
         isMounted: () => boolean;
     }
 
-    /**
-     * Heading text displayed inside the trigger button.
-     * Alternatively, provide custom heading content via the `"title"` slot.
-     */
-    export let title: string | undefined = undefined;
+    interface AtlAccordionItemProps {
+        title?: string | Snippet;
+        open?: boolean;
+        disabled?: boolean;
+        ariaLabel?: string;
+        ref?: HTMLButtonElement | null;
+        id?: string;
+        ontoggle?: (detail: { open: boolean }) => void;
+        onclick?: (event: MouseEvent) => void;
+        children?: Snippet;
+        [key: string]: unknown;
+    }
 
-    /**
-     * Controls whether this accordion item is expanded. Supports `bind:open`.
-     */
-    export let open: boolean = false;
-
-    /**
-     * Disables interaction for this accordion item.
-     */
-    export let disabled: boolean = false;
-
-    /**
-     * Accessible label for the heading button when no visible title is provided.
-     * An explicit `aria-label` attribute passed via rest props takes precedence.
-     */
-    export let ariaLabel: string | undefined = undefined;
-
-    /**
-     * Reference to the underlying heading `<button>` element. Supports `bind:ref`.
-     */
-    export let ref: HTMLButtonElement | null = null;
-
-    /**
-     * Identifier for the `<li>` element. Heading and content IDs derive from it
-     * as `{id}-button` and `{id}-content`.
-     */
-    export let id: string = useId("accordion-item");
-
-    const dispatch = createEventDispatcher<{ toggle: { open: boolean } }>();
+    let {
+        title = undefined,
+        open = $bindable(false),
+        disabled = false,
+        ariaLabel = undefined,
+        ref = $bindable(null),
+        id = useId("accordion-item"),
+        ontoggle = undefined,
+        onclick = undefined,
+        children,
+        ...restProps
+    }: AtlAccordionItemProps = $props();
 
     const ctx = getContext<AtlAccordionContext | undefined>("atl-accordion");
-    const disableItems = ctx?.disableItems;
-
     const itemKey = {};
 
     let claimOnMount = Boolean(open && ctx?.isMounted());
+    let previousType = ctx?.type ?? "multiple";
 
-    const unsubscribeOpenId = ctx
-        ? ctx.openId.subscribe((openItemId) => {
-              if (claimOnMount) {
-                  claimOnMount = false;
-                  return;
-              }
-              if (openItemId !== null && openItemId !== itemKey) {
-                  open = false;
-              }
-          })
-        : () => {};
+    const ariaSplit = $derived(splitAriaNaming(restProps));
+    const isDisabled = $derived(disabled || Boolean(ctx?.disabled));
 
-    $: ({
-        ariaLabel: restAriaLabel,
-        ariaLabelledBy,
-        ariaDescribedBy,
-        rest: wrapperProps,
-    } = splitAriaNaming($$restProps));
+    $effect(() => {
+        if (!ctx) return;
+        const currentOpenId = ctx.openId;
+        if (claimOnMount) {
+            claimOnMount = false;
+            return;
+        }
+        if (currentOpenId !== null && currentOpenId !== itemKey) {
+            open = false;
+        }
+    });
 
-    $: isDisabled = disabled || Boolean(disableItems && $disableItems);
+    $effect(() => {
+        if (isDisabled && open) {
+            open = false;
+        }
+    });
 
-    $: if (isDisabled && open) {
-        open = false;
-    }
+    $effect(() => {
+        if (open && ctx) {
+            ctx.notifyOpen(itemKey);
+        }
+    });
 
-    $: if (open && ctx) {
-        ctx.notifyOpen(itemKey);
-    }
-
-    let previousType = ctx ? get(ctx.typeStore) : "multiple";
-
-    const unsubscribeType = ctx
-        ? ctx.typeStore.subscribe((value) => {
-              if (
-                  value === "single" &&
-                  previousType !== "single" &&
-                  open &&
-                  !ctx.claimSingle(itemKey)
-              ) {
-                  open = false;
-              }
-              previousType = value;
-          })
-        : () => {};
+    $effect(() => {
+        if (!ctx) return;
+        const currentType = ctx.type;
+        if (
+            currentType === "single" &&
+            previousType !== "single" &&
+            open &&
+            !ctx.claimSingle(itemKey)
+        ) {
+            open = false;
+        }
+        previousType = currentType;
+    });
 
     onMount(() => {
         if (!ctx && typeof console !== "undefined") {
@@ -115,18 +100,17 @@
             );
         }
         return () => {
-            if (ctx && get(ctx.openId) === itemKey) {
-                ctx.openId.set(null);
+            if (ctx && ctx.openId === itemKey) {
+                ctx.openId = null;
             }
-            unsubscribeOpenId();
-            unsubscribeType();
         };
     });
 
-    function handleToggle() {
+    function handleToggle(event: MouseEvent) {
+        onclick?.(event);
         if (isDisabled) return;
         open = !open;
-        dispatch("toggle", { open });
+        ontoggle?.({ open });
     }
 </script>
 
@@ -135,31 +119,27 @@
     class="atl-accordion__item"
     class:atl-accordion__item--active={open}
     class:atl-accordion__item--disabled={isDisabled}
-    {...wrapperProps}
-    on:animationend
+    {...ariaSplit.rest}
 >
     <button
         bind:this={ref}
         id="{id}-button"
         type="button"
         class="atl-accordion__heading"
-        aria-label={restAriaLabel ?? ariaLabel}
-        aria-labelledby={ariaLabelledBy}
-        aria-describedby={ariaDescribedBy}
+        aria-label={ariaSplit.ariaLabel ?? ariaLabel}
+        aria-labelledby={ariaSplit.ariaLabelledBy}
+        aria-describedby={ariaSplit.ariaDescribedBy}
         aria-expanded={open}
         aria-controls="{id}-content"
         disabled={isDisabled}
-        on:click
-        on:click={handleToggle}
-        on:mouseover
-        on:mouseenter
-        on:mouseleave
-        on:focus
-        on:blur
-        on:keydown
+        onclick={handleToggle}
     >
         <div class="atl-accordion__title label">
-            <slot name="title">{title ?? ""}</slot>
+            {#if typeof title === "function"}
+                {@render title()}
+            {:else}
+                {title ?? ""}
+            {/if}
         </div>
         <span class="atl-accordion__chevron color-base" aria-hidden="true">
             <AtlIcon
@@ -176,7 +156,7 @@
         role={open ? "region" : undefined}
         aria-labelledby={open ? `${id}-button` : undefined}
     >
-        <slot />
+        {@render children?.()}
     </div>
 </li>
 

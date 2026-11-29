@@ -271,7 +271,7 @@
             Receive email notifications
           </AtlCheckbox>
           <div>
-            <AtlButton on:click={() => (saved = true)}>
+            <AtlButton onclick={() => (saved = true)}>
               {saved ? "Saved" : "Save preferences"}
             </AtlButton>
           </div>

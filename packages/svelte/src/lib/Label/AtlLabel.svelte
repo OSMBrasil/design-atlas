@@ -7,111 +7,58 @@
 	 * attribute) when `isLegend` is `true`. Supports an optional leading icon
 	 * from `@design-atlas/ms-icons`, localized `(optional)` indicator via
 	 * `AtlLocaleProvider`, visually-hidden `.sr-only` mode, and helper
-	 * description text or slotted markup.
+	 * description text or snippet markup.
 	 *
 	 * @component
-	 * @slot default - Custom label markup inside `<label>` or `<legend>` (falls back to the `label` prop).
-	 * @slot description - Custom helper description markup rendered below the label (falls back to the `description` prop).
 	 */
 	import AtlIcon from "../AtlIcon.svelte";
 	import { getAtlLocale } from "../i18n/messages.js";
 
 	const atlLocale = getAtlLocale();
 
-	/**
-	 * Fallback ID used for the `<label>` `for` attribute when `inputId` is not provided.
-	 * Not applied as a DOM `id` on the root wrapper so controls can safely pass their own ID.
-	 * @type {string}
-	 */
-	export let id = "";
+	let {
+		id = "",
+		inputId = "",
+		descriptionId = "",
+		label = "Label",
+		icon = "",
+		optional = false,
+		optionalLabel = "",
+		visuallyHidden = false,
+		isLegend = false,
+		disabled = false,
+		description = "",
+		ref = $bindable(null),
+		class: className = "",
+		children,
+		...restProps
+	} = $props();
 
-	/**
-	 * ID of the associated form control, mapped to `<label for={...}>` (ignored when `isLegend` is `true`).
-	 * @type {string}
-	 */
-	export let inputId = "";
-
-	/**
-	 * ID applied to `.atl-label__description` so the associated control can reference it via `aria-describedby`.
-	 * @type {string}
-	 */
-	export let descriptionId = "";
-
-	/**
-	 * Plain-text label content displayed when the `default` slot is not provided.
-	 * @type {string}
-	 */
-	export let label = "Label";
-
-	/**
-	 * Optional decorative icon from `@design-atlas/ms-icons` (`IconDefinition` or icon name) rendered before the label text.
-	 * @type {import("@design-atlas/ms-icons").IconDefinition | string | null}
-	 */
-	export let icon = "";
-
-	/**
-	 * Displays the optional indicator next to the label text.
-	 * @type {boolean}
-	 */
-	export let optional = false;
-
-	/**
-	 * Custom text for the optional indicator when `optional` is `true`. Omit to use the active locale default (`"(optional)"`).
-	 * @type {string}
-	 */
-	export let optionalLabel = "";
-
-	/**
-	 * Visually hides the label and description (`.sr-only`) while keeping them available to screen readers.
-	 * @type {boolean}
-	 */
-	export let visuallyHidden = false;
-
-	/**
-	 * Renders a semantic `<legend>` element (with no `for` attribute) instead of `<div>` + `<label>` for use inside a `<fieldset>`.
-	 * @type {boolean}
-	 */
-	export let isLegend = false;
-
-	/**
-	 * Applies disabled styling (reduced opacity and not-allowed cursor) to match a disabled form control.
-	 * @type {boolean}
-	 */
-	export let disabled = false;
-
-	/**
-	 * Plain-text helper description displayed below the label when the `description` slot is not provided.
-	 * @type {string}
-	 */
-	export let description = "";
-
-	/**
-	 * Bindable reference to the root `<div>` element (or `<legend>` when `isLegend` is `true`).
-	 * @type {HTMLDivElement | HTMLLegendElement | null}
-	 */
-	export let ref = null;
-
-	$: resolvedOptionalLabel =
-		optionalLabel || atlLocale.messages.label.optional;
-	$: resolvedFor = inputId || id || undefined;
-	$: hasDescription = Boolean($$slots.description) || Boolean(description);
+	const resolvedOptionalLabel = $derived(
+		optionalLabel || atlLocale.messages.label.optional,
+	);
+	const resolvedFor = $derived(inputId || id || undefined);
+	const hasDescription = $derived(Boolean(description));
+	const rootClass = $derived(
+		["atl-label", disabled && "disabled", visuallyHidden && "sr-only", className]
+			.filter(Boolean)
+			.join(" "),
+	);
 </script>
 
 {#if isLegend}
-	<legend
-		bind:this={ref}
-		{...$$restProps}
-		class="atl-label{$$restProps.class ? ` ${$$restProps.class}` : ''}"
-		class:disabled
-		class:sr-only={visuallyHidden}
-	>
+	<legend bind:this={ref} {...restProps} class={rootClass}>
 		<span class="atl-label__text">
 			{#if icon}
 				<span class="atl-label__icon" aria-hidden="true"
 					><AtlIcon {icon} size="1rem" /></span
 				>
 			{/if}
-			<slot>{label}</slot>
+			{#if children}
+				{@render children()}
+			{:else}
+				{label}
+			{/if}
 			{#if optional}
 				<span class="atl-label__optional">{resolvedOptionalLabel}</span>
 			{/if}
@@ -122,25 +69,27 @@
 				id={descriptionId || undefined}
 				class="atl-label__description"
 			>
-				<slot name="description">{description}</slot>
+				{#if typeof description === "function"}
+					{@render description()}
+				{:else}
+					{description}
+				{/if}
 			</span>
 		{/if}
 	</legend>
 {:else}
-	<div
-		bind:this={ref}
-		{...$$restProps}
-		class="atl-label{$$restProps.class ? ` ${$$restProps.class}` : ''}"
-		class:disabled
-		class:sr-only={visuallyHidden}
-	>
+	<div bind:this={ref} {...restProps} class={rootClass}>
 		<label class="atl-label__text" for={resolvedFor}>
 			{#if icon}
 				<span class="atl-label__icon" aria-hidden="true"
 					><AtlIcon {icon} size="1rem" /></span
 				>
 			{/if}
-			<slot>{label}</slot>
+			{#if children}
+				{@render children()}
+			{:else}
+				{label}
+			{/if}
 			{#if optional}
 				<span class="atl-label__optional">{resolvedOptionalLabel}</span>
 			{/if}
@@ -148,7 +97,11 @@
 
 		{#if hasDescription}
 			<div id={descriptionId || undefined} class="atl-label__description">
-				<slot name="description">{description}</slot>
+				{#if typeof description === "function"}
+					{@render description()}
+				{:else}
+					{description}
+				{/if}
 			</div>
 		{/if}
 	</div>

@@ -11,9 +11,7 @@
 	 * on any element without wrapper markup, use the `truncate` action.
 	 *
 	 * @component
-	 * @slot default - Text or inline markup to clip (wrapped in `<bdi>`).
 	 */
-	import { onMount, onDestroy, afterUpdate } from "svelte";
 	import AtlButton from "../Button/AtlButton.svelte";
 	import { truncate } from "./truncate.js";
 	import { useId } from "../utils/id-scope.js";
@@ -37,105 +35,52 @@
 		"right-end",
 	]);
 
-	/**
-	 * Which side of the text is clipped. `"front"` keeps the end of the text
-	 * visible and only takes effect when `lines` is `1`.
-	 * @type {"end" | "front"}
-	 */
-	export let clamp = "end";
+	let {
+		clamp = "end",
+		lines = 1,
+		tag = "p",
+		reveal = "none",
+		expanded = $bindable(false),
+		expandLabel = "",
+		collapseLabel = "",
+		tooltipAlign = "top",
+		id = "",
+		ref = $bindable(null),
+		class: className = "",
+		children,
+		...restProps
+	} = $props();
 
-	/**
-	 * Number of visible lines before truncating. Values above `1` use
-	 * multiline mode (end clamp only, regardless of `clamp`).
-	 * @type {number}
-	 */
-	export let lines = 1;
+	let textEl = $state(null);
+	let isTruncated = $state(false);
+	let tooltipVisible = $state(false);
+	let fullText = $state("");
 
-	/**
-	 * Tag name of the wrapping element. Use `"div"` when the content is itself
-	 * a block element (paragraphs cannot nest), or `"span"` for inline use
-	 * inside a block ancestor with a constrained width.
-	 * @type {keyof HTMLElementTagNameMap}
-	 */
-	export let tag = "p";
-
-	/**
-	 * How clipped text is revealed. `"tooltip"` shows the full text in a
-	 * tooltip on hover and focus and makes the text focusable while clipped;
-	 * `"expand"` adds a button that removes the clamp; `"none"` only clips.
-	 * @type {"none" | "tooltip" | "expand"}
-	 */
-	export let reveal = "none";
-
-	/**
-	 * Expanded state showing the full text. Bindable via `bind:expanded`.
-	 * Only applies when `reveal` is `"expand"`.
-	 * @type {boolean} [expanded=false]
-	 */
-	export let expanded = false;
-
-	/**
-	 * Label of the button that shows the full text (falls back to the
-	 * `truncate.expand` locale message, `"View more"` in English).
-	 * Only applies when `reveal` is `"expand"`.
-	 * @type {string}
-	 */
-	export let expandLabel = "";
-
-	/**
-	 * Label of the button that clamps the text again (falls back to the
-	 * `truncate.collapse` locale message, `"View less"` in English).
-	 * Only applies when `reveal` is `"expand"`.
-	 * @type {string}
-	 */
-	export let collapseLabel = "";
-
-	/**
-	 * Tooltip placement in floating-ui form: the side, then `start` or `end`
-	 * along it. `left` and `right` are physical and do not flip in RTL.
-	 * Only applies when `reveal` is `"tooltip"`.
-	 * @type {"top" | "top-start" | "top-end" | "bottom" | "bottom-start" | "bottom-end" | "left" | "left-start" | "left-end" | "right" | "right-start" | "right-end"}
-	 */
-	export let tooltipAlign = "top";
-
-	/**
-	 * Unique ID base for the tooltip element (auto-generated via
-	 * `useId("truncate")` when omitted).
-	 * @type {string}
-	 */
-	export let id = "";
-
-	/**
-	 * Bindable reference to the wrapping element rendered with `tag`.
-	 * @type {HTMLElement | null}
-	 */
-	export let ref = null;
-
-	let textEl = null;
-	let isTruncated = false;
-	let tooltipVisible = false;
-	let fullText = "";
-	let observer = null;
-
-	$: resolvedId = id || fallbackId;
-	$: tooltipId = `${resolvedId}-tooltip`;
-	$: normalizedLines = Math.max(1, Math.floor(Number(lines) || 1));
-	$: effectiveClamp =
-		clamp === "front" && normalizedLines === 1 ? "front" : "end";
-	$: isExpanded = reveal === "expand" && Boolean(expanded);
-	$: resolvedExpandLabel = expandLabel || atlLocale.messages.truncate.expand;
-	$: resolvedCollapseLabel =
-		collapseLabel || atlLocale.messages.truncate.collapse;
-	$: resolvedAlign = VALID_ALIGNS.has(tooltipAlign) ? tooltipAlign : "top";
-	$: rootClasses = [
-		"atl-truncate",
-		reveal === "tooltip" && "atl-truncate--tooltip",
-		$$restProps.class,
-	]
-		.filter(Boolean)
-		.join(" ");
-
-	$: if (!isTruncated || reveal !== "tooltip") tooltipVisible = false;
+	const resolvedId = $derived(id || fallbackId);
+	const tooltipId = $derived(`${resolvedId}-tooltip`);
+	const normalizedLines = $derived(Math.max(1, Math.floor(Number(lines) || 1)));
+	const effectiveClamp = $derived(
+		clamp === "front" && normalizedLines === 1 ? "front" : "end",
+	);
+	const isExpanded = $derived(reveal === "expand" && Boolean(expanded));
+	const resolvedExpandLabel = $derived(
+		expandLabel || atlLocale.messages.truncate.expand,
+	);
+	const resolvedCollapseLabel = $derived(
+		collapseLabel || atlLocale.messages.truncate.collapse,
+	);
+	const resolvedAlign = $derived(
+		VALID_ALIGNS.has(tooltipAlign) ? tooltipAlign : "top",
+	);
+	const rootClasses = $derived(
+		[
+			"atl-truncate",
+			reveal === "tooltip" && "atl-truncate--tooltip",
+			className,
+		]
+			.filter(Boolean)
+			.join(" "),
+	);
 
 	function measure() {
 		if (!textEl) return;
@@ -146,6 +91,25 @@
 				? textEl.scrollHeight > textEl.clientHeight
 				: textEl.scrollWidth > textEl.clientWidth;
 	}
+
+	$effect(() => {
+		if (!isTruncated || reveal !== "tooltip") {
+			tooltipVisible = false;
+		}
+	});
+
+	$effect(() => {
+		// Re-measure when layout-affecting props or textEl change
+		void effectiveClamp;
+		void normalizedLines;
+		void isExpanded;
+		if (!textEl) return;
+		measure();
+		if (typeof ResizeObserver === "undefined") return;
+		const observer = new ResizeObserver(measure);
+		observer.observe(textEl);
+		return () => observer.disconnect();
+	});
 
 	function showTooltip() {
 		if (reveal === "tooltip" && isTruncated) tooltipVisible = true;
@@ -162,31 +126,15 @@
 	function handleExpandClick() {
 		expanded = !expanded;
 	}
-
-	onMount(() => {
-		measure();
-		if (typeof ResizeObserver !== "undefined" && textEl) {
-			observer = new ResizeObserver(measure);
-			observer.observe(textEl);
-		}
-	});
-
-	afterUpdate(measure);
-
-	onDestroy(() => {
-		observer?.disconnect();
-	});
 </script>
 
 <svelte:element
 	this={tag}
 	bind:this={ref}
-	{...$$restProps}
+	{...restProps}
 	class={rootClasses}
-	on:mouseenter
-	on:mouseleave
 >
-	<!-- svelte-ignore a11y-no-static-element-interactions a11y-no-noninteractive-tabindex -->
+	<!-- svelte-ignore a11y_no_static_element_interactions a11y_no_noninteractive_tabindex -->
 	<span
 		bind:this={textEl}
 		class="atl-truncate__text"
@@ -197,12 +145,12 @@
 		}}
 		tabindex={reveal === "tooltip" && isTruncated ? 0 : undefined}
 		aria-describedby={tooltipVisible ? tooltipId : undefined}
-		on:mouseenter={showTooltip}
-		on:mouseleave={hideTooltip}
-		on:focus={showTooltip}
-		on:blur={hideTooltip}
-		on:keydown={handleKeyDown}
-	><bdi><slot /></bdi></span>
+		onmouseenter={showTooltip}
+		onmouseleave={hideTooltip}
+		onfocus={showTooltip}
+		onblur={hideTooltip}
+		onkeydown={handleKeyDown}
+	><bdi>{@render children?.()}</bdi></span>
 
 	{#if reveal === "tooltip" && tooltipVisible}
 		<span
@@ -216,7 +164,7 @@
 
 	{#if reveal === "expand" && (isTruncated || isExpanded)}
 		<span class="atl-truncate__toggle">
-			<AtlButton kind="ghost" on:click={handleExpandClick}>
+			<AtlButton kind="ghost" onclick={handleExpandClick}>
 				{isExpanded ? resolvedCollapseLabel : resolvedExpandLabel}
 			</AtlButton>
 		</span>

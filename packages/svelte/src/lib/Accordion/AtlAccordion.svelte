@@ -1,36 +1,31 @@
 <script lang="ts">
-    import { onMount, setContext } from "svelte";
-    import { get, writable, type Writable } from "svelte/store";
+    import { onMount, setContext, type Snippet } from "svelte";
     import { createIdScope } from "../utils/id-scope.js";
     import { rovingFocus } from "../utils/roving-focus.js";
 
-    /**
-     * Placement of the chevron icon inside each accordion heading.
-     * @type {"start" | "end"}
-     */
-    export let align: "start" | "end" = "end";
+    interface AtlAccordionProps {
+        align?: "start" | "end";
+        outline?: boolean;
+        disabled?: boolean;
+        type?: "single" | "multiple";
+        class?: string;
+        children?: Snippet;
+        [key: string]: unknown;
+    }
 
-    /**
-     * Displays the outer border and rounded corners around the accordion container.
-     * Set to `false` to remove the outer border while preserving internal spacing.
-     */
-    export let outline: boolean = true;
+    let {
+        align = "end",
+        outline = true,
+        disabled = false,
+        type = "multiple",
+        class: className = "",
+        children,
+        ...restProps
+    }: AtlAccordionProps = $props();
 
-    /**
-     * Disables all child `AtlAccordionItem` headings without overwriting each
-     * item's own `disabled` prop.
-     */
-    export let disabled: boolean = false;
-
-    /**
-     * Expansion mode for child items.
-     * - `"multiple"`: any number of items can be expanded simultaneously.
-     * - `"single"`: opening an item collapses any other expanded item.
-     * @type {"single" | "multiple"}
-     */
-    export let type: "single" | "multiple" = "multiple";
-
-    let ref: HTMLUListElement | null = null;
+    let ref = $state<HTMLUListElement | null>(null);
+    let openId = $state<object | null>(null);
+    let mounted = $state(false);
 
     function getHeadings(): HTMLElement[] {
         const list = ref;
@@ -44,51 +39,60 @@
         event.preventDefault();
     }
 
-    const disableItems: Writable<boolean> = writable(disabled);
-    $: disableItems.set(disabled);
-
-    const openId: Writable<object | null> = writable(null);
-    const typeStore: Writable<"single" | "multiple"> = writable(type);
-
-    $: if (type === "single") {
-        openId.set(null);
-    }
-    $: typeStore.set(type);
+    $effect(() => {
+        if (type === "single") {
+            openId = null;
+        }
+    });
 
     function notifyOpen(itemKey: object) {
         if (type === "single") {
-            openId.set(itemKey);
+            openId = itemKey;
         }
     }
 
     function claimSingle(itemKey: object): boolean {
-        const currentId = get(openId);
-        if (currentId === null) {
-            openId.set(itemKey);
+        if (openId === null) {
+            openId = itemKey;
             return true;
         }
-        return currentId === itemKey;
+        return openId === itemKey;
     }
-
-    let mounted = false;
 
     onMount(() => {
         mounted = true;
     });
 
-    function isMounted(): boolean {
-        return mounted;
-    }
-
-    createIdScope($$restProps.id, "accordion");
+    createIdScope(restProps.id as string | undefined, "accordion");
     setContext("atl-accordion", {
-        disableItems,
-        openId,
-        typeStore,
+        get disabled() {
+            return disabled;
+        },
+        get openId() {
+            return openId;
+        },
+        set openId(value: object | null) {
+            openId = value;
+        },
+        get type() {
+            return type;
+        },
         notifyOpen,
         claimSingle,
-        isMounted,
+        isMounted: () => mounted,
     });
+
+    const rootClass = $derived(
+        [
+            "atl-accordion",
+            align === "start" && "atl-accordion--start",
+            align === "end" && "atl-accordion--end",
+            outline && "atl-accordion--outline",
+            className,
+        ]
+            .filter(Boolean)
+            .join(" "),
+    );
 </script>
 
 <ul
@@ -101,17 +105,10 @@
         onMove: handleMove,
         focusOnMove: true,
     }}
-    class="atl-accordion"
-    class:atl-accordion--start={align === "start"}
-    class:atl-accordion--end={align === "end"}
-    class:atl-accordion--outline={outline}
-    {...$$restProps}
-    on:click
-    on:mouseover
-    on:mouseenter
-    on:mouseleave
+    {...restProps}
+    class={rootClass}
 >
-    <slot />
+    {@render children?.()}
 </ul>
 
 <style>

@@ -8,65 +8,40 @@
 	 * selection modes, `stacked` vertical layout, and arrow-key roving focus.
 	 *
 	 * @component
-	 * @slot default - Composed `<AtlButton>` children (provide `value` on each child when `selectionMode` is `"single"` or `"multiple"`).
-	 * @event {CustomEvent<{ selected: string | string[] | undefined }>} change - Dispatched when selection changes in `"single"` or `"multiple"` mode.
 	 */
-	import { createEventDispatcher, setContext } from "svelte";
-	import { writable } from "svelte/store";
+	import { setContext } from "svelte";
 
-	const dispatch = createEventDispatcher();
 	const VALID_KINDS = new Set(["primary", "outline", "ghost"]);
 	const VALID_MODES = new Set(["none", "single", "multiple"]);
 
-	/**
-	 * Visual style applied to the group container and inherited by child `<AtlButton>` elements.
-	 * @type {"primary" | "outline" | "ghost"}
-	 */
-	export let kind = "primary";
+	let {
+		kind = "primary",
+		selectionMode = "none",
+		selected = $bindable(undefined),
+		stacked = false,
+		ariaLabel = "",
+		ref = $bindable(null),
+		class: className = "",
+		onchange = undefined,
+		onkeydown = undefined,
+		children,
+		...restProps
+	} = $props();
 
-	/**
-	 * Selection behavior of the group:
-	 * - `"none"`: standard action button group
-	 * - `"single"`: segmented switch where one button is selected at a time
-	 * - `"multiple"`: multi-toggle group where any number of buttons can be selected
-	 * @type {"none" | "single" | "multiple"}
-	 */
-	export let selectionMode = "none";
-
-	/**
-	 * Currently selected value (string in `"single"` mode, string array in `"multiple"` mode). Bindable via `bind:selected`.
-	 * @type {string | string[] | undefined}
-	 */
-	export let selected = undefined;
-
-	/**
-	 * Stacks the grouped buttons vertically instead of placing them side-by-side.
-	 * @type {boolean}
-	 */
-	export let stacked = false;
-
-	/**
-	 * Accessible label for the button group (`role="group"`).
-	 * @type {string}
-	 */
-	export let ariaLabel = "";
-
-	/**
-	 * Bindable reference to the root `<div>` element.
-	 * @type {HTMLDivElement | null}
-	 */
-	export let ref = null;
-
-	$: activeKind = VALID_KINDS.has(kind) ? kind : "primary";
-	$: activeMode = VALID_MODES.has(selectionMode) ? selectionMode : "none";
-
-	const kindStore = writable(activeKind);
-	const selectionModeStore = writable(activeMode);
-	const selectedStore = writable(selected);
-
-	$: kindStore.set(activeKind);
-	$: selectionModeStore.set(activeMode);
-	$: selectedStore.set(selected);
+	const activeKind = $derived(VALID_KINDS.has(kind) ? kind : "primary");
+	const activeMode = $derived(
+		VALID_MODES.has(selectionMode) ? selectionMode : "none",
+	);
+	const rootClass = $derived(
+		[
+			"atl-button-group",
+			`atl-button-group--${activeKind}`,
+			stacked && "atl-button-group--stacked",
+			className,
+		]
+			.filter(Boolean)
+			.join(" "),
+	);
 
 	function toggle(value) {
 		if (value === undefined || activeMode === "none") return;
@@ -74,7 +49,7 @@
 		if (activeMode === "single") {
 			if (selected === value) return;
 			selected = value;
-			dispatch("change", { selected });
+			onchange?.({ selected });
 			return;
 		}
 
@@ -83,20 +58,29 @@
 			? current.filter((item) => item !== value)
 			: [...current, value];
 		selected = next;
-		dispatch("change", { selected: next });
+		onchange?.({ selected: next });
 	}
 
 	setContext("atl-button-group", {
-		kind: kindStore,
-		selectionMode: selectionModeStore,
-		selected: selectedStore,
+		get kind() {
+			return activeKind;
+		},
+		get selectionMode() {
+			return activeMode;
+		},
+		get selected() {
+			return selected;
+		},
 		toggle,
 	});
 
 	function handleKeyDown(event) {
-		if (!ref) return;
+		onkeydown?.(event);
+		if (event.defaultPrevented || !ref) return;
 		const buttons = Array.from(
-			ref.querySelectorAll(":scope > button:not(:disabled), :scope > a:not([aria-disabled='true'])"),
+			ref.querySelectorAll(
+				":scope > button:not(:disabled), :scope > a:not([aria-disabled='true'])",
+			),
 		);
 		if (buttons.length < 2) return;
 
@@ -127,23 +111,16 @@
 	}
 </script>
 
-<!-- svelte-ignore a11y-no-noninteractive-element-interactions -->
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
 	bind:this={ref}
-	{...$$restProps}
-	class={[
-		"atl-button-group",
-		`atl-button-group--${activeKind}`,
-		stacked && "atl-button-group--stacked",
-		$$restProps.class,
-	]
-		.filter(Boolean)
-		.join(" ")}
+	{...restProps}
+	class={rootClass}
 	role="group"
 	aria-label={ariaLabel || undefined}
-	on:keydown={handleKeyDown}
+	onkeydown={handleKeyDown}
 >
-	<slot />
+	{@render children?.()}
 </div>
 
 <style>
@@ -165,7 +142,6 @@
 			z-index: 1;
 		}
 
-		/* Primary connected group */
 		&.atl-button-group--primary {
 			overflow: hidden;
 
@@ -184,7 +160,6 @@
 			}
 		}
 
-		/* Outline connected group (single 1px outer border and crisp 1px internal dividers) */
 		&.atl-button-group--outline {
 			border: var(--border-style-accent);
 			overflow: hidden;
@@ -208,7 +183,6 @@
 			}
 		}
 
-		/* Ghost segmented group (switch track look) */
 		&.atl-button-group--ghost {
 			background-color: var(--bgn-base);
 			padding: var(--spacing-4);
@@ -225,7 +199,6 @@
 			}
 		}
 
-		/* Stacked vertical layout */
 		&.atl-button-group--stacked {
 			flex-direction: column;
 

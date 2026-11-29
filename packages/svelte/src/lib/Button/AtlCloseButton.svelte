@@ -13,39 +13,29 @@
 
 	const atlLocale = getAtlLocale();
 
-	/**
-	 * Accessible label for the close button (defaults to the active locale's `"Close"` string).
-	 * @type {string}
-	 */
-	export let label = "";
+	let {
+		label = "",
+		disabled = false,
+		ref = $bindable(null),
+		class: className = "",
+		...restProps
+	} = $props();
 
-	/**
-	 * Disables interaction on the close button.
-	 * @type {boolean}
-	 */
-	export let disabled = false;
-
-	/**
-	 * Bindable reference to the underlying `<button>` element.
-	 * @type {HTMLButtonElement | null}
-	 */
-	export let ref = null;
-
-	$: resolvedLabel = label || atlLocale.messages.alert.dismiss;
+	const resolvedLabel = $derived(label || atlLocale.messages.alert.dismiss);
+	const resolvedClass = $derived(
+		["atl-close-button", disabled && "disabled", className]
+			.filter(Boolean)
+			.join(" "),
+	);
 </script>
 
 <button
 	bind:this={ref}
 	type="button"
-	{...$$restProps}
-	class={["atl-close-button", disabled && "disabled", $$restProps.class]
-		.filter(Boolean)
-		.join(" ")}
+	{...restProps}
+	class={resolvedClass}
 	aria-label={resolvedLabel}
 	{disabled}
-	on:click
-	on:focus
-	on:blur
 >
 	<AtlIcon icon={closeIcon} size="20px" />
 </button>
@@ -67,7 +57,10 @@
 		transition: background-color 0.15s ease;
 
 		&:hover {
-			background-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
+			background-color: light-dark(
+				rgba(0, 0, 0, 0.1),
+				rgba(255, 255, 255, 0.12)
+			);
 		}
 
 		&:focus-visible {

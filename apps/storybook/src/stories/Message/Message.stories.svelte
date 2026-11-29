@@ -376,7 +376,7 @@
         />
       {:else}
         <div>
-          <AtlButton on:click={() => (showDismissible = true)}>
+          <AtlButton onclick={() => (showDismissible = true)}>
             Show dismissible message
           </AtlButton>
         </div>
@@ -406,7 +406,7 @@
   {#snippet template()}
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <div>
-        <AtlButton on:click={() => (showFadeIn = true)}>
+        <AtlButton onclick={() => (showFadeIn = true)}>
           Show message
         </AtlButton>
       </div>
@@ -438,7 +438,7 @@
   {#snippet template()}
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <div>
-        <AtlButton on:click={() => (showTimeout = true)}>
+        <AtlButton onclick={() => (showTimeout = true)}>
           Show message
         </AtlButton>
       </div>
