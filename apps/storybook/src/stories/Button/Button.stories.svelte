@@ -24,8 +24,6 @@
       disabled: false,
       icon: "",
       iconPosition: "start",
-      iconOnly: false,
-      iconDescription: "",
     },
     argTypes: {
       kind: {
@@ -49,12 +47,6 @@
         options: ["start", "end"],
         description:
           "Placement of the icon relative to the label (adapts automatically in RTL).",
-        table: { category: "Appearance" },
-      },
-      iconOnly: {
-        control: "boolean",
-        description:
-          "Renders a square icon-only button. Always pair with iconDescription.",
         table: { category: "Appearance" },
       },
       iconDescription: {
