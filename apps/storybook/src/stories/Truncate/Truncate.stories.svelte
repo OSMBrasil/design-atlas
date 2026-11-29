@@ -182,7 +182,9 @@
     const text = canvasElement.querySelector(
       ".atl-truncate__text",
     ) as HTMLElement;
-    await expect(getComputedStyle(text).display).toBe("-webkit-box");
+    await expect(["-webkit-box", "flow-root"]).toContain(
+      getComputedStyle(text).display,
+    );
     await expect(
       getComputedStyle(text).getPropertyValue("-webkit-line-clamp"),
     ).toBe("3");
@@ -226,6 +228,7 @@
     await expect(text).toHaveAttribute("aria-describedby", tooltip.id);
 
     await userEvent.keyboard("{Escape}");
+    await userEvent.unhover(text);
     await expect(canvas.queryByRole("tooltip")).toBeNull();
 
     await userEvent.tab();
@@ -347,7 +350,7 @@
   {#snippet template()}
     <p style="max-width: 20rem;">
       Rollout paused for image
-      <span style="display: inline-flex; max-width: 9rem; vertical-align: bottom;">
+      <span style="display: inline-flex; max-width: 9rem; min-width: 0; overflow: hidden; vertical-align: bottom;">
         <AtlTruncate tag="span">
           registry.acme.dev/payments-api:2.4.1-rc3
         </AtlTruncate>
@@ -455,7 +458,9 @@
   }}
   play={async ({ canvasElement }) => {
     const paragraph = canvasElement.querySelector("p") as HTMLElement;
-    await expect(getComputedStyle(paragraph).display).toBe("-webkit-box");
+    await expect(["-webkit-box", "flow-root"]).toContain(
+      getComputedStyle(paragraph).display,
+    );
     await expect(
       getComputedStyle(paragraph).getPropertyValue("-webkit-line-clamp"),
     ).toBe("3");

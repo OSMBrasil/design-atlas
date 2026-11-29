@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	/**
 	 * Accessible binary toggle switch (`AtlToggleSwitch`).
 	 *
@@ -9,15 +9,152 @@
 	 * state, optional hidden `<input type="hidden">` for HTML form submission,
 	 * and loop-safe bidirectional synchronization between `toggled` (`boolean`)
 	 * and `value` (`"on" | "off"`).
-	 *
-	 * @component
 	 */
+	import type { Snippet } from "svelte";
 	import AtlLabel from "../Label/AtlLabel.svelte";
 	import { useId } from "../utils/id-scope.js";
 	import { splitAriaNaming } from "../utils/aria-naming.js";
 	import { getFieldContext } from "../utils/field-context.js";
 
-	const fallbackId = useId("toggle");
+	interface AtlToggleSwitchDetail {
+		toggled: boolean;
+		value: "on" | "off";
+	}
+
+	interface AtlToggleSwitchProps {
+		/**
+		 * Boolean toggle state, bidirectionally synced with `value`.
+		 * @bindable
+		 * @default false
+		 * @since 0.1.0
+		 */
+		toggled?: boolean;
+		/**
+		 * String toggle value (`"on"` or `"off"`), bidirectionally synced with `toggled`.
+		 * @bindable
+		 * @default "off"
+		 * @since 0.1.0
+		 */
+		value?: "on" | "off";
+		/**
+		 * Visual track and thumb size.
+		 * @default "md"
+		 * @since 0.1.0
+		 */
+		size?: "sm" | "md";
+		/**
+		 * Visible label text associated with the switch.
+		 * @default ""
+		 * @since 0.1.0
+		 */
+		label?: string;
+		/**
+		 * Optional helper description linked via `aria-describedby`.
+		 * @default ""
+		 * @since 0.1.0
+		 */
+		description?: string;
+		/**
+		 * Optional visual state text displayed when off (`aria-hidden="true"`).
+		 * @default ""
+		 * @since 0.1.0
+		 */
+		labelA?: string;
+		/**
+		 * Optional visual state text displayed when on (`aria-hidden="true"`).
+		 * @default ""
+		 * @since 0.1.0
+		 */
+		labelB?: string;
+		/**
+		 * Visually hides the label while keeping it accessible to screen readers.
+		 * @default false
+		 * @since 0.1.0
+		 */
+		hideLabel?: boolean;
+		/**
+		 * Alias for visually hiding the label (`.sr-only`).
+		 * @default false
+		 * @since 0.1.0
+		 */
+		visuallyHidden?: boolean;
+		/**
+		 * Disables pointer and keyboard interaction.
+		 * @default false
+		 * @since 0.1.0
+		 */
+		disabled?: boolean;
+		/**
+		 * Keeps the switch focusable while preventing state changes (`aria-readonly="true"`).
+		 * @default false
+		 * @since 0.1.0
+		 */
+		readonly?: boolean;
+		/**
+		 * Unique ID for the `<button role="switch">`; auto-generated via `$props.id()` when omitted.
+		 * @default ""
+		 * @since 0.1.0
+		 */
+		id?: string;
+		/**
+		 * Form field name; renders a hidden `<input type="hidden">` when provided.
+		 * @default ""
+		 * @since 0.1.0
+		 */
+		name?: string;
+		/**
+		 * Reference to the underlying `<button role="switch">` element.
+		 * @bindable
+		 * @default null
+		 * @since 0.1.0
+		 */
+		ref?: HTMLButtonElement | null;
+		/**
+		 * Additional CSS classes merged onto the root element.
+		 * @default ""
+		 * @since 0.1.0
+		 */
+		class?: string;
+		/**
+		 * Fired with `{ toggled, value }` when the user toggles the switch.
+		 * @since 0.1.0
+		 */
+		ontoggle?: (detail: AtlToggleSwitchDetail) => void;
+		/**
+		 * Fired with `{ toggled, value }` when the switch state changes.
+		 * @since 0.1.0
+		 */
+		onchange?: (detail: AtlToggleSwitchDetail) => void;
+		/**
+		 * Native click event callback.
+		 * @since 0.1.0
+		 */
+		onclick?: (event: MouseEvent) => void;
+		/**
+		 * Native keydown event callback.
+		 * @since 0.1.0
+		 */
+		onkeydown?: (event: KeyboardEvent) => void;
+		/**
+		 * Native focus event callback.
+		 * @since 0.1.0
+		 */
+		onfocus?: (event: FocusEvent) => void;
+		/**
+		 * Native blur event callback.
+		 * @since 0.1.0
+		 */
+		onblur?: (event: FocusEvent) => void;
+		/**
+		 * Custom rich label content.
+		 * @since 0.1.0
+		 */
+		children?: Snippet;
+		[key: string]: unknown;
+	}
+
+	const uid = $props.id();
+	const fallbackId = useId("toggle", uid);
 	const fieldContext = getFieldContext();
 
 	let {
@@ -44,7 +181,7 @@
 		onblur = undefined,
 		children,
 		...restProps
-	} = $props();
+	}: AtlToggleSwitchProps = $props();
 
 	let fieldId = $state("");
 	let fieldDisabled = $state(false);
@@ -164,7 +301,7 @@
 
 		const detail = { toggled: nextToggled, value: nextValue };
 		ontoggle?.(detail);
-		onchange?.(nextValue);
+		onchange?.(detail);
 		onclick?.(event);
 	}
 

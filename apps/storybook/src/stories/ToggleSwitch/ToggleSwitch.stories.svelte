@@ -250,13 +250,13 @@
         name="email_digest"
         bind:value={syncedValue}
         bind:toggled={syncedToggled}
-        on:toggle={(event) => {
+        ontoggle={(detail) => {
           toggleEventCount += 1;
-          lastEventDetail = event.detail;
+          lastEventDetail = detail;
         }}
-        on:change={(event) => {
+        onchange={(detail) => {
           changeEventCount += 1;
-          lastEventDetail = event.detail;
+          lastEventDetail = detail;
         }}
       />
       <p

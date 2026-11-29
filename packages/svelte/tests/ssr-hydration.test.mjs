@@ -27,6 +27,12 @@ const SSR_COMPONENTS = [
     props: { outline: true, type: "single" },
     expectedMarkup: /<ul\b[^>]*class="[^"]*atl-accordion/,
   },
+  {
+    name: "AtlToggleSwitch",
+    path: "ToggleSwitch/AtlToggleSwitch.svelte",
+    props: { label: "Notifications", toggled: true },
+    expectedMarkup: /<button\b[^>]*role="switch"/,
+  },
 ];
 
 for (const { name, path, props, expectedMarkup } of SSR_COMPONENTS) {

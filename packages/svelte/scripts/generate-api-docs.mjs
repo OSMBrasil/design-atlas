@@ -18,6 +18,7 @@ const SCOPED_COMPONENTS = new Set([
   "AtlMessage",
   "AtlRadio",
   "AtlRadioGroup",
+  "AtlToggleSwitch",
   "AtlTruncate",
 ]);
 

@@ -272,6 +272,36 @@
 | --- | --- | --- |
 | `onchange` | `(selected: unknown) => void` | Fired with the newly selected value when the selection changes. |
 
+## `AtlToggleSwitch`
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `toggled` | `boolean` | `false` | Boolean toggle state, bidirectionally synced with `value`. |
+| `value` | `"on" \| "off"` | `"off"` | String toggle value (`"on"` or `"off"`), bidirectionally synced with `toggled`. |
+| `size` | `"sm" \| "md"` | `"md"` | Visual track and thumb size. |
+| `label` | `string` | `""` | Visible label text associated with the switch. |
+| `hideLabel` | `boolean` | `false` | Visually hides the label while keeping it accessible to screen readers. |
+| `visuallyHidden` | `boolean` | `false` | Alias for visually hiding the label (`.sr-only`). |
+| `disabled` | `boolean` | `false` | Disables pointer and keyboard interaction. |
+| `readonly` | `boolean` | `false` | Keeps the switch focusable while preventing state changes (`aria-readonly="true"`). |
+| `id` | `string` | `""` | Unique ID for the `<button role="switch">`; auto-generated via `$props.id()` when omitted. |
+| `name` | `string` | `""` | Form field name; renders a hidden `<input type="hidden">` when provided. |
+| `ref` | `HTMLButtonElement \| null` | `null` | Reference to the underlying `<button role="switch">` element. |
+| `class` | `string` | `""` | Additional CSS classes merged onto the root element. |
+
+### Events & Callbacks
+
+| Callback | Type | Description |
+| --- | --- | --- |
+| `ontoggle` | `(detail: AtlToggleSwitchDetail) => void` | Fired with `{ toggled, value }` when the user toggles the switch. |
+| `onchange` | `(detail: AtlToggleSwitchDetail) => void` | Fired with `{ toggled, value }` when the switch state changes. |
+| `onclick` | `(event: MouseEvent) => void` | Native click event callback. |
+| `onkeydown` | `(event: KeyboardEvent) => void` | Native keydown event callback. |
+| `onfocus` | `(event: FocusEvent) => void` | Native focus event callback. |
+| `onblur` | `(event: FocusEvent) => void` | Native blur event callback. |
+
 ## `AtlTruncate`
 
 ### Props

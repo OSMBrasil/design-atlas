@@ -15,6 +15,7 @@ test("ARIA & restProps forwarding across scoped components", async () => {
     ["Message/AtlMessage.svelte", { class: "custom-msg", "data-testid": "msg", subtitle: "Saved" }],
     ["Radio/AtlRadio.svelte", { class: "custom-rad", "data-testid": "rad", label: "Yes" }],
     ["Radio/AtlRadioGroup.svelte", { class: "custom-radg", "data-testid": "radg", ariaLabel: "Choices" }],
+    ["ToggleSwitch/AtlToggleSwitch.svelte", { class: "custom-tgl", "data-testid": "tgl", label: "Dark mode" }],
     ["Truncate/AtlTruncate.svelte", { class: "custom-trc", "data-testid": "trc" }],
   ];
 

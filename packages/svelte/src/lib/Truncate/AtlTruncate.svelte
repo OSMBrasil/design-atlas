@@ -230,7 +230,8 @@
 	class={rootClasses}
 >
 	<!-- svelte-ignore a11y_no_static_element_interactions a11y_no_noninteractive_tabindex -->
-	<span
+	<svelte:element
+		this={tag === "div" ? "div" : "span"}
 		bind:this={textEl}
 		class="atl-truncate__text"
 		use:truncate={{
@@ -245,7 +246,7 @@
 		onfocus={showTooltip}
 		onblur={hideTooltip}
 		onkeydown={handleKeyDown}
-	><bdi>{@render children?.()}</bdi></span>
+	><bdi>{@render children?.()}</bdi></svelte:element>
 
 	{#if reveal === "tooltip" && tooltipVisible}
 		<span
@@ -267,6 +268,15 @@
 </svelte:element>
 
 <style>
+	.atl-truncate {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.atl-truncate__text :global(p) {
+		white-space: inherit;
+	}
+
 	.atl-truncate--tooltip {
 		position: relative;
 	}
