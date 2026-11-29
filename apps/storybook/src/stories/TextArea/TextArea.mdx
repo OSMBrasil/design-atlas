@@ -31,6 +31,58 @@ Set `maxCount` to enforce `maxlength` and display a live character counter align
 
 <Canvas of={TextAreaStories.Readonly} />
 
+## Technical implementation
+
+### Events
+
+| Component | Callback | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlTextArea` | `oninput` | `{ value: string; originalEvent: Event }` | Called on every keystroke as the user types. |
+| `AtlTextArea` | `onchange` | `{ value: string; originalEvent: Event }` | Called when the textarea value is committed (native `change` event). |
+| `AtlTextArea` | Native DOM events | Native DOM event | Forwarded to the inner `<textarea>` via `...restProps` (`onfocus`, `onblur`, `onkeydown`, etc.). |
+
+### Props
+
+Extra `class` applies to the root `<div class="atl-textarea">` wrapper, while remaining attributes (`...restProps`, including `aria-*` and `data-*`) forward directly to the underlying `<textarea>` element.
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlTextArea` | `value` | `string` (bindable) | `""` | Current textarea value. |
+| `AtlTextArea` | `placeholder` | `string` | `""` | Placeholder text displayed when empty. |
+| `AtlTextArea` | `id` | `string` | auto-generated | Custom ID for `<textarea>` (inherits `AtlField` ID when inside a non-fieldset field). |
+| `AtlTextArea` | `label` | `string` | `""` | Standalone label text rendered via `AtlLabel` (suppressed inside `AtlField`). |
+| `AtlTextArea` | `description` | `string` | `""` | Helper description rendered below the standalone label and linked via `aria-describedby`. |
+| `AtlTextArea` | `optional` | `boolean` | `false` | Marks the standalone label as optional. |
+| `AtlTextArea` | `optionalText` | `string` | `""` | Custom optional suffix text forwarded to `AtlLabel`. |
+| `AtlTextArea` | `visuallyHidden` | `boolean` | `false` | Visually hides the standalone label while keeping it accessible to screen readers. |
+| `AtlTextArea` | `isLegend` | `boolean` | `false` | Renders the standalone label as a `<legend>` element. |
+| `AtlTextArea` | `invalid` | `boolean` | `false` | Marks the textarea as invalid (`aria-invalid="true"`). |
+| `AtlTextArea` | `status` | `"default" \| "error" \| "success"` | `"default"` | Visual validation status (inherits `"error"` from `AtlField`). |
+| `AtlTextArea` | `disabled` | `boolean` | `false` | Disables the textarea (inherits from `AtlField`). |
+| `AtlTextArea` | `readonly` | `boolean` | `false` | Makes the textarea read-only. |
+| `AtlTextArea` | `required` | `boolean` | `false` | Marks the textarea as required (inherits from `AtlField`). |
+| `AtlTextArea` | `rows` | `number` | `3` | Visible number of text rows. |
+| `AtlTextArea` | `resizable` | `boolean` | `true` | Whether the user can resize the textarea. |
+| `AtlTextArea` | `resize` | `"none" \| "vertical" \| "horizontal" \| "both"` | `"both"` | CSS resize direction when `resizable` is `true` and `autosize` is `false`. |
+| `AtlTextArea` | `width` | `number \| undefined` | `undefined` | Optional `max-width` in pixels. |
+| `AtlTextArea` | `height` | `number` | `208` | Fixed height in pixels when `useRowsHeight` is `false` and `autosize` is `false`. |
+| `AtlTextArea` | `useRowsHeight` | `boolean` | `true` | Calculates initial height from `rows` when `true`, or uses `height` in pixels when `false`. |
+| `AtlTextArea` | `autosize` | `boolean` | `false` | Automatically grows the textarea height to fit its content. |
+| `AtlTextArea` | `maxCount` | `number \| undefined` | `undefined` | Sets `maxlength` and renders a live character counter (`current/max`). |
+| `AtlTextArea` | `class` | `string` | `""` | Additional CSS classes applied to the root wrapper. |
+| `AtlTextArea` | `ref` | `HTMLTextAreaElement \| null` (bindable) | `null` | Reference to the underlying `<textarea>` element. |
+
+### Slots / Snippets
+
+`AtlTextArea` does not expose slots or snippets; wrap it in `AtlField` for custom labels, helper descriptions, and validation messages.
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus into or out of the `<textarea>`. |
+| `Enter` | Inserts a newline inside the `<textarea>`. |
+
 ## Accessibility
 
 | Check | Status | Notes |

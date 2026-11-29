@@ -33,6 +33,55 @@ Set `maxCount` to enforce `maxlength` and display a live character counter (`cur
 
 <Canvas of={TextInputStories.Readonly} />
 
+## Technical implementation
+
+### Events
+
+| Component | Callback | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlTextInput` | `oninput` | `{ value: string; originalEvent: Event }` | Called on every keystroke as the user types. |
+| `AtlTextInput` | `onchange` | `{ value: string; originalEvent: Event }` | Called when the input value is committed (native `change` event). |
+| `AtlTextInput` | `onclear` | `void` | Called when the clear button is clicked. |
+| `AtlTextInput` | Native DOM events | Native DOM event | Forwarded to the inner `<input>` via `...restProps` (`onfocus`, `onblur`, `onkeydown`, etc.). |
+
+### Props
+
+Extra `class` applies to the root `<div class="atl-text-input">` wrapper, while remaining attributes (`...restProps`, including `aria-*` and `data-*`) forward directly to the underlying `<input>` element.
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlTextInput` | `value` | `string` (bindable) | `""` | Current input value. |
+| `AtlTextInput` | `type` | `string` | `"text"` | Native HTML input type (`"text"`, `"email"`, `"password"`, `"search"`, `"url"`, etc.). |
+| `AtlTextInput` | `inputType` | `string` *(deprecated)* | `""` | Deprecated alias for `type`. |
+| `AtlTextInput` | `placeholder` | `string` | `""` | Placeholder text displayed when empty. |
+| `AtlTextInput` | `id` | `string` | auto-generated | Custom ID for `<input>` (inherits `AtlField` ID when inside a non-fieldset field). |
+| `AtlTextInput` | `name` | `string` | `""` | Name attribute for form submission. |
+| `AtlTextInput` | `startIcon` | `string` | `""` | Leading icon name (`"info"`, `"success"`, `"warning"`, `"error"`, `"close"`, `"person"`) or SVG path data. |
+| `AtlTextInput` | `endIcon` | `string` | `""` | Trailing icon name or SVG path data. |
+| `AtlTextInput` | `clearable` | `boolean` | `false` | Displays a clear button when the input has a value and is neither `readonly` nor `disabled`. |
+| `AtlTextInput` | `clearText` | `string` | `""` | Accessible label for the clear button (falls back to `AtlLocaleProvider` `textInput.clear`). |
+| `AtlTextInput` | `clearButtonLabel` | `string` *(deprecated)* | `""` | Deprecated alias for `clearText`. |
+| `AtlTextInput` | `invalid` | `boolean` | `false` | Marks the input as invalid (`aria-invalid="true"`). |
+| `AtlTextInput` | `status` | `"default" \| "error" \| "success"` | `"default"` | Visual validation status (inherits `"error"` from `AtlField`). |
+| `AtlTextInput` | `disabled` | `boolean` | `false` | Disables the input (inherits from `AtlField`). |
+| `AtlTextInput` | `readonly` | `boolean` | `false` | Makes the input read-only. |
+| `AtlTextInput` | `required` | `boolean` | `false` | Marks the input as required (inherits from `AtlField`). |
+| `AtlTextInput` | `maxCount` | `number \| undefined` | `undefined` | Sets `maxlength` and renders a live character counter (`current/max`). |
+| `AtlTextInput` | `ariaDescribedby` | `string` *(deprecated)* | `""` | Deprecated alias; pass `aria-describedby` directly instead. |
+| `AtlTextInput` | `class` | `string` | `""` | Additional CSS classes applied to the root wrapper. |
+| `AtlTextInput` | `ref` | `HTMLInputElement \| null` (bindable) | `null` | Reference to the underlying `<input>` element. |
+
+### Slots / Snippets
+
+`AtlTextInput` does not expose slots or snippets; wrap it in `AtlField` for labels, helper descriptions, and validation messages.
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus between the `<input>` and the clear button (when visible). |
+| `Enter` / `Space` (on clear button) | Clears the input value, fires `onclear`, and returns focus to `<input>`. |
+
 ## Accessibility
 
 | Check | Status | Notes |
