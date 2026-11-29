@@ -251,7 +251,9 @@
 	const ariaSplit = $derived(splitAriaNaming(restProps));
 
 	const resolvedId = $derived(
-		id || (fieldContext && !fieldContext.isFieldset ? fieldId : "") || fallbackId,
+		id ||
+			(fieldContext && !fieldContext.isFieldset ? fieldId : "") ||
+			fallbackId,
 	);
 	const resolvedDisabled = $derived(disabled || fieldDisabled);
 	const resolvedSize = $derived(size === "sm" ? "sm" : "md");
@@ -301,7 +303,7 @@
 
 		const detail = { toggled: nextToggled, value: nextValue };
 		ontoggle?.(detail);
-		onchange?.(detail);
+		onchange?.(nextValue);
 		onclick?.(event);
 	}
 
@@ -309,7 +311,9 @@
 		if (resolvedDisabled) return;
 		if (
 			readonly &&
-			(event.key === " " || event.key === "Spacebar" || event.key === "Enter")
+			(event.key === " " ||
+				event.key === "Spacebar" ||
+				event.key === "Enter")
 		) {
 			event.preventDefault();
 		}
