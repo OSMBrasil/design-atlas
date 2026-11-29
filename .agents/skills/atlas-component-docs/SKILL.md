@@ -36,14 +36,15 @@ Also detect:
 ## Where everything lives
 
 - **Source code (`packages/svelte/src/lib/<ComponentName>/`):** API documentation (props, types, defaults, accepted values, bindable props, dispatched events, named and default slots) lives in JSDoc comments alongside each component and subcomponent. Storybook extracts this automatically. **NEVER** write props tables by hand.
-- **Storybook (`apps/storybook/src/stories/`):** Source of truth for behavior, interactive states, keyboard tests (`play` functions), and API per framework. Enable `tags: ["autodocs"]` on each component; use MDX only when prose beyond autodocs is needed.
+- **Storybook (`apps/storybook/src/stories/<ComponentName>/`):** Source of truth for behavior, interactive states, keyboard tests (`play` functions), and API per framework. Each stories + MDX pair lives in its own PascalCase folder (`<ComponentName>.stories.svelte` + `<ComponentName>.mdx`). Enable `tags: ["autodocs"]` on each component; use MDX only when prose beyond autodocs is needed.
 - **VitePress (`apps/docs`):** Principles, when to use, anatomy, variants, styling (tokens used), content guidelines, and do/don't guidance. Embeds Storybook via `<iframe>` and links in both directions.
 
 ## Step-by-step per component
 
 1. Read all files inside the component folder (main component, subcomponents, local `index.js`, and any utilities it uses), the React counterpart (if it exists), and the current VitePress documentation page. Describe only what the component actually does.
 2. **Source code documentation comments:** Document every prop, bindable state, event payload, and slot (including named slots like `title` or `label`) in JSDoc comments—with default values and allowed values. Do not change logic, markup, or styling during a documentation-only task.
-3. **Stories file** (native `<Component>.stories.svelte` using `@storybook/addon-svelte-csf` v5 under `apps/storybook/src/stories/`):
+3. **Stories file** (native `<Component>.stories.svelte` using `@storybook/addon-svelte-csf` v5 under `apps/storybook/src/stories/<ComponentName>/`, alongside its `<ComponentName>.mdx`):
+   - **Folder-per-component migration:** when reviewing or documenting a component whose stories + MDX pair still sits flat under `apps/storybook/src/stories/`, move both files into `<ComponentName>/` as part of that review. The MDX's relative `./<Component>.stories.svelte` import keeps working and the recursive stories glob in `.storybook/main.ts` needs no change. Legacy `.stories.ts` files without an attached MDX stay flat until migrated to native `.stories.svelte`.
    - Use `<script module lang="ts">` with `defineMeta({ title: "Components/<Name>", component: Atl<Name>, tags: ["!autodocs"], render: template, args, argTypes })`.
    - Pass the shared `#snippet template` via `defineMeta({ render: template })`—**never** pass `render={...}` on individual `<Story>` tags (v5 ignores it and falls back to rendering `<AtlComponent {...args} />` without slotted children).
    - Type the template parameter with `ComponentProps<typeof Atl<Name>>` from `"svelte"`—**never** `Args<typeof Story>`, which causes a circular TypeScript error when `defineMeta` references `template`.
@@ -108,7 +109,7 @@ Run automated checks before finishing:
 
 If a `docs:check` script exists, run it before and after your work. If it does not exist, propose creating one in Node.js (portable to Windows, with a `pnpm` shortcut) that verifies per component:
 - Component folder structure (`packages/svelte/src/lib/<ComponentName>/`) and `index.js`
-- Stories file exists in `apps/storybook/src/stories/`
+- Stories file exists in `apps/storybook/src/stories/<ComponentName>/` together with its `<ComponentName>.mdx`
 - VitePress page exists in `apps/docs/`
 - Props, events, and slots have JSDoc comments
 - Story IDs match between Svelte and React (when a React counterpart exists)

@@ -1,0 +1,175 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TruncateStories from "./Truncate.stories.svelte";
+
+<Meta of={TruncateStories} />
+
+# Truncate
+
+## Overview
+
+**Truncate** (`AtlTruncate`) clips text that exceeds its container. It offers single-line clipping with an ellipsis at the end (`clamp="end"`) or at the front (`clamp="front"`), multiline clamping (`lines > 1`), and two ways to reveal clipped text: a tooltip on hover and focus (`reveal="tooltip"`) or an expand/collapse button (`reveal="expand"`). The `truncate` action applies the same clipping to any element without the component's wrapper markup. Content is wrapped in `<bdi>` for bidi isolation.
+
+<Canvas of={TruncateStories.BasicUsage} />
+
+<Controls of={TruncateStories.BasicUsage} />
+
+## Examples
+
+### Clamp front
+
+Set `clamp="front"` to keep the end of the text visible — useful for file paths, URLs, and other strings whose tail matters most. `clamp` only takes effect when `lines` is `1`.
+
+<Canvas of={TruncateStories.ClampFront} />
+
+### Multiline
+
+Set `lines` above `1` to limit how many lines show. Multiline mode always clamps from the end, regardless of `clamp`.
+
+<Canvas of={TruncateStories.Multiline} />
+
+### Tooltip
+
+Set `reveal="tooltip"` to show the full text in a tooltip. While the text is clipped, it joins the tab order, and the tooltip opens on hover and focus. Press `Escape` to hide it. Set `tooltipAlign` to place the tooltip using floating-ui style names (`top`, `bottom-start`, `right-end`, …).
+
+<Canvas of={TruncateStories.Tooltip} />
+
+### Text that fits
+
+Text that fits stays plain even with `reveal="tooltip"`: no tooltip is shown and the text does not join the tab order.
+
+<Canvas of={TruncateStories.FitsWithoutClipping} />
+
+### Expand
+
+Set `reveal="expand"` to add a ghost button that shows the full text. The button appears only while the text is clipped (or expanded). Bind `expanded` to read or set the state, and set `expandLabel` and `collapseLabel` to change the button text (both fall back to the `truncate` locale messages).
+
+<Canvas of={TruncateStories.Expand} />
+
+### Inline span
+
+Use `tag="span"` to truncate text mid-sentence. Give the span a constrained `inline-flex` wrapper inside a normal block ancestor so the truncated text keeps the surrounding line height and descenders are not clipped.
+
+<Canvas of={TruncateStories.InlineSpan} />
+
+### Nested block content
+
+Set `tag="div"` when the content is itself a block element, since paragraphs cannot nest.
+
+<Canvas of={TruncateStories.NestedBlock} />
+
+### Action: basic
+
+Use the `truncate` action on any element for the same single-line end clipping without the component's wrapper markup.
+
+<Canvas of={TruncateStories.ActionBasic} />
+
+### Action: clamp front
+
+Pass `clamp: "front"` to the action to keep the end of the text visible. Wrap the text in `<bdi>`, as the component does, so a leading slash or a trailing period stays in place.
+
+<Canvas of={TruncateStories.ActionClampFront} />
+
+### Action: multiline
+
+Pass `lines` to the action for multiline truncation.
+
+<Canvas of={TruncateStories.ActionMultiline} />
+
+## Technical implementation
+
+### Events
+
+| Component | Event | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlTruncate` | `mouseenter`, `mouseleave` | Native `MouseEvent` | Forwarded from the wrapping element rendered with `tag`. |
+
+The expand/collapse button is an internal `<AtlButton kind="ghost">`; its state is exposed through the bindable `expanded` prop rather than a custom event.
+
+### Props
+
+`$$restProps` (including `class`, `style`, and `data-*` attributes) are spread to the wrapping element rendered with `tag`.
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlTruncate` | `clamp` | `"end" \| "front"` | `"end"` | Which side of the text is clipped. `"front"` keeps the end visible and only takes effect when `lines` is `1`. |
+| `AtlTruncate` | `lines` | `number` | `1` | Number of visible lines before truncating. Values above `1` use multiline mode (end clamp only). |
+| `AtlTruncate` | `tag` | `keyof HTMLElementTagNameMap` | `"p"` | Tag name of the wrapping element. Use `"div"` for block content or `"span"` for inline use. |
+| `AtlTruncate` | `reveal` | `"none" \| "tooltip" \| "expand"` | `"none"` | How clipped text is revealed: tooltip on hover/focus, expand/collapse button, or clipping only. |
+| `AtlTruncate` | `expanded` | `boolean` (bindable) | `false` | Expanded state showing the full text. Only applies when `reveal` is `"expand"`. |
+| `AtlTruncate` | `expandLabel` | `string` | `""` (falls back to `truncate.expand`, `"View more"`) | Label of the button that shows the full text. Only applies when `reveal` is `"expand"`. |
+| `AtlTruncate` | `collapseLabel` | `string` | `""` (falls back to `truncate.collapse`, `"View less"`) | Label of the button that clamps the text again. Only applies when `reveal` is `"expand"`. |
+| `AtlTruncate` | `tooltipAlign` | `"top" \| "top-start" \| "top-end" \| "bottom" \| "bottom-start" \| "bottom-end" \| "left" \| "left-start" \| "left-end" \| "right" \| "right-start" \| "right-end"` | `"top"` | Tooltip placement in floating-ui form. `left` and `right` are physical and do not flip in RTL. Only applies when `reveal` is `"tooltip"`. |
+| `AtlTruncate` | `id` | `string` | auto-generated (`useId("truncate")`) | Unique ID base for the tooltip element (`{id}-tooltip`). |
+| `AtlTruncate` | `ref` | `HTMLElement \| null` (bindable) | `null` | Reference to the wrapping element rendered with `tag`. |
+
+### Action parameters
+
+The `truncate` action (`use:truncate`) accepts the same clipping options and restores the element's original inline styles on destroy.
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| `clamp` | `"end" \| "front"` | `"end"` | Which side of the text is clipped. `"front"` only applies when `lines` is `1`. Wrap front-clamped text in `<bdi>`. |
+| `lines` | `number` | `1` | Number of visible lines. Values above `1` use multiline mode (end clamp only). |
+| `disabled` | `boolean` | `false` | When `true`, removes all truncation styles (used internally by `AtlTruncate` while expanded). |
+
+### Slots
+
+| Component | Slot | Description |
+| --- | --- | --- |
+| `AtlTruncate` | `default` | Text or inline markup to clip (wrapped in `<bdi>`). |
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus into or out of the clipped text when `reveal="tooltip"` and the text is clipped (text that fits stays out of the tab order). |
+| `Escape` | Hides the tooltip while the clipped text is hovered or focused. |
+| `Enter` / `Space` | Activates the focused expand/collapse button when `reveal="expand"` (native `<button>` behavior via `AtlButton`). |
+
+## Accessibility
+
+### Keyboard interaction
+
+Refer to the Keyboard Navigation table above. In `reveal="tooltip"` mode the clipped text receives `tabindex="0"` only while it is actually clipped, so the tooltip is reachable by keyboard; `Escape` dismisses it. In `reveal="expand"` mode the reveal control is a native `<button>` rendered by `AtlButton`.
+
+### ARIA roles and attributes
+
+- The tooltip is rendered with `role="tooltip"` and linked to the clipped text via `aria-describedby` only while visible.
+- The expand/collapse button exposes its action through its visible label (`expandLabel` / `collapseLabel`); no `aria-expanded` is set because the button toggles content visibility in place rather than controlling a separate region.
+- Content is wrapped in `<bdi>` so mixed-direction strings (paths, URLs) keep their own directionality while the front clamp flips the line direction.
+
+### Accessible name and label
+
+- The clipped text keeps its full text content in the accessibility tree (clipping is visual only), so screen readers read the complete text even when it is visually truncated.
+- The tooltip repeats the full text for sighted keyboard and pointer users; it is supplementary, not the only access to the content.
+- Expand/collapse button labels come from the `truncate.expand` / `truncate.collapse` locale messages (`AtlLocaleProvider`), overridable per instance with `expandLabel` / `collapseLabel`.
+
+### Focus management
+
+- Text that fits is never focusable; only clipped text in tooltip mode joins the tab order.
+- `:focus-visible` on the clipped text renders a `var(--border-width-2) solid var(--border-color-focus)` outline with `var(--border-width-2)` offset.
+- The expand/collapse button keeps native button focus behavior and stays mounted while expanded, so focus is not lost when the label switches.
+
+### Visual and motion adaptation
+
+- Styled with `@design-atlas/css` tokens (`--color-base`, `--color-inverse`, `--border-color-focus`, `--border-width-2`, `--font-family-sans-serif`, `--font-size-12`, `--font-weight-regular`, `--line-height-paragraph`, `--spacing-4`, `--spacing-8`, `--dimension-240`, `--border-radius-4`) for automatic light/dark theme adaptation.
+- Front clamping mirrors under RTL ambient direction (the action reads the computed direction before flipping it).
+- Tooltip `left`/`right` placements are physical and do not flip in RTL, matching `AtlTooltip`.
+- No animations are used, so reduced-motion preferences are respected by default.
+- Clipping is recalculated with a `ResizeObserver`, so enlarged text and 200% zoom re-evaluate whether the text is truncated.
+
+### Known limitations
+
+- Multiline clamping relies on `-webkit-box` / `-webkit-line-clamp`, which is supported by all modern browsers but is not a formal CSS standard.
+- Overflow detection compares `scrollWidth`/`scrollHeight` against `clientWidth`/`clientHeight`; sub-pixel rounding can occasionally report a borderline fit as clipped.
+- The tooltip is positioned with CSS relative to the wrapping element and is not collision-aware (it can overflow the viewport near edges).
+- `tag="span"` inline use requires a constrained wrapper inside a block ancestor; without one, descenders may clip against the surrounding line box.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Default end clamp, front clamp, multiline (`BasicUsage`, `ClampFront`, `Multiline`) | Automated | Not tested | Pending `pnpm test:storybook` run |
+| Tooltip hover/focus/`Escape`, fitting text, expand/collapse (`Tooltip`, `FitsWithoutClipping`, `Expand`) | Automated | Not tested | Pending `pnpm test:storybook` run |
+| Inline span, nested block, action variants (`InlineSpan`, `NestedBlock`, `ActionBasic`, `ActionClampFront`, `ActionMultiline`) | Automated | Not tested | Pending `pnpm test:storybook` run |
+| Screen reader (NVDA / VoiceOver) | Manual | Not tested | No manual screen reader pass recorded |
