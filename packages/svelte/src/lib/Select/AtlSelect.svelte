@@ -338,6 +338,25 @@
 		ref?.focus();
 	}
 
+	let typeaheadQuery = "";
+	let typeaheadTimer: ReturnType<typeof setTimeout> | undefined;
+
+	function handleTypeahead(key: string) {
+		if (options.length === 0) return;
+		clearTimeout(typeaheadTimer);
+		typeaheadQuery += key.toLowerCase();
+		typeaheadTimer = setTimeout(() => {
+			typeaheadQuery = "";
+		}, 500);
+		const matchIdx = options.findIndex((opt) =>
+			formatter(opt).toLowerCase().startsWith(typeaheadQuery),
+		);
+		if (matchIdx >= 0) {
+			if (!isOpen) openDropdown();
+			activeIndex = matchIdx;
+		}
+	}
+
 	function handleKeydown(event: KeyboardEvent) {
 		if (resolvedDisabled) return;
 
@@ -393,6 +412,11 @@
 				if (options.length > 0) {
 					if (!isOpen) openDropdown();
 					activeIndex = options.length - 1;
+				}
+				break;
+			default:
+				if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+					handleTypeahead(event.key);
 				}
 				break;
 		}

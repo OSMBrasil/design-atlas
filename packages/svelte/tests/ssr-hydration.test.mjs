@@ -57,6 +57,36 @@ const SSR_COMPONENTS = [
     props: { label: "Tags", options: ["OSM", "GIS"], value: ["OSM"] },
     expectedMarkup: /<button\b[^>]*role="combobox"/,
   },
+  {
+    name: "AtlCheckboxGroup",
+    path: "Checkbox/AtlCheckboxGroup.svelte",
+    props: { ariaLabel: "Options" },
+    expectedMarkup: /class="[^"]*atl-checkbox-group/,
+  },
+  {
+    name: "AtlRadio",
+    path: "Radio/AtlRadio.svelte",
+    props: { label: "Option A", value: "a" },
+    expectedMarkup: /<input\b[^>]*type="radio"/,
+  },
+  {
+    name: "AtlRadioGroup",
+    path: "Radio/AtlRadioGroup.svelte",
+    props: { ariaLabel: "Choices" },
+    expectedMarkup: /class="[^"]*atl-radio-group/,
+  },
+  {
+    name: "AtlLabel",
+    path: "Label/AtlLabel.svelte",
+    props: { label: "Email" },
+    expectedMarkup: /<label\b[^>]*class="[^"]*atl-label__text/,
+  },
+  {
+    name: "AtlMessage",
+    path: "Message/AtlMessage.svelte",
+    props: { kind: "info", subtitle: "Saved" },
+    expectedMarkup: /class="[^"]*atl-message/,
+  },
 ];
 
 for (const { name, path, props, expectedMarkup } of SSR_COMPONENTS) {

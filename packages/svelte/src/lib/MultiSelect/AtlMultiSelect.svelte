@@ -253,13 +253,17 @@
 	const fallbackId = useId("multi-select", uid);
 	const showOwnLabel = $derived(Boolean(label) && !fieldContext);
 	const resolvedPlaceholder = $derived(
-		placeholder || atlLocale.messages.select.placeholder,
+		placeholder || atlLocale.messages.multiSelect?.placeholder || atlLocale.messages.select.placeholder,
 	);
-	const resolvedClearLabel = $derived(clearText || atlLocale.messages.textInput.clear);
+	const resolvedClearLabel = $derived(
+		clearText || atlLocale.messages.multiSelect?.clear || atlLocale.messages.textInput.clear,
+	);
 	const resolvedSelectAllText = $derived(
-		selectAllText || atlLocale.messages.select?.selectAll || "Select all",
+		selectAllText || atlLocale.messages.multiSelect?.selectAll || atlLocale.messages.select?.selectAll || "Select all",
 	);
-	const resolvedAllText = $derived(atlLocale.messages.select?.all || "All");
+	const resolvedAllText = $derived(
+		atlLocale.messages.multiSelect?.all || atlLocale.messages.select?.all || "All",
+	);
 	const resolvedId = $derived(
 		id || (fieldContext && !fieldContext.isFieldset && ctxFieldId ? ctxFieldId : "") || fallbackId,
 	);
@@ -384,6 +388,25 @@
 		ref?.focus();
 	}
 
+	let typeaheadQuery = "";
+	let typeaheadTimer: ReturnType<typeof setTimeout> | undefined;
+
+	function handleTypeahead(key: string) {
+		if (options.length === 0) return;
+		clearTimeout(typeaheadTimer);
+		typeaheadQuery += key.toLowerCase();
+		typeaheadTimer = setTimeout(() => {
+			typeaheadQuery = "";
+		}, 500);
+		const matchIdx = options.findIndex((opt) =>
+			formatter(opt).toLowerCase().startsWith(typeaheadQuery),
+		);
+		if (matchIdx >= 0) {
+			if (!isOpen) openDropdown();
+			activeIndex = hasSelectAll ? matchIdx + 1 : matchIdx;
+		}
+	}
+
 	function handleKeydown(event: KeyboardEvent) {
 		if (resolvedDisabled) return;
 
@@ -442,6 +465,11 @@
 				if (totalItems > 0) {
 					if (!isOpen) openDropdown();
 					activeIndex = totalItems - 1;
+				}
+				break;
+			default:
+				if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+					handleTypeahead(event.key);
 				}
 				break;
 		}

@@ -66,3 +66,45 @@
     value: ["Brazil"],
   }}
 />
+
+<Story
+  name="KeyboardNavigation"
+  play={async ({ canvas, userEvent }) => {
+    const combobox = canvas.getByRole("combobox");
+    combobox.focus();
+
+    // ArrowDown opens on "Select all" (index 0)
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(combobox).toHaveAttribute("aria-expanded", "true");
+
+    // End jumps to last option ("Uruguay"), Space toggles it without closing
+    await userEvent.keyboard("{End}");
+    const uruguay = canvas.getByRole("option", { name: "Uruguay" });
+    await expect(combobox).toHaveAttribute("aria-activedescendant", uruguay.id);
+    await userEvent.keyboard(" ");
+    await expect(uruguay).toHaveAttribute("aria-selected", "true");
+    await expect(combobox).toHaveAttribute("aria-expanded", "true");
+
+    // Typeahead "c" jumps to "Chile", Enter toggles it
+    await userEvent.keyboard("c");
+    const chile = canvas.getByRole("option", { name: "Chile" });
+    await expect(combobox).toHaveAttribute("aria-activedescendant", chile.id);
+    await userEvent.keyboard("{Enter}");
+    await expect(chile).toHaveAttribute("aria-selected", "true");
+
+    // Home jumps to "Select all"
+    await userEvent.keyboard("{Home}");
+    const selectAll = canvas.getByRole("option", { name: /select all/i });
+    await expect(combobox).toHaveAttribute("aria-activedescendant", selectAll.id);
+
+    // Escape closes
+    await userEvent.keyboard("{Escape}");
+    await expect(combobox).toHaveAttribute("aria-expanded", "false");
+
+    // Click outside closes
+    await userEvent.click(combobox);
+    await expect(combobox).toHaveAttribute("aria-expanded", "true");
+    await userEvent.click(document.body);
+    await expect(combobox).toHaveAttribute("aria-expanded", "false");
+  }}
+/>

@@ -104,6 +104,17 @@ test("No hardcoded English defaults in AtlLabel and localized *Text props work",
     closeText: "Fechar alerta",
   });
   assert.match(customClose.body, /aria-label="Fechar alerta"/);
+
+  const customMulti = await renderSsr("MultiSelect/AtlMultiSelect.svelte", {
+    placeholder: "Escolha",
+    clearText: "Limpar tudo",
+    selectAllText: "Selecionar todos",
+    options: ["A", "B"],
+    value: ["A"],
+  });
+  assert.match(customMulti.body, /aria-label="Limpar tudo"/);
+  assert.doesNotMatch(customMulti.body, /Clear selection/);
+  assert.doesNotMatch(customMulti.body, /Select options/);
 });
 
 test("TextInput and TextArea contract: maxCount, invalid, and no hardcoded English defaults", async () => {

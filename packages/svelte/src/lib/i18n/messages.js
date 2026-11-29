@@ -21,6 +21,12 @@ export const defaultMessagesEn = Object.freeze({
 		selectAll: 'Select all',
 		all: 'All',
 	},
+	multiSelect: {
+		placeholder: 'Select options',
+		selectAll: 'Select all',
+		all: 'All',
+		clear: 'Clear selection',
+	},
 	tabs: {
 		navigationLabel: 'Tabs navigation',
 	},
@@ -61,6 +67,12 @@ export const exampleMessagesPtBr = Object.freeze({
 		selectAll: 'Selecionar tudo',
 		all: 'Todos',
 	},
+	multiSelect: {
+		placeholder: 'Selecione opções',
+		selectAll: 'Selecionar tudo',
+		all: 'Todos',
+		clear: 'Limpar seleção',
+	},
 	tabs: {
 		navigationLabel: 'Navegação por abas',
 	},
@@ -91,6 +103,7 @@ export function mergeMessages(overrides = {}) {
 		alert: { ...defaultMessagesEn.alert, ...(overrides.alert || {}) },
 		textInput: { ...defaultMessagesEn.textInput, ...(overrides.textInput || {}) },
 		select: { ...defaultMessagesEn.select, ...(overrides.select || {}) },
+		multiSelect: { ...defaultMessagesEn.multiSelect, ...(overrides.multiSelect || {}) },
 		tabs: { ...defaultMessagesEn.tabs, ...(overrides.tabs || {}) },
 		menu: { ...defaultMessagesEn.menu, ...(overrides.menu || {}) },
 		container: { ...defaultMessagesEn.container, ...(overrides.container || {}) },
