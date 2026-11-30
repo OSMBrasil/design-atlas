@@ -68,6 +68,12 @@
 		 */
 		disabled?: boolean;
 		/**
+		 * Delay in milliseconds before showing the tooltip on pointer hover.
+		 * @default 300
+		 * @since 0.2.0
+		 */
+		enterDelayMs?: number;
+		/**
 		 * Custom id for the tooltip popup element. Auto-generated when omitted.
 		 * @default ""
 		 * @since 0.2.0
@@ -108,6 +114,7 @@
 		iconSize = "20px",
 		open = $bindable(false),
 		disabled = false,
+		enterDelayMs = 300,
 		id = "",
 		class: className = "",
 		ref = $bindable<HTMLElement | null>(null),
@@ -125,6 +132,18 @@
 	const isVisible = $derived(open && !disabled && hasContent);
 
 	let isTouch = $state(false);
+	let enterTimer: ReturnType<typeof setTimeout> | undefined;
+
+	function clearEnterTimer() {
+		if (enterTimer !== undefined) {
+			clearTimeout(enterTimer);
+			enterTimer = undefined;
+		}
+	}
+
+	$effect(() => {
+		return () => clearEnterTimer();
+	});
 
 	function showTooltip() {
 		if (disabled) return;
@@ -132,6 +151,7 @@
 	}
 
 	function hideTooltip() {
+		clearEnterTimer();
 		open = false;
 	}
 
@@ -158,7 +178,16 @@
 	}
 
 	function handleMouseEnter() {
-		if (!isTouch) showTooltip();
+		if (isTouch || disabled) return;
+		clearEnterTimer();
+		if (enterDelayMs > 0) {
+			enterTimer = setTimeout(() => {
+				enterTimer = undefined;
+				showTooltip();
+			}, enterDelayMs);
+		} else {
+			showTooltip();
+		}
 	}
 
 	function handleMouseLeave() {
