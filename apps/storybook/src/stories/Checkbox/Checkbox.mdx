@@ -7,7 +7,7 @@ import * as CheckboxStories from "./Checkbox.stories.svelte";
 
 ## Overview
 
-A **Checkbox** (`AtlCheckbox`) lets users toggle one or more independent options on or off, or represent a mixed `indeterminate` state. Use `<AtlCheckbox>` standalone with `bind:checked`, or compose multiple `<AtlCheckbox bind:group={selected} value="..." />` items inside `<AtlField isFieldset>` for grouped selections with a shared `<legend>`, description, and validation state.
+The Checkbox (AtlCheckbox) lets users toggle an option on or off, or select several options from a set.
 
 <Canvas of={CheckboxStories.BasicUsage} />
 
@@ -21,7 +21,7 @@ A **Checkbox** (`AtlCheckbox`) lets users toggle one or more independent options
 
 ### Indeterminate
 
-Mixed state (`indeterminate={true}`) automatically clears when toggled by the user.
+Set `indeterminate` to start the checkbox in a mixed state, for example when only some nested options are selected. Combined with `tristate`, the mixed state stays part of the click cycle: unchecked → indeterminate → checked → unchecked.
 
 <Canvas of={CheckboxStories.Indeterminate} />
 

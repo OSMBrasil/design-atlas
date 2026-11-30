@@ -199,7 +199,7 @@
 			flex-direction: row;
 			flex-wrap: wrap;
 			gap: var(--spacing-16);
-			padding-block-start: var(--spacing-8);
+			padding-block-start: var(--spacing-16);
 		}
 	}
 </style>

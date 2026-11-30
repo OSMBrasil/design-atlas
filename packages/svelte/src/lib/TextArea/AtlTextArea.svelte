@@ -262,19 +262,31 @@
 		if (!fieldContext) return;
 		const unsubs: Array<() => void> = [];
 		if (fieldContext.fieldId) {
-			unsubs.push(fieldContext.fieldId.subscribe((v) => (ctxFieldId = v)));
+			unsubs.push(
+				fieldContext.fieldId.subscribe((v) => (ctxFieldId = v)),
+			);
 		}
 		if (fieldContext.disabled) {
-			unsubs.push(fieldContext.disabled.subscribe((v) => (ctxDisabled = Boolean(v))));
+			unsubs.push(
+				fieldContext.disabled.subscribe(
+					(v) => (ctxDisabled = Boolean(v)),
+				),
+			);
 		}
 		if (fieldContext.required) {
-			unsubs.push(fieldContext.required.subscribe((v) => (ctxRequired = Boolean(v))));
+			unsubs.push(
+				fieldContext.required.subscribe(
+					(v) => (ctxRequired = Boolean(v)),
+				),
+			);
 		}
 		if (fieldContext.status) {
 			unsubs.push(fieldContext.status.subscribe((v) => (ctxStatus = v)));
 		}
 		if (fieldContext.describedBy) {
-			unsubs.push(fieldContext.describedBy.subscribe((v) => (ctxDescribedBy = v)));
+			unsubs.push(
+				fieldContext.describedBy.subscribe((v) => (ctxDescribedBy = v)),
+			);
 		}
 		return () => unsubs.forEach((u) => u());
 	});
@@ -285,11 +297,17 @@
 	const fallbackId = useId("textarea", uid);
 	const showOwnLabel = $derived(Boolean(label) && !fieldContext);
 	const textareaId = $derived(
-		id || (fieldContext && !fieldContext.isFieldset && ctxFieldId ? ctxFieldId : "") || fallbackId,
+		id ||
+			(fieldContext && !fieldContext.isFieldset && ctxFieldId
+				? ctxFieldId
+				: "") ||
+			fallbackId,
 	);
 	const resolvedDisabled = $derived(disabled || ctxDisabled);
 	const resolvedRequired = $derived(required || ctxRequired);
-	const inheritedStatus = $derived(ctxStatus === "error" ? "error" : "default");
+	const inheritedStatus = $derived(
+		ctxStatus === "error" ? "error" : "default",
+	);
 	const resolvedStatus = $derived(
 		invalid ? "error" : status !== "default" ? status : inheritedStatus,
 	);
@@ -297,12 +315,18 @@
 		description && showOwnLabel ? `${textareaId}-description` : "",
 	);
 	const currentLength = $derived(String(value ?? "").length);
-	const isAtLimit = $derived(maxCount !== undefined && currentLength >= maxCount);
-	const counterId = $derived(maxCount !== undefined ? `${textareaId}-counter` : "");
+	const isAtLimit = $derived(
+		maxCount !== undefined && currentLength >= maxCount,
+	);
+	const counterId = $derived(
+		maxCount !== undefined ? `${textareaId}-counter` : "",
+	);
 
 	const isSuccess = $derived(resolvedStatus === "success");
 	const isError = $derived(resolvedStatus === "error");
-	const showOwnInvalidText = $derived(!fieldContext && isError && Boolean(invalidText));
+	const showOwnInvalidText = $derived(
+		!fieldContext && isError && Boolean(invalidText),
+	);
 	const invalidId = $derived(showOwnInvalidText ? `${textareaId}-error` : "");
 
 	const describedBy = $derived(
@@ -436,17 +460,24 @@
 		style="
 			resize: {autosize ? 'vertical' : resizable ? resize : 'none'};
 			{width ? `max-width: ${width}px;` : ''}
-			{minThreeRowsHeight ? `min-height: ${minThreeRowsHeight}px;` : 'min-height: calc(3 * 1.5em + 16px);'}
+			{minThreeRowsHeight
+			? `min-height: ${minThreeRowsHeight}px;`
+			: 'min-height: calc(3 * 1.5em + 16px);'}
 			{useRowsHeight
-				? (autosize ? 'height: auto;' : baseHeight ? `height: ${baseHeight}px;` : '')
-				: autosize
-					? 'height: auto;'
-					: `height: ${height}px;`}
-		"
-	></textarea>
+			? autosize
+				? 'height: auto;'
+				: baseHeight
+					? `height: ${baseHeight}px;`
+					: ''
+			: autosize
+				? 'height: auto;'
+				: `height: ${height}px;`}
+		"></textarea>
 
 	{#if showOwnInvalidText}
-		<p id={invalidId} class="atl-textarea__error" role="alert">{invalidText}</p>
+		<p id={invalidId} class="atl-textarea__error" role="alert">
+			{invalidText}
+		</p>
 	{/if}
 </div>
 
@@ -456,7 +487,7 @@
 		flex-direction: column;
 		gap: var(--spacing-8);
 		width: 100%;
-		max-width: var(--size-416);
+		max-width: 600px;
 
 		& .atl-textarea__header {
 			display: flex;
@@ -482,7 +513,7 @@
 		& .atl-textarea__input {
 			box-sizing: border-box;
 			width: 100%;
-			max-width: var(--size-416);
+			max-width: 600px;
 			border: var(--border-width-1) solid var(--border-color-base);
 			border-radius: var(--border-radius-4);
 			background-color: transparent;

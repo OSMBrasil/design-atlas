@@ -158,7 +158,6 @@
         margin: 0;
         padding: 0;
         width: 100%;
-        max-width: 521px;
         background-color: var(--bgn-surface);
         border: none;
         border-radius: 0;
