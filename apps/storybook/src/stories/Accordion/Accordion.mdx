@@ -100,3 +100,46 @@ Composing interactive Design Atlas components (`AtlCheckbox`, `AtlButton`, form 
 | `ArrowUp` | Moves focus to the previous enabled accordion heading (wraps to last). |
 | `Home` | Moves focus to the first enabled accordion heading. |
 | `End` | Moves focus to the last enabled accordion heading. |
+
+## Accessibility
+
+### Keyboard interaction
+
+- Each accordion item header is a native `<button type="button">` supporting `Enter` and `Space` activation.
+- Vertical roving focus (`rovingFocus` action) moves focus across enabled headings via `ArrowDown`, `ArrowUp`, `Home`, and `End` while skipping disabled items. Refer to the Keyboard Navigation table above.
+
+### ARIA roles and attributes
+
+- Each trigger button sets `aria-expanded="true"` or `"false"` and `aria-controls="{id}-content"`.
+- When expanded, each panel sets `role="region"` and `aria-labelledby="{id}-button"`; when collapsed, the panel uses the native `hidden` attribute.
+- Chevron icons inside headings are decorative (`aria-hidden="true"`).
+
+### Accessible name and label
+
+- Each trigger's accessible name comes from the `title` prop or the `title` snippet.
+- Open panels inherit their accessible region name from the associated heading button via `aria-labelledby`.
+
+### Focus management
+
+- Visible `2px solid var(--border-color-focus)` focus ring with `-2px` inset offset on `:focus-visible`.
+- Disabled accordion items use the native `disabled` attribute on the trigger button and are skipped by both `Tab` and Arrow-key navigation.
+
+### Visual and motion adaptation
+
+- Styled with `@design-atlas/tokens` (`--bgn-surface`, `--bgn-surface-hover`, `--border-color-subtle`, `--color-base`, `--color-disable`, `--spacing-8`, `--spacing-16`, `--border-radius-8`).
+- Uses `overflow: hidden` on `.atl-accordion` and logical corner radii scoped to `.atl-accordion--outline` so hover/focus states never bleed outside rounded corners.
+- Uses `max-width: none; box-sizing: border-box;` on `.atl-accordion__content` so the panel top border spans 100% of the accordion width regardless of container width.
+- No motion animations are applied, inherently respecting `prefers-reduced-motion`.
+
+### Known limitations
+
+- Manual screen reader (NVDA / VoiceOver), RTL layout, and Windows High Contrast (`forced-colors`) audits have not yet been recorded.
+
+## Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Expand/collapse, `type="single"` vs `type="multiple"`, disabled items, outline & align (`BasicUsage`, `SingleMode`, `Disabled`, `Outline`, `StartAligned`) | Automated | Passed | `pnpm test:storybook` (Vitest + Playwright Chromium + axe) |
+| Keyboard roving focus (`ArrowDown`, `ArrowUp`, `Home`, `End`, `Enter`, `Space`) | Automated | Passed | `pnpm test:storybook` (Vitest + Playwright Chromium + axe) |
+| SSR determinism & `restProps`/`class` contract | Automated | Passed | `pnpm --filter @design-atlas/svelte test` |
+| Screen reader (NVDA / VoiceOver), RTL & `forced-colors` | Manual | Not tested | No manual screen reader or high-contrast pass recorded |
