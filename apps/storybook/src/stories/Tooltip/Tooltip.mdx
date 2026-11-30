@@ -68,11 +68,41 @@ Extra `class` applies to the root `.atl-tooltip` wrapper, while remaining attrib
 
 ## Accessibility
 
-| Check | Status | Notes |
-| --- | --- | --- |
-| Keyboard navigation | Verified | Opens on focus, dismisses on `Escape` and blur |
-| Screen reader / ARIA | Verified | `role="tooltip"` linked via `aria-describedby`; `variant="icon"` sets `aria-label` |
-| Color contrast | Verified | Automated via Storybook axe addon |
-| Forced colors | Pending | Manual high-contrast verification pending |
-| RTL | Pending | Placement directions are physical; manual RTL check pending |
-| Reduced motion | Verified | Subtle opacity transition only |
+### Keyboard interaction
+
+- Focusing the trigger via `Tab` / `Shift + Tab` opens the tooltip; moving focus away closes it.
+- Pressing `Escape` dismisses any open tooltip immediately without moving focus. Refer to the Keyboard Navigation table above.
+
+### ARIA roles and attributes
+
+- The popup renders `<span id={tooltipId} role="tooltip">` linked to the trigger via `aria-describedby` while visible.
+- `variant="definition"` and `variant="icon"` render native `<button type="button">` triggers.
+- `variant="icon"` automatically sets `aria-label={text}` when no explicit `aria-label` is passed, and hides the inner `AtlIcon` with `aria-hidden="true"`.
+
+### Accessible name and label
+
+- In `variant="default"` and `variant="definition"`, the trigger's accessible name comes from `children` while the tooltip text provides supplementary description via `aria-describedby`.
+- In `variant="icon"`, the tooltip `text` (or explicit `aria-label`) provides the accessible button name.
+
+### Focus management
+
+- `variant="default"` sets `tabindex="0"` on the trigger wrapper when not `disabled`; `variant="definition"` and `variant="icon"` use native `<button>` focusability.
+- Visible `2px solid var(--border-color-focus)` focus ring with `2px` offset on `:focus-visible`.
+
+### Visual and motion adaptation
+
+- Styled with `@design-atlas/tokens` (`--color-base`, `--color-inverse`, `--bgn-surface-hover`, `--border-color-base`, `--spacing-4`, `--spacing-8`, `--dimension-240`, `--border-radius-4`).
+- Minimal opacity transition only.
+
+### Known limitations
+
+- Placement directions (`left`, `right`) are physical and do not flip automatically in RTL layouts.
+- Manual screen reader (NVDA / VoiceOver) and Windows High Contrast (`forced-colors`) audits have not yet been recorded.
+
+## Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Hover, `Escape` dismissal, `definition`, `icon`, placements & `LongText` (`Tooltip.stories.svelte` — 7 stories) | Automated | Passed | `pnpm test:storybook` (Vitest + Playwright Chromium + axe) |
+| SSR determinism & `restProps`/`class` contract | Automated | Passed | `pnpm --filter @design-atlas/svelte test` |
+| Screen reader (NVDA / VoiceOver), RTL & `forced-colors` | Manual | Not tested | No manual screen reader or high-contrast pass recorded |

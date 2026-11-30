@@ -9,6 +9,7 @@
 	 */
 	import { close as closeIcon } from "@design-atlas/ms-icons";
 	import AtlIcon from "../Icon/AtlIcon.svelte";
+	import AtlTooltip from "../Tooltip/AtlTooltip.svelte";
 	import { getAtlLocale } from "../i18n/messages.js";
 
 	interface AtlCloseButtonProps {
@@ -71,16 +72,18 @@
 	);
 </script>
 
-<button
-	bind:this={ref}
-	type="button"
-	{...restProps}
-	class={resolvedClass}
-	aria-label={resolvedLabel}
-	{disabled}
->
-	<AtlIcon icon={closeIcon} size="20px" />
-</button>
+<AtlTooltip text={resolvedLabel} direction="top" {disabled} tabindex={-1}>
+	<button
+		bind:this={ref}
+		type="button"
+		{...restProps}
+		class={resolvedClass}
+		aria-label={resolvedLabel}
+		{disabled}
+	>
+		<AtlIcon icon={closeIcon} size="20px" />
+	</button>
+</AtlTooltip>
 
 <style>
 	.atl-close-button {
