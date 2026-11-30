@@ -126,3 +126,46 @@ Use the named `title` slot and the default slot to compose formatted text or lin
 | --- | --- |
 | `Tab` / `Shift + Tab` | Moves focus through interactive elements inside the default slot and to `AtlCloseButton` (when `allowUserDismiss` is enabled). Focusing inside a timed message pauses auto-dismiss until focus leaves. |
 | `Enter` / `Space` | Activates the focused `AtlCloseButton` to dismiss the message. |
+
+## Accessibility
+
+### Keyboard interaction
+
+- `AtlMessage` itself is non-focusable. Interactive elements inside `children` (such as `AtlLink`) and `AtlCloseButton` (when `allowUserDismiss={true}`) participate in the natural `Tab` order. Refer to the Keyboard Navigation table above.
+- Moving keyboard focus into a timed message automatically pauses the `timeout` countdown until focus leaves.
+
+### ARIA roles and attributes
+
+- Automatically assigns `role="alert"` for `kind="error"` and `kind="warning"` (assertive live announcement) and `role="status"` for `kind="info"`, `kind="success"`, and `kind="neutral"` (polite live announcement).
+- Pass `role={null}` or `role=""` to suppress the live-region role when rendering static page-load messages.
+- Status icons inside `AtlMessage` are decorative (`aria-hidden="true"`).
+- When `allowUserDismiss={true}`, `AtlCloseButton` provides a localized `aria-label` via `dismissText` (falling back to `AtlLocaleProvider` `common.close`).
+
+### Accessible name and label
+
+- Screen readers announce the title and body text (`title` + `subtitle`/`children`) according to the live region role.
+- `AtlCloseButton` receives an accessible name from `dismissText` (or deprecated `dismissButtonLabel`), defaulting to `"Close"` / `"Fechar"`.
+
+### Focus management
+
+- Does not trap or steal focus when rendered.
+- `AtlCloseButton` displays a visible `2px solid var(--border-color-focus)` focus ring on `:focus-visible`.
+
+### Visual and motion adaptation
+
+- Styled with `@design-atlas/tokens` semantic status tokens (`--bgn-*`, `--border-color-*`, `--color-*`, `--spacing-*`, `--border-radius-4`).
+- `fadeIn` entrance animation respects `prefers-reduced-motion: reduce`.
+- `kind="error"` always ignores `timeout` so critical errors are never auto-dismissed before the user can read them.
+
+### Known limitations
+
+- Manual screen reader (NVDA / VoiceOver), RTL, and Windows High Contrast (`forced-colors`) audits have not yet been recorded.
+- For floating/stacking toast notifications, a separate `AtlToast` component is planned (tracked in `Message/TODO.md`).
+
+## Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| All kinds (`neutral`, `info`, `success`, `warning`, `error`), inline, dismissible, rich content (`Message.stories.svelte` — 13 stories) | Automated | Passed | `pnpm test:storybook` (Vitest + Playwright Chromium + axe) |
+| SSR determinism & `restProps`/`class` contract | Automated | Passed | `pnpm --filter @design-atlas/svelte test` |
+| Screen reader (`role="alert"` vs `role="status"` in NVDA / VoiceOver), RTL & `forced-colors` | Manual | Not tested | No manual screen reader or high-contrast pass recorded |
