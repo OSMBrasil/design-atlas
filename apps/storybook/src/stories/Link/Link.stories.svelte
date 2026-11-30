@@ -15,7 +15,6 @@
       variant: "underline",
       size: "md",
       external: false,
-      disabled: false,
       inline: false,
       leftIcon: false,
     },
@@ -62,16 +61,4 @@
 
 <Story name="WithIcon" args={{ icon: download, leftIcon: true }}>
   Download map data
-</Story>
-
-<Story
-  name="Disabled"
-  args={{ href: "https://www.openstreetmap.org", disabled: true }}
-  play={async ({ canvas }) => {
-    const link = canvas.getByRole("link", { name: /disabled link/i });
-    await expect(link).toHaveAttribute("aria-disabled", "true");
-    await expect(link).not.toHaveAttribute("href");
-  }}
->
-  Disabled link
 </Story>

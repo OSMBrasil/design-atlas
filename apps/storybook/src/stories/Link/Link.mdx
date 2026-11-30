@@ -7,7 +7,7 @@ import * as LinkStories from "./Link.stories.svelte";
 
 ## Overview
 
-Accessible anchor component (`AtlLink`) supporting `underline` and `basic` variants, `md` and `sm` sizes, `inline` text flow, `disabled` state, optional leading/trailing icons, and automatic `target="_blank"` + `rel="noopener noreferrer"` + localized screen-reader hint for `external` links.
+Accessible anchor component (`AtlLink`) supporting `underline` and `basic` variants, `md` and `sm` sizes, `inline` text flow, optional leading/trailing icons, and automatic `target="_blank"` + `rel="noopener noreferrer"` + localized screen-reader hint for `external` links.
 
 <Canvas of={LinkStories.Default} />
 
@@ -27,17 +27,13 @@ Accessible anchor component (`AtlLink`) supporting `underline` and `basic` varia
 
 <Canvas of={LinkStories.WithIcon} />
 
-### Disabled
-
-<Canvas of={LinkStories.Disabled} />
-
 ## Technical implementation
 
 ### Events
 
 | Component | Callback | Payload | Description |
 | --- | --- | --- | --- |
-| `AtlLink` | Native DOM events | Native DOM event | Forwarded to `<a>` via `...restProps` (`onclick`, `onfocus`, `onblur`, etc.; `onclick` is blocked when `disabled` is `true`). |
+| `AtlLink` | Native DOM events | Native DOM event | Forwarded to `<a>` via `...restProps` (`onclick`, `onfocus`, `onblur`, etc.). |
 
 ### Props
 
@@ -45,13 +41,12 @@ Extra `class` and remaining attributes (`...restProps`, including `aria-*`, `dat
 
 | Component | Prop | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `AtlLink` | `href` | `string \| undefined` | `undefined` | Destination URL (omitted when `disabled` is `true`). |
+| `AtlLink` | `href` | `string \| undefined` | `undefined` | Destination URL. |
 | `AtlLink` | `variant` | `"underline" \| "basic"` | `"underline"` | Visual underline style. |
 | `AtlLink` | `size` | `"md" \| "sm"` | `"md"` | Typography size variant. |
 | `AtlLink` | `external` | `boolean` | `false` | Sets `target="_blank"`, `rel="noopener noreferrer"`, default `openInNew` icon, and screen-reader hint. |
 | `AtlLink` | `externalText` | `string` | `""` | Screen-reader suffix for external links (falls back to `AtlLocaleProvider` `link.opensInNewTab`). |
 | `AtlLink` | `externalLabel` | `string` *(deprecated)* | `""` | Deprecated alias for `externalText`. |
-| `AtlLink` | `disabled` | `boolean` | `false` | Sets `role="link"`, `aria-disabled="true"`, omits `href`, and blocks click navigation. |
 | `AtlLink` | `inline` | `boolean` | `false` | Renders the link inline with surrounding text (`display: inline`). |
 | `AtlLink` | `icon` | `IconDefinition \| string \| null` | `null` | Icon definition or name from `@design-atlas/ms-icons`. |
 | `AtlLink` | `leftIcon` | `boolean` | `false` | Places the icon before the link text. |
@@ -69,16 +64,42 @@ Extra `class` and remaining attributes (`...restProps`, including `aria-*`, `dat
 
 | Key | Action |
 | --- | --- |
-| `Tab` / `Shift + Tab` | Moves focus to or from enabled links (`disabled` links are skipped via `tabindex="-1"`). |
+| `Tab` / `Shift + Tab` | Moves focus to and from the link. |
 | `Enter` | Activates the link navigation. |
 
 ## Accessibility
 
-| Check | Status | Notes |
-| --- | --- | --- |
-| Keyboard navigation | Verified | Native `<a>` keyboard activation and `focus-visible` ring |
-| Screen reader / ARIA | Verified | Localized external-link hint (`atl-link__sr-only`), `aria-disabled="true"` when disabled |
-| Color contrast | Verified | Automated via Storybook axe addon |
-| Forced colors | Pending | Manual high-contrast verification pending |
-| RTL | Pending | Manual RTL check pending |
-| Reduced motion | Verified | Minimal color transition only |
+### Keyboard interaction
+
+- Renders a native `<a href="...">` element so `Tab` / `Shift + Tab` and `Enter` navigation work natively. Refer to the Keyboard Navigation table above.
+
+### ARIA roles and attributes
+
+- Uses native `<a>` semantics without redundant ARIA roles.
+- When `external={true}`, automatically sets `target="_blank"` and `rel="noopener noreferrer"`, and appends a visually hidden `.atl-link__sr-only` hint (`link.opensInNewTab` from `AtlLocaleProvider` or custom `externalText`).
+- Icons inside `AtlLink` are decorative (`aria-hidden="true"`).
+
+### Accessible name and label
+
+- The accessible name comes from `children` (plus the localized external-link suffix when `external={true}`).
+
+### Focus management
+
+- Visible `2px solid var(--border-color-focus)` focus ring with `2px` offset on `:focus-visible`.
+
+### Visual and motion adaptation
+
+- Styled with `@design-atlas/tokens` (`--color-base`, `--color-link`, `--color-link-visited`, `--color-link-active`, `--font-size-16`, `--font-size-12`, `--spacing-4`, `--border-radius-4`).
+- Minimal color transition only, respecting `prefers-reduced-motion`.
+
+### Known limitations
+
+- Manual screen reader (NVDA / VoiceOver), RTL, and Windows High Contrast (`forced-colors`) audits have not yet been recorded.
+
+## Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Variants, sizes, icons, external link attributes (`Default`, `Basic`, `Small`, `External`, `WithIcon`) | Automated | Passed | `pnpm test:storybook` (Vitest + Playwright Chromium + axe) |
+| SSR determinism & `restProps`/`class` contract | Automated | Passed | `pnpm --filter @design-atlas/svelte test` |
+| Screen reader (NVDA / VoiceOver), RTL & `forced-colors` | Manual | Not tested | No manual screen reader or high-contrast pass recorded |

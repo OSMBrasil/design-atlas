@@ -31,7 +31,7 @@
 
 | Callback | Type | Description |
 | --- | --- | --- |
-| `ontoggle` | `(detail: { open: boolean; preventDefault: () => void }) => void` | Fired before the item toggles open/closed; call `detail.preventDefault()` to cancel. |
+| `ontoggle` | `(detail: {             open: boolean;             preventDefault: () => void;         }) => void` | Fired before the item toggles open/closed; call `detail.preventDefault()` to cancel. |
 | `onclick` | `(event: MouseEvent) => void` | Fired when the heading button is clicked. |
 
 ## `AtlButton`
@@ -87,7 +87,8 @@
 | `checked` | `boolean` | `false` | Checked state for standalone usage. |
 | `group` | `unknown[]` | `undefined` | Bound array of selected values for native-style checkbox groups. |
 | `value` | `unknown` | `undefined` | Value associated with this checkbox when used in a group. |
-| `indeterminate` | `boolean` | `false` | Indeterminate mixed visual state (automatically cleared on user toggle). |
+| `indeterminate` | `boolean` | `false` | Indeterminate mixed visual state (automatically cleared on user toggle unless `tristate` is `true`). |
+| `tristate` | `boolean` | `false` | Enables 3-state cycling on click: `unchecked → indeterminate → checked → unchecked`. |
 | `disabled` | `boolean` | `false` | Disables pointer and keyboard interaction. |
 | `readonly` | `boolean` | `false` | Keeps the checkbox focusable while preventing state changes (`aria-readonly="true"`). |
 | `required` | `boolean` | `false` | Marks the checkbox as required. |
@@ -250,7 +251,6 @@
 | --- | --- | --- | --- |
 | `href` | `string \| undefined` | `undefined` | — |
 | `external` | `boolean` | `false` | — |
-| `disabled` | `boolean` | `false` | — |
 | `inline` | `boolean` | `false` | — |
 | `variant` | `string` | `"underline"` | — |
 | `size` | `string` | `"md"` | — |
