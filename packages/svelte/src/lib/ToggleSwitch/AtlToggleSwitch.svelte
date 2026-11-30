@@ -399,9 +399,11 @@
 
 <style>
 	.atl-toggle-switch {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
-		gap: var(--spacing-8);
+		justify-content: space-between;
+		gap: var(--spacing-12);
+		width: 100%;
 		font-family: var(--font-family-sans-serif);
 		color: var(--color-base);
 	}
