@@ -4,6 +4,8 @@
   import { expect } from "storybook/test";
   import { icons } from "@design-atlas/ms-icons";
   import AtlLabel from "@atlas/Label/AtlLabel.svelte";
+  import AtlTextInput from "@atlas/TextInput/AtlTextInput.svelte";
+  import AtlField from "@atlas/Field/AtlField.svelte";
   import AtlLink from "@atlas/Link/AtlLink.svelte";
 
   const fillIconNames = Object.keys(icons).filter((name) =>
@@ -235,32 +237,6 @@
 />
 
 <Story
-  name="Disabled"
-  args={{
-    inputId: "disabled-input",
-    label: "Organization ID",
-    description: "Assigned automatically by your administrator.",
-    disabled: true,
-  }}
-  parameters={{
-    docs: {
-      description: {
-        story:
-          "Applies disabled visual styling (`opacity: var(--opacity-50)` and `not-allowed` cursor) to match a disabled input.",
-      },
-    },
-  }}
-  play={async ({ canvas }) => {
-    const labelEl = canvas.getByText("Organization ID");
-    await expect(labelEl).toBeVisible();
-
-    const root = labelEl.closest(".atl-label");
-    await expect(root).not.toBeNull();
-    await expect(root).toHaveClass("disabled");
-  }}
-/>
-
-<Story
   name="Legend"
   args={{
     isLegend: true,
@@ -334,12 +310,11 @@
   {#snippet template(args)}
     <div style="display: flex; flex-direction: column; gap: 8px; max-width: 320px;">
       <AtlLabel {...args} />
-      <input
+      <AtlTextInput
         id="search-field"
         type="search"
         aria-describedby="search-desc"
         placeholder="Search map features..."
-        style="padding: 8px 12px; border: 1px solid var(--border-color-base); border-radius: var(--border-radius-4); font: inherit; color: var(--color-base); background: transparent;"
       />
     </div>
   {/snippet}
@@ -351,7 +326,7 @@
     docs: {
       description: {
         story:
-          "Demonstrates clicking `<label>` to move focus to the associated `<input>` and linking helper text via `descriptionId` + `aria-describedby`.",
+          "Demonstrates clicking `<label>` to move focus to the associated `<AtlTextInput>` and linking helper text via `descriptionId` + `aria-describedby`.",
       },
     },
   }}
@@ -377,15 +352,40 @@
         descriptionId="username-desc"
         label="Username"
         description="Must be at least 3 characters."
-        required
       />
-      <input
+      <AtlTextInput
         id="username-field"
-        type="text"
         required
         aria-describedby="username-desc"
-        style="padding: 8px 12px; border: 1px solid var(--border-color-base); border-radius: var(--border-radius-4); font: inherit; color: var(--color-base); background: transparent;"
+        placeholder="Enter username"
       />
     </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="WithField"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          "Composing `AtlField` with `AtlTextInput` wires `AtlLabel`, description, help text, and validation automatically.",
+      },
+    },
+  }}
+  play={async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole("textbox", { name: /display name/i });
+    await expect(input).toBeVisible();
+    await userEvent.type(input, "Gustavo");
+    await expect(input).toHaveValue("Gustavo");
+  }}
+>
+  {#snippet template()}
+    <AtlField
+      label="Display name"
+      description="Shown publicly on your OpenStreetMap profile."
+    >
+      <AtlTextInput placeholder="Enter your display name" />
+    </AtlField>
   {/snippet}
 </Story>

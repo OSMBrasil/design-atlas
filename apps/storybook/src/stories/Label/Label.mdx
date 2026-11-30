@@ -39,12 +39,6 @@ Provide `optionalLabel` to override the default localized optional text for a sp
 
 <Canvas of={LabelStories.CustomOptionalLabel} />
 
-### Disabled
-
-Set `disabled={true}` to apply reduced opacity and a `not-allowed` cursor matching a disabled form control.
-
-<Canvas of={LabelStories.Disabled} />
-
 ### Legend
 
 Set `isLegend={true}` inside a `<fieldset>` to render a semantic `<legend>` element without a `for` attribute.
@@ -62,6 +56,12 @@ Set `visuallyHidden={true}` to hide the label and description visually with `.sr
 Clicking `<label>` delegates focus natively to the control matching `inputId` (`for`), while `descriptionId` links the description via `aria-describedby`. For full form composition (label, description, help text, and validation messages together), use `AtlField` as a wrapper around your input.
 
 <Canvas of={LabelStories.AssociatedControl} />
+
+### With Field
+
+For full form composition, wrap `<AtlTextInput>` with `<AtlField>`, which manages `<AtlLabel>`, description, and validation automatically.
+
+<Canvas of={LabelStories.WithField} />
 
 ## Technical implementation
 

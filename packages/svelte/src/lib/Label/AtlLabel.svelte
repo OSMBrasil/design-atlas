@@ -240,6 +240,7 @@
 		& .atl-label__text {
 			display: inline-flex;
 			align-items: center;
+			gap: var(--spacing-4);
 			font-size: var(--font-size-16);
 			font-weight: var(--font-weight-semibold);
 			line-height: var(--line-height-label);
