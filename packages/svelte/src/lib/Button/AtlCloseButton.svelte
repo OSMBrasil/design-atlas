@@ -33,6 +33,12 @@
 		 */
 		disabled?: boolean;
 		/**
+		 * Delay in milliseconds before showing the tooltip on pointer hover.
+		 * @default 400
+		 * @since 0.2.0
+		 */
+		enterDelayMs?: number;
+		/**
 		 * Reference to the underlying `<button>` element.
 		 * @bindable
 		 * @default null
@@ -54,6 +60,7 @@
 		closeText = "",
 		label = "",
 		disabled = false,
+		enterDelayMs = 1400,
 		ref = $bindable(null),
 		class: className = "",
 		...restProps
@@ -72,7 +79,13 @@
 	);
 </script>
 
-<AtlTooltip text={resolvedLabel} direction="top" enterDelayMs={400} {disabled} tabindex={-1}>
+<AtlTooltip
+	text={resolvedLabel}
+	direction="top"
+	{enterDelayMs}
+	{disabled}
+	tabindex={-1}
+>
 	<button
 		bind:this={ref}
 		type="button"

@@ -438,6 +438,7 @@
 		<AtlCloseButton
 			class="atl-text-input__clear"
 			closeText={resolvedClearLabel}
+			enterDelayMs={1400}
 			onclick={clearInput}
 		/>
 	{/if}
