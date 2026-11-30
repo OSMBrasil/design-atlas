@@ -72,7 +72,7 @@
 	);
 </script>
 
-<AtlTooltip text={resolvedLabel} direction="top" {disabled} tabindex={-1}>
+<AtlTooltip text={resolvedLabel} direction="top" enterDelayMs={400} {disabled} tabindex={-1}>
 	<button
 		bind:this={ref}
 		type="button"
