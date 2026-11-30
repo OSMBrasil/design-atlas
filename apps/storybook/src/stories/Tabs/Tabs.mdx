@@ -64,11 +64,43 @@ Accessible tabbed navigation (`AtlTabs`, `AtlTab`, and `AtlTabContent`) supporti
 
 ## Accessibility
 
-| Check | Status | Notes |
-| --- | --- | --- |
-| Keyboard navigation | Verified | RTL-aware roving focus across `role="tab"`, skips disabled tabs |
-| Screen reader / ARIA | Verified | `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`, `aria-controls`, `aria-labelledby` |
-| Color contrast | Verified | Automated via Storybook axe addon |
-| Forced colors | Pending | Manual high-contrast verification pending |
-| RTL | Verified | `ArrowLeft` / `ArrowRight` automatically invert when `dir="rtl"` |
-| Reduced motion | Verified | No animations |
+### Keyboard interaction
+
+- Implements roving `tabindex` across `role="tab"` elements: only the active tab is in the `Tab` order (`tabindex="0"`), while inactive tabs have `tabindex="-1"`.
+- `ArrowRight` / `ArrowLeft` move focus and selection across enabled tabs (automatically inverted when `dir="rtl"`), and `Home` / `End` jump to the first/last enabled tab. Refer to the Keyboard Navigation table above.
+
+### ARIA roles and attributes
+
+- The tab strip uses `role="tablist"` with `aria-label` (falling back to `AtlLocaleProvider` `tabs.navigationLabel`).
+- Each tab uses `role="tab"`, `aria-selected="true"` / `"false"`, `aria-disabled="true"` when disabled, and `aria-controls="{baseId}-panel-{index}"`.
+- Each `<AtlTabContent>` panel uses `role="tabpanel"`, `aria-labelledby="{baseId}-tab-{index}"`, and the native `hidden` attribute when inactive.
+- Icons inside tabs are decorative (`aria-hidden="true"`).
+
+### Accessible name and label
+
+- The tablist's accessible name comes from `ariaLabel` (or `tabs.navigationLabel` from `AtlLocaleProvider`).
+- Each tab's accessible name comes from `label` (or `children` snippet), which also labels its associated `tabpanel` via `aria-labelledby`.
+
+### Focus management
+
+- Visible `2px solid var(--border-color-focus)` focus ring with `-2px` inset offset on `:focus-visible`.
+- Disabled tabs have `tabindex="-1"` and are skipped by both `Tab` and Arrow-key navigation.
+
+### Visual and motion adaptation
+
+- Styled with `@design-atlas/tokens` (`--color-base`, `--color-accent`, `--color-disable`, `--bgn-surface-hover`, `--bgn-foreground`, `--border-color-subtle`, `--border-color-accent`, `--spacing-8`, `--spacing-16`, `--border-radius-4`).
+- Uses logical border radii (`border-start-start-radius`, `border-start-end-radius`) and automatic RTL arrow inversion.
+- No motion animations are applied, inherently respecting `prefers-reduced-motion`.
+
+### Known limitations
+
+- Manual screen reader (NVDA / VoiceOver) and Windows High Contrast (`forced-colors`) audits have not yet been recorded.
+
+## Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Declarative tabs, icons, disabled tabs & keyboard `ArrowRight` (`Default`, `WithIcons`) | Automated | Passed | `pnpm test:storybook` (Vitest + Playwright Chromium + axe) |
+| Compositional `<AtlTab>` + `<AtlTabContent>` panel switching (`CompositionalWithPanels`) | Automated | Passed | `pnpm test:storybook` (Vitest + Playwright Chromium + axe) |
+| SSR determinism & `restProps`/`class` contract | Automated | Passed | `pnpm --filter @design-atlas/svelte test` |
+| Screen reader (NVDA / VoiceOver) & `forced-colors` | Manual | Not tested | No manual screen reader or high-contrast pass recorded |
