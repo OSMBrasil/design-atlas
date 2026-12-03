@@ -1,0 +1,115 @@
+/* AtlButton */
+.atl-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: fit-content;
+	min-height: var(--dimension-36);
+	flex-shrink: 0;
+	gap: var(--spacing-4);
+	padding-block: var(--spacing-8);
+	padding-inline: var(--spacing-32);
+	border: none;
+	border-radius: var(--border-radius-4);
+	background-color: var(--bgn-accent);
+	color: var(--color-inverse);
+	font-size: var(--font-size-16);
+	font-weight: var(--font-weight-regular);
+	line-height: 1.25;
+	text-decoration: var(--text-decoration-none);
+	cursor: var(--cursor-pointer);
+
+	> .label-text {
+		display: inline-flex;
+		align-items: center;
+		line-height: 1;
+	}
+
+	&:hover {
+		background-color: var(--bgn-accent-hover);
+	}
+
+	&:active,
+	&.selected {
+		background-color: var(--bgn-accent-active);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--border-color-focus);
+		outline-offset: 2px;
+	}
+
+	&.danger {
+		background-color: var(--bgn-danger);
+
+		&:hover {
+			background-color: var(--bgn-danger-hover);
+		}
+
+		&:active,
+		&.selected {
+			background-color: var(--bgn-danger-active);
+		}
+	}
+
+	&.ghost {
+		padding-inline: var(--spacing-16);
+		background-color: transparent;
+		color: var(--color-base);
+		font-weight: var(--font-weight-semibold);
+
+		&:hover,
+		&:active {
+			background-color: var(--bgn-surface-hover);
+			color: var(--color-base-hover);
+		}
+
+		&.selected {
+			background-color: var(--bgn-foreground);
+			color: var(--color-accent);
+		}
+	}
+
+	&.outline {
+		background-color: transparent;
+		border: var(--border-style-accent);
+		color: var(--color-accent);
+		font-weight: var(--font-weight-semibold);
+
+		&:hover,
+		&:active,
+		&.selected {
+			background-color: var(--bgn-accent);
+			color: var(--color-inverse);
+		}
+	}
+
+	&.with-icon {
+		padding-inline: var(--spacing-24);
+	}
+
+	&.icon-start {
+		padding-inline-start: var(--spacing-20);
+	}
+
+	&.icon-end {
+		padding-inline-end: var(--spacing-20);
+	}
+
+	&:disabled,
+	&.disabled {
+		background-color: var(--bgn-disable);
+		color: var(--color-disabled);
+		cursor: var(--cursor-not-allowed);
+		pointer-events: none;
+
+		&.outline {
+			background-color: transparent;
+			border-color: var(--border-color-disable);
+		}
+
+		&.ghost {
+			background-color: transparent;
+		}
+	}
+}

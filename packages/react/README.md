@@ -1,6 +1,6 @@
 # @design-atlas/react
 
-React components for Design Atlas.
+React components for the Design Atlas design system.
 
 ## Installation
 
@@ -8,58 +8,54 @@ React components for Design Atlas.
 pnpm add @design-atlas/react
 ```
 
+Peer dependencies: `react >= 18` and `react-dom >= 18`.
+
+## Setup
+
+Import the component styles once at your app entry, together with the Design Atlas tokens/CSS (`@design-atlas/css`):
+
+```tsx
+import "@design-atlas/react/index.css";
+```
+
 ## Usage
 
 ```tsx
-import { Button } from '@design-atlas/react';
+import {
+  AtlButton,
+  AtlHeader,
+  AtlNavigationMenu,
+  AtlNavigationMenuList,
+  AtlNavigationMenuItem,
+  AtlNavigationMenuLink,
+} from "@design-atlas/react";
 
-function App() {
+export function App() {
   return (
-    <div>
-      <Button variant="primary" size="medium" onClick={() => console.log('clicked')}>
-        Click me
-      </Button>
-      
-      <Button variant="secondary" size="small">
-        Secondary Button
-      </Button>
-      
-      <Button variant="outline" size="large" disabled>
-        Disabled Button
-      </Button>
-    </div>
+    <AtlHeader
+      title="OpenHistoricMap"
+      brandHref="/"
+      navigation={
+        <AtlNavigationMenu aria-label="Main navigation">
+          <AtlNavigationMenuList>
+            <AtlNavigationMenuItem>
+              <AtlNavigationMenuLink href="/about">About</AtlNavigationMenuLink>
+            </AtlNavigationMenuItem>
+          </AtlNavigationMenuList>
+        </AtlNavigationMenu>
+      }
+      actions={<AtlButton>Login</AtlButton>}
+    />
   );
 }
 ```
 
 ## Components
 
-### Button
+`AtlAccordion`, `AtlBadge`, `AtlButton` (`kind`: `primary` | `outline` | `ghost` | `danger`), `AtlCheckbox`, `AtlChip`, `AtlCloseButton`, `AtlField`, `AtlHeader`, `AtlIcon`, `AtlLabel`, `AtlLink`, `AtlLocaleProvider`, `AtlMenu` / `AtlMenuButton`, `AtlMessage`, `AtlMultiSelect`, `AtlNavigationMenu`, `AtlPagination`, `AtlRadio`, `AtlSelect`, `AtlTabs`, `AtlTextArea`, `AtlTextInput`, `AtlToggleSwitch`, `AtlTooltip`, `AtlTruncate`.
 
-A versatile button component with multiple variants and sizes.
+Browse live examples in the React Storybook (`apps/storybook-react`).
 
-#### Props
+## License
 
-- `children`: React node to render inside the button
-- `variant`: Button style variant (`'primary' | 'secondary' | 'outline'`)
-- `size`: Button size (`'small' | 'medium' | 'large'`)
-- `disabled`: Whether the button is disabled
-- `onClick`: Click event handler
-- `type`: Button type (`'button' | 'submit' | 'reset'`)
-- `className`: Additional CSS classes
-
-#### Variants
-
-- **Primary**: Blue background with white text
-- **Secondary**: Gray background with white text  
-- **Outline**: Transparent background with border
-
-#### Sizes
-
-- **Small**: Compact padding and small text
-- **Medium**: Standard padding and text size
-- **Large**: Generous padding and large text
-
-## Development
-
-This package uses TypeScript and is built as an ES module. Components are styled with utility classes that can be customized with Tailwind CSS or similar frameworks.
+MIT
