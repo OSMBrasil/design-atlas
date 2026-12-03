@@ -1,0 +1,98 @@
+/* AtlChip */
+.atl-chip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	height: var(--size-20, 20px);
+	padding: 2px var(--spacing-4, 4px);
+	border: var(--border-width-1, 1px) solid var(--border-color-base);
+	border-radius: 100px;
+	background-color: var(--bgn-surface);
+	color: var(--color-base);
+	font-size: var(--font-size-12);
+	font-weight: var(--font-weight-regular);
+	line-height: 1.2;
+	white-space: nowrap;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+	&.interactive {
+		cursor: var(--cursor-pointer);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--border-color-focus);
+		outline-offset: 2px;
+	}
+
+	&.default {
+		&.interactive:hover:not(.disabled) {
+			background-color: var(--bgn-surface-hover);
+			border-color: var(--border-color-base-hover);
+			color: var(--color-base-hover);
+		}
+	}
+
+	&.selected {
+		background-color: var(--bgn-surface);
+		border-color: var(--border-color-accent);
+		color: var(--color-accent);
+
+		&.interactive:hover:not(.disabled),
+		&:has(> .remove:hover):not(.disabled) {
+			background-color: var(--bgn-foreground);
+			border-color: var(--border-color-accent);
+			color: var(--color-accent-hover);
+		}
+	}
+
+	&.disabled {
+		background-color: var(--bgn-surface);
+		border-color: var(--border-color-disable);
+		color: var(--color-disable);
+		cursor: var(--cursor-not-allowed);
+		pointer-events: none;
+	}
+
+	> .icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--size-16, 16px);
+		height: var(--size-16, 16px);
+		flex-shrink: 0;
+	}
+
+	> .label {
+		display: inline-flex;
+		align-items: center;
+		font-size: inherit;
+		font-weight: inherit;
+		line-height: inherit;
+		color: inherit;
+	}
+
+	> .remove {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--size-16, 16px);
+		height: var(--size-16, 16px);
+		padding: 0;
+		border: 1.25px solid currentColor;
+		border-radius: 100px;
+		background: transparent;
+		color: inherit;
+		cursor: var(--cursor-pointer);
+		flex-shrink: 0;
+
+		&:focus-visible {
+			outline: 2px solid var(--border-color-focus);
+			outline-offset: 1px;
+		}
+
+		&:disabled {
+			cursor: var(--cursor-not-allowed);
+		}
+	}
+}

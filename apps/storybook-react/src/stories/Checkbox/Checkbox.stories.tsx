@@ -1,6 +1,8 @@
+import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
-import { AtlCheckbox } from "@atlas/Checkbox";
+import { AtlCheckbox, AtlCheckboxGroup } from "@atlas/Checkbox";
+import { AtlLabel } from "@atlas/Label";
 
 const meta: Meta<typeof AtlCheckbox> = {
   title: "Components/Checkbox",
@@ -174,5 +176,31 @@ export const HiddenLabel: Story = {
   args: {
     label: "Select row",
     hideLabel: true,
+  },
+};
+
+export const CheckboxGroup: Story = {
+  render: () => {
+    const [selected, setSelected] = useState<string[]>(["roads", "buildings"]);
+
+    return (
+      <fieldset style={{ border: "none", padding: 0, margin: 0 }}>
+        <AtlLabel
+          isLegend
+          label="Map layers"
+          description="Select which layers are visible on the map."
+        />
+        <AtlCheckboxGroup
+          name="map-layers"
+          selected={selected}
+          onSelectedChange={setSelected}
+        >
+          <AtlCheckbox value="roads" label="Roads" />
+          <AtlCheckbox value="buildings" label="Buildings" />
+          <AtlCheckbox value="water" label="Waterways" />
+          <AtlCheckbox value="parks" label="Parks and green areas" />
+        </AtlCheckboxGroup>
+      </fieldset>
+    );
   },
 };

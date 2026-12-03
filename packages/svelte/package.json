@@ -113,6 +113,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@design-atlas/i18n": "workspace:*",
     "@design-atlas/ms-icons": "workspace:*"
   },
   "peerDependencies": {

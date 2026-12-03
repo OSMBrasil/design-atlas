@@ -1,5 +1,6 @@
-import React, { useId, useState } from "react";
+import React, { useContext, useId, useState } from "react";
 import { Checkbox } from "radix-ui";
+import { AtlCheckboxGroupContext } from "./AtlCheckboxGroup";
 import "./AtlCheckbox.css";
 
 export type CheckedState = boolean | "indeterminate";
@@ -130,21 +131,30 @@ export const AtlCheckbox = React.forwardRef<HTMLButtonElement, AtlCheckboxProps>
 	) {
 		const uid = useId();
 		const resolvedId = id || `atl-checkbox-${uid}`;
+		const groupContext = useContext(AtlCheckboxGroupContext);
+
+		const isDisabled = disabled || Boolean(groupContext?.disabled);
+		const isReadonly = readonly || Boolean(groupContext?.readonly);
+		const isInvalid = invalid || Boolean(groupContext?.invalid);
+		const resolvedName = name ?? groupContext?.name;
 
 		// Only used for uncontrolled tristate cycling; standard mode delegates fully to Radix.
 		const [uncontrolledTristate, setUncontrolledTristate] =
 			useState<CheckedState>(defaultChecked);
 
 		const isControlled = checked !== undefined;
-		const effectiveChecked: CheckedState | undefined = tristate
-			? isControlled
-				? checked
-				: uncontrolledTristate
-			: checked;
+		const useGroup = Boolean(groupContext) && !isControlled && !tristate;
+		const effectiveChecked: CheckedState | undefined = useGroup
+			? groupContext!.selected.includes(value)
+			: tristate
+				? isControlled
+					? checked
+					: uncontrolledTristate
+				: checked;
 
 		const hasLabel = Boolean(children) || Boolean(label);
 		const hasDescription = Boolean(description);
-		const hasErrorMessage = invalid && Boolean(invalidText);
+		const hasErrorMessage = isInvalid && Boolean(invalidText);
 
 		const descriptionId = hasDescription ? `${resolvedId}-description` : "";
 		const errorId = hasErrorMessage ? `${resolvedId}-error` : "";
@@ -154,16 +164,16 @@ export const AtlCheckbox = React.forwardRef<HTMLButtonElement, AtlCheckboxProps>
 
 		const rootClasses = [
 			"atl-checkbox",
-			disabled && "disabled",
-			readonly && "readonly",
-			invalid && "error",
+			isDisabled && "disabled",
+			isReadonly && "readonly",
+			isInvalid && "error",
 			className,
 		]
 			.filter(Boolean)
 			.join(" ");
 
 		function handleClick(event: React.MouseEvent<HTMLButtonElement>): void {
-			if (disabled || readonly) {
+			if (isDisabled || isReadonly) {
 				event.preventDefault();
 				return;
 			}
@@ -171,13 +181,15 @@ export const AtlCheckbox = React.forwardRef<HTMLButtonElement, AtlCheckboxProps>
 		}
 
 		function handleCheckedChange(nextFromRadix: CheckedState): void {
-			if (disabled || readonly) return;
+			if (isDisabled || isReadonly) return;
 
 			const nextState: CheckedState = tristate
 				? getNextTristate(effectiveChecked ?? false)
 				: nextFromRadix;
 
-			if (tristate && !isControlled) {
+			if (useGroup) {
+				groupContext!.toggleValue(value, nextState === true);
+			} else if (tristate && !isControlled) {
 				setUncontrolledTristate(nextState);
 			}
 
@@ -191,14 +203,14 @@ export const AtlCheckbox = React.forwardRef<HTMLButtonElement, AtlCheckboxProps>
 						ref={ref}
 						{...restProps}
 						id={resolvedId}
-						name={name}
+						name={resolvedName}
 						value={value}
 						checked={effectiveChecked}
-						defaultChecked={tristate ? undefined : defaultChecked}
-						disabled={disabled}
+						defaultChecked={useGroup || tristate ? undefined : defaultChecked}
+						disabled={isDisabled}
 						required={required}
-						aria-readonly={readonly ? "true" : undefined}
-						aria-invalid={invalid ? "true" : undefined}
+						aria-readonly={isReadonly ? "true" : undefined}
+						aria-invalid={isInvalid ? "true" : undefined}
 						aria-describedby={resolvedDescribedBy}
 						className="input"
 						onClick={handleClick}

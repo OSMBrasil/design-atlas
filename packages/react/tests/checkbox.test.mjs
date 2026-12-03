@@ -2,7 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AtlCheckbox, getNextTristate } from "../dist/index.js";
+import {
+  AtlCheckbox,
+  AtlCheckboxGroup,
+  getNextTristate,
+} from "../dist/index.js";
 
 test("controlled: renders checked, unchecked, and indeterminate states", () => {
   const checkedHtml = renderToStaticMarkup(
@@ -117,4 +121,23 @@ test("hideLabel: applies sr-only class to label", () => {
     })
   );
   assert.match(html, /class="label regular sr-only"/);
+});
+
+test("AtlCheckboxGroup: renders group role, orientation, and selected children", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(
+      AtlCheckboxGroup,
+      {
+        name: "layers",
+        orientation: "horizontal",
+        defaultSelected: ["roads"],
+      },
+      React.createElement(AtlCheckbox, { value: "roads", label: "Roads" }),
+      React.createElement(AtlCheckbox, { value: "water", label: "Water" }),
+    )
+  );
+  assert.match(html, /class="atl-checkbox-group horizontal"/);
+  assert.match(html, /role="group"/);
+  assert.match(html, /aria-checked="true"/);
+  assert.match(html, /aria-checked="false"/);
 });

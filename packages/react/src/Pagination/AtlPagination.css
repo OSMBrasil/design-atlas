@@ -1,0 +1,70 @@
+/* AtlPagination */
+.atl-pagination {
+	display: inline-flex;
+	align-items: center;
+
+	> .list {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-4);
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.item {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 28px;
+		height: 36px;
+		padding: var(--spacing-8, 8px) var(--spacing-4, 4px);
+		border: none;
+		border-radius: var(--border-radius-4, 4px);
+		background-color: transparent;
+		color: var(--color-base);
+		font-size: var(--font-size-16);
+		font-weight: var(--font-weight-regular);
+		line-height: 1.25;
+		cursor: var(--cursor-pointer);
+		transition: background-color 0.15s ease, color 0.15s ease;
+
+		&:hover:not(:disabled):not(.ellipsis) {
+			background-color: var(--bgn-surface-hover);
+			color: var(--color-base-hover);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--border-color-focus);
+			outline-offset: 2px;
+		}
+
+		&.active {
+			background-color: var(--color-accent);
+			color: var(--color-inverse);
+
+			&:hover:not(:disabled) {
+				background-color: var(--color-accent-hover);
+				color: var(--color-inverse);
+			}
+
+			&:disabled {
+				background-color: transparent;
+				color: var(--color-disable);
+			}
+		}
+
+		&.ellipsis {
+			cursor: default;
+		}
+
+		&:disabled {
+			color: var(--color-disable);
+			cursor: var(--cursor-not-allowed);
+		}
+	}
+
+	&.disabled .ellipsis {
+		color: var(--color-disable);
+	}
+}

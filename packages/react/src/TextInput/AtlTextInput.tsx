@@ -1,6 +1,8 @@
 import React, { forwardRef, useId, useRef, useState } from "react";
-import { close as closeIcon, type IconDefinition } from "@design-atlas/ms-icons";
+import type { IconDefinition } from "@design-atlas/ms-icons";
+import { AtlCloseButton } from "../CloseButton";
 import { AtlIcon } from "../Icon";
+import { useAtlLocale } from "../LocaleProvider";
 import "./AtlTextInput.css";
 
 export type TextInputStatus = "default" | "success" | "error";
@@ -25,7 +27,7 @@ export interface AtlTextInputProps
 	clearable?: boolean;
 	/**
 	 * Accessible label for the clear button.
-	 * @default "Clear input"
+	 * @default "Clear"
 	 */
 	clearText?: string;
 	/**
@@ -65,7 +67,7 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 			startIcon = null,
 			endIcon = null,
 			clearable = false,
-			clearText = "Clear input",
+			clearText,
 			onClear,
 			invalid = false,
 			invalidText,
@@ -81,6 +83,8 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 		},
 		forwardedRef,
 	) {
+		const { messages } = useAtlLocale();
+		const resolvedClearText = clearText ?? messages.textInput.clear;
 		const fallbackId = useId();
 		const resolvedId = id || fallbackId;
 		const innerRef = useRef<HTMLInputElement | null>(null);
@@ -182,14 +186,11 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 					)}
 
 					{clearable && currentValue.length > 0 && !readOnly && !disabled && (
-						<button
-							type="button"
+						<AtlCloseButton
 							className="clear"
-							aria-label={clearText}
+							closeText={resolvedClearText}
 							onClick={handleClear}
-						>
-							<AtlIcon icon={closeIcon} size="16px" />
-						</button>
+						/>
 					)}
 
 					{endIcon && (

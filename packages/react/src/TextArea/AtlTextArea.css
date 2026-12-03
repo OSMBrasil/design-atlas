@@ -6,13 +6,13 @@
 	width: 100%;
 	max-width: 600px;
 
-	> .header {
+	>.header {
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--spacing-8);
 
-		> .counter {
+		>.counter {
 			margin-inline-start: auto;
 			flex-shrink: 0;
 			font-size: var(--font-size-12);
@@ -26,13 +26,14 @@
 		}
 	}
 
-	> .input {
+	>.input {
 		width: 100%;
 		max-width: 600px;
 		border: var(--border-width-1) solid var(--border-color-base);
 		border-radius: var(--border-radius-4);
 		background-color: transparent;
 		color: var(--color-base-hover);
+		font-family: inherit;
 		font-size: var(--font-size-16);
 		line-height: var(--line-height-label);
 		padding: var(--spacing-8) var(--spacing-12);
@@ -40,7 +41,7 @@
 		overflow-y: auto;
 
 		&::placeholder {
-			color: var(--color-disable);
+			color: var(--color-subtle);
 		}
 
 		&.autosize {
@@ -76,7 +77,7 @@
 		}
 	}
 
-	> .error {
+	>.error {
 		margin: 0;
 		font-size: var(--font-size-12);
 		line-height: var(--line-height-label);

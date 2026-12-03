@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { AtlButton } from "@atlas/Button";
 import { AtlMessage } from "@atlas/Message";
 
 const meta = {
@@ -74,7 +75,6 @@ export const Dismissible: Story = {
 		title: "Session expiring",
 		subtitle: "Your session will expire in 5 minutes.",
 		allowUserDismiss: true,
-		dismissText: "Dismiss message",
 	},
 };
 
@@ -84,5 +84,56 @@ export const WithCustomIcon: Story = {
 		icon: "settings",
 		title: "Custom icon",
 		subtitle: "Supported for info and neutral kinds.",
+	},
+};
+
+export const FadeIn: Story = {
+	render: () => {
+		const [open, setOpen] = useState(false);
+
+		return (
+			<div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+				<div>
+					<AtlButton onClick={() => setOpen(true)}>Show message</AtlButton>
+				</div>
+				{open && (
+					<AtlMessage
+						kind="info"
+						fadeIn
+						allowUserDismiss
+						open={open}
+						onClose={() => setOpen(false)}
+						title="Dynamically displayed"
+						subtitle="This message fades in smoothly when triggered by a user action."
+					/>
+				)}
+			</div>
+		);
+	},
+};
+
+export const AutoDismiss: Story = {
+	render: () => {
+		const [open, setOpen] = useState(false);
+
+		return (
+			<div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+				<div>
+					<AtlButton onClick={() => setOpen(true)}>Show message</AtlButton>
+				</div>
+				{open && (
+					<AtlMessage
+						kind="success"
+						fadeIn
+						timeout={true}
+						allowUserDismiss
+						open={open}
+						onClose={() => setOpen(false)}
+						title="Changes synced"
+						subtitle="This message dismisses automatically after 4 seconds. Hover over it or focus the close button to pause the timer."
+					/>
+				)}
+			</div>
+		);
 	},
 };

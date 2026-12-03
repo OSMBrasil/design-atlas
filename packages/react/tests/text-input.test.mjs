@@ -22,7 +22,7 @@ test("AtlTextInput renders input with icons, counter, and clear button", () => {
 	assert.match(html, /maxLength="10"/);
 	assert.match(html, /class="icon start"/);
 	assert.match(html, /class="icon end"/);
-	assert.match(html, /class="clear"/);
+	assert.match(html, /class="atl-close-button clear"/);
 	assert.match(html, />3\/10<\/span>/);
 	assert.match(html, /aria-describedby="username-counter"/);
 });

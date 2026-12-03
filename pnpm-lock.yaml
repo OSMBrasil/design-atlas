@@ -214,6 +214,8 @@ importers:
         specifier: ^5.0.0
         version: 5.0.10
 
+  packages/i18n: {}
+
   packages/ms-icons:
     devDependencies:
       '@material-symbols/svg-400':
@@ -225,6 +227,9 @@ importers:
 
   packages/react:
     dependencies:
+      '@design-atlas/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@design-atlas/ms-icons':
         specifier: workspace:*
         version: link:../ms-icons
@@ -256,6 +261,9 @@ importers:
 
   packages/svelte:
     dependencies:
+      '@design-atlas/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@design-atlas/ms-icons':
         specifier: workspace:*
         version: link:../ms-icons

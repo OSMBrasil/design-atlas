@@ -50,29 +50,6 @@
 		position: absolute;
 		inset-block-start: var(--spacing-4);
 		inset-inline-end: var(--spacing-4);
-
-		> .button {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			width: var(--size-24);
-			height: var(--size-24);
-			padding: 0;
-			border: none;
-			border-radius: var(--border-radius-4);
-			background: transparent;
-			color: var(--color-base);
-			cursor: var(--cursor-pointer);
-
-			&:hover {
-				background-color: var(--bgn-surface-hover);
-			}
-
-			&:focus-visible {
-				outline: var(--border-width-2) solid var(--border-color-focus);
-				outline-offset: 1px;
-			}
-		}
 	}
 
 	&.inline {
