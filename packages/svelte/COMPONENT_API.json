@@ -5447,39 +5447,7 @@
         "type": "Element",
         "name": "div"
       },
-      "contexts": [
-        {
-          "key": "design-atlas:locale",
-          "typeName": "DesignAtlasLocaleContext",
-          "properties": [
-            {
-              "name": "locale",
-              "type": "string",
-              "optional": false
-            },
-            {
-              "name": "dir",
-              "type": "LocaleDirection",
-              "optional": false
-            },
-            {
-              "name": "messages",
-              "type": "Record<string, Record<string, unknown>>",
-              "optional": false
-            }
-          ],
-          "source": {
-            "start": {
-              "line": 74,
-              "column": 1
-            },
-            "end": {
-              "line": 74,
-              "column": 49
-            }
-          }
-        }
-      ]
+      "contexts": []
     },
     {
       "moduleName": "AtlMenu",
