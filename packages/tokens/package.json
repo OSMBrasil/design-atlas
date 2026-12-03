@@ -21,12 +21,14 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "build": "node scripts/generate-css.js",
+    "build": "node scripts/build-style-dictionary.js",
     "clean": "rimraf dist",
     "prepack": "pnpm build"
   },
   "devDependencies": {
-    "rimraf": "^5.0.0"
+    "@tokens-studio/sd-transforms": "^2.0.3",
+    "rimraf": "^5.0.0",
+    "style-dictionary": "^5.8.0"
   },
   "keywords": [
     "design-tokens",

@@ -1,0 +1,42 @@
+{
+  "min-width": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "WIDTH_HEIGHT"
+      ]
+    },
+    "$type": "dimension",
+    "$value": "{dimension.1440}"
+  },
+  "min-height": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "WIDTH_HEIGHT"
+      ]
+    },
+    "$type": "dimension",
+    "$value": "{dimension.1024}"
+  },
+  "gutter": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "GAP"
+      ]
+    },
+    "$type": "dimension",
+    "$value": "{spacing.24}"
+  },
+  "margin": {
+    "$extensions": {
+      "com.figma.scopes": [
+        "GAP"
+      ]
+    },
+    "$type": "dimension",
+    "$value": "{spacing.96}"
+  },
+  "count": {
+    "$type": "dimension",
+    "$value": "{dimension.12}"
+  }
+}
