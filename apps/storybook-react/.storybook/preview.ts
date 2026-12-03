@@ -74,6 +74,12 @@ if (typeof document !== "undefined") {
   }
 }
 
+// The Docs page theme is picked once on load from the browser/OS preference
+// (Storybook does not switch it live; reload after changing the OS theme).
+const prefersDark =
+	typeof window !== "undefined" &&
+	window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+
 const preview: Preview = {
   tags: ["autodocs"],
   decorators: [
@@ -84,7 +90,7 @@ const preview: Preview = {
   ],
   parameters: {
     docs: {
-      theme: themes.dark,
+      theme: prefersDark ? themes.dark : themes.light,
     },
     backgrounds: { disabled: true },
     a11y: {

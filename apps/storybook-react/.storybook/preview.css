@@ -1,6 +1,7 @@
-/* Keeps the Storybook Docs page (themes.dark) and its native controls in dark mode. */
+/* The Docs page and its native controls follow the browser/OS theme
+   (preview.ts picks themes.light or themes.dark to match). */
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
 }
 
 /* Prevents global tag selectors from atl-style.css (e.g., label, label span)
