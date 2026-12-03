@@ -23,6 +23,8 @@ export type {
 	AtlFieldStatus,
 	AtlFieldContextValue,
 } from "./Field";
+export { AtlHeader } from "./Header";
+export type { AtlHeaderProps, HeaderSize } from "./Header";
 export { AtlIcon } from "./Icon";
 export type { AtlIconProps } from "./Icon";
 export { AtlLink } from "./Link";
@@ -110,6 +112,24 @@ export type {
 	MenuButtonAlign,
 	MenuButtonDirection,
 } from "./Menu";
+export {
+	AtlNavigationMenu,
+	AtlNavigationMenuList,
+	AtlNavigationMenuItem,
+	AtlNavigationMenuTrigger,
+	AtlNavigationMenuLink,
+	AtlNavigationMenuContent,
+} from "./NavigationMenu";
+export type {
+	AtlNavigationMenuProps,
+	AtlNavigationMenuListProps,
+	AtlNavigationMenuItemProps,
+	AtlNavigationMenuTriggerProps,
+	AtlNavigationMenuLinkProps,
+	AtlNavigationMenuContentProps,
+	NavigationMenuOrientation,
+	NavigationMenuContentAlign,
+} from "./NavigationMenu";
 export { AtlMessage } from "./Message";
 export type {
 	AtlMessageProps,
