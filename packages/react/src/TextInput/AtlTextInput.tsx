@@ -1,8 +1,10 @@
 import React, { forwardRef, useId, useRef, useState } from "react";
 import type { IconDefinition } from "@design-atlas/ms-icons";
 import { AtlCloseButton } from "../CloseButton";
+import { useAtlField } from "../Field";
 import { AtlIcon } from "../Icon";
 import { useAtlLocale } from "../LocaleProvider";
+import { useNativeValidation } from "../utils/use-native-validation";
 import "./AtlTextInput.css";
 
 export type TextInputStatus = "default" | "success" | "error";
@@ -67,12 +69,15 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 			onClear,
 			invalid = false,
 			status = "default",
-			disabled = false,
+			disabled: disabledProp = false,
+			required: requiredProp,
 			readOnly = false,
 			maxCount,
 			maxLength,
 			className = "",
 			onChange,
+			onBlur,
+			onInvalid,
 			"aria-describedby": ariaDescribedBy,
 			...restProps
 		},
@@ -80,8 +85,14 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 	) {
 		const { messages } = useAtlLocale();
 		const resolvedClearText = clearText ?? messages.textInput.clear;
+		// Inside AtlField the input takes the field's id, description, disabled,
+		// required and error state.
+		const field = useAtlField();
 		const fallbackId = useId();
-		const resolvedId = id || fallbackId;
+		const resolvedId = id || field?.fieldId || fallbackId;
+		const disabled = disabledProp || Boolean(field?.disabled);
+		const required = requiredProp ?? (field?.required || undefined);
+		const native = useNativeValidation<HTMLInputElement>({ onBlur, onInvalid });
 		const innerRef = useRef<HTMLInputElement | null>(null);
 
 		const isControlled = value !== undefined;
@@ -90,7 +101,10 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 		);
 		const currentValue = isControlled ? String(value ?? "") : internalValue;
 
-		const resolvedStatus: TextInputStatus = invalid ? "error" : status;
+		const resolvedStatus: TextInputStatus =
+			invalid || native.nativeInvalid || field?.status === "error"
+				? "error"
+				: status;
 		const isSuccess = resolvedStatus === "success";
 		const isError = resolvedStatus === "error";
 
@@ -100,7 +114,9 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 			maxCount !== undefined ? `${resolvedId}-counter` : undefined;
 
 		const describedBy =
-			[ariaDescribedBy, counterId].filter(Boolean).join(" ") ||
+			[ariaDescribedBy, field?.describedBy, counterId]
+				.filter(Boolean)
+				.join(" ") ||
 			undefined;
 
 		const rootClass = [
@@ -127,6 +143,7 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 			if (!isControlled) {
 				setInternalValue(event.currentTarget.value);
 			}
+			native.revalidate(event.currentTarget);
 			onChange?.(event);
 		}
 
@@ -154,11 +171,14 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 						className="input"
 						value={currentValue}
 						disabled={disabled}
+						required={required}
 						readOnly={readOnly}
 						maxLength={maxCount ?? maxLength}
 						aria-invalid={isError || undefined}
 						aria-describedby={describedBy}
 						onChange={handleChange}
+						onBlur={native.onBlur}
+						onInvalid={native.onInvalid}
 						{...restProps}
 					/>
 

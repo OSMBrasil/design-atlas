@@ -1,5 +1,6 @@
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { useAtlField } from "../Field";
+import { useNativeValidation } from "../utils/use-native-validation";
 import "./AtlTextArea.css";
 
 export type TextAreaStatus = "default" | "success" | "error";
@@ -114,22 +115,10 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 		);
 		const currentValue = isControlled ? String(value ?? "") : internalValue;
 
-		// Native validation: checked after the first blur or failed submit.
-		const touchedRef = useRef(false);
-		const [nativeInvalid, setNativeInvalid] = useState(false);
-		const setFieldNativeError = field?.setNativeError;
-
-		function checkValidity(el: HTMLTextAreaElement) {
-			const message = el.validity.valid ? null : el.validationMessage;
-			setNativeInvalid(message !== null);
-			setFieldNativeError?.(message);
-		}
-
-		// Clear the field's native error when this control unmounts.
-		useEffect(() => () => setFieldNativeError?.(null), [setFieldNativeError]);
+		const native = useNativeValidation<HTMLTextAreaElement>({ onBlur, onInvalid });
 
 		const resolvedStatus: TextAreaStatus =
-			invalid || nativeInvalid || field?.status === "error" ? "error" : status;
+			invalid || native.nativeInvalid || field?.status === "error" ? "error" : status;
 		const isSuccess = resolvedStatus === "success";
 		const isError = resolvedStatus === "error";
 
@@ -163,27 +152,8 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 			if (!isControlled) {
 				setInternalValue(event.currentTarget.value);
 			}
-			if (touchedRef.current) checkValidity(event.currentTarget);
+			native.revalidate(event.currentTarget);
 			onChange?.(event);
-		}
-
-		function handleBlur(event: React.FocusEvent<HTMLTextAreaElement>) {
-			touchedRef.current = true;
-			checkValidity(event.currentTarget);
-			onBlur?.(event);
-		}
-
-		function handleInvalid(event: React.FormEvent<HTMLTextAreaElement>) {
-			touchedRef.current = true;
-			checkValidity(event.currentTarget);
-			// Inside AtlField the message is shown inline, so skip the native bubble.
-			if (setFieldNativeError) {
-				event.preventDefault();
-				// preventDefault also skips the browser's focus on the first invalid control.
-				const el = event.currentTarget;
-				if (el.form?.querySelector(":invalid") === el) el.focus();
-			}
-			onInvalid?.(event);
 		}
 
 		const rootClass = [
@@ -239,8 +209,8 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 					aria-invalid={isError || undefined}
 					aria-describedby={describedBy}
 					onChange={handleChange}
-					onBlur={handleBlur}
-					onInvalid={handleInvalid}
+					onBlur={native.onBlur}
+					onInvalid={native.onInvalid}
 					style={inlineStyle}
 					{...restProps}
 				/>
