@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { Select } from "storybook/internal/components";
 import { addons, types, useStorybookApi } from "storybook/manager-api";
 
-type Theme = "light" | "dark";
+// "system" follows the OS / browser preference via color-scheme: light dark.
+type Theme = "light" | "dark" | "system";
 type Direction = "ltr" | "rtl";
 
 const THEME_STORAGE_KEY = "atlas-sb-theme";
@@ -31,6 +32,19 @@ const MoonSvg = (
     />
   </svg>
 );
+
+const SystemSvg = (
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <circle cx="7" cy="7" r="5.25" stroke="currentColor" strokeWidth="1.3" />
+    <path d="M7 1.75a5.25 5.25 0 0 1 0 10.5Z" fill="currentColor" />
+  </svg>
+);
+
+const THEME_ICONS: Record<Theme, React.ReactElement> = {
+  system: SystemSvg,
+  light: SunSvg,
+  dark: MoonSvg,
+};
 
 const TransferSvg = (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -75,21 +89,22 @@ function readStored<T extends string>(key: string, fallback: T): T {
 function ThemeSelector() {
   const api = useStorybookApi();
   const [theme, setTheme] = useState<Theme>(() =>
-    readStored<Theme>(THEME_STORAGE_KEY, "light"),
+    readStored<Theme>(THEME_STORAGE_KEY, "system"),
   );
 
   return (
     <Select
       size="small"
       ariaLabel="Theme"
-      icon={theme === "dark" ? MoonSvg : SunSvg}
+      icon={THEME_ICONS[theme] ?? SystemSvg}
       defaultOptions={theme}
       options={[
+        { value: "system", title: "System", icon: SystemSvg },
         { value: "light", title: "Light", icon: SunSvg },
         { value: "dark", title: "Dark", icon: MoonSvg },
       ]}
       onSelect={(next) => {
-        const value = (next as Theme) || "light";
+        const value = (next as Theme) || "system";
         setTheme(value);
         try {
           sessionStorage.setItem(THEME_STORAGE_KEY, value);

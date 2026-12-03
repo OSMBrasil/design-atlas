@@ -13,8 +13,16 @@
   color: unset;
 }
 
-/* "Docs" tab: theme and background controlled EXCLUSIVELY by the toolbar toggle
-   (without "light dark", to ignore the browser theme) and restricted to the .docs-story box. */
+/* "Docs" tab: theme and background controlled by the toolbar toggle and restricted
+   to the .docs-story box. "System" uses "light dark" so the browser/OS preference wins;
+   "Light" and "Dark" force one scheme. */
+html[data-atl-theme="system"] .docs-story {
+  color-scheme: light dark;
+  background-color: var(--bgn-surface);
+  color: var(--color-base);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
 html[data-atl-theme="light"] .docs-story {
   color-scheme: light;
   background-color: var(--bgn-surface);
@@ -31,6 +39,13 @@ html[data-atl-theme="dark"] .docs-story {
 
 /* "Story" tab (Canvas): the iframe exclusively contains the component area
    (the Controls/Accessibility panels stay in Storybook's outer frame). */
+html[data-atl-view="story"][data-atl-theme="system"] body.sb-show-main {
+  color-scheme: light dark;
+  background-color: var(--bgn-surface);
+  color: var(--color-base);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
 html[data-atl-view="story"][data-atl-theme="light"] body.sb-show-main {
   color-scheme: light;
   background-color: var(--bgn-surface);

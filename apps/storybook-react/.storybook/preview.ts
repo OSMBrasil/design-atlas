@@ -4,7 +4,8 @@ import { themes } from "storybook/theming";
 import "@design-atlas/css/atl-style.css";
 import "./preview.css";
 
-type Theme = "light" | "dark";
+// "system" follows the OS / browser preference via color-scheme: light dark.
+type Theme = "light" | "dark" | "system";
 type Direction = "ltr" | "rtl";
 
 const THEME_STORAGE_KEY = "atlas-sb-theme";
@@ -21,8 +22,8 @@ function readStored<T extends string>(key: string, fallback: T): T {
 
 let currentTheme: Theme =
   typeof window !== "undefined"
-    ? readStored<Theme>(THEME_STORAGE_KEY, "light")
-    : "light";
+    ? readStored<Theme>(THEME_STORAGE_KEY, "system")
+    : "system";
 
 let currentDirection: Direction =
   typeof window !== "undefined"
