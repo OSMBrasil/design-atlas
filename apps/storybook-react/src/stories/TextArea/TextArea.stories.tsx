@@ -106,3 +106,88 @@ export const Disabled: Story = {
 		</AtlField>
 	),
 };
+
+// AtlField examples: everything around the box comes from the field.
+
+export const FieldRequired: Story = {
+	render: (args) => (
+		<AtlField
+			label="Reason for the change"
+			description="Reviewers read this before approving."
+			required
+		>
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
+};
+
+export const FieldOptional: Story = {
+	render: (args) => (
+		<AtlField label="Notes" optional>
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
+};
+
+export const FieldHelpText: Story = {
+	args: {
+		maxCount: 280,
+	},
+	render: (args) => (
+		<AtlField
+			label="Map description"
+			helpText="Shown on the public map page. Markdown is not supported."
+		>
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
+};
+
+export const FieldWarning: Story = {
+	args: {
+		defaultValue: "ok",
+	},
+	render: (args) => (
+		<AtlField
+			label="Changeset comment"
+			status="warning"
+			messages={{ warning: "Short comments make the history harder to follow." }}
+		>
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
+};
+
+export const FieldSuccess: Story = {
+	args: {
+		defaultValue: "Added missing street names in the city center.",
+	},
+	render: (args) => (
+		<AtlField
+			label="Changeset comment"
+			status="success"
+			messages={{ success: "Looks good." }}
+		>
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
+};
+
+export const FieldHiddenLabel: Story = {
+	render: (args) => (
+		<AtlField label="Search notes" hideLabel>
+			<AtlTextArea {...args} placeholder="Search notes..." />
+		</AtlField>
+	),
+};
+
+export const FieldDisabled: Story = {
+	args: {
+		defaultValue: "Editing is locked while the review is open.",
+	},
+	render: (args) => (
+		<AtlField label="Reviewer notes" disabled>
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
+};
