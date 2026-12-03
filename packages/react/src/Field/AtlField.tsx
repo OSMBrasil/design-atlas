@@ -1,4 +1,10 @@
-import React, { createContext, forwardRef, useContext, useId } from "react";
+import React, {
+	createContext,
+	forwardRef,
+	useContext,
+	useId,
+	useState,
+} from "react";
 import type { IconDefinition } from "@design-atlas/ms-icons";
 import { AtlLabel } from "../Label";
 import { AtlMessage } from "../Message";
@@ -13,6 +19,11 @@ export interface AtlFieldContextValue {
 	required: boolean;
 	status: AtlFieldStatus;
 	isFieldset: boolean;
+	/**
+	 * Lets the control report the browser's native validation message
+	 * (`validationMessage`), or `null` when the value is valid again.
+	 */
+	setNativeError?: (message: string | null) => void;
 }
 
 export const AtlFieldContext = createContext<AtlFieldContextValue | null>(null);
@@ -150,10 +161,15 @@ export const AtlField = forwardRef<
 	const parentField = useContext(AtlFieldContext);
 	const resolvedId = id || `atl-field-${uid}`;
 	const resolvedDisabled = disabled || Boolean(parentField?.disabled);
-	const resolvedStatus: AtlFieldStatus =
+	// Native validation message reported by the control (e.g. AtlTextArea).
+	const [nativeError, setNativeError] = useState<string | null>(null);
+	const explicitStatus: AtlFieldStatus =
 		status === "error" || status === "warning" || status === "success"
 			? status
 			: "default";
+	// An explicit status wins; otherwise a native error turns the field to "error".
+	const resolvedStatus: AtlFieldStatus =
+		explicitStatus === "default" && nativeError ? "error" : explicitStatus;
 	const isNested = Boolean(parentField);
 
 	const hasLabel = label !== undefined && label !== null && label !== "";
@@ -171,7 +187,7 @@ export const AtlField = forwardRef<
 
 	const statusContent =
 		resolvedStatus === "error"
-			? error ?? messages.error
+			? error ?? messages.error ?? nativeError ?? undefined
 			: resolvedStatus === "warning"
 				? warning ?? messages.warning
 				: resolvedStatus === "success"
@@ -195,6 +211,7 @@ export const AtlField = forwardRef<
 		required,
 		status: resolvedStatus,
 		isFieldset,
+		setNativeError,
 	};
 
 	const rootClass = [

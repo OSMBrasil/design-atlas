@@ -2,6 +2,7 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlTextArea } from "@atlas/TextArea";
 import { AtlField } from "@atlas/Field";
+import { expect, userEvent, within } from "storybook/test";
 
 // AtlTextArea is only the box: label and description come from AtlField.
 const meta = {
@@ -190,4 +191,37 @@ export const FieldDisabled: Story = {
 			<AtlTextArea {...args} />
 		</AtlField>
 	),
+};
+
+// Native HTML validation: the browser checks required/minLength, and AtlField
+// shows the browser's message after a failed submit or when leaving the box.
+export const NativeValidation: Story = {
+	render: (args) => (
+		<form
+			onSubmit={(event) => event.preventDefault()}
+			style={{ display: "grid", gap: "16px", maxWidth: 600 }}
+		>
+			<AtlField label="Changeset comment" required>
+				<AtlTextArea {...args} minLength={10} />
+			</AtlField>
+			<button type="submit">Save</button>
+		</form>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const textarea = canvas.getByRole("textbox", { name: /Changeset comment/ });
+
+		// Pristine: no error before the user interacts.
+		await expect(textarea).not.toHaveAttribute("aria-invalid");
+
+		// Failed submit shows the native message inside AtlField.
+		await userEvent.click(canvas.getByRole("button", { name: "Save" }));
+		await expect(textarea).toHaveAttribute("aria-invalid", "true");
+		await expect(textarea).toHaveFocus();
+		await expect(textarea).toHaveAccessibleDescription(/.+/);
+
+		// A valid value clears the error while typing.
+		await userEvent.type(textarea, "Fixed street names");
+		await expect(textarea).not.toHaveAttribute("aria-invalid");
+	},
 };

@@ -63,6 +63,13 @@ export interface AtlTextAreaProps
  * textarea takes its `id`, `aria-describedby`, `disabled`, `required` and
  * error state. Standalone, give it an accessible name with `aria-label` or
  * `aria-labelledby`.
+ *
+ * Native validation: constraints such as `required`, `minLength` and
+ * `maxLength` are checked by the browser. After the user leaves the field (or
+ * a form submit fails), an invalid value shows the error state and, inside
+ * `AtlField`, the browser's `validationMessage` as the field error (the
+ * native bubble is then suppressed). An explicit `invalid` or field `status`
+ * still wins.
  */
 export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 	function AtlTextArea(
@@ -87,6 +94,8 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 			className = "",
 			style,
 			onChange,
+			onBlur,
+			onInvalid,
 			"aria-describedby": ariaDescribedBy,
 			...restProps
 		},
@@ -105,8 +114,22 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 		);
 		const currentValue = isControlled ? String(value ?? "") : internalValue;
 
+		// Native validation: checked after the first blur or failed submit.
+		const touchedRef = useRef(false);
+		const [nativeInvalid, setNativeInvalid] = useState(false);
+		const setFieldNativeError = field?.setNativeError;
+
+		function checkValidity(el: HTMLTextAreaElement) {
+			const message = el.validity.valid ? null : el.validationMessage;
+			setNativeInvalid(message !== null);
+			setFieldNativeError?.(message);
+		}
+
+		// Clear the field's native error when this control unmounts.
+		useEffect(() => () => setFieldNativeError?.(null), [setFieldNativeError]);
+
 		const resolvedStatus: TextAreaStatus =
-			invalid || field?.status === "error" ? "error" : status;
+			invalid || nativeInvalid || field?.status === "error" ? "error" : status;
 		const isSuccess = resolvedStatus === "success";
 		const isError = resolvedStatus === "error";
 
@@ -140,7 +163,27 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 			if (!isControlled) {
 				setInternalValue(event.currentTarget.value);
 			}
+			if (touchedRef.current) checkValidity(event.currentTarget);
 			onChange?.(event);
+		}
+
+		function handleBlur(event: React.FocusEvent<HTMLTextAreaElement>) {
+			touchedRef.current = true;
+			checkValidity(event.currentTarget);
+			onBlur?.(event);
+		}
+
+		function handleInvalid(event: React.FormEvent<HTMLTextAreaElement>) {
+			touchedRef.current = true;
+			checkValidity(event.currentTarget);
+			// Inside AtlField the message is shown inline, so skip the native bubble.
+			if (setFieldNativeError) {
+				event.preventDefault();
+				// preventDefault also skips the browser's focus on the first invalid control.
+				const el = event.currentTarget;
+				if (el.form?.querySelector(":invalid") === el) el.focus();
+			}
+			onInvalid?.(event);
 		}
 
 		const rootClass = [
@@ -196,6 +239,8 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 					aria-invalid={isError || undefined}
 					aria-describedby={describedBy}
 					onChange={handleChange}
+					onBlur={handleBlur}
+					onInvalid={handleInvalid}
 					style={inlineStyle}
 					{...restProps}
 				/>
