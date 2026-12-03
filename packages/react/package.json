@@ -60,6 +60,7 @@
   "dependencies": {
     "@design-atlas/i18n": "workspace:*",
     "@design-atlas/ms-icons": "workspace:*",
+    "@tanstack/react-table": "^8.21.3",
     "radix-ui": "^1.8.1"
   }
 }

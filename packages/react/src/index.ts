@@ -27,6 +27,8 @@ export { AtlIcon } from "./Icon";
 export type { AtlIconProps } from "./Icon";
 export { AtlLink } from "./Link";
 export type { AtlLinkProps, LinkSize, LinkVariant } from "./Link";
+export { AtlTable } from "./Table";
+export type { AtlTableProps, ColumnDef } from "./Table";
 export { AtlTabs, AtlTabList, AtlTab, AtlTabContent } from "./Tabs";
 export type {
 	AtlTabsProps,
