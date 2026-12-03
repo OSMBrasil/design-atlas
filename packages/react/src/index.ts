@@ -38,6 +38,11 @@ export { AtlLabel } from "./Label";
 export type { AtlLabelProps } from "./Label";
 export { AtlToggleSwitch } from "./ToggleSwitch";
 export type { AtlToggleSwitchProps, ToggleSwitchSize } from "./ToggleSwitch";
+export { AtlMultiSelect } from "./MultiSelect";
+export type {
+	AtlMultiSelectProps,
+	MultiSelectOption,
+} from "./MultiSelect";
 export { AtlPagination, getPaginationRange } from "./Pagination";
 export type {
 	AtlPaginationProps,
