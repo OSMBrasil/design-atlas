@@ -1,0 +1,80 @@
+/* Keeps the Storybook Docs page (themes.dark) and its native controls in dark mode. */
+:root {
+  color-scheme: dark;
+}
+
+/* Prevents global tag selectors from atl-style.css (e.g., label, label span)
+   from altering the Storybook documentation Controls table outside the story. */
+:where(.docblock-argstable) label,
+:where(.docblock-argstable) label span {
+  font-size: unset;
+  font-weight: unset;
+  line-height: unset;
+  color: unset;
+}
+
+/* "Docs" tab: theme and background controlled EXCLUSIVELY by the toolbar toggle
+   (without "light dark", to ignore the browser theme) and restricted to the .docs-story box. */
+html[data-atl-theme="light"] .docs-story {
+  color-scheme: light;
+  background-color: var(--bgn-surface);
+  color: var(--color-base);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html[data-atl-theme="dark"] .docs-story {
+  color-scheme: dark;
+  background-color: var(--bgn-surface);
+  color: var(--color-base);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* "Story" tab (Canvas): the iframe exclusively contains the component area
+   (the Controls/Accessibility panels stay in Storybook's outer frame). */
+html[data-atl-view="story"][data-atl-theme="light"] body.sb-show-main {
+  color-scheme: light;
+  background-color: var(--bgn-surface);
+  color: var(--color-base);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html[data-atl-view="story"][data-atl-theme="dark"] body.sb-show-main {
+  color-scheme: dark;
+  background-color: var(--bgn-surface);
+  color: var(--color-base);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Scoped text direction (LTR/RTL) applied strictly to the component preview area */
+html[data-atl-dir="rtl"] .docs-story,
+html[data-atl-dir="rtl"] #storybook-root {
+  direction: rtl;
+}
+
+html[data-atl-dir="ltr"] .docs-story,
+html[data-atl-dir="ltr"] #storybook-root {
+  direction: ltr;
+}
+
+/* Autodocs ArgsTable: hide the Default column and display "Value" instead of "Control" */
+.docblock-argstable thead tr th:nth-child(3),
+.docblock-argstable tbody tr td:nth-child(3):not([colspan]) {
+  display: none;
+}
+
+.docblock-argstable thead tr th:nth-child(4) > span {
+  font-size: 0;
+}
+
+.docblock-argstable thead tr th:nth-child(4) > span::before {
+  content: "Value";
+  font-size: 13px;
+}
+
+/* MDX Markdown tables: remove zebra-striping so all rows share a single uniform background */
+.sbdocs table:not(.docblock-argstable) tr,
+.sbdocs table:not(.docblock-argstable) tr:nth-of-type(2n),
+.sbdocs table:not(.docblock-argstable) th,
+.sbdocs table:not(.docblock-argstable) td {
+  background-color: transparent !important;
+}

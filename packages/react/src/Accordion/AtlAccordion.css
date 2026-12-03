@@ -1,0 +1,97 @@
+/* AtlAccordion */
+.atl-accordion {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	background-color: var(--bgn-surface);
+	border: none;
+	border-radius: 0;
+	overflow: hidden;
+
+	&.outline {
+		border: var(--border-width-04) solid var(--border-color-subtle);
+		border-radius: var(--border-radius-8);
+	}
+
+	> .item {
+		&:not(:last-child) {
+			border-bottom: var(--border-width-04) solid var(--border-color-subtle);
+		}
+
+		> .header {
+			/* Radix renders the heading as <h3>; neutralize the global heading styles. */
+			margin: 0;
+			font: inherit;
+			line-height: inherit;
+			color: inherit;
+
+			> .trigger {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--spacing-8);
+				width: 100%;
+				text-align: start;
+				padding: var(--spacing-16);
+				border: none;
+				background: transparent;
+				color: var(--color-base);
+				cursor: var(--cursor-pointer);
+
+				&:hover:not(:disabled) {
+					background-color: var(--bgn-surface-hover);
+				}
+
+				&:focus-visible {
+					outline: var(--border-width-2) solid var(--border-color-focus);
+					outline-offset: calc(var(--border-width-2) * -1);
+				}
+
+				&:disabled {
+					color: var(--color-disable);
+					cursor: var(--cursor-not-allowed);
+				}
+
+				> .title {
+					flex: 1;
+				}
+
+				> .chevron {
+					display: inline-flex;
+					flex-shrink: 0;
+				}
+
+				&[data-state="open"] > .chevron {
+					transform: rotate(180deg);
+				}
+
+				&:disabled > .chevron {
+					color: var(--color-disable);
+				}
+			}
+		}
+
+		> .content {
+			width: 100%;
+			max-width: none;
+			padding: var(--spacing-8) var(--spacing-16);
+			border-top: var(--border-width-04) solid var(--border-color-subtle);
+		}
+	}
+
+	&.start > .item > .header > .trigger {
+		flex-direction: row-reverse;
+		justify-content: flex-start;
+	}
+
+	&.outline > .item:first-child > .header > .trigger {
+		border-start-start-radius: calc(var(--border-radius-8) - 1px);
+		border-start-end-radius: calc(var(--border-radius-8) - 1px);
+	}
+
+	&.outline > .item:last-child:not([data-state="open"]) > .header > .trigger {
+		border-end-start-radius: calc(var(--border-radius-8) - 1px);
+		border-end-end-radius: calc(var(--border-radius-8) - 1px);
+	}
+}

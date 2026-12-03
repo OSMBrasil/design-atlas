@@ -1,0 +1,83 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as AccordionStories from "./Accordion.stories";
+
+<Meta of={AccordionStories} />
+
+# Accordion
+
+## Overview
+
+The Accordion (`AtlAccordion` + `AtlAccordionItem`) shows a vertically stacked list of headings that expand and collapse their panels. Built on `radix-ui` `Accordion` with Design Atlas tokens.
+
+<Canvas of={AccordionStories.BasicUsage} />
+
+<Controls of={AccordionStories.BasicUsage} />
+
+## Examples
+
+### Default open
+
+Use `defaultValue` (or controlled `value`) with the `value` of each item.
+
+<Canvas of={AccordionStories.DefaultOpen} />
+
+### Single
+
+With `type="single"`, opening an item closes the previously open one. The open item can still be collapsed.
+
+<Canvas of={AccordionStories.Single} />
+
+### Chevron alignment
+
+<Canvas of={AccordionStories.AlignStart} />
+
+### Without outline
+
+<Canvas of={AccordionStories.NoOutline} />
+
+### Disabled
+
+<Canvas of={AccordionStories.Disabled} />
+
+### Disabled item
+
+<Canvas of={AccordionStories.DisabledItem} />
+
+## Technical implementation
+
+### Events
+
+| Component | Event (Callback Prop) | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlAccordion` | `onValueChange` | `(value: string[]) => void` (`multiple`) or `(value: string) => void` (`single`) | Called whenever the open items change. |
+
+### Props
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlAccordion` | `type` | `"multiple" \| "single"` | `"multiple"` | Whether several items or only one can be open. |
+| `AtlAccordion` | `value` | `string[]` or `string` | `undefined` | Controlled open item value(s). |
+| `AtlAccordion` | `defaultValue` | `string[]` or `string` | `undefined` | Initial open item value(s) when uncontrolled. |
+| `AtlAccordion` | `align` | `"start" \| "end"` | `"end"` | Chevron alignment. |
+| `AtlAccordion` | `outline` | `boolean` | `true` | Outer border with rounded corners. |
+| `AtlAccordion` | `disabled` | `boolean` | `false` | Disables all descendant items. |
+| `AtlAccordionItem` | `value` | `string` | auto-generated | Unique item value used by `value` / `defaultValue`. |
+| `AtlAccordionItem` | `title` | `React.ReactNode` | `undefined` | Heading content inside the toggle button. |
+| `AtlAccordionItem` | `disabled` | `boolean` | `false` | Disables this item. |
+| `AtlAccordionItem` | `ariaLabel` | `string` | `undefined` | Accessible label override for the heading button. |
+| `AtlAccordionItem` | `children` | `React.ReactNode` | `undefined` | Panel content. |
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus between headings and panel content. |
+| `Enter` / `Space` | Toggles the focused item. |
+| `ArrowDown` / `ArrowUp` | Moves focus to the next / previous enabled heading. |
+| `Home` / `End` | Moves focus to the first / last enabled heading. |
+
+## Accessibility
+
+- Each heading is a `<button>` inside an `<h3>` with `aria-expanded` and `aria-controls`.
+- Open panels use `role="region"` labelled by their heading button.
+- Disabled items are removed from keyboard navigation and use the native `disabled` attribute.
