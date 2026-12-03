@@ -13,17 +13,17 @@
     "@design-atlas/react": "workspace:*"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "10.6.9",
-    "@storybook/addon-docs": "10.6.9",
-    "@storybook/addon-vitest": "10.6.9",
-    "@storybook/react-vite": "10.6.9",
+    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/addon-vitest": "11.0.2",
+    "@storybook/react-vite": "11.0.2",
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
     "@vitejs/plugin-react": "^4.4.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "remark-gfm": "^4.0.1",
-    "storybook": "10.6.9",
+    "storybook": "11.0.2",
     "typescript": "^5.9.2",
     "vite": "^6.3.5",
     "vitest": "^4.1.12"
