@@ -6,23 +6,15 @@
 	width: 100%;
 	max-width: 600px;
 
-	>.header {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: var(--spacing-8);
+	>.counter {
+		align-self: flex-end;
+		font-size: var(--font-size-12);
+		line-height: 1;
+		color: var(--color-base);
+		font-variant-numeric: tabular-nums;
 
-		>.counter {
-			margin-inline-start: auto;
-			flex-shrink: 0;
-			font-size: var(--font-size-12);
-			line-height: 1;
-			color: var(--color-base);
-			font-variant-numeric: tabular-nums;
-
-			&.limit {
-				color: var(--border-color-error);
-			}
+		&.limit {
+			color: var(--border-color-error);
 		}
 	}
 
@@ -75,12 +67,5 @@
 			background: var(--bgn-base);
 			cursor: var(--cursor-not-allowed);
 		}
-	}
-
-	>.error {
-		margin: 0;
-		font-size: var(--font-size-12);
-		line-height: var(--line-height-label);
-		color: var(--border-color-error);
 	}
 }
