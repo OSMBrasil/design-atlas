@@ -27,19 +27,17 @@ test("AtlTextInput renders input with icons, counter, and clear button", () => {
 	assert.match(html, /aria-describedby="username-counter"/);
 });
 
-test("AtlTextInput supports invalid, invalidText, success, disabled, and readOnly", () => {
+test("AtlTextInput supports invalid, success, disabled, and readOnly", () => {
 	const errorHtml = renderToStaticMarkup(
 		React.createElement(AtlTextInput, {
 			id: "email",
 			invalid: true,
-			invalidText: "Invalid email",
 		}),
 	);
 
 	assert.match(errorHtml, /class="atl-text-input error"/);
 	assert.match(errorHtml, /aria-invalid="true"/);
-	assert.match(errorHtml, /aria-describedby="email-error"/);
-	assert.match(errorHtml, /role="alert">Invalid email<\/p>/);
+	assert.doesNotMatch(errorHtml, /role="alert"/);
 
 	const disabledHtml = renderToStaticMarkup(
 		React.createElement(AtlTextInput, {

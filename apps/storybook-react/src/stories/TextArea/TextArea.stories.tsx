@@ -18,7 +18,6 @@ const meta = {
 		disabled: false,
 		readOnly: false,
 		invalid: false,
-		invalidText: "",
 	},
 	argTypes: {
 		status: {
@@ -59,7 +58,6 @@ export const Invalid: Story = {
 		label: "Description",
 		description: "",
 		invalid: true,
-		invalidText: "Description cannot be empty.",
 	},
 };
 

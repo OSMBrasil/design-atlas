@@ -76,11 +76,4 @@
 			cursor: var(--cursor-not-allowed);
 		}
 	}
-
-	>.error {
-		margin: 0;
-		font-size: var(--font-size-12);
-		line-height: var(--line-height-label);
-		color: var(--border-color-error);
-	}
 }

@@ -14,7 +14,6 @@ const meta = {
 		disabled: false,
 		readOnly: false,
 		invalid: false,
-		invalidText: "",
 	},
 	argTypes: {
 		status: {
@@ -49,7 +48,6 @@ export const Invalid: Story = {
 	args: {
 		defaultValue: "invalid-email",
 		invalid: true,
-		invalidText: "Please enter a valid email address.",
 	},
 };
 

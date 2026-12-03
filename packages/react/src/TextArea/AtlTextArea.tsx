@@ -16,10 +16,6 @@ export interface AtlTextAreaProps
 	 */
 	invalid?: boolean;
 	/**
-	 * Inline error message displayed below the textarea when `invalid` is true.
-	 */
-	invalidText?: React.ReactNode;
-	/**
 	 * Visual validation status. Prefer `invalid` for error state; `"success"` remains supported.
 	 * @default "default"
 	 */
@@ -98,7 +94,6 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 			disabled = false,
 			readOnly = false,
 			invalid = false,
-			invalidText,
 			status = "default",
 			resizable = true,
 			resize = "both",
@@ -152,15 +147,9 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 		const counterId =
 			maxCount !== undefined ? `${textareaId}-counter` : undefined;
 
-		const hasInvalidText =
-			isError &&
-			invalidText !== undefined &&
-			invalidText !== null &&
-			invalidText !== "";
-		const invalidId = hasInvalidText ? `${textareaId}-error` : undefined;
 
 		const describedBy =
-			[ariaDescribedBy, descriptionId, counterId, invalidId]
+			[ariaDescribedBy, descriptionId, counterId]
 				.filter(Boolean)
 				.join(" ") || undefined;
 
@@ -260,12 +249,6 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 					style={inlineStyle}
 					{...restProps}
 				/>
-
-				{hasInvalidText && (
-					<p id={invalidId} className="error" role="alert">
-						{invalidText}
-					</p>
-				)}
 			</div>
 		);
 	},

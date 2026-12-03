@@ -40,10 +40,6 @@ export interface AtlTextInputProps
 	 */
 	invalid?: boolean;
 	/**
-	 * Inline error message displayed below the input when `invalid` is true.
-	 */
-	invalidText?: React.ReactNode;
-	/**
 	 * Visual validation status. Prefer `invalid` for error state; `"success"` remains supported.
 	 * @default "default"
 	 */
@@ -70,7 +66,6 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 			clearText,
 			onClear,
 			invalid = false,
-			invalidText,
 			status = "default",
 			disabled = false,
 			readOnly = false,
@@ -103,15 +98,9 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 		const isAtLimit = maxCount !== undefined && currentLength >= maxCount;
 		const counterId =
 			maxCount !== undefined ? `${resolvedId}-counter` : undefined;
-		const hasInvalidText =
-			isError &&
-			invalidText !== undefined &&
-			invalidText !== null &&
-			invalidText !== "";
-		const invalidId = hasInvalidText ? `${resolvedId}-error` : undefined;
 
 		const describedBy =
-			[ariaDescribedBy, counterId, invalidId].filter(Boolean).join(" ") ||
+			[ariaDescribedBy, counterId].filter(Boolean).join(" ") ||
 			undefined;
 
 		const rootClass = [
@@ -199,12 +188,6 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 						</span>
 					)}
 				</div>
-
-				{hasInvalidText && (
-					<p id={invalidId} className="error" role="alert">
-						{invalidText}
-					</p>
-				)}
 			</div>
 		);
 	},

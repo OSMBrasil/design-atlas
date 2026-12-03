@@ -93,11 +93,4 @@
 	&.readonly>.control>.icon {
 		opacity: var(--opacity-50);
 	}
-
-	>.error {
-		margin: var(--spacing-4) 0 0;
-		font-size: var(--font-size-12);
-		line-height: var(--line-height-label);
-		color: var(--border-color-error);
-	}
 }

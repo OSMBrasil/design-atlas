@@ -27,12 +27,11 @@ test("AtlTextArea renders label, description, counter, and textarea", () => {
 	assert.match(html, /aria-describedby="bio-description bio-counter"/);
 });
 
-test("AtlTextArea supports invalid, invalidText, autosize, and disabled", () => {
+test("AtlTextArea supports invalid, autosize, and disabled", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlTextArea, {
 			id: "notes",
 			invalid: true,
-			invalidText: "Notes are required",
 			autosize: true,
 			disabled: true,
 		}),
@@ -42,5 +41,5 @@ test("AtlTextArea supports invalid, invalidText, autosize, and disabled", () => 
 	assert.match(html, /class="input error autosize"/);
 	assert.match(html, /aria-invalid="true"/);
 	assert.match(html, /disabled=""/);
-	assert.match(html, /role="alert">Notes are required<\/p>/);
+	assert.doesNotMatch(html, /role="alert"/);
 });
