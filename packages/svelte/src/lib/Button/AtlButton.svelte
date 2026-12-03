@@ -313,7 +313,7 @@
 		&:disabled,
 		&.atl-button--disabled {
 			background-color: var(--bgn-disable);
-			color: var(--color-disabled);
+			color: var(--color-disable);
 			cursor: var(--cursor-not-allowed);
 			pointer-events: none;
 		}
@@ -322,13 +322,13 @@
 		&.atl-button--outline.atl-button--disabled {
 			background-color: transparent;
 			border-color: var(--border-color-disable);
-			color: var(--color-disabled);
+			color: var(--color-disable);
 		}
 
 		&.atl-button--ghost:disabled,
 		&.atl-button--ghost.atl-button--disabled {
 			background-color: transparent;
-			color: var(--color-disabled);
+			color: var(--color-disable);
 		}
 	}
 </style>

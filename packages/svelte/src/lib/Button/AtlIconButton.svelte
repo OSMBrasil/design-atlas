@@ -263,7 +263,7 @@
 		&:disabled,
 		&.atl-icon-button--disabled {
 			background-color: var(--bgn-disable);
-			color: var(--color-disabled);
+			color: var(--color-disable);
 			cursor: var(--cursor-not-allowed);
 			pointer-events: none;
 		}
@@ -272,13 +272,13 @@
 		&.atl-icon-button--outline.atl-icon-button--disabled {
 			background-color: transparent;
 			border-color: var(--border-color-disable);
-			color: var(--color-disabled);
+			color: var(--color-disable);
 		}
 
 		&.atl-icon-button--ghost:disabled,
 		&.atl-icon-button--ghost.atl-icon-button--disabled {
 			background-color: transparent;
-			color: var(--color-disabled);
+			color: var(--color-disable);
 		}
 	}
 </style>

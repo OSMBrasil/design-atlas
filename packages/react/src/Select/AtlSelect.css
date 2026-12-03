@@ -120,7 +120,7 @@
 
 		&[data-state="checked"] {
 			background-color: var(--bgn-base);
-			font-weight: var(--font-weight-medium);
+			font-weight: var(--font-weight-medium, 500);
 		}
 
 		&[data-disabled] {

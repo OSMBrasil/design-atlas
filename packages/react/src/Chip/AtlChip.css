@@ -28,7 +28,7 @@
 	&.default {
 		&.interactive:hover:not(.disabled) {
 			background-color: var(--bgn-surface-hover);
-			border-color: var(--border-color-base-hover);
+			border-color: var(--border-color-base-hover, var(--color-base-hover));
 			color: var(--color-base-hover);
 		}
 	}

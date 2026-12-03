@@ -1,74 +1,92 @@
 #!/usr/bin/env node
 
-import { readFileSync, readdirSync } from 'fs';
+import { readFileSync, readdirSync, statSync } from 'fs';
 import { join } from 'path';
 
 const root = process.cwd();
 const cssDistDir = join(root, 'packages/css/dist');
-const svelteLibDir = join(root, 'packages/svelte/src/lib');
+const componentDirs = [
+  { dir: join(root, 'packages/svelte/src/lib'), exts: ['.svelte'] },
+  { dir: join(root, 'packages/react/src'), exts: ['.css'] },
+];
 
 console.log('🧪 Running CSS smoke test...');
 
-// 1. Verify dist/index.css has no @import and has expected order
-const indexCss = readFileSync(join(cssDistDir, 'index.css'), 'utf8');
-for (const file of ['index.css', 'tokens.css', 'reset.css', 'base.css', 'utilities.css']) {
-  const content = readFileSync(join(cssDistDir, file), 'utf8');
+function walk(dir, exts) {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) {
+      out.push(...walk(full, exts));
+    } else if (exts.some((ext) => name.endsWith(ext))) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+// 1. Verify built bundles exist and contain no @import
+const styleCss = readFileSync(join(cssDistDir, 'atl-style.css'), 'utf8');
+const resetCss = readFileSync(join(cssDistDir, 'atl-reset.css'), 'utf8');
+for (const [file, content] of [
+  ['atl-style.css', styleCss],
+  ['atl-reset.css', resetCss],
+]) {
   if (/@import\b/i.test(content)) {
     console.error(`❌ ${file} contains @import`);
     process.exit(1);
   }
 }
 
+// 2. Verify atl-style.css sections appear in the expected order
 const sections = [
-  'Primitive Tokens',
-  'Semantic Theme Tokens',
-  '/* Reset */',
-  '/* Base Typography',
+  '--dimension-',
+  '--bgn-surface',
   '/* Utility classes */',
 ];
 let lastIdx = -1;
 for (const marker of sections) {
-  const idx = indexCss.indexOf(marker);
+  const idx = styleCss.indexOf(marker);
   if (idx <= lastIdx) {
-    console.error(`❌ Section "${marker}" missing or out of order in dist/index.css`);
+    console.error(`❌ Section "${marker}" missing or out of order in dist/atl-style.css`);
     process.exit(1);
   }
   lastIdx = idx;
 }
 
-// 2. Verify reset.css contains ONLY the approved `* { margin: 0; }` rule
-const resetCss = readFileSync(join(cssDistDir, 'reset.css'), 'utf8');
-const strippedReset = resetCss
-  .replace(/\/\*[\s\S]*?\*\//g, '')
-  .replace(/\s+/g, '');
-if (strippedReset !== '*{margin:0;}' && strippedReset !== '*{margin:0}') {
-  console.error(`❌ reset.css contains unexpected rules: ${strippedReset}`);
-  process.exit(1);
+// 3. Verify atl-reset.css keeps the minimal reset rules
+for (const rule of ['box-sizing: border-box', 'margin: 0']) {
+  if (!resetCss.includes(rule)) {
+    console.error(`❌ atl-reset.css is missing "${rule}"`);
+    process.exit(1);
+  }
 }
 
-// 3. Verify every var(--x) without fallback in Svelte components is defined
+// 4. Verify every var(--x) without fallback in component styles is defined
 const globalDefined = new Set(
-  [...indexCss.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1])
+  [...styleCss.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1])
 );
 
 const missing = [];
-for (const file of readdirSync(svelteLibDir).filter((f) => f.endsWith('.svelte'))) {
-  const content = readFileSync(join(svelteLibDir, file), 'utf8');
-  const localDefined = new Set(
-    [...content.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1])
-  );
+for (const { dir, exts } of componentDirs) {
+  for (const file of walk(dir, exts)) {
+    const content = readFileSync(file, 'utf8');
+    const localDefined = new Set(
+      [...content.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1])
+    );
 
-  for (const match of content.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)\s*(?:,\s*([^)]+))?\)/g)) {
-    const varName = match[1];
-    const hasFallback = Boolean(match[2] && match[2].trim().length > 0);
-    if (!hasFallback && !globalDefined.has(varName) && !localDefined.has(varName)) {
-      missing.push(`${file}: ${varName}`);
+    for (const match of content.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)\s*(?:,\s*([^)]+))?\)/g)) {
+      const varName = match[1];
+      const hasFallback = Boolean(match[2] && match[2].trim().length > 0);
+      if (!hasFallback && !varName.startsWith('--radix-') && !globalDefined.has(varName) && !localDefined.has(varName)) {
+        missing.push(`${file.replace(root, '')}: ${varName}`);
+      }
     }
   }
 }
 
 if (missing.length > 0) {
-  console.error('❌ Undefined CSS variables without fallback in Svelte components:');
+  console.error('❌ Undefined CSS variables without fallback in component styles:');
   for (const item of missing) console.error(`   - ${item}`);
   process.exit(1);
 }

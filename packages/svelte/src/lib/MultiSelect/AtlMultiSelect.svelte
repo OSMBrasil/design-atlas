@@ -759,7 +759,7 @@
 
 		& .atl-multi-select__item--all {
 			border-block-end: var(--border-width-1) solid var(--border-color-subtle);
-			font-weight: var(--font-weight-medium);
+			font-weight: var(--font-weight-medium, 500);
 		}
 
 		& .atl-multi-select__menu {
@@ -809,7 +809,7 @@
 			width: var(--size-16);
 			height: var(--size-16);
 			border: var(--border-width-1) solid var(--border-color-base);
-			border-radius: var(--border-radius-2);
+			border-radius: var(--border-radius-2, 2px);
 			background-color: transparent;
 			color: var(--color-inverse);
 			flex-shrink: 0;

@@ -666,7 +666,7 @@
 
 			&.atl-select__item--selected {
 				background-color: var(--bgn-base);
-				font-weight: var(--font-weight-medium);
+				font-weight: var(--font-weight-medium, 500);
 			}
 		}
 
