@@ -1,3 +1,5 @@
+"use client";
+
 export { AtlButton } from "./Button";
 export type { AtlButtonProps } from "./Button";
 export { AtlCheckbox, getNextTristate } from "./Checkbox";
@@ -69,3 +71,9 @@ export type {
 	TruncateClamp,
 	TruncateReveal,
 } from "./Truncate";
+export { AtlAnchor, AtlAnchorItem } from "./Anchor";
+export type {
+	AtlAnchorProps,
+	AtlAnchorItemProps,
+	AnchorLevel,
+} from "./Anchor";

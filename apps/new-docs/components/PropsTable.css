@@ -1,0 +1,20 @@
+.docs-props-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: var(--spacing-16) 0 var(--spacing-24);
+	font-size: var(--font-size-14);
+
+	th,
+	td {
+		text-align: start;
+		padding: var(--spacing-12) var(--spacing-8);
+		border-bottom: var(--border-width-1) solid var(--border-color-subtle);
+		vertical-align: top;
+	}
+
+	th {
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-semibold);
+		color: var(--color-subtle);
+	}
+}

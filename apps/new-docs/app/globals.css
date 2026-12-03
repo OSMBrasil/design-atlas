@@ -1,0 +1,83 @@
+@import "@design-atlas/css/atl-reset.css";
+@import "@design-atlas/css";
+@import "@design-atlas/react/styles.css";
+
+body {
+	margin: 0;
+	background-color: var(--bgn-surface);
+	color: var(--color-base);
+	font-family: var(--font-family-sans-serif);
+}
+
+.docs-shell {
+	display: grid;
+	grid-template-columns:
+		clamp(14rem, 18vw, 16.25rem)
+		minmax(0, 1fr)
+		clamp(12rem, 15vw, 13.75rem);
+	min-height: 100dvh;
+}
+
+.docs-toc {
+	position: sticky;
+	top: 0;
+	height: 100dvh;
+	overflow-y: auto;
+	padding: var(--spacing-32) var(--spacing-16);
+}
+
+.docs-main {
+	max-width: 53.75rem;
+	width: 100%;
+	margin: 0 auto;
+	padding: clamp(1.5rem, 3vw, 2rem) clamp(1rem, 4vw, 2.5rem)
+		clamp(2.5rem, 6vw, 4rem);
+}
+
+.docs-main h1 {
+	font-size: var(--font-size-32);
+	font-weight: var(--font-weight-bold);
+	margin: 0 0 var(--spacing-8);
+}
+
+.docs-main h2 {
+	font-size: var(--font-size-20);
+	font-weight: var(--font-weight-semibold);
+	margin: var(--spacing-32) 0 var(--spacing-12);
+	padding-bottom: var(--spacing-8);
+	border-bottom: var(--border-width-1) solid var(--border-color-subtle);
+}
+
+.docs-main p {
+	line-height: 1.6;
+	color: var(--color-base);
+	margin: 0 0 var(--spacing-16);
+}
+
+.docs-main code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 0.875em;
+	padding: 0.125em 0.375em;
+	border-radius: var(--border-radius-4);
+	background-color: var(--bgn-base);
+}
+
+@media (max-width: 70rem) {
+	.docs-shell {
+		grid-template-columns: clamp(14rem, 22vw, 16.25rem) minmax(0, 1fr);
+	}
+
+	.docs-toc {
+		display: none;
+	}
+}
+
+@media (max-width: 52.5rem) {
+	.docs-shell {
+		grid-template-columns: 1fr;
+	}
+
+	.docs-main {
+		padding: var(--spacing-24) var(--spacing-16);
+	}
+}

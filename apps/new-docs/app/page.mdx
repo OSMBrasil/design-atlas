@@ -1,0 +1,29 @@
+import { AtlMessage } from "@design-atlas/react";
+
+# Design Atlas — React Docs
+
+Accessible, token-driven React components built on top of `@design-atlas/css` and Radix UI primitives.
+
+<AtlMessage
+  kind="info"
+  title="Radix-style Documentation"
+  subtitle="Each component page includes an interactive live preview, copyable code snippet, and API reference table."
+/>
+
+## Installation
+
+Install the React component library and Design Atlas base CSS tokens:
+
+<CodeBlock code={`pnpm add @design-atlas/react @design-atlas/css`} />
+
+## Quick Start
+
+Import the Design Atlas CSS once in your application entry point, then import any `Atl*` component:
+
+<CodeBlock
+  code={`import "@design-atlas/css/atl-reset.css";
+import "@design-atlas/css";
+import "@design-atlas/react/styles.css";
+
+import { AtlSelect, AtlToggleSwitch } from "@design-atlas/react";`}
+/>

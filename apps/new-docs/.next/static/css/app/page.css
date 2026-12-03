@@ -1,0 +1,74 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ../../node_modules/.pnpm/next@15.5.29_@types+node@22_a1fc193240f0e159bad1fbd43a3c046a/node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[2]!../../node_modules/.pnpm/next@15.5.29_@types+node@22_a1fc193240f0e159bad1fbd43a3c046a/node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[3]!./components/DemoPreview.css ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.docs-demo {
+	margin: var(--spacing-16) 0 var(--spacing-24);
+	border: var(--border-width-1) solid var(--border-color-subtle);
+	border-radius: var(--border-radius-8);
+	overflow: hidden;
+
+	> .canvas {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: var(--spacing-40) var(--spacing-24);
+		background-color: var(--bgn-base);
+	}
+
+	> .toolbar {
+		display: flex;
+		justify-content: flex-end;
+		padding: var(--spacing-8) var(--spacing-12);
+		border-top: var(--border-width-1) solid var(--border-color-subtle);
+		background-color: var(--bgn-surface);
+
+		> button {
+			padding: var(--spacing-4) var(--spacing-8);
+			border: var(--border-width-1) solid var(--border-color-subtle);
+			border-radius: var(--border-radius-4);
+			background: transparent;
+			color: var(--color-base);
+			font-size: var(--font-size-12);
+			cursor: var(--cursor-pointer);
+
+			&:hover {
+				background-color: var(--bgn-surface-hover);
+			}
+		}
+	}
+
+	> .source {
+		margin: 0;
+		padding: var(--spacing-16);
+		border-top: var(--border-width-1) solid var(--border-color-subtle);
+		background-color: var(--bgn-surface);
+		overflow-x: auto;
+		font-size: var(--font-size-12);
+		line-height: 1.6;
+	}
+}
+
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ../../node_modules/.pnpm/next@15.5.29_@types+node@22_a1fc193240f0e159bad1fbd43a3c046a/node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[2]!../../node_modules/.pnpm/next@15.5.29_@types+node@22_a1fc193240f0e159bad1fbd43a3c046a/node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[3]!./components/PropsTable.css ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.docs-props-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: var(--spacing-16) 0 var(--spacing-24);
+	font-size: var(--font-size-14);
+
+	th,
+	td {
+		text-align: start;
+		padding: var(--spacing-12) var(--spacing-8);
+		border-bottom: var(--border-width-1) solid var(--border-color-subtle);
+		vertical-align: top;
+	}
+
+	th {
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-semibold);
+		color: var(--color-subtle);
+	}
+}
+

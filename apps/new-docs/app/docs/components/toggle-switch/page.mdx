@@ -1,0 +1,78 @@
+import { ToggleSwitchDemo } from "../../../../components/demos/ToggleSwitchDemo";
+
+# ToggleSwitch
+
+A control that allows the user to toggle between checked and not checked states. Built on `radix-ui` `Switch`.
+
+<DemoPreview
+  code={`import { useState } from "react";
+import { AtlToggleSwitch } from "@design-atlas/react";
+
+export function Example() {
+  const [checked, setChecked] = useState(true);
+
+  return (
+    <AtlToggleSwitch
+      label="Notifications"
+      description="Receive email alerts for updates."
+      checked={checked}
+      onCheckedChange={setChecked}
+      labelA="Off"
+      labelB="On"
+    />
+  );
+}`}
+>
+  <ToggleSwitchDemo />
+</DemoPreview>
+
+## API Reference
+
+<PropsTable
+  rows={[
+    {
+      name: "checked",
+      type: "boolean",
+      description: "Controlled checked state.",
+    },
+    {
+      name: "defaultChecked",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Initial checked state when uncontrolled.",
+    },
+    {
+      name: "onCheckedChange",
+      type: "(checked: boolean) => void",
+      description: "Event handler called when the checked state changes.",
+    },
+    {
+      name: "size",
+      type: '"md" | "sm"',
+      defaultValue: '"md"',
+      description: "Visual size of the switch track and thumb.",
+    },
+    {
+      name: "label",
+      type: "ReactNode",
+      description: "Visible label text associated with the switch.",
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      description: "Optional helper text linked via aria-describedby.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Disables pointer and keyboard interaction.",
+    },
+    {
+      name: "readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Keeps the switch focusable while preventing state changes.",
+    },
+  ]}
+/>
