@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
-import { AtlLabel } from "../Label";
+import { useAtlField } from "../Field";
 import "./AtlTextArea.css";
 
 export type TextAreaStatus = "default" | "success" | "error";
@@ -53,37 +53,16 @@ export interface AtlTextAreaProps
 	 * Maximum character count. Sets `maxLength` and displays a live character counter.
 	 */
 	maxCount?: number;
-	/**
-	 * Label text rendered via `AtlLabel`.
-	 */
-	label?: React.ReactNode;
-	/**
-	 * Marks the label as optional.
-	 * @default false
-	 */
-	optional?: boolean;
-	/**
-	 * Custom optional suffix text forwarded to `AtlLabel`.
-	 */
-	optionalText?: string;
-	/**
-	 * Visually hides the label while keeping it accessible to screen readers.
-	 * @default false
-	 */
-	visuallyHidden?: boolean;
-	/**
-	 * Renders the label as a `<legend>` element.
-	 * @default false
-	 */
-	isLegend?: boolean;
-	/**
-	 * Helper description rendered below the label.
-	 */
-	description?: React.ReactNode;
 }
 
 /**
- * Accessible multiline text area (`AtlTextArea`).
+ * Multiline text box (`AtlTextArea`).
+ *
+ * Renders only the box (and the optional character counter). Label,
+ * description and validation messages come from `AtlField`: inside one, the
+ * textarea takes its `id`, `aria-describedby`, `disabled`, `required` and
+ * error state. Standalone, give it an accessible name with `aria-label` or
+ * `aria-labelledby`.
  */
 export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 	function AtlTextArea(
@@ -91,7 +70,8 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 			id,
 			value,
 			defaultValue,
-			disabled = false,
+			disabled: disabledProp = false,
+			required: requiredProp,
 			readOnly = false,
 			invalid = false,
 			status = "default",
@@ -104,12 +84,6 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 			useRowsHeight = true,
 			maxCount,
 			maxLength,
-			label,
-			optional = false,
-			optionalText,
-			visuallyHidden = false,
-			isLegend = false,
-			description,
 			className = "",
 			style,
 			onChange,
@@ -118,8 +92,11 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 		},
 		forwardedRef,
 	) {
+		const field = useAtlField();
 		const fallbackId = useId();
-		const textareaId = id || fallbackId;
+		const textareaId = id || field?.fieldId || fallbackId;
+		const disabled = disabledProp || Boolean(field?.disabled);
+		const required = requiredProp ?? (field?.required || undefined);
 		const innerRef = useRef<HTMLTextAreaElement | null>(null);
 
 		const isControlled = value !== undefined;
@@ -128,28 +105,18 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 		);
 		const currentValue = isControlled ? String(value ?? "") : internalValue;
 
-		const resolvedStatus: TextAreaStatus = invalid ? "error" : status;
+		const resolvedStatus: TextAreaStatus =
+			invalid || field?.status === "error" ? "error" : status;
 		const isSuccess = resolvedStatus === "success";
 		const isError = resolvedStatus === "error";
-
-		const hasLabel = label !== undefined && label !== null && label !== "";
-		const hasDescription =
-			hasLabel &&
-			description !== undefined &&
-			description !== null &&
-			description !== "";
-		const descriptionId = hasDescription
-			? `${textareaId}-description`
-			: undefined;
 
 		const currentLength = currentValue.length;
 		const isAtLimit = maxCount !== undefined && currentLength >= maxCount;
 		const counterId =
 			maxCount !== undefined ? `${textareaId}-counter` : undefined;
 
-
 		const describedBy =
-			[ariaDescribedBy, descriptionId, counterId]
+			[ariaDescribedBy, field?.describedBy, counterId]
 				.filter(Boolean)
 				.join(" ") || undefined;
 
@@ -204,34 +171,16 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 
 		return (
 			<div className={rootClass}>
-				{(hasLabel || maxCount !== undefined) && (
-					<div className="header">
-						{hasLabel && (
-							<AtlLabel
-								htmlFor={textareaId}
-								descriptionId={descriptionId}
-								label={label}
-								optional={optional}
-								optionalText={optionalText}
-								visuallyHidden={visuallyHidden}
-								isLegend={isLegend}
-								disabled={disabled}
-								description={description}
-							/>
-						)}
-
-						{maxCount !== undefined && (
-							<span
-								id={counterId}
-								className={["counter", isAtLimit && "limit"]
-									.filter(Boolean)
-									.join(" ")}
-								aria-live="polite"
-							>
-								{currentLength}/{maxCount}
-							</span>
-						)}
-					</div>
+				{maxCount !== undefined && (
+					<span
+						id={counterId}
+						className={["counter", isAtLimit && "limit"]
+							.filter(Boolean)
+							.join(" ")}
+						aria-live="polite"
+					>
+						{currentLength}/{maxCount}
+					</span>
 				)}
 
 				<textarea
@@ -241,6 +190,7 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 					value={currentValue}
 					rows={rows}
 					disabled={disabled}
+					required={required}
 					readOnly={readOnly}
 					maxLength={maxCount ?? maxLength}
 					aria-invalid={isError || undefined}

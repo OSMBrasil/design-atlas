@@ -1,14 +1,14 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlTextArea } from "@atlas/TextArea";
+import { AtlField } from "@atlas/Field";
 
+// AtlTextArea is only the box: label and description come from AtlField.
 const meta = {
 	title: "Components/TextArea",
 	component: AtlTextArea,
 	tags: ["autodocs"],
 	args: {
-		label: "Comments",
-		description: "Share any additional context.",
 		placeholder: "Write your message...",
 		rows: 3,
 		status: "default",
@@ -29,6 +29,11 @@ const meta = {
 			options: ["none", "vertical", "horizontal", "both"],
 		},
 	},
+	render: (args) => (
+		<AtlField label="Comments" description="Share any additional context.">
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
 } satisfies Meta<typeof AtlTextArea>;
 
 export default meta;
@@ -36,43 +41,68 @@ type Story = StoryObj<typeof meta>;
 
 export const BasicUsage: Story = {};
 
+export const Standalone: Story = {
+	args: {
+		"aria-label": "Comments",
+	},
+	render: (args) => <AtlTextArea {...args} />,
+};
+
 export const WithCounter: Story = {
 	args: {
-		label: "Short bio",
-		description: "Maximum 120 characters.",
 		defaultValue: "Building accessible design systems.",
 		maxCount: 120,
 	},
+	render: (args) => (
+		<AtlField label="Short bio" description="Maximum 120 characters.">
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
 };
 
 export const Autosize: Story = {
 	args: {
-		label: "Autosize notes",
-		description: "Grows automatically as you type.",
 		autosize: true,
 	},
+	render: (args) => (
+		<AtlField label="Autosize notes" description="Grows automatically as you type.">
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
 };
 
 export const Invalid: Story = {
-	args: {
-		label: "Description",
-		description: "",
-		invalid: true,
-	},
+	render: (args) => (
+		<AtlField
+			label="Description"
+			status="error"
+			messages={{ error: "Description cannot be empty." }}
+		>
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
 };
 
 export const Success: Story = {
 	args: {
-		label: "Feedback",
 		defaultValue: "Everything looks great!",
 		status: "success",
 	},
+	render: (args) => (
+		<AtlField label="Feedback">
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
 };
 
 export const Disabled: Story = {
 	args: {
-		label: "Archived notes",
 		defaultValue: "This field is disabled.",
 		disabled: true,
 	},
+	render: (args) => (
+		<AtlField label="Archived notes">
+			<AtlTextArea {...args} />
+		</AtlField>
+	),
 };
