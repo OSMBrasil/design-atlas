@@ -1,0 +1,13 @@
+/*
+ * CSS-only tokens (not Figma variables: Figma keeps shadows as effect styles).
+ * Edit here; appended to packages/css/src/_variables.css by the tokens build.
+ */
+:root {
+  /* shadow */
+  --shadow-sm: 2px 2px 2px 0 #0000001a;
+  --shadow-md: 0 4px 6px -1px #0000001a;
+  --shadow-lg: 0 10px 15px -3px #0000001a;
+  --shadow-xl: 0 20px 25px -5px #0000001a;
+  --shadow-2xl: 0 25px 50px -12px #00000040;
+  --shadow-inner: inset 0 4px 4px 0 #00000040;
+}
