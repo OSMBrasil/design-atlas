@@ -39,13 +39,13 @@ const meta: Meta<typeof AtlAccordion> = {
   render: (args) => (
     <AtlAccordion {...args}>
       <AtlAccordionItem value="one" title="Map layers">
-        Choose which layers are visible on the map.
+        <p>Choose which layers are visible on the map.</p>
       </AtlAccordionItem>
       <AtlAccordionItem value="two" title="Export options">
-        Export the current view as PNG, SVG or GeoJSON.
+        <p>Export the current view as PNG, SVG or GeoJSON.</p>
       </AtlAccordionItem>
       <AtlAccordionItem value="three" title="Sharing">
-        Share the map with your team through a public link.
+        <p>Share the map with your team through a public link.</p>
       </AtlAccordionItem>
     </AtlAccordion>
   ),
@@ -98,10 +98,10 @@ export const DisabledItem: Story = {
   render: (args) => (
     <AtlAccordion {...args}>
       <AtlAccordionItem value="one" title="Available section">
-        This section can be toggled.
+        <p>This section can be toggled.</p>
       </AtlAccordionItem>
       <AtlAccordionItem value="two" title="Unavailable section" disabled>
-        This section is disabled.
+        <p>This section is disabled.</p>
       </AtlAccordionItem>
     </AtlAccordion>
   ),

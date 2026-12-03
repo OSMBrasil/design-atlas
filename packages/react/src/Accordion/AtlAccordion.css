@@ -14,19 +14,19 @@
 		border-radius: var(--border-radius-8);
 	}
 
-	> .item {
+	>.item {
 		&:not(:last-child) {
 			border-bottom: var(--border-width-04) solid var(--border-color-subtle);
 		}
 
-		> .header {
+		>.header {
 			/* Radix renders the heading as <h3>; neutralize the global heading styles. */
 			margin: 0;
 			font: inherit;
 			line-height: inherit;
 			color: inherit;
 
-			> .trigger {
+			>.trigger {
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
@@ -53,26 +53,26 @@
 					cursor: var(--cursor-not-allowed);
 				}
 
-				> .title {
+				>.title {
 					flex: 1;
 				}
 
-				> .chevron {
+				>.chevron {
 					display: inline-flex;
 					flex-shrink: 0;
 				}
 
-				&[data-state="open"] > .chevron {
+				&[data-state="open"]>.chevron {
 					transform: rotate(180deg);
 				}
 
-				&:disabled > .chevron {
+				&:disabled>.chevron {
 					color: var(--color-disable);
 				}
 			}
 		}
 
-		> .content {
+		>.content {
 			width: 100%;
 			max-width: none;
 			padding: var(--spacing-8) var(--spacing-16);
@@ -80,17 +80,17 @@
 		}
 	}
 
-	&.start > .item > .header > .trigger {
+	&.start>.item>.header>.trigger {
 		flex-direction: row-reverse;
 		justify-content: flex-start;
 	}
 
-	&.outline > .item:first-child > .header > .trigger {
+	&.outline>.item:first-child>.header>.trigger {
 		border-start-start-radius: calc(var(--border-radius-8) - 1px);
 		border-start-end-radius: calc(var(--border-radius-8) - 1px);
 	}
 
-	&.outline > .item:last-child:not([data-state="open"]) > .header > .trigger {
+	&.outline>.item:last-child:not([data-state="open"])>.header>.trigger {
 		border-end-start-radius: calc(var(--border-radius-8) - 1px);
 		border-end-end-radius: calc(var(--border-radius-8) - 1px);
 	}

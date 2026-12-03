@@ -1,0 +1,319 @@
+import React, { forwardRef, useId } from "react";
+import { Select } from "radix-ui";
+import {
+	keyboardArrowDown,
+	type IconDefinition,
+} from "@design-atlas/ms-icons";
+import { AtlIcon } from "../Icon";
+import { AtlLabel } from "../Label";
+import "./AtlSelect.css";
+
+export type SelectVariant = "default" | "active" | "icon";
+
+export type SelectOption =
+	| string
+	| {
+			value: string;
+			label: string;
+			disabled?: boolean;
+	  };
+
+/**
+ * Props for AtlSelect.
+ */
+export interface AtlSelectProps
+	extends Omit<React.ComponentPropsWithoutRef<typeof Select.Root>, "children"> {
+	/**
+	 * Optional list of selectable options (strings or `{ value, label, disabled }` objects).
+	 * Can be used instead of passing `AtlSelectItem` children.
+	 */
+	options?: SelectOption[];
+	/**
+	 * Placeholder text shown when no option is selected.
+	 * @default "Select an option"
+	 */
+	placeholder?: string;
+	/**
+	 * Visual trigger variant.
+	 * @default "default"
+	 */
+	variant?: SelectVariant;
+	/**
+	 * Optional leading icon name or definition from `@design-atlas/ms-icons`.
+	 */
+	icon?: IconDefinition | string | null;
+	/**
+	 * Custom id for the trigger button. Auto-generated when omitted.
+	 */
+	id?: string;
+	/**
+	 * Marks the select as invalid (`aria-invalid="true"`).
+	 * @default false
+	 */
+	invalid?: boolean;
+	/**
+	 * Inline error message displayed below the select when `invalid` is true.
+	 */
+	invalidText?: React.ReactNode;
+	/**
+	 * Standalone label text rendered via `AtlLabel`.
+	 */
+	label?: React.ReactNode;
+	/**
+	 * Marks the label as optional.
+	 * @default false
+	 */
+	optional?: boolean;
+	/**
+	 * Custom optional suffix text forwarded to `AtlLabel`.
+	 */
+	optionalText?: string;
+	/**
+	 * Visually hides the label while keeping it accessible to screen readers.
+	 * @default false
+	 */
+	visuallyHidden?: boolean;
+	/**
+	 * Renders the label as a `<legend>` element.
+	 * @default false
+	 */
+	isLegend?: boolean;
+	/**
+	 * Helper description rendered below the label.
+	 */
+	description?: React.ReactNode;
+	/**
+	 * Additional CSS classes applied to the root wrapper element.
+	 */
+	className?: string;
+	/**
+	 * Accessible label for the trigger when no visible `label` is provided.
+	 */
+	"aria-label"?: string;
+	/**
+	 * Space-separated IDs of elements describing the trigger.
+	 */
+	"aria-describedby"?: string;
+	/**
+	 * Compositional `AtlSelectItem`, `AtlSelectGroup`, `AtlSelectSeparator` children.
+	 */
+	children?: React.ReactNode;
+}
+
+/**
+ * Accessible select dropdown (`AtlSelect`), built on `radix-ui` `Select`.
+ */
+export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
+	function AtlSelect(
+		{
+			options,
+			placeholder = "Select an option",
+			variant = "default",
+			icon = null,
+			id,
+			invalid = false,
+			invalidText,
+			label,
+			optional = false,
+			optionalText,
+			visuallyHidden = false,
+			isLegend = false,
+			description,
+			disabled = false,
+			required = false,
+			className = "",
+			"aria-label": ariaLabel,
+			"aria-describedby": ariaDescribedBy,
+			children,
+			...rootProps
+		},
+		ref,
+	) {
+		const fallbackId = useId();
+		const resolvedId = id || fallbackId;
+
+		const hasLabel = label !== undefined && label !== null && label !== "";
+		const hasDescription =
+			hasLabel &&
+			description !== undefined &&
+			description !== null &&
+			description !== "";
+		const descriptionId = hasDescription
+			? `${resolvedId}-description`
+			: undefined;
+
+		const hasInvalidText =
+			invalid &&
+			invalidText !== undefined &&
+			invalidText !== null &&
+			invalidText !== "";
+		const invalidId = hasInvalidText ? `${resolvedId}-error` : undefined;
+
+		const describedBy =
+			[ariaDescribedBy, descriptionId, invalidId].filter(Boolean).join(" ") ||
+			undefined;
+
+		const triggerClass = [
+			"trigger",
+			variant === "active" && "active",
+			invalid && "error",
+		]
+			.filter(Boolean)
+			.join(" ");
+
+		return (
+			<div className={`atl-select ${className}`.trim()}>
+				{hasLabel && (
+					<AtlLabel
+						htmlFor={resolvedId}
+						descriptionId={descriptionId}
+						label={label}
+						optional={optional}
+						optionalText={optionalText}
+						visuallyHidden={visuallyHidden}
+						isLegend={isLegend}
+						disabled={disabled}
+						description={description}
+					/>
+				)}
+
+				<Select.Root disabled={disabled} required={required} {...rootProps}>
+					<Select.Trigger
+						ref={ref}
+						id={resolvedId}
+						className={triggerClass}
+						aria-label={ariaLabel}
+						aria-invalid={invalid || undefined}
+						aria-describedby={describedBy}
+					>
+						{icon && (
+							<span className="icon" aria-hidden="true">
+								<AtlIcon icon={icon} size="16px" />
+							</span>
+						)}
+						<Select.Value placeholder={placeholder} />
+						<Select.Icon className="arrow" aria-hidden="true">
+							<AtlIcon icon={keyboardArrowDown} size="24px" />
+						</Select.Icon>
+					</Select.Trigger>
+
+					<Select.Portal>
+						<Select.Content
+							className="atl-select-content"
+							position="popper"
+							sideOffset={4}
+						>
+							<Select.Viewport className="viewport">
+								{children ??
+									options?.map((opt) => {
+										const itemValue =
+											typeof opt === "string" ? opt : opt.value;
+										const itemLabel =
+											typeof opt === "string" ? opt : opt.label;
+										const itemDisabled =
+											typeof opt === "string" ? false : Boolean(opt.disabled);
+										return (
+											<AtlSelectItem
+												key={itemValue}
+												value={itemValue}
+												disabled={itemDisabled}
+											>
+												{itemLabel}
+											</AtlSelectItem>
+										);
+									})}
+							</Select.Viewport>
+						</Select.Content>
+					</Select.Portal>
+				</Select.Root>
+
+				{hasInvalidText && (
+					<p id={invalidId} className="error" role="alert">
+						{invalidText}
+					</p>
+				)}
+			</div>
+		);
+	},
+);
+
+/**
+ * Props for AtlSelectItem.
+ */
+export interface AtlSelectItemProps
+	extends React.ComponentPropsWithoutRef<typeof Select.Item> {}
+
+/**
+ * Selectable option item inside `AtlSelect`.
+ */
+export const AtlSelectItem = forwardRef<HTMLDivElement, AtlSelectItemProps>(
+	function AtlSelectItem({ className = "", children, ...restProps }, ref) {
+		return (
+			<Select.Item
+				ref={ref}
+				{...restProps}
+				className={`item ${className}`.trim()}
+			>
+				<Select.ItemText>{children}</Select.ItemText>
+			</Select.Item>
+		);
+	},
+);
+
+/**
+ * Props for AtlSelectGroup.
+ */
+export interface AtlSelectGroupProps
+	extends React.ComponentPropsWithoutRef<typeof Select.Group> {}
+
+/**
+ * Option group inside `AtlSelect`.
+ */
+export const AtlSelectGroup = forwardRef<HTMLDivElement, AtlSelectGroupProps>(
+	function AtlSelectGroup(props, ref) {
+		return <Select.Group ref={ref} {...props} />;
+	},
+);
+
+/**
+ * Props for AtlSelectLabel.
+ */
+export interface AtlSelectLabelProps
+	extends React.ComponentPropsWithoutRef<typeof Select.Label> {}
+
+/**
+ * Group label inside `AtlSelectGroup`.
+ */
+export const AtlSelectLabel = forwardRef<HTMLDivElement, AtlSelectLabelProps>(
+	function AtlSelectLabel({ className = "", ...restProps }, ref) {
+		return (
+			<Select.Label
+				ref={ref}
+				{...restProps}
+				className={`group-label ${className}`.trim()}
+			/>
+		);
+	},
+);
+
+/**
+ * Props for AtlSelectSeparator.
+ */
+export interface AtlSelectSeparatorProps
+	extends React.ComponentPropsWithoutRef<typeof Select.Separator> {}
+
+/**
+ * Visual separator between option groups inside `AtlSelect`.
+ */
+export const AtlSelectSeparator = forwardRef<
+	HTMLDivElement,
+	AtlSelectSeparatorProps
+>(function AtlSelectSeparator({ className = "", ...restProps }, ref) {
+	return (
+		<Select.Separator
+			ref={ref}
+			{...restProps}
+			className={`separator ${className}`.trim()}
+		/>
+	);
+});

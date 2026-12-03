@@ -1,0 +1,57 @@
+/* AtlLabel */
+.atl-label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	width: fit-content;
+	color: var(--color-emphasized);
+	line-height: var(--line-height-paragraph);
+
+	&.disabled {
+		cursor: not-allowed;
+	}
+
+	&.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		clip-path: inset(50%);
+		border: 0;
+		white-space: nowrap;
+	}
+
+	>.text {
+		display: inline-flex;
+		align-items: center;
+		font-size: var(--font-size-16);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--line-height-label);
+		color: var(--color-emphasized);
+
+		>.icon {
+			display: inline-flex;
+			align-items: center;
+			padding-inline-end: var(--spacing-4);
+			justify-content: center;
+			width: var(--size-16);
+			height: var(--size-16);
+			flex-shrink: 0;
+		}
+
+		>.optional {
+			color: var(--color-base);
+			font-weight: var(--font-weight-light);
+			margin-inline-start: var(--spacing-4);
+		}
+	}
+
+	>.description {
+		font-size: var(--font-size-12);
+		line-height: var(--line-height-paragraph);
+		color: var(--color-base);
+	}
+}

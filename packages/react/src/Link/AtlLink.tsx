@@ -1,0 +1,115 @@
+import React, { forwardRef } from "react";
+import { openInNew, type IconDefinition } from "@design-atlas/ms-icons";
+import { AtlIcon } from "../Icon";
+import "./AtlLink.css";
+
+export type LinkVariant = "underline" | "basic";
+export type LinkSize = "md" | "sm";
+
+/**
+ * Props for AtlLink.
+ */
+export interface AtlLinkProps
+	extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+	/**
+	 * Opens the link in a new tab (`target="_blank"`, `rel="noopener noreferrer"`)
+	 * and adds an external icon and screen-reader hint.
+	 * @default false
+	 */
+	external?: boolean;
+	/**
+	 * Renders the link inline with surrounding text flow (`display: inline`).
+	 * @default false
+	 */
+	inline?: boolean;
+	/**
+	 * Visual underline variant.
+	 * @default "underline"
+	 */
+	variant?: LinkVariant;
+	/**
+	 * Typography size variant.
+	 * @default "md"
+	 */
+	size?: LinkSize;
+	/**
+	 * Optional icon definition or name from `@design-atlas/ms-icons`.
+	 * Defaults to `openInNew` when `external` is `true`.
+	 * @default null
+	 */
+	icon?: IconDefinition | string | null;
+	/**
+	 * Places the icon before the link text instead of after.
+	 * @default false
+	 */
+	leftIcon?: boolean;
+	/**
+	 * Screen-reader suffix announced for external links.
+	 * @default "(opens in a new tab)"
+	 */
+	externalText?: string;
+}
+
+export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
+	function AtlLink(
+		{
+			href,
+			external = false,
+			inline = false,
+			variant = "underline",
+			size = "md",
+			icon = null,
+			leftIcon = false,
+			externalText = "(opens in a new tab)",
+			rel,
+			target,
+			className = "",
+			children,
+			...restProps
+		},
+		ref,
+	) {
+		const resolvedRel = rel ?? (external ? "noopener noreferrer" : undefined);
+		const resolvedTarget = target ?? (external ? "_blank" : undefined);
+		const resolvedIcon = icon ?? (external ? openInNew : null);
+
+		const classes = [
+			"atl-link",
+			variant === "underline" ? "atl-link--underline" : "atl-link--basic",
+			size === "sm" ? "atl-link--sm" : "atl-link--md",
+			inline ? "atl-link--inline" : "",
+			className,
+		]
+			.filter(Boolean)
+			.join(" ");
+
+		return (
+			<a
+				{...restProps}
+				ref={ref}
+				href={href}
+				rel={resolvedRel}
+				target={resolvedTarget}
+				className={classes}
+			>
+				{resolvedIcon && leftIcon && (
+					<span className="atl-link__icon" aria-hidden="true">
+						<AtlIcon icon={resolvedIcon} size="1em" />
+					</span>
+				)}
+
+				{children}
+
+				{external && externalText && (
+					<span className="atl-link__sr-only"> {externalText}</span>
+				)}
+
+				{resolvedIcon && !leftIcon && (
+					<span className="atl-link__icon" aria-hidden="true">
+						<AtlIcon icon={resolvedIcon} size="1em" />
+					</span>
+				)}
+			</a>
+		);
+	},
+);

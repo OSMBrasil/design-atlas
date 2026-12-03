@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { AtlLink } from "../dist/index.js";
+
+const h = React.createElement;
+
+test("renders default underline md link", () => {
+	const html = renderToStaticMarkup(
+		h(AtlLink, { href: "/docs" }, "Documentation"),
+	);
+	assert.match(html, /^<a /);
+	assert.match(html, /href="\/docs"/);
+	assert.match(html, /class="atl-link atl-link--underline atl-link--md"/);
+	assert.match(html, />Documentation<\/a>$/);
+	assert.doesNotMatch(html, /target="_blank"/);
+});
+
+test("renders basic sm inline link", () => {
+	const html = renderToStaticMarkup(
+		h(
+			AtlLink,
+			{ href: "/about", variant: "basic", size: "sm", inline: true },
+			"About",
+		),
+	);
+	assert.match(
+		html,
+		/class="atl-link atl-link--basic atl-link--sm atl-link--inline"/,
+	);
+});
+
+test("external link sets target, rel, sr-only hint and default icon", () => {
+	const html = renderToStaticMarkup(
+		h(AtlLink, { href: "https://example.com", external: true }, "Example"),
+	);
+	assert.match(html, /target="_blank"/);
+	assert.match(html, /rel="noopener noreferrer"/);
+	assert.match(html, /class="atl-link__sr-only"> \(opens in a new tab\)<\/span>/);
+	assert.match(html, /class="atl-link__icon"/);
+	assert.match(html, /<svg /);
+});
+
+test("leftIcon places icon before children", () => {
+	const html = renderToStaticMarkup(
+		h(AtlLink, { href: "/info", icon: "info", leftIcon: true }, "More info"),
+	);
+	const iconIdx = html.indexOf('class="atl-link__icon"');
+	const textIdx = html.indexOf("More info");
+	assert.ok(iconIdx !== -1 && textIdx !== -1 && iconIdx < textIdx);
+});
