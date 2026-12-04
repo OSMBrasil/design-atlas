@@ -28,7 +28,7 @@
 	text-decoration: var(--text-decoration-none);
 	cursor: var(--cursor-pointer);
 
-	> .label-text {
+	>.label-text {
 		display: inline-flex;
 		align-items: center;
 	}
@@ -74,6 +74,12 @@
 
 		&.neutral {
 			border-color: var(--border-color-base);
+
+			&:hover,
+			&:active {
+				background-color: var(--bgn-foreground);
+				color: var(--color-base-hover);
+			}
 		}
 
 		&:hover,
@@ -99,7 +105,8 @@
 	&.sm {
 		min-height: var(--dimension-32);
 		padding-inline: var(--spacing-12);
-		font-size: 0.875rem; /* no 14px font-size token yet */
+		font-size: 0.875rem;
+		/* no 14px font-size token yet */
 	}
 
 	&.lg {

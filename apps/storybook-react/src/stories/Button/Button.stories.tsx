@@ -1,6 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlButton } from "@atlas/Button";
+import { AtlTooltip } from "@atlas/Tooltip";
 
 const meta = {
 	title: "Components/Button",
@@ -83,10 +84,18 @@ export const WithIcon: Story = {
 export const IconOnly: Story = {
 	render: () => (
 		<div style={row}>
-			<AtlButton size="sm" icon="add" aria-label="Add" />
-			<AtlButton variant="outline" tone="neutral" icon="edit" aria-label="Edit" />
-			<AtlButton variant="ghost" tone="neutral" icon="more_horiz" aria-label="More options" />
-			<AtlButton size="lg" variant="ghost" tone="danger" icon="delete" aria-label="Delete" />
+			<AtlTooltip text="Add">
+				<AtlButton size="sm" icon="add" aria-label="Add" />
+			</AtlTooltip>
+			<AtlTooltip text="Edit">
+				<AtlButton variant="outline" tone="neutral" icon="edit" aria-label="Edit" />
+			</AtlTooltip>
+			<AtlTooltip text="More options">
+				<AtlButton variant="ghost" tone="neutral" icon="more_horiz" aria-label="More options" />
+			</AtlTooltip>
+			<AtlTooltip text="Delete">
+				<AtlButton size="lg" variant="ghost" tone="danger" icon="delete" aria-label="Delete" />
+			</AtlTooltip>
 		</div>
 	),
 };
