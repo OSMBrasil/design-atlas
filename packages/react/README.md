@@ -52,7 +52,7 @@ export function App() {
 
 ## Components
 
-`AtlAccordion`, `AtlBadge`, `AtlButton` (`kind`: `primary` | `outline` | `ghost` | `danger`), `AtlCheckbox`, `AtlChip`, `AtlCloseButton`, `AtlField`, `AtlHeader`, `AtlIcon`, `AtlLabel`, `AtlLink`, `AtlLocaleProvider`, `AtlMenu` / `AtlMenuButton`, `AtlMessage`, `AtlMultiSelect`, `AtlNavigationMenu`, `AtlPagination`, `AtlRadio`, `AtlSelect`, `AtlTabs`, `AtlTextArea`, `AtlTextInput`, `AtlToggleSwitch`, `AtlTooltip`, `AtlTruncate`.
+`AtlAccordion`, `AtlBadge`, `AtlButton` (`variant`: `solid` | `outline` | `ghost`; `tone`: `accent` | `neutral` | `danger`; `size`: `sm` | `md` | `lg`), `AtlButtonGroup`, `AtlCheckbox`, `AtlChip`, `AtlCloseButton`, `AtlField`, `AtlHeader`, `AtlIcon`, `AtlLabel`, `AtlLink`, `AtlLocaleProvider`, `AtlMenu` / `AtlMenuButton`, `AtlMessage`, `AtlMultiSelect`, `AtlNavigationMenu`, `AtlPagination`, `AtlRadio`, `AtlSelect`, `AtlTabs`, `AtlTextArea`, `AtlTextInput`, `AtlToggleButton` / `AtlToggleGroup`, `AtlToggleSwitch`, `AtlTooltip`, `AtlTruncate`.
 
 Browse live examples in the React Storybook (`apps/storybook-react`).
 

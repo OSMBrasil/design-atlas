@@ -1,0 +1,60 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ToggleButtonStories from "./ToggleButton.stories";
+
+<Meta of={ToggleButtonStories} />
+
+# ToggleButton
+
+## Overview
+
+`AtlToggleButton` is a button that stays on or off. `AtlToggleGroup` with `AtlToggleGroupItem` is a segmented control where exactly one option is selected. Built on `radix-ui` `Toggle` and `ToggleGroup`.
+
+<Canvas of={ToggleButtonStories.BasicUsage} />
+
+<Controls of={ToggleButtonStories.BasicUsage} />
+
+## Examples
+
+### Icon only
+
+<Canvas of={ToggleButtonStories.IconOnly} />
+
+### Group
+
+Use `value` + `onValueChange` (or `defaultValue`). Clicking the selected item keeps it selected.
+
+<Canvas of={ToggleButtonStories.Group} />
+
+### Group sizes
+
+<Canvas of={ToggleButtonStories.GroupSizes} />
+
+## Props
+
+### AtlToggleButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pressed` | `boolean` | — | Controlled state. |
+| `defaultPressed` | `boolean` | `false` | Initial state. |
+| `onPressedChange` | `(pressed: boolean) => void` | — | Called on toggle. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | 32, 40 or 48 px tall. |
+| `icon` | `IconDefinition \| string` | — | Icon; without children the toggle is icon-only. |
+| `disabled` | `boolean` | `false` | Disables interaction. |
+
+### AtlToggleGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Selected item (controlled). |
+| `defaultValue` | `string` | — | Selected item (uncontrolled). |
+| `onValueChange` | `(value: string) => void` | — | Called with the new value. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size of every item. |
+| `ariaLabel` | `string` | — | Accessible name of the group. |
+| `disabled` | `boolean` | `false` | Disables every item. |
+
+## Accessibility
+
+- `AtlToggleButton` exposes `aria-pressed`.
+- `AtlToggleGroup` renders `role="radiogroup"` with `role="radio"` items; it is one tab stop and arrow keys move between items.
+- Icon-only items need an `aria-label`.

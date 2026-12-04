@@ -1,10 +1,26 @@
-import React, { forwardRef } from "react";
+import React, { createContext, forwardRef, useContext } from "react";
 import type { IconDefinition } from "@design-atlas/ms-icons";
 import { AtlIcon } from "../Icon";
 import "./AtlButton.css";
 
-export type AtlButtonKind = "primary" | "outline" | "ghost" | "danger";
+export type AtlButtonVariant = "solid" | "outline" | "ghost";
+export type AtlButtonTone = "accent" | "neutral" | "danger";
+export type AtlButtonSize = "sm" | "md" | "lg";
 export type AtlButtonIconPosition = "start" | "end";
+
+/**
+ * Context used by `AtlButtonGroup` to pass a shared `size` to its buttons.
+ * @internal
+ */
+export const AtlButtonSizeContext = createContext<AtlButtonSize | undefined>(
+	undefined,
+);
+
+const ICON_SIZES: Record<AtlButtonSize, string> = {
+	sm: "18px",
+	md: "20px",
+	lg: "22px",
+};
 
 /**
  * Props for AtlButton.
@@ -12,10 +28,21 @@ export type AtlButtonIconPosition = "start" | "end";
 export interface AtlButtonProps
 	extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "type"> {
 	/**
-	 * Visual style variant.
-	 * @default "primary"
+	 * Visual shape of the button.
+	 * @default "solid"
 	 */
-	kind?: AtlButtonKind;
+	variant?: AtlButtonVariant;
+	/**
+	 * Intent color of the button.
+	 * @default "accent"
+	 */
+	tone?: AtlButtonTone;
+	/**
+	 * Height and padding scale (32 / 40 / 48 px).
+	 * Inherits from `AtlButtonGroup` when omitted.
+	 * @default "md"
+	 */
+	size?: AtlButtonSize;
 	/**
 	 * Native button `type` attribute (ignored when `href` is set).
 	 * @default "button"
@@ -27,11 +54,6 @@ export interface AtlButtonProps
 	 */
 	disabled?: boolean;
 	/**
-	 * Standalone pressed/selected visual state.
-	 * @default false
-	 */
-	selected?: boolean;
-	/**
 	 * Optional icon definition or name from `@design-atlas/ms-icons`.
 	 */
 	icon?: IconDefinition | string | null;
@@ -40,6 +62,12 @@ export interface AtlButtonProps
 	 * @default "start"
 	 */
 	iconPosition?: AtlButtonIconPosition;
+	/**
+	 * Renders a square button with only the icon. Enabled automatically when
+	 * `icon` is set and there are no children. Requires `aria-label`.
+	 * @default false
+	 */
+	iconOnly?: boolean;
 	/**
 	 * Renders an `<a>` element instead of `<button>` when provided.
 	 */
@@ -51,22 +79,25 @@ export interface AtlButtonProps
 }
 
 /**
- * Primary interactive action trigger (`AtlButton`).
+ * Action trigger (`AtlButton`).
  *
- * Supports `primary`, `outline`, `ghost`, and `danger` kinds, optional leading
- * or trailing icon, selected state, and link rendering when `href` is provided.
+ * Combines a `variant` (solid, outline, ghost), a `tone` (accent, neutral,
+ * danger) and a `size` (sm, md, lg). Supports a leading or trailing icon,
+ * icon-only mode, and link rendering when `href` is provided.
  */
 export const AtlButton = forwardRef<
 	HTMLButtonElement | HTMLAnchorElement,
 	AtlButtonProps
 >(function AtlButton(
 	{
-		kind = "primary",
+		variant = "solid",
+		tone = "accent",
+		size,
 		type = "button",
 		disabled = false,
-		selected = false,
 		icon = null,
 		iconPosition = "start",
+		iconOnly,
 		href,
 		className = "",
 		onClick,
@@ -75,29 +106,37 @@ export const AtlButton = forwardRef<
 	},
 	ref,
 ) {
+	const groupSize = useContext(AtlButtonSizeContext);
+	const resolvedSize = size ?? groupSize ?? "md";
 	const hasIcon = Boolean(icon);
+	const hasLabel =
+		children !== undefined && children !== null && children !== false;
+	const isIconOnly = hasIcon && (iconOnly ?? !hasLabel);
+
 	const classes = [
 		"atl-button",
-		kind,
-		hasIcon && "with-icon",
-		hasIcon && iconPosition === "start" && "icon-start",
-		hasIcon && iconPosition === "end" && "icon-end",
-		selected && "selected",
+		variant,
+		tone,
+		resolvedSize,
+		isIconOnly && "icon-only",
+		hasIcon && !isIconOnly && `icon-${iconPosition}`,
 		disabled && "disabled",
 		className,
 	]
 		.filter(Boolean)
 		.join(" ");
 
-	const content = (
+	const iconNode = hasIcon ? (
+		<AtlIcon icon={icon!} size={ICON_SIZES[resolvedSize]} />
+	) : null;
+
+	const content = isIconOnly ? (
+		iconNode
+	) : (
 		<>
-			{hasIcon && iconPosition === "start" && (
-				<AtlIcon icon={icon!} size="20px" />
-			)}
+			{iconPosition === "start" && iconNode}
 			<span className="label-text">{children}</span>
-			{hasIcon && iconPosition === "end" && (
-				<AtlIcon icon={icon!} size="20px" />
-			)}
+			{iconPosition === "end" && iconNode}
 		</>
 	);
 
@@ -127,7 +166,6 @@ export const AtlButton = forwardRef<
 			{...restProps}
 			type={type}
 			disabled={disabled}
-			aria-pressed={restProps["aria-pressed"] ?? (selected || undefined)}
 			className={classes}
 			onClick={onClick}
 		>

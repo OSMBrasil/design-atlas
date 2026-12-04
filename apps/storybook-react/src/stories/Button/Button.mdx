@@ -1,0 +1,77 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "./Button.stories";
+
+<Meta of={ButtonStories} />
+
+# Button
+
+## Overview
+
+The Button (`AtlButton`) triggers an action. Its look combines three independent props: `variant` (shape), `tone` (intent) and `size`.
+
+<Canvas of={ButtonStories.BasicUsage} />
+
+<Controls of={ButtonStories.BasicUsage} />
+
+## Examples
+
+### Variants
+
+`solid` for the main action of a view, `outline` for secondary actions, `ghost` for low-emphasis actions.
+
+<Canvas of={ButtonStories.Variants} />
+
+### Tones
+
+`accent` is the default. Use `neutral` for actions that should not draw attention, and `danger` for destructive actions.
+
+<Canvas of={ButtonStories.Tones} />
+
+### Sizes
+
+<Canvas of={ButtonStories.Sizes} />
+
+### With icon
+
+<Canvas of={ButtonStories.WithIcon} />
+
+### Icon only
+
+A button with `icon` and no children becomes square. Always set `aria-label`.
+
+<Canvas of={ButtonStories.IconOnly} />
+
+### As link
+
+With `href`, the button renders an `<a>`.
+
+<Canvas of={ButtonStories.AsLink} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"solid" \| "outline" \| "ghost"` | `"solid"` | Visual shape. |
+| `tone` | `"accent" \| "neutral" \| "danger"` | `"accent"` | Intent color. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | 32, 40 or 48 px tall. Inherits from `AtlButtonGroup`. |
+| `icon` | `IconDefinition \| string` | — | Icon from `@design-atlas/ms-icons`. |
+| `iconPosition` | `"start" \| "end"` | `"start"` | Icon placement next to the label. |
+| `iconOnly` | `boolean` | auto | Square, icon-only button. On when `icon` is set without children. |
+| `href` | `string` | — | Renders an `<a>`. |
+| `disabled` | `boolean` | `false` | Disables interaction. |
+
+## Migration
+
+| Before | After |
+| --- | --- |
+| `kind="primary"` | `variant="solid"` (default) |
+| `kind="outline"` | `variant="outline"` |
+| `kind="ghost"` | `variant="ghost"` |
+| `kind="danger"` | `tone="danger"` |
+| `selected` | `AtlToggleButton` |
+
+## Accessibility
+
+- Renders a native `<button type="button">`, or an `<a>` with `href`.
+- Icon-only buttons need an `aria-label`; pair them with `AtlTooltip` for sighted users.
+- A disabled link gets `aria-disabled` and leaves the tab order.

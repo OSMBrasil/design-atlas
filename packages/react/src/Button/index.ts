@@ -1,6 +1,8 @@
 export { AtlButton } from "./AtlButton";
 export type {
 	AtlButtonProps,
-	AtlButtonKind,
+	AtlButtonVariant,
+	AtlButtonTone,
+	AtlButtonSize,
 	AtlButtonIconPosition,
 } from "./AtlButton";
