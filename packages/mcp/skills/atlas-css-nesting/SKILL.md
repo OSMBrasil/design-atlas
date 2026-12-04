@@ -15,11 +15,11 @@ Keep stylesheets clean, low-specificity, and framework-agnostic by combining **n
 - [Utility Classes (`@design-atlas/css`)](../../packages/css/src/utilities.css)
 - [Theme CSS (`@design-atlas/css`)](../../packages/css/src/theme.css)
 - [Reset CSS (`@design-atlas/css`)](../../packages/css/src/reset.css)
-- [Reference Nested CSS Component (`AtlButton.svelte`)](../../packages/svelte/src/lib/AtlButton.svelte)
+- [Reference Nested CSS Component (`AtlButton.css`)](../../packages/react/src/Button/AtlButton.css)
 
 ## Rules
 1. **Native CSS Nesting Only**:
-   - Use standard CSS `&` nesting inside Svelte `<style>` blocks and `.css` files (e.g., `&:hover`, `&.danger`, `&:disabled`).
+   - Use standard CSS `&` nesting inside component `.css` files (e.g., `&:hover`, `&.danger`, `&:disabled`).
    - **Maximum 3 levels deep** (`component -> variant/state -> pseudo-class`). Deeper nesting inflates specificity and triggers `atlas/css-nesting-depth` in `code_audit`.
    - **No Sass/SCSS**: Never use `@mixin`, `@include`, `@extend`, or `$variable:` declarations.
 2. **ADR-03 Class-First Utilities & `.atl-*` Naming**:

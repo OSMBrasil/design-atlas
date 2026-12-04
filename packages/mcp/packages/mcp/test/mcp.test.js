@@ -22,7 +22,7 @@ const tokensRes = handler.handleJsonRpc({
 const tokensPayload = JSON.parse(tokensRes.result.content[0].text);
 assert.ok(tokensPayload.tokensCount > 0, 'Expected olive tokens to be indexed');
 
-// 4. Search Svelte & React code
+// 4. Search React code
 const codeRes = handler.handleJsonRpc({
   jsonrpc: '2.0',
   id: 4,
@@ -30,7 +30,7 @@ const codeRes = handler.handleJsonRpc({
   params: { name: 'code_search', arguments: { query: 'Button' } }
 });
 const codePayload = JSON.parse(codeRes.result.content[0].text);
-assert.ok(codePayload.componentsCount >= 2, 'Expected both AtlButton (Svelte) and AtlButton (React)');
+assert.ok(codePayload.components.some((c) => c.framework === 'react'), 'Expected AtlButton (React)');
 
 // 5. Compact single-file code_audit on placeholder React Button (with includeContext)
 const reactButton = codePayload.components.find((c) => c.framework === 'react');
@@ -86,10 +86,10 @@ const invRes = handler.handleJsonRpc({
   jsonrpc: '2.0',
   id: 7,
   method: 'tools/call',
-  params: { name: 'components_inventory', arguments: { filter: 'missing-in-react' } }
+  params: { name: 'components_inventory', arguments: { filter: 'all' } }
 });
 const invPayload = JSON.parse(invRes.result.content[0].text);
-assert.ok(invPayload.components.length > 10, 'Expected Svelte components missing in React to be listed');
+assert.ok(invPayload.components.length > 10, 'Expected React components to be listed');
 assert.ok(invPayload.components.every((c) => c.name.startsWith('Atl') && c.cssClass.startsWith('.atl-') && c.webComponentTag.startsWith('atl-')), 'Expected inventory to report Atl*, .atl-*, and atl-* naming');
 
 // 8. Naming convention audit rules (component export, CSS root class, custom element)

@@ -3,11 +3,11 @@
 Avoid these recurring mistakes observed in Design Atlas and AI-generated UI code:
 
 1. **Using Tailwind color/spacing classes in `@design-atlas/react`**
-   - *Pitfall*: `packages/react/src/Button.tsx` currently uses `bg-blue-600`, `text-gray-700`, `px-4 py-2`, which completely bypasses `@design-atlas/tokens` and fails `code_audit`.
+   - *Pitfall*: Classes like `bg-blue-600`, `text-gray-700`, or `px-4 py-2` bypass `@design-atlas/tokens` and fail `code_audit`.
    - *Fix*: Style React components using `@design-atlas/tokens/css` variables (`var(--bgn-accent)`, `var(--color-inverse)`) and `@design-atlas/css` classes.
 
 2. **Hardcoding hex colors or pixel values**
-   - *Pitfall*: Writing `color: #333333;` or `padding: 12px 36px;` (e.g., inline styles in `AtlTextInput.svelte`).
+   - *Pitfall*: Writing `color: #333333;` or `padding: 12px 36px;` (e.g., inline `style` props in a component).
    - *Fix*: Query `tokens_search` and use `var(--color-base)`, `var(--spacing-12)`, `var(--spacing-36)`.
 
 3. **Hardcoding Portuguese strings or comments in library source**
@@ -18,9 +18,9 @@ Avoid these recurring mistakes observed in Design Atlas and AI-generated UI code
    - *Pitfall*: Importing `lucide-react`, `@heroicons/react`, or `@carbon/icons-react`.
    - *Fix*: Atlas standardizes on **Google Material Symbols** (`apps/docs/style-guide/icons.md`).
 
-5. **Mixing Svelte 4 and Svelte 5 syntax inconsistently**
-   - *Pitfall*: Using `export let` alongside Svelte 5 `{@render children?.()}` without documenting runes/compatibility, or forgetting `on:click` vs `onclick` in Svelte 5.
-   - *Fix*: Check `code_search` for the component's exact Svelte pattern before editing or wrapping it.
+5. **Re-implementing behavior a Radix primitive already provides**
+   - *Pitfall*: Hand-writing keyboard handling, focus management, or ARIA wiring for a checkbox, select, tabs, or tooltip.
+   - *Fix*: Check `code_search` for the existing `Atl*` component and the Radix primitive it uses before writing new interaction code.
 
 6. **Assuming `breakpoint.md` or grid tokens exist**
    - *Pitfall*: Referencing non-existent CSS variables like `--breakpoint-md` or `--grid-columns` without checking `tokens_search`.
@@ -32,4 +32,4 @@ Avoid these recurring mistakes observed in Design Atlas and AI-generated UI code
 
 8. **Inconsistent component, CSS, or Web Component naming**
    - *Pitfall*: Exporting `Button` instead of `AtlButton`, using `.button` instead of `.atl-button`, or defining `<my-button>` instead of `<atl-button>`.
-   - *Fix*: Always use `Atl*` (Svelte/React), `.atl-*` (CSS), and `<atl-*>` (Web Components).
+   - *Fix*: Always use `Atl*` (React), `.atl-*` (CSS), and `<atl-*>` (Web Components).

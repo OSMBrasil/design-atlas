@@ -1,7 +1,7 @@
 # Design Atlas CSS Nesting & Class-First Reference
 
 ## 1. Native CSS Nesting (Not Sass/SCSS)
-Design Atlas uses **standard CSS Nesting** inside Svelte `<style>` blocks and CSS files (`@design-atlas/css`), not SCSS/Sass preprocessors.
+Design Atlas uses **standard CSS Nesting** inside component `.css` files (`@design-atlas/css`), not SCSS/Sass preprocessors.
 
 ### Allowed Pattern
 ```css

@@ -1,6 +1,6 @@
 # Atlas Builder Skill
 
-`atlas-builder` is a portable AI agent skill for the **Design Atlas** design system, modeled after [`carbon-builder`](https://github.com/carbon-design-system/carbon-mcp/tree/main/public/skills/carbon-builder). It pairs with `@design-atlas/mcp` so AI coding assistants and Figma Make workflows generate token-compliant Svelte, React, and CSS code.
+`atlas-builder` is a portable AI agent skill for the **Design Atlas** design system, modeled after [`carbon-builder`](https://github.com/carbon-design-system/carbon-mcp/tree/main/public/skills/carbon-builder). It pairs with `@design-atlas/mcp` so AI coding assistants and Figma Make workflows generate token-compliant React and CSS code.
 
 ## Structure
 

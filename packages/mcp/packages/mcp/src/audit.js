@@ -13,27 +13,21 @@ function detectContext(code, framework, filename = '') {
   const detectedFramework =
     framework && framework !== 'auto'
       ? framework
-      : lowerFile.endsWith('.svelte') || code.includes('<script') || /\bAtl[A-Z]/.test(code)
-        ? 'svelte'
-        : lowerFile.endsWith('.tsx') || lowerFile.endsWith('.jsx') || code.includes('React') || code.includes('className=')
-          ? 'react'
-          : lowerFile.endsWith('.css')
-            ? 'css'
-            : 'html';
+      : lowerFile.endsWith('.tsx') || lowerFile.endsWith('.jsx') || code.includes('React') || code.includes('className=') || /<Atl[A-Z]/.test(code)
+        ? 'react'
+        : lowerFile.endsWith('.css')
+          ? 'css'
+          : 'html';
 
   const language = lowerFile.endsWith('.tsx') || lowerFile.endsWith('.ts')
     ? 'typescript'
-    : lowerFile.endsWith('.svelte')
-      ? 'svelte'
-      : lowerFile.endsWith('.css')
+    : lowerFile.endsWith('.css')
         ? 'css'
         : lowerFile.endsWith('.jsx') || lowerFile.endsWith('.js')
           ? 'javascript'
-          : detectedFramework === 'svelte'
-            ? 'svelte'
-            : detectedFramework === 'react'
-              ? 'javascript'
-              : 'html';
+          : detectedFramework === 'react'
+            ? 'javascript'
+            : 'html';
 
   return { framework: detectedFramework, language };
 }
@@ -293,14 +287,14 @@ export function auditAtlasCode({
       sev: 'i',
       cat: 'components',
       msg: 'React component does not import @design-atlas/tokens or @design-atlas/css',
-      fix: "Import '@design-atlas/tokens/css' or '@design-atlas/css' to guarantee visual parity with Svelte",
+      fix: "Import '@design-atlas/tokens/css' or '@design-atlas/css' so Atlas tokens and classes resolve",
       line: 1,
       col: 1
     });
   }
 
-  // 12. Naming convention: React/Svelte component exports must start with Atl
-  if (detectedFramework === 'react' || detectedFramework === 'svelte') {
+  // 12. Naming convention: React component exports must start with Atl
+  if (detectedFramework === 'react') {
     const exportMatches = code.matchAll(/export\s+(?:const|function|class|default\s+function|default\s+class)\s+([A-Z][a-zA-Z0-9_]*)/g);
     for (const m of exportMatches) {
       const exportName = m[1];

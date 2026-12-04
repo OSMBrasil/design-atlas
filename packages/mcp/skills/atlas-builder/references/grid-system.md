@@ -2,7 +2,7 @@
 
 ## Current Gap Identified in Repository
 - `apps/docs/design-tokens/breakpoint.md` is currently empty (0 bytes), and `packages/tokens/tokens.json` / `packages/css/src/utilities.css` do not yet define standardized grid or breakpoint CSS custom properties.
-- Currently, only `AtlContainer` (`packages/svelte/src/lib/AtlContainer.svelte`) and spacing/dimension tokens (`--spacing-*`, `--size-*`) exist.
+- Currently, only spacing/dimension tokens (`--spacing-*`, `--size-*`) exist; `@design-atlas/react` has no container or grid component yet.
 
 ## Recommended Grid & Breakpoint Contract (Carbon-Inspired)
 When building layouts or expanding `packages/tokens` and `packages/css`, follow this 12-column responsive CSS Grid architecture:
