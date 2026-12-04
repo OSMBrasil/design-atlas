@@ -53,6 +53,8 @@ export declare const landscape: IconDefinition;
 export declare const language: IconDefinition;
 export declare const layersFill: IconDefinition;
 export declare const layers: IconDefinition;
+export declare const leftPanelClose: IconDefinition;
+export declare const leftPanelOpen: IconDefinition;
 export declare const lightModeFill: IconDefinition;
 export declare const lightMode: IconDefinition;
 export declare const link: IconDefinition;
