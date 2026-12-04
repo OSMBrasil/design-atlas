@@ -1,6 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlHeader } from "@atlas/Header";
+import { AtlButton } from "@atlas/Button";
 import {
 	AtlNavigationMenu,
 	AtlNavigationMenuList,
@@ -55,38 +56,10 @@ const brandLogo = (
 
 const headerActions = (
 	<>
-		<button
-			type="button"
-			style={{
-				height: "36px",
-				padding: "var(--spacing-8) var(--spacing-16)",
-				border: "none",
-				borderRadius: "var(--border-radius-4)",
-				background: "transparent",
-				color: "var(--color-base)",
-				fontSize: "var(--font-size-16)",
-				fontWeight: "var(--font-weight-semibold)",
-				cursor: "pointer",
-			}}
-		>
+		<AtlButton variant="ghost" tone="neutral">
 			Sign In
-		</button>
-		<button
-			type="button"
-			style={{
-				height: "36px",
-				padding: "var(--spacing-8) var(--spacing-32)",
-				border: "none",
-				borderRadius: "var(--border-radius-4)",
-				backgroundColor: "var(--bgn-accent)",
-				color: "var(--color-inverse)",
-				fontSize: "var(--font-size-16)",
-				fontWeight: "var(--font-weight-regular)",
-				cursor: "pointer",
-			}}
-		>
-			Login
-		</button>
+		</AtlButton>
+		<AtlButton>Login</AtlButton>
 	</>
 );
 

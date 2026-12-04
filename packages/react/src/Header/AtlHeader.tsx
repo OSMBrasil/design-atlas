@@ -1,6 +1,6 @@
 import React, { forwardRef, useState } from "react";
 import { close, menu } from "@design-atlas/ms-icons";
-import { AtlIcon } from "../Icon";
+import { AtlButton } from "../Button";
 import "./AtlHeader.css";
 
 export type HeaderSize = "responsive" | "desktop" | "mobile";
@@ -134,15 +134,15 @@ export const AtlHeader = forwardRef<HTMLElement, AtlHeaderProps>(
 								{actions && <div className="actions">{actions}</div>}
 							</div>
 
-							<button
-								type="button"
+							<AtlButton
+								variant="ghost"
+								tone="neutral"
 								className="menu-toggle"
+								icon={isOpen ? close : menu}
 								aria-label={menuToggleLabel}
 								aria-expanded={isOpen}
 								onClick={toggleMobileMenu}
-							>
-								<AtlIcon icon={isOpen ? close : menu} size="24px" />
-							</button>
+							/>
 						</>
 					)}
 				</div>

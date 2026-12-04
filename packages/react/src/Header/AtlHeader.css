@@ -66,28 +66,9 @@
 		flex-shrink: 0;
 	}
 
+	/* AtlButton (ghost, neutral, icon only); shown only in the mobile layout. */
 	.menu-toggle {
 		display: none;
-		align-items: center;
-		justify-content: center;
-		width: 36px;
-		height: 36px;
-		padding: 0;
-		border: none;
-		border-radius: var(--border-radius-4);
-		background-color: transparent;
-		color: var(--color-base);
-		cursor: var(--cursor-pointer);
-
-		&:hover {
-			color: var(--color-base-hover);
-			background-color: var(--bgn-surface-hover);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--border-color-focus);
-			outline-offset: 2px;
-		}
 	}
 
 	.mobile-panel {
