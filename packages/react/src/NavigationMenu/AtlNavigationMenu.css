@@ -45,7 +45,6 @@
 
 		&:hover:not(:disabled) {
 			color: var(--color-base-hover);
-			font-weight: var(--font-weight-semibold);
 		}
 
 		&:focus-visible {
