@@ -132,11 +132,6 @@
 	}
 
 	>.trigger {
-		&.icon-only {
-			width: var(--size-40);
-			padding: 0;
-		}
-
 		>.chevron {
 			display: inline-flex;
 			align-items: center;

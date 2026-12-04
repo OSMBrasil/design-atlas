@@ -6,6 +6,7 @@ import {
 	type IconDefinition,
 } from "@design-atlas/ms-icons";
 import { AtlBadge } from "../Badge";
+import { AtlButton } from "../Button";
 import { AtlIcon } from "../Icon";
 import { useAtlLocale } from "../LocaleProvider";
 import "./AtlMenu.css";
@@ -514,7 +515,6 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 
 		const triggerClass = [
 			"trigger",
-			iconOnly && "icon-only",
 			isSplit && "split",
 		]
 			.filter(Boolean)
@@ -540,6 +540,17 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 					onOpenChange={onOpenChange}
 				>
 					<DropdownMenu.Trigger asChild disabled={disabled}>
+						{iconOnly ? (
+							<AtlButton
+								ref={ref}
+								variant="ghost"
+								tone="neutral"
+								icon={icon}
+								iconOnly
+								disabled={disabled}
+								aria-label={ariaLabel || label || menuToggleLabel}
+							/>
+						) : (
 						<button
 							ref={ref}
 							type="button"
@@ -561,6 +572,7 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 								</span>
 							)}
 						</button>
+						)}
 					</DropdownMenu.Trigger>
 
 					<DropdownMenu.Portal>
