@@ -32,19 +32,23 @@ const codeRes = handler.handleJsonRpc({
 const codePayload = JSON.parse(codeRes.result.content[0].text);
 assert.ok(codePayload.components.some((c) => c.framework === 'react'), 'Expected AtlButton (React)');
 
-// 5. Compact single-file code_audit on placeholder React Button (with includeContext)
-const reactButton = codePayload.components.find((c) => c.framework === 'react');
+// 5. Compact single-file code_audit on a Tailwind-styled React button (with includeContext)
 const auditRes = handler.handleJsonRpc({
   jsonrpc: '2.0',
   id: 5,
   method: 'tools/call',
   params: {
     name: 'code_audit',
-    arguments: { code: reactButton.source, framework: 'react', filename: 'Button.tsx', includeContext: true }
+    arguments: {
+      code: 'export const AtlBad = () => <button className="bg-blue-600 text-gray-700 px-4 py-2">Save</button>;',
+      framework: 'react',
+      filename: 'AtlBad.tsx',
+      includeContext: true
+    }
   }
 });
 const auditPayload = JSON.parse(auditRes.result.content[0].text);
-assert.equal(auditPayload.valid, false, 'Placeholder React Button should fail Tailwind color audit');
+assert.equal(auditPayload.valid, false, 'Tailwind-styled button should fail the color audit');
 assert.ok(auditPayload.sev.e > 0, 'Expected compact sev.e count');
 assert.ok(auditPayload.cat.tokens > 0, 'Expected compact cat.tokens count');
 assert.ok(auditPayload.issues.some((i) => i.autoFix && i.autoFix.repl), 'Expected autoFix replacement on Tailwind class');

@@ -68,7 +68,8 @@ function flattenTokens(node, pathParts, out) {
 
   if ('$value' in node) {
     const tokenPath = pathParts.join('.');
-    const cssVarGuess = `--${pathParts.slice(1).join('-').replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase()}`;
+    const figmaVar = node.$extensions?.['com.figma.codeSyntax']?.Web?.match(/var\((--[^)]+)\)/)?.[1];
+    const cssVarGuess = figmaVar || `--${pathParts.slice(1).join('-').replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase()}`;
     out.push({
       path: tokenPath,
       group: pathParts[0] || 'core',
@@ -173,16 +174,18 @@ export function buildAtlasIndex(explicitRoot) {
 
   // 1. Index design tokens (JSON + CSS custom properties)
   const tokens = [];
-  const tokensJsonPath = join(root, 'packages/tokens/tokens.json');
-  if (existsSync(tokensJsonPath)) {
-    const raw = JSON.parse(readFileSync(tokensJsonPath, 'utf8'));
-    flattenTokens(raw, [], tokens);
+  // Figma token sources (one JSON file per collection, e.g. core/global.json, theme/light.json).
+  const tokensDir = join(root, 'packages/tokens/src/tokens');
+  const tokenFiles = walkFiles(tokensDir, (f) => f.endsWith('.json') && !basename(f).startsWith('$'));
+  for (const absPath of tokenFiles) {
+    const collection = relative(tokensDir, absPath).replace(/\\/g, '/').replace(/\.json$/, '');
+    flattenTokens(JSON.parse(readFileSync(absPath, 'utf8')), [collection], tokens);
   }
 
   const cssVariables = [];
   const cssTokenFiles = [
-    'packages/tokens/src/variables.css',
-    'packages/tokens/src/theme.css',
+    'packages/tokens/src/css/variables.css',
+    'packages/tokens/src/css/theme.css',
     'packages/css/src/_variables.css',
     'packages/css/src/theme.css'
   ];
