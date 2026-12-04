@@ -47,14 +47,14 @@ export interface AtlSelectProps
 	 */
 	id?: string;
 	/**
-	 * Marks the select as invalid (`aria-invalid="true"`).
+	 * Marks the select as having an error (`aria-invalid="true"`).
 	 * @default false
 	 */
-	invalid?: boolean;
+	error?: boolean;
 	/**
-	 * Inline error message displayed below the select when `invalid` is true.
+	 * Inline error message displayed below the select when `error` is true.
 	 */
-	invalidText?: React.ReactNode;
+	errorText?: React.ReactNode;
 	/**
 	 * Standalone label text rendered via `AtlLabel`.
 	 */
@@ -111,8 +111,8 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 			variant = "default",
 			icon = null,
 			id,
-			invalid = false,
-			invalidText,
+			error = false,
+			errorText,
 			label,
 			optional = false,
 			optionalText,
@@ -142,21 +142,21 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 			? `${resolvedId}-description`
 			: undefined;
 
-		const hasInvalidText =
-			invalid &&
-			invalidText !== undefined &&
-			invalidText !== null &&
-			invalidText !== "";
-		const invalidId = hasInvalidText ? `${resolvedId}-error` : undefined;
+		const hasErrorText =
+			error &&
+			errorText !== undefined &&
+			errorText !== null &&
+			errorText !== "";
+		const errorId = hasErrorText ? `${resolvedId}-error` : undefined;
 
 		const describedBy =
-			[ariaDescribedBy, descriptionId, invalidId].filter(Boolean).join(" ") ||
+			[ariaDescribedBy, descriptionId, errorId].filter(Boolean).join(" ") ||
 			undefined;
 
 		const triggerClass = [
 			"trigger",
 			variant === "active" && "active",
-			invalid && "error",
+			error && "error",
 		]
 			.filter(Boolean)
 			.join(" ");
@@ -183,7 +183,7 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 						id={resolvedId}
 						className={triggerClass}
 						aria-label={ariaLabel}
-						aria-invalid={invalid || undefined}
+						aria-invalid={error || undefined}
 						aria-describedby={describedBy}
 					>
 						{icon && (
@@ -227,9 +227,9 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 					</Select.Portal>
 				</Select.Root>
 
-				{hasInvalidText && (
-					<p id={invalidId} className="error" role="alert">
-						{invalidText}
+				{hasErrorText && (
+					<p id={errorId} className="error" role="alert">
+						{errorText}
 					</p>
 				)}
 			</div>

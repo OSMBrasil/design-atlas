@@ -81,10 +81,10 @@ export interface AtlCheckboxProps
 	readonly?: boolean;
 	/** Marks the checkbox as required. */
 	required?: boolean;
-	/** Marks the checkbox as invalid (`aria-invalid="true"`). */
-	invalid?: boolean;
-	/** Inline validation error message displayed when `invalid` is `true`. */
-	invalidText?: string;
+	/** Marks the checkbox as having an error (`aria-invalid="true"`). */
+	error?: boolean;
+	/** Inline validation error message displayed when `error` is `true`. */
+	errorText?: string;
 	/** Plain-text label fallback when `children` is not provided. */
 	label?: string;
 	/** Helper description displayed below the checkbox. */
@@ -113,8 +113,8 @@ export const AtlCheckbox = React.forwardRef<HTMLButtonElement, AtlCheckboxProps>
 			disabled = false,
 			readonly = false,
 			required = false,
-			invalid = false,
-			invalidText = "",
+			error = false,
+			errorText = "",
 			label = "",
 			description,
 			hideLabel = false,
@@ -135,7 +135,7 @@ export const AtlCheckbox = React.forwardRef<HTMLButtonElement, AtlCheckboxProps>
 
 		const isDisabled = disabled || Boolean(groupContext?.disabled);
 		const isReadonly = readonly || Boolean(groupContext?.readonly);
-		const isInvalid = invalid || Boolean(groupContext?.invalid);
+		const isError = error || Boolean(groupContext?.error);
 		const resolvedName = name ?? groupContext?.name;
 
 		// Only used for uncontrolled tristate cycling; standard mode delegates fully to Radix.
@@ -154,7 +154,7 @@ export const AtlCheckbox = React.forwardRef<HTMLButtonElement, AtlCheckboxProps>
 
 		const hasLabel = Boolean(children) || Boolean(label);
 		const hasDescription = Boolean(description);
-		const hasErrorMessage = isInvalid && Boolean(invalidText);
+		const hasErrorMessage = isError && Boolean(errorText);
 
 		const descriptionId = hasDescription ? `${resolvedId}-description` : "";
 		const errorId = hasErrorMessage ? `${resolvedId}-error` : "";
@@ -166,7 +166,7 @@ export const AtlCheckbox = React.forwardRef<HTMLButtonElement, AtlCheckboxProps>
 			"atl-checkbox",
 			isDisabled && "disabled",
 			isReadonly && "readonly",
-			isInvalid && "error",
+			isError && "error",
 			className,
 		]
 			.filter(Boolean)
@@ -210,7 +210,7 @@ export const AtlCheckbox = React.forwardRef<HTMLButtonElement, AtlCheckboxProps>
 						disabled={isDisabled}
 						required={required}
 						aria-readonly={isReadonly ? "true" : undefined}
-						aria-invalid={isInvalid ? "true" : undefined}
+						aria-invalid={isError ? "true" : undefined}
 						aria-describedby={resolvedDescribedBy}
 						className="input"
 						onClick={handleClick}
@@ -246,7 +246,7 @@ export const AtlCheckbox = React.forwardRef<HTMLButtonElement, AtlCheckboxProps>
 								className="error-message body-sm color-error"
 								aria-live="polite"
 							>
-								<span>{invalidText}</span>
+								<span>{errorText}</span>
 							</div>
 						)}
 					</div>

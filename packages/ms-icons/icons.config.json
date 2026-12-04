@@ -7,6 +7,7 @@
   "icons": [
     { "name": "info", "fills": [0, 1], "rtlMirror": false },
     { "name": "check_circle", "fills": [0, 1], "rtlMirror": false },
+    { "name": "cancel", "fills": [0, 1], "rtlMirror": false },
     { "name": "warning", "fills": [0, 1], "rtlMirror": false },
     { "name": "report", "fills": [0, 1], "rtlMirror": false },
     { "name": "close", "fills": [0], "rtlMirror": false },

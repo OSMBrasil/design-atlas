@@ -15,7 +15,7 @@ const meta = {
 		clearable: false,
 		disabled: false,
 		readOnly: false,
-		invalid: false,
+		error: false,
 	},
 	argTypes: {
 		status: {
@@ -46,10 +46,10 @@ export const ClearableWithCounter: Story = {
 	},
 };
 
-export const Invalid: Story = {
+export const error: Story = {
 	args: {
 		defaultValue: "invalid-email",
-		invalid: true,
+		error: true,
 	},
 };
 
@@ -100,7 +100,7 @@ export const NativeValidation: Story = {
 		await expect(input).toHaveFocus();
 		await expect(input).toHaveAccessibleDescription(/.+/);
 
-		// Still invalid: not an email address.
+		// Still error: not an email address.
 		await userEvent.type(input, "mapper");
 		await expect(input).toHaveAttribute("aria-invalid", "true");
 

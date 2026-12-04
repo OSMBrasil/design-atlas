@@ -21,7 +21,7 @@ const meta = {
 		clearable: true,
 		selectAll: true,
 		disabled: false,
-		invalid: false,
+		error: false,
 	},
 } satisfies Meta<typeof AtlMultiSelect>;
 
@@ -57,8 +57,8 @@ export const InvalidAndDisabled: Story = {
 			<AtlMultiSelect
 				label="Required layers"
 				options={layerOptions}
-				invalid
-				invalidText="Select at least one layer."
+				error
+				errorText="Select at least one layer."
 			/>
 			<AtlMultiSelect
 				label="Locked layers"

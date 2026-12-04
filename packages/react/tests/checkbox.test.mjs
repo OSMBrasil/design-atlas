@@ -93,14 +93,14 @@ test("readonly: sets aria-readonly and readonly class", () => {
   assert.match(html, /class="atl-checkbox readonly"/);
 });
 
-test("disabled + invalid: renders disabled, aria-invalid, aria-live='polite', and aria-describedby without role='alert'", () => {
+test("disabled + error: renders disabled, aria-invalid, aria-live='polite', and aria-describedby without role='alert'", () => {
   const html = renderToStaticMarkup(
     React.createElement(AtlCheckbox, {
       id: "cb-err",
       label: "Terms",
       disabled: true,
-      invalid: true,
-      invalidText: "This field is required.",
+      error: true,
+      errorText: "This field is required.",
     })
   );
   assert.match(html, /disabled=""/);

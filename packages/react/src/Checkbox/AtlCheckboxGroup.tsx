@@ -7,7 +7,7 @@ export interface AtlCheckboxGroupContextValue {
 	selected: string[];
 	disabled: boolean;
 	readonly: boolean;
-	invalid: boolean;
+	error: boolean;
 	name?: string;
 	toggleValue: (value: string, checked: boolean) => void;
 }
@@ -49,10 +49,10 @@ export interface AtlCheckboxGroupProps
 	 */
 	readonly?: boolean;
 	/**
-	 * Propagates invalid state to all checkboxes in the group.
+	 * Propagates error state to all checkboxes in the group.
 	 * @default false
 	 */
-	invalid?: boolean;
+	error?: boolean;
 	/**
 	 * Shared `name` attribute propagated to child checkboxes.
 	 */
@@ -73,7 +73,7 @@ export const AtlCheckboxGroup = forwardRef<
 		orientation = "vertical",
 		disabled = false,
 		readonly = false,
-		invalid = false,
+		error = false,
 		name,
 		className = "",
 		children,
@@ -85,7 +85,7 @@ export const AtlCheckboxGroup = forwardRef<
 	const [internalSelected, setInternalSelected] =
 		useState<string[]>(defaultSelected);
 	const currentSelected = isControlled ? selected : internalSelected;
-	const isInvalid = !disabled && !readonly && invalid;
+	const isError = !disabled && !readonly && error;
 
 	function toggleValue(value: string, checked: boolean) {
 		if (disabled || readonly) return;
@@ -114,7 +114,7 @@ export const AtlCheckboxGroup = forwardRef<
 				selected: currentSelected,
 				disabled,
 				readonly,
-				invalid: isInvalid,
+				error: isError,
 				name,
 				toggleValue,
 			}}

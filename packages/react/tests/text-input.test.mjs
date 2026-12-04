@@ -31,7 +31,7 @@ test("AtlTextInput supports invalid, success, disabled, and readOnly", () => {
 	const errorHtml = renderToStaticMarkup(
 		React.createElement(AtlTextInput, {
 			id: "email",
-			invalid: true,
+			error: true,
 		}),
 	);
 

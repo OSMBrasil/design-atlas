@@ -13,8 +13,8 @@ const meta = {
 		description: "Delivered in 3-5 business days.",
 		disabled: false,
 		readOnly: false,
-		invalid: false,
-		invalidText: "",
+		error: false,
+		errorText: "",
 		hideLabel: false,
 	},
 } satisfies Meta<typeof AtlRadio>;
@@ -70,12 +70,12 @@ export const HorizontalGroup: Story = {
 	),
 };
 
-export const Invalid: Story = {
+export const error: Story = {
 	args: {
 		label: "Accept terms",
 		description: "",
-		invalid: true,
-		invalidText: "You must select an option to continue.",
+		error: true,
+		errorText: "You must select an option to continue.",
 	},
 };
 

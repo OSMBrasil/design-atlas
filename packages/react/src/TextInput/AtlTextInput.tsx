@@ -37,12 +37,12 @@ export interface AtlTextInputProps
 	 */
 	onClear?: () => void;
 	/**
-	 * Marks the input as invalid (`aria-invalid="true"`).
+	 * Marks the input as having an error (`aria-invalid="true"`).
 	 * @default false
 	 */
-	invalid?: boolean;
+	error?: boolean;
 	/**
-	 * Visual validation status. Prefer `invalid` for error state; `"success"` remains supported.
+	 * Visual validation status. Prefer `error` for error state; `"success"` remains supported.
 	 * @default "default"
 	 */
 	status?: TextInputStatus;
@@ -67,7 +67,7 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 			clearable = false,
 			clearText,
 			onClear,
-			invalid = false,
+			error = false,
 			status = "default",
 			disabled: disabledProp = false,
 			required: requiredProp,
@@ -102,7 +102,7 @@ export const AtlTextInput = forwardRef<HTMLInputElement, AtlTextInputProps>(
 		const currentValue = isControlled ? String(value ?? "") : internalValue;
 
 		const resolvedStatus: TextInputStatus =
-			invalid || native.nativeInvalid || field?.status === "error"
+			error || native.nativeInvalid || field?.status === "error"
 				? "error"
 				: status;
 		const isSuccess = resolvedStatus === "success";

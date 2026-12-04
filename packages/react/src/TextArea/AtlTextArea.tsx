@@ -12,12 +12,12 @@ export type TextAreaResize = "none" | "vertical" | "horizontal" | "both";
 export interface AtlTextAreaProps
 	extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "children"> {
 	/**
-	 * Marks the textarea as invalid (`aria-invalid="true"`).
+	 * Marks the textarea as having an error (`aria-invalid="true"`).
 	 * @default false
 	 */
-	invalid?: boolean;
+	error?: boolean;
 	/**
-	 * Visual validation status. Prefer `invalid` for error state; `"success"` remains supported.
+	 * Visual validation status. Prefer `error` for error state; `"success"` remains supported.
 	 * @default "default"
 	 */
 	status?: TextAreaStatus;
@@ -81,7 +81,7 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 			disabled: disabledProp = false,
 			required: requiredProp,
 			readOnly = false,
-			invalid = false,
+			error = false,
 			status = "default",
 			resizable = true,
 			resize = "both",
@@ -118,7 +118,7 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 		const native = useNativeValidation<HTMLTextAreaElement>({ onBlur, onInvalid });
 
 		const resolvedStatus: TextAreaStatus =
-			invalid || native.nativeInvalid || field?.status === "error" ? "error" : status;
+			error || native.nativeInvalid || field?.status === "error" ? "error" : status;
 		const isSuccess = resolvedStatus === "success";
 		const isError = resolvedStatus === "error";
 

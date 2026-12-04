@@ -18,7 +18,7 @@ const meta = {
 		autosize: false,
 		disabled: false,
 		readOnly: false,
-		invalid: false,
+		error: false,
 	},
 	argTypes: {
 		status: {
@@ -72,7 +72,7 @@ export const Autosize: Story = {
 	),
 };
 
-export const Invalid: Story = {
+export const error: Story = {
 	render: (args) => (
 		<AtlField
 			label="Description"

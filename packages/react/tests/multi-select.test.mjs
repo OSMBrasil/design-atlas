@@ -26,14 +26,14 @@ test("AtlMultiSelect renders combobox trigger, selected chips, hidden inputs, an
 	assert.match(html, /class="atl-close-button clear"/);
 });
 
-test("AtlMultiSelect supports invalid, invalidText, and disabled", () => {
+test("AtlMultiSelect supports error, errorText, and disabled", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlMultiSelect, {
 			id: "req",
 			label: "Required",
 			options: ["A", "B"],
-			invalid: true,
-			invalidText: "Pick one",
+			error: true,
+			errorText: "Pick one",
 		}),
 	);
 

@@ -61,14 +61,14 @@ export interface AtlMultiSelectProps
 	 */
 	form?: string;
 	/**
-	 * Marks the multi-select as invalid (`aria-invalid="true"`).
+	 * Marks the multi-select as having an error (`aria-invalid="true"`).
 	 * @default false
 	 */
-	invalid?: boolean;
+	error?: boolean;
 	/**
-	 * Inline error message displayed below the multi-select when `invalid` is true (suppressed inside `AtlField`).
+	 * Inline error message displayed below the multi-select when `error` is true (suppressed inside `AtlField`).
 	 */
-	invalidText?: React.ReactNode;
+	errorText?: React.ReactNode;
 	/**
 	 * Placeholder text shown when no options are selected.
 	 */
@@ -141,8 +141,8 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 			required = false,
 			name,
 			form,
-			invalid = false,
-			invalidText,
+			error = false,
+			errorText,
 			placeholder,
 			clearable = true,
 			clearText,
@@ -169,7 +169,7 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 		const resolvedId = id || (inField ? fieldCtx!.fieldId : `atl-multiselect-${uid}`);
 		const isDisabled = disabled || Boolean(fieldCtx?.disabled);
 		const isRequired = required || Boolean(fieldCtx?.required);
-		const isInvalid = !isDisabled && (invalid || fieldCtx?.status === "error");
+		const isError = !isDisabled && (error || fieldCtx?.status === "error");
 
 		const normalized = normalizeOptions(options);
 		const enabledOptions = normalized.filter((opt) => !opt.disabled);
@@ -184,7 +184,7 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 		const resolvedSelectAllText = selectAllText ?? messages.multiSelect.selectAll;
 
 		const hasStandaloneLabel = !inField && Boolean(label);
-		const hasErrorText = !inField && isInvalid && Boolean(invalidText);
+		const hasErrorText = !inField && isError && Boolean(errorText);
 		const errorId = hasErrorText ? `${resolvedId}-error` : undefined;
 		const describedBy =
 			[ariaDescribedBy, inField ? fieldCtx?.describedBy : undefined, errorId]
@@ -272,10 +272,10 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 							aria-expanded={open}
 							aria-haspopup="listbox"
 							aria-required={isRequired || undefined}
-							aria-invalid={isInvalid || undefined}
+							aria-invalid={isError || undefined}
 							aria-describedby={describedBy}
 							disabled={isDisabled}
-							className={["trigger", isInvalid && "error"]
+							className={["trigger", isError && "error"]
 								.filter(Boolean)
 								.join(" ")}
 						>
@@ -384,7 +384,7 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 
 				{hasErrorText && (
 					<p id={errorId} className="error" role="alert">
-						{invalidText}
+						{errorText}
 					</p>
 				)}
 			</div>

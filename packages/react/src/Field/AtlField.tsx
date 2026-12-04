@@ -91,7 +91,7 @@ export interface AtlFieldProps
 	 */
 	required?: boolean;
 	/**
-	 * Validation status of the field; `"error"` propagates invalid state to controls.
+	 * Validation status of the field; `"error"` propagates error state to controls.
 	 * @default "default"
 	 */
 	status?: AtlFieldStatus;

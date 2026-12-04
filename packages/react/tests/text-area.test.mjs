@@ -53,7 +53,7 @@ test("AtlTextArea supports invalid, autosize, and disabled", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlTextArea, {
 			id: "notes",
-			invalid: true,
+			error: true,
 			autosize: true,
 			disabled: true,
 		}),

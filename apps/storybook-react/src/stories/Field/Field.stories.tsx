@@ -37,7 +37,7 @@ export const BasicUsage: Story = {
 					id={fieldId}
 					aria-describedby={describedBy}
 					disabled={disabled}
-					invalid={status === "error"}
+					error={status === "error"}
 					status={status === "success" ? "success" : "default"}
 					placeholder="name@example.org"
 				/>
@@ -83,7 +83,7 @@ export const ValidationStates: Story = {
 					<AtlTextInput
 						id={fieldId}
 						aria-describedby={describedBy}
-						invalid
+						error
 						defaultValue="admin"
 					/>
 				)}

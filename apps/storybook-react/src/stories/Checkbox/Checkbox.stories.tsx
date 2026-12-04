@@ -14,8 +14,8 @@ const meta: Meta<typeof AtlCheckbox> = {
     disabled: false,
     readonly: false,
     required: false,
-    invalid: false,
-    invalidText: "",
+    error: false,
+    errorText: "",
     label: "Receive map updates",
     description: "",
     hideLabel: false,
@@ -31,7 +31,7 @@ const meta: Meta<typeof AtlCheckbox> = {
       description: "Helper description displayed below the checkbox.",
       table: { category: "Content" },
     },
-    invalidText: {
+    errorText: {
       control: "text",
       description: "Validation error message displayed when invalid is true.",
       table: { category: "Content" },
@@ -68,7 +68,7 @@ const meta: Meta<typeof AtlCheckbox> = {
       description: "Marks the checkbox as required.",
       table: { category: "State" },
     },
-    invalid: {
+    error: {
       control: "boolean",
       description: "Applies invalid styling and aria-invalid='true'.",
       table: { category: "State" },
@@ -158,8 +158,8 @@ export const Readonly: Story = {
 export const Error: Story = {
   args: {
     label: "Accept terms of service",
-    invalid: true,
-    invalidText: "You must accept the terms to continue.",
+    error: true,
+    errorText: "You must accept the terms to continue.",
   },
 };
 
@@ -167,8 +167,8 @@ export const DisabledAndError: Story = {
   args: {
     label: "Accept terms of service",
     disabled: true,
-    invalid: true,
-    invalidText: "This option is currently unavailable.",
+    error: true,
+    errorText: "This option is currently unavailable.",
   },
 };
 

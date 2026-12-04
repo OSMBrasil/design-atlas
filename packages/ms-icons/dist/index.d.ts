@@ -15,6 +15,8 @@ export interface RenderIconOptions {
 export declare const add: IconDefinition;
 export declare const arrowBack: IconDefinition;
 export declare const arrowForward: IconDefinition;
+export declare const cancelFill: IconDefinition;
+export declare const cancel: IconDefinition;
 export declare const check: IconDefinition;
 export declare const checkCircleFill: IconDefinition;
 export declare const checkCircle: IconDefinition;

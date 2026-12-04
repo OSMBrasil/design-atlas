@@ -18,8 +18,8 @@ const meta = {
 		placeholder: "Select an option",
 		variant: "default",
 		disabled: false,
-		invalid: false,
-		invalidText: "",
+		error: false,
+		errorText: "",
 		options: ["Brazil", "Portugal", "Spain", "United States"],
 	},
 	argTypes: {
@@ -76,12 +76,12 @@ export const ControlledWithGroups: Story = {
 	},
 };
 
-export const Invalid: Story = {
+export const error: Story = {
 	args: {
 		label: "Role",
 		description: "",
-		invalid: true,
-		invalidText: "Please select a role.",
+		error: true,
+		errorText: "Please select a role.",
 		options: ["Admin", "Editor", "Viewer"],
 	},
 };

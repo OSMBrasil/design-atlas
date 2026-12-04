@@ -27,14 +27,14 @@ test("AtlRadioGroup renders radiogroup role, shared name, and selected option", 
 	assert.match(html, /checked=""/);
 });
 
-test("AtlRadio supports description, invalidText, disabled, readOnly, and hideLabel", () => {
+test("AtlRadio supports description, errorText, disabled, readOnly, and hideLabel", () => {
 	const invalidHtml = renderToStaticMarkup(
 		React.createElement(AtlRadio, {
 			id: "opt-a",
 			label: "Option A",
 			description: "Helper text",
-			invalid: true,
-			invalidText: "Selection required",
+			error: true,
+			errorText: "Selection required",
 		}),
 	);
 

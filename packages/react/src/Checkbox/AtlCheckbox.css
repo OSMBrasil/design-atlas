@@ -2,7 +2,7 @@
 .atl-checkbox {
 	display: inline-flex;
 	/* Avoid baseline alignment: the checked icon would otherwise shift the baseline and move the control. */
-	vertical-align: center;
+	vertical-align: top;
 	flex-direction: column;
 	gap: var(--spacing-4);
 	width: fit-content;
