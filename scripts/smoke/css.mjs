@@ -6,7 +6,6 @@ import { join } from 'path';
 const root = process.cwd();
 const cssDistDir = join(root, 'packages/css/dist');
 const componentDirs = [
-  { dir: join(root, 'packages/svelte/src/lib'), exts: ['.svelte'] },
   { dir: join(root, 'packages/react/src'), exts: ['.css'] },
 ];
 
