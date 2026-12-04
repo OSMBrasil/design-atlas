@@ -1,0 +1,156 @@
+---
+title: "Field"
+---
+
+import DoDont from '~/components/DoDont.astro';
+import FieldSandbox from '~/components/sandbox/FieldSandbox';
+import * as D from '~/components/demos/FieldDemos';
+
+A form field wrapper that adds a label, description, help text, and validation message around any form control.
+
+<FieldSandbox client:load />
+
+### When to use Field
+
+Use Field to build form layouts that collect user input with a variety of controls:
+
+* TextInput and TextArea
+* Select
+* Checkbox and Radio groups
+* ToggleSwitch
+
+Field is a pure wrapper: it does not render an input itself. If you do not need to collect user input, do not use Field. For example, a search box that triggers an action rather than collecting a form value does not need Field.
+
+### When not to use Field
+
+* Do not use Field for non-input actions (for example a standalone search trigger).
+* Do not use a fieldset (`isFieldset`) merely for layout or to group unrelated inputs.
+
+#### Label
+
+A precise, informative title for the control. Keep it short, clear, and easy to scan. Labels are bold by default; nested-field labels use a regular font weight for hierarchy. You can add a start icon with `labelIcon`, but avoid it when the control already shows an icon.
+
+#### Optional indicator
+
+Fields are assumed required by default. Flag optional fields with `optional={true}`, which shows the full localized word "(optional)". Required fields are not marked with an asterisk.
+
+#### Description (optional)
+
+Extra information below the label, via `description`. It can include plain text and links, and is linked to the control with `aria-describedby`.
+
+#### Input(s)
+
+The control or group of controls, placed as `children`. Field shares its `id`, `aria-describedby`, `disabled`, `required`, and validation `status` with wired controls through context, so they pick it up automatically.
+
+#### Help text (optional)
+
+Supplementary guidance below the control via `helpText`. It accepts markup (for example a character counter) and is linked with `aria-describedby`.
+
+#### Validation message
+
+An inline message reflecting the current `status` (`error`, `warning`, or `success`), from `messages` or the matching `error`, `warning` or `success` prop. Inputs do not display a visual warning or success state—only the message appears. Error styling is propagated to the control.
+
+## Examples
+
+### Single control
+
+<D.SingleDemo client:visible />
+
+### Validation
+
+Set `status` and the matching `messages` entry. Validation timing (input, change, or blur) is up to you. Error styling is passed to the control; warning and success only show the message.
+
+<D.ValidationDemo client:visible />
+
+### Optional field with help text
+
+`helpText` accepts any content, such as a character counter.
+
+<D.HelpTextDemo client:visible />
+
+### Fieldset with a radio group
+
+<D.FieldsetDemo client:visible />
+
+### Nested fields
+
+Nest fields inside a fieldset when each input needs its own label and validation. Nested fields inherit `disabled` from the parent.
+
+<D.NestedDemo client:visible />
+
+### Disabled
+
+<D.DisabledDemo client:visible />
+
+## Variants and states
+
+| Variant | Props | Behavior |
+| :---- | :---- | :---- |
+| Single control | default | `<div>` + `<label for>`; control inherits id/description. |
+| Fieldset | `isFieldset={true}` | `<fieldset>` + `<legend>` for a group of inputs. |
+| Optional | `optional={true}` | Localized "(optional)" indicator; no asterisk. |
+| Error | `status="error"` | Inline `role="alert"` message; control gets error styling. |
+| Warning | `status="warning"` | Inline message only; no visual input state. |
+| Success | `status="success"` | Inline `role="status"` message; no visual input state. |
+| Disabled | `disabled={true}` | Disables the field and propagates to controls/nested fields. |
+| Hidden label | `hideLabel={true}` | `.sr-only` label/description, still accessible. |
+
+## Styling
+
+Field uses the following `@design-atlas/css` tokens:
+
+- Layout: `--spacing-8`, `--size-272`, `--size-416`.
+- Help text: `--font-size-12`, `--font-weight-regular`, `--line-height-paragraph`, `--color-base`.
+- Disabled: `--opacity-50`.
+- Nested label weight: `--font-weight-regular`.
+
+The validation message inherits all `AtlMessage` inline tokens.
+
+## Content guidelines
+
+- Keep the label short, clear, and scannable.
+- Use the placeholder to illustrate the expected input, never to replace the label.
+- Error messages: tell the reader exactly how to fix the issue; do not offer multiple options.
+- Warning messages: short and precise; do not cause panic.
+- Success messages: clear, positive, and short.
+
+<DoDont kind="do">Use a fieldset for groups of binary inputs or multiple inputs that form a single value.</DoDont>
+<DoDont kind="do">Use nested fields when each input needs its own label and validation.</DoDont>
+<DoDont kind="dont">Mark required fields with an asterisk; flag optional fields instead.</DoDont>
+<DoDont kind="dont">Use a fieldset to group separate inputs or for layout.</DoDont>
+
+## Technical implementation
+
+`AtlField` renders a `div` with a `label`, or a `fieldset` with a `legend` when `isFieldset` is set. It shares its `id`, `aria-describedby`, `disabled`, `required` and error state with Atlas controls through React context (`useAtlField`), so they are wired automatically.
+
+```tsx
+import { AtlField } from '@design-atlas/react';
+```
+
+### AtlField props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `label` | `ReactNode` | | Label or legend text. |
+| `description` | `ReactNode` | | Helper text below the label. |
+| `labelIcon` | `string \| IconDefinition` | | Icon before the label. |
+| `optional` | `boolean` | `false` | Shows the "(optional)" indicator. |
+| `optionalText` | `string` | | Custom optional indicator text. |
+| `hideLabel` | `boolean` | `false` | Hides the label visually, keeping it for screen readers. |
+| `isFieldset` | `boolean` | `false` | Renders `fieldset` + `legend` for a group of inputs. |
+| `helpText` | `ReactNode` | | Supplementary text below the control. |
+| `status` | `"default" \| "error" \| "warning" \| "success"` | `"default"` | Validation status. |
+| `messages` | `{ error?, warning?, success? }` | | Message content per status. |
+| `error` / `warning` / `success` | `ReactNode` | | Custom message content for that status. |
+| `disabled` | `boolean` | `false` | Disables the field and its controls. |
+| `required` | `boolean` | `false` | Marks the control as required. |
+| `id` | `string` | auto | Base id for the field and its control. |
+| `children` | `ReactNode \| (context) => ReactNode` | | The control(s), or a function receiving the field context. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves focus to the next interactive element in tab order (the wrapped control). |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus to the previous interactive element. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activates the focused control within the Field (native control behavior). |

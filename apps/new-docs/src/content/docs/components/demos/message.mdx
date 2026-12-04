@@ -1,0 +1,106 @@
+---
+title: "Message"
+---
+
+import DoDont from '~/components/DoDont.astro';
+import MessageSandbox from '~/components/sandbox/MessageSandbox';
+import * as D from '~/components/demos/MessageDemos';
+
+A Message delivers system information to users in an explicit and noticeable way: feedback, status updates, warnings and errors, either as a boxed callout or inline next to a form field.
+
+<MessageSandbox client:load />
+
+### When to use Message
+
+Use the Message component to display system feedback, respond to user actions, or provide information. Use an **inline** Message to give feedback on form input validation.
+
+Depending on the feedback conveyed to the user, a Message can have one of five kinds:
+
+* **Neutral**: general information without a status.
+* **Info**: general, non-urgent information or recommendations.
+* **Warning**: important information about situations that require caution.
+* **Error**: situations that require immediate attention. Error messages have the strongest visual priority among all system messages.
+* **Success**: feedback about a successful user action, such as uploading a changeset.
+
+#### Icon
+Each kind is paired with a distinct icon for quick identification. Only `info` and `neutral` messages may use a custom icon.
+
+#### Text
+The text should be as clear and concise as possible and, if applicable, suggest next steps. Keep messages short and simple, offering one or two solutions to reduce cognitive load.
+
+<DoDont kind="do">Use links and text formatting within the message as needed.</DoDont>
+<DoDont kind="dont">Avoid bolding the entire message text.</DoDont>
+
+#### Close button (optional)
+To allow the message to be dismissed, an icon-only close button can be included.
+
+## Examples
+
+### Kinds
+
+<D.KindsDemo client:visible />
+
+### Title
+
+Add a `title` above the message body for longer messages.
+
+<D.TitleDemo client:visible />
+
+### Dismiss button
+
+`allowUserDismiss` adds a close button. Use `open` and `onClose` to control visibility from your app. Inline messages cannot be dismissed.
+
+<D.DismissDemo client:visible />
+
+### Fade in and auto-dismiss
+
+`fadeIn` adds a transition when the message is added to the page. `timeout` closes it automatically after 4 seconds, or after a custom duration in milliseconds. Focus or hover pauses the timer.
+
+<D.TimeoutDemo client:visible />
+
+<DoDont kind="do">Use auto-dismiss for very short messages so they can be read before disappearing.</DoDont>
+<DoDont kind="dont">Avoid auto-dismiss for errors; it is ignored for `kind="error"` so the message stays until the user fixes the problem.</DoDont>
+
+### Inline
+
+`inline` renders a compact message without background or border, for form validation. Inside `AtlField`, use the field's `status` and `messages` instead (see [Field](/components/demos/field/)).
+
+<D.InlineDemo client:visible />
+
+### Custom icon
+
+<D.IconDemo client:visible />
+
+## Technical implementation
+
+`AtlMessage` uses `role="alert"` for `error` and `warning` messages and `role="status"` for the others, so screen readers announce them when they appear.
+
+```tsx
+import { AtlMessage } from '@design-atlas/react';
+```
+
+### AtlMessage props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `kind` | `"neutral" \| "info" \| "success" \| "warning" \| "error"` | `"info"` | Severity and visual style. |
+| `inline` | `boolean` | `false` | Compact layout for form validation. |
+| `title` | `ReactNode` | | Heading above the body. |
+| `hideTitle` | `boolean` | `false` | Hides the title even when provided. |
+| `subtitle` | `ReactNode` | | Plain-text body, used when there are no `children`. |
+| `icon` | `string \| IconDefinition` | | Custom icon (`info` and `neutral` only). |
+| `allowUserDismiss` | `boolean` | `false` | Shows a close button. |
+| `dismissText` | `string` | `"Close"` | Accessible label of the close button. |
+| `open` | `boolean` | | Controlled visibility. |
+| `defaultOpen` | `boolean` | `true` | Initial visibility when uncontrolled. |
+| `onClose` | `(detail) => void` | | Called before closing; `detail.preventDefault()` keeps it open. |
+| `fadeIn` | `boolean` | `false` | Fade-in transition (skipped with reduced motion). |
+| `timeout` | `boolean \| number` | `false` | Auto-dismiss: `true` is 4000 ms. Ignored for errors and inline. |
+| `role` | `string` | auto | ARIA role override. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to links or the close button inside the Message. Focus pauses auto-dismiss. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Closes the Message when the close button has focus, or activates the focused link. |

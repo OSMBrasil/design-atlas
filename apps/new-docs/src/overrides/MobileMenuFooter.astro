@@ -1,0 +1,106 @@
+---
+/**
+ * Starlight MobileMenuFooter override: adds the Atlas top navigation and GitHub link
+ * to the mobile menu (mirrors AtlHeader's mobile panel), above Starlight's preferences.
+ */
+import config from 'virtual:starlight/user-config';
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { Icon } from '@astrojs/starlight/components';
+import { isActive, navItems } from './nav';
+
+const github = config.social?.find((link) => link.icon === 'github');
+const path = Astro.url.pathname;
+---
+
+<div class="atl-docs-mobile-menu">
+	<nav aria-label="Main">
+		<ul>
+			{
+				navItems
+					.flatMap((item) => item.items ?? [{ label: item.label, href: item.href!, match: item.match }])
+					.map((item) => {
+						const active = isActive(item.match, path);
+						return (
+							<li>
+								<a href={item.href} class:list={['item', { active }]} aria-current={active ? 'true' : undefined}>
+									{item.label}
+								</a>
+							</li>
+						);
+					})
+			}
+		</ul>
+	</nav>
+	<div class="preferences">
+		{
+			github && (
+				<a href={github.href} class="github" rel="me">
+					<Icon name="github" size="1.25rem" />
+					GitHub
+				</a>
+			)
+		}
+		<ThemeSelect />
+		<LanguageSelect />
+	</div>
+</div>
+
+<style>
+	.atl-docs-mobile-menu {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-16);
+		padding-block: var(--spacing-16);
+		border-top: 1px solid var(--sl-color-gray-6);
+		font-family: var(--font-family-sans-serif);
+
+		ul {
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-8);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.item {
+			display: block;
+			padding-block: var(--spacing-8);
+			color: var(--color-base);
+			font-size: var(--font-size-16);
+			line-height: 1.4;
+			text-decoration: none;
+
+			&:active {
+				color: var(--color-accent);
+			}
+
+			&.active {
+				color: var(--color-accent);
+				font-weight: var(--font-weight-semibold);
+			}
+		}
+
+		> .preferences {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--spacing-16);
+			padding-top: var(--spacing-16);
+			border-top: 1px solid var(--sl-color-gray-6);
+		}
+
+		.github {
+			display: flex;
+			align-items: center;
+			gap: var(--spacing-4);
+			margin-inline-end: auto;
+			color: var(--color-base);
+			font-size: var(--font-size-16);
+			font-weight: var(--font-weight-semibold);
+			text-decoration: none;
+		}
+	}
+</style>

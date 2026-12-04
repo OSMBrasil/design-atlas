@@ -1,0 +1,101 @@
+---
+title: "ToggleSwitch"
+---
+
+import DoDont from '~/components/DoDont.astro';
+import ToggleSwitchSandbox from '~/components/sandbox/ToggleSwitchSandbox';
+import * as D from '~/components/demos/ToggleSwitchDemos';
+
+A ToggleSwitch enables the user to instantly toggle between on and off states.
+
+<ToggleSwitchSandbox client:load />
+
+### When to use ToggleSwitch
+
+Toggle switches must feature a descriptive label.
+
+Use the ToggleSwitch component only where an instant change in the user interface based on their assigned action is intended. For non-instant selections and selection groups, use [Checkbox](/components/demos/checkbox/) instead.
+
+Avoid using a ToggleSwitch to control opposing options like Yes/No.
+
+#### Label
+The ToggleSwitch must always contain a label, with the text size matching the base font size for consistency with the body text. The label should be short, with text that clearly describes the state being toggled.
+
+<DoDont kind="do">Use text formatting like bold and italic sparingly in the label.</DoDont>
+<DoDont kind="do">Include standalone links within the label to provide additional information when necessary.</DoDont>
+<DoDont kind="dont">Write labels as questions or as the two opposing options (“On/Off”); name the setting instead.</DoDont>
+
+#### Switch
+Toggle switches make the on and off states visually distinct by using different colors and moving the grabber from left to right and vice versa.
+
+#### Description (optional)
+If additional information about the label is required, a description can be included.
+
+## Examples
+
+### Basic usage
+
+A single switch turns a setting on or off. It is uncontrolled by default; use `defaultChecked` to set its initial state, or `checked` with `onCheckedChange` to control it.
+
+<D.BasicDemo client:visible />
+
+### Label and description
+
+<D.DescriptionDemo client:visible />
+
+### State text
+
+`labelA` and `labelB` show a short text for the off and on states next to the switch. It is visual only (`aria-hidden`); the label still names the setting.
+
+<D.StateLabelsDemo client:visible />
+
+### Hidden label
+
+In rare cases where the purpose of the ToggleSwitch is made clear in context, the label can be hidden visually with `hideLabel`. It stays available to screen readers.
+
+<D.HiddenLabelDemo client:visible />
+
+### Sizes
+
+<D.SizesDemo client:visible />
+
+### Form field and group
+
+ToggleSwitches can be used in groups. When used in a form, wrap them in `AtlField` with `isFieldset` to add a semantic legend, description and help text. See the [Field](/components/demos/field/) page for more information.
+
+<D.GroupDemo client:visible />
+
+<DoDont kind="do">Stack ToggleSwitch groups vertically for a clear and organized layout.</DoDont>
+
+## Technical implementation
+
+`AtlToggleSwitch` is built on the [Radix UI Switch](https://www.radix-ui.com/primitives/docs/components/switch) primitive, so it renders a `button` with `role="switch"`. With `name`, it also renders a hidden input that submits `"on"` or `"off"`.
+
+```tsx
+import { AtlToggleSwitch } from '@design-atlas/react';
+```
+
+### AtlToggleSwitch props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `label` | `ReactNode` | | Label text. Use `children` for rich content. |
+| `description` | `ReactNode` | | Helper text below the label. |
+| `checked` | `boolean` | | Controlled state. |
+| `defaultChecked` | `boolean` | `false` | Initial state when uncontrolled. |
+| `onCheckedChange` | `(checked: boolean) => void` | | Called with the new state. |
+| `size` | `"md" \| "sm"` | `"md"` | Track and thumb size. |
+| `labelA` | `ReactNode` | | Visual text shown when off. |
+| `labelB` | `ReactNode` | | Visual text shown when on. |
+| `name` | `string` | | Form field name. |
+| `disabled` | `boolean` | `false` | Disables interaction. |
+| `readOnly` | `boolean` | `false` | Focusable but not changeable (`aria-readonly`). |
+| `hideLabel` | `boolean` | `false` | Hides the label visually, keeping it for screen readers. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to the next ToggleSwitch or interactive element. |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves the focus to the previous ToggleSwitch or interactive element. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggles the focused switch on and off. |

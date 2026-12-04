@@ -1,0 +1,105 @@
+---
+title: "TextArea"
+---
+
+import DoDont from '~/components/DoDont.astro';
+import TextAreaSandbox from '~/components/sandbox/TextAreaSandbox';
+import * as D from '~/components/demos/TextAreaDemos';
+
+A TextArea is a multi-line text input that allows manual resizing if needed.
+
+<TextAreaSandbox client:load />
+
+### When to use TextArea
+
+Use the TextArea component to let users enter long text that exceeds one line.
+
+This form element is useful when the user needs to enter a sizable amount of free-form text, for example comments, reviews, feedback, or short essay responses. If the text is expected to be short, use [TextInput](/components/demos/textinput/) instead.
+
+#### TextArea
+The textarea has an optional grabber that allows resizing, and a scrollbar appears if the text exceeds its height. With `autosize`, the height adjusts to the content instead.
+
+#### Placeholder text (optional)
+Placeholder text provides an example of what type of information is being requested in the TextArea.
+
+<DoDont kind="do">Use placeholder text to further illustrate and support the TextArea's label.</DoDont>
+<DoDont kind="dont">Never use placeholder text to replace the label or as the input's only description.</DoDont>
+
+## Examples
+
+### Basic usage
+
+By default, the TextArea has a grabber that can be used to manually resize it. It needs an accessible name: a visible label from `AtlField` (see [Form field](#form-field)) or `aria-label`.
+
+<D.BasicDemo client:visible />
+
+### Custom rows
+
+`rows` sets the initial height in lines. `resize` limits the grabber to one direction, or removes it with `"none"`.
+
+<D.RowsDemo client:visible />
+
+<DoDont kind="do">Make the number of rows reflect the amount of text expected to be entered.</DoDont>
+
+### With autosize
+
+With `autosize`, the TextArea's height grows with the length of the text. It can still be resized vertically, and no scrollbar is shown since all of the text is visible at once.
+
+<D.AutosizeDemo client:visible />
+
+<DoDont kind="do">Use a TextArea with `autosize` when there is ample space in the layout for it to expand.</DoDont>
+
+### Form field
+
+`AtlTextArea` renders only the box: wrap it in `AtlField` to add a semantic label, description, help text and validation messages. `maxCount` limits the length and shows a live character counter. See the [Field](/components/demos/field/) page for more information.
+
+<D.FieldDemo client:visible />
+
+### Disabled and read only
+
+<D.StatesDemo client:visible />
+
+### Native validation
+
+Native HTML constraints (`required`, `minLength`, `maxLength`) are checked by the browser. Inside an `AtlField`, the browser's message is shown after a failed submit or on blur, and the textarea is marked invalid until the value is fixed.
+
+<D.ValidationDemo client:visible />
+
+## Technical implementation
+
+`AtlTextArea` renders a native `<textarea>` and forwards its ref, so all native attributes and methods (`focus()`, `checkValidity()`, `setCustomValidity()`…) are available.
+
+```tsx
+import { AtlTextArea } from '@design-atlas/react';
+```
+
+### AtlTextArea props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `value` | `string` | | Controlled value (with `onChange`). |
+| `defaultValue` | `string` | | Initial value when uncontrolled. |
+| `placeholder` | `string` | | Example of the expected input. |
+| `rows` | `number` | | Initial height in lines. |
+| `autosize` | `boolean` | `false` | Grows the height to fit the content. |
+| `resizable` | `boolean` | `true` | Whether the user can resize the box. |
+| `resize` | `"both" \| "vertical" \| "horizontal" \| "none"` | `"both"` | Resize direction. |
+| `useRowsHeight` | `boolean` | `true` | Uses `rows` for the height; `false` uses `height`. |
+| `height` | `number` | `208` | Fixed height in pixels when `useRowsHeight` is `false`. |
+| `width` | `number` | | Maximum width in pixels. |
+| `maxCount` | `number` | | Maximum length, with a live character counter. |
+| `error` | `boolean` | `false` | Invalid state (`aria-invalid`). |
+| `status` | `"default" \| "success" \| "error"` | `"default"` | Visual validation status. |
+| `disabled` | `boolean` | `false` | Disables the textarea. |
+| `readOnly` | `boolean` | `false` | Makes the textarea read only. |
+| `required` | `boolean` | `false` | Marks the textarea as required. |
+
+`AtlTextArea` also accepts all other native `textarea` attributes and events, such as `name`, `minLength` and `onBlur`.
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to the TextArea or the next interactive element. |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Moves the cursor through the text. |
+| <kbd>Enter</kbd> | Adds a new line. |

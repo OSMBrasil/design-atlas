@@ -1,0 +1,19 @@
+---
+/**
+ * Renders the React AtlMessage (server-side, no client JS) for doc callouts.
+ * Replaces Starlight's `:::note` / `:::tip` / `:::caution` / `:::danger` asides.
+ */
+import { AtlMessage, type AtlMessageKind } from '@design-atlas/react';
+import '@design-atlas/react/index.css';
+
+interface Props {
+	kind?: AtlMessageKind;
+	title?: string;
+}
+
+const { kind = 'info', title } = Astro.props;
+---
+
+<AtlMessage kind={kind} title={title} className="atl-docs-message not-content">
+	<slot />
+</AtlMessage>

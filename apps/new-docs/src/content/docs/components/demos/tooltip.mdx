@@ -1,0 +1,80 @@
+---
+title: "Tooltip"
+---
+
+import DoDont from '~/components/DoDont.astro';
+import TooltipSandbox from '~/components/sandbox/TooltipSandbox';
+import * as D from '~/components/demos/TooltipDemos';
+
+A Tooltip is a brief message that shows up when a user hovers over or focuses a specific part of the user interface, providing additional information.
+
+<TooltipSandbox client:load />
+
+### When to use Tooltip
+
+Use the Tooltip component to add a small piece of information to its associated element. Tooltips can explain the meaning or purpose of interface elements like icons and buttons when it might not be clear, or define a term inline.
+
+The Tooltip is shown on hover or focus of its trigger. By default it appears beneath the trigger, and it moves automatically when there is not enough space.
+
+The Tooltip is purely informational and includes text-only content.
+
+<DoDont kind="do">Use punctuation for more than one sentence.</DoDont>
+<DoDont kind="dont">Don't provide significant details or information in Tooltips, such as errors; Tooltips can be easily overlooked.</DoDont>
+<DoDont kind="dont">Don't include interactive elements like links or buttons within a Tooltip.</DoDont>
+
+## Examples
+
+### Basic usage
+
+Wrap a component or element in `AtlTooltip` and pass the message in `text`.
+
+<D.BasicDemo client:visible />
+
+### Definition
+
+`variant="definition"` underlines a term with a dotted line and shows its definition.
+
+<D.DefinitionDemo client:visible />
+
+### Icon
+
+`variant="icon"` renders an icon-only button. The `text` is also used as its accessible name.
+
+<D.IconDemo client:visible />
+
+### Custom placement
+
+The default placement is `bottom`. Set `direction` to any of `top`, `right`, `bottom` or `left`, optionally with `-start` or `-end`.
+
+<D.PlacementDemo client:visible />
+
+## Technical implementation
+
+`AtlTooltip` is built on the [Radix UI Tooltip](https://www.radix-ui.com/primitives/docs/components/tooltip) primitive. The popup has `role="tooltip"` and is linked to the trigger with `aria-describedby`. With the default variant, the children are wrapped in a focusable `span`.
+
+```tsx
+import { AtlTooltip } from '@design-atlas/react';
+```
+
+### AtlTooltip props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `text` | `string` | | Tooltip message. |
+| `content` | `ReactNode` | | Rich content (overrides `text`). |
+| `direction` | `"bottom" \| "top" \| "left" \| "right"` (`-start` / `-end`) | `"bottom"` | Placement of the popup. |
+| `variant` | `"default" \| "definition" \| "icon"` | `"default"` | Trigger pattern. |
+| `icon` | `string \| IconDefinition` | | Icon for the `icon` variant. |
+| `iconSize` | `string` | `"20px"` | Icon size for the `icon` variant. |
+| `open` | `boolean` | | Controlled open state. |
+| `defaultOpen` | `boolean` | | Initial open state when uncontrolled. |
+| `onOpenChange` | `(open: boolean) => void` | | Called when the tooltip opens or closes. |
+| `enterDelayMs` | `number` | `300` | Delay before showing on hover. |
+| `disabled` | `boolean` | `false` | Never shows the tooltip. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moving the focus to the trigger shows the Tooltip; moving it away hides it. |
+| <kbd>Esc</kbd> | Dismisses the Tooltip. |

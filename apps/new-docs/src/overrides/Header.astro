@@ -1,0 +1,316 @@
+---
+/**
+ * Starlight Header override styled after the Atlas header (Figma: Alexandria, node 6132:926).
+ * Keeps Starlight's own Search, ThemeSelect and LanguageSelect; adds the Atlas top navigation
+ * and GitHub button.
+ */
+import config from 'virtual:starlight/user-config';
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Search from 'virtual:starlight/components/Search';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { Icon } from '@astrojs/starlight/components';
+import { isActive, navItems, version } from './nav';
+
+const github = config.social?.find((link) => link.icon === 'github');
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const path = Astro.url.pathname;
+
+const shouldRenderSearch =
+	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+---
+
+<div class="atl-docs-header">
+	<a href={siteTitleHref} class="brand">
+		<span class="title">{siteTitle}</span>
+		<span class="version">({version})</span>
+	</a>
+
+	<div class="sl-flex print:hidden search">{shouldRenderSearch && <Search />}</div>
+
+	<div class="sl-hidden md:sl-flex print:hidden end">
+		<nav aria-label="Main">
+			<ul>
+				{
+					navItems.map((item) => {
+						const active = isActive(item.match, path);
+						const label = <span class="text" data-label={item.label}>{item.label}</span>;
+						return (
+							<li>
+								{item.items ? (
+									<details class="menu">
+										<summary class:list={['item', { active }]}>
+											{label}
+											<Icon name="down-caret" size="1rem" />
+										</summary>
+										<ul class="dropdown">
+											{item.items.map((sub) => {
+												const subActive = isActive(sub.match, path);
+												return (
+													<li>
+														<a href={sub.href} class:list={['option', { active: subActive }]} aria-current={subActive ? 'true' : undefined}>
+															{sub.label}
+														</a>
+													</li>
+												);
+											})}
+										</ul>
+									</details>
+								) : (
+									<a href={item.href} class:list={['item', { active }]} aria-current={active ? 'true' : undefined}>
+										{label}
+									</a>
+								)}
+							</li>
+						);
+					})
+				}
+			</ul>
+		</nav>
+		<ThemeSelect />
+		<LanguageSelect />
+		{
+			github && (
+				<a href={github.href} class="github" rel="me">
+					<Icon name="github" size="1.25rem" />
+					<span class="github-label">GitHub</span>
+				</a>
+			)
+		}
+	</div>
+</div>
+
+<style>
+	.atl-docs-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--sl-nav-gap);
+		height: 100%;
+		font-family: var(--font-family-sans-serif);
+
+		> .brand {
+			display: flex;
+			align-items: baseline;
+			gap: 0.3em;
+			color: var(--color-emphasized);
+			text-decoration: none;
+			white-space: nowrap;
+
+			> .title {
+				font-size: var(--font-size-20);
+				font-weight: 700;
+				line-height: 1.25;
+			}
+
+			> .version {
+				font-size: var(--font-size-16);
+				font-weight: 400;
+				line-height: 1.25;
+			}
+		}
+
+		> .brand {
+			min-width: 0;
+			flex-shrink: 0;
+		}
+
+		/* Mobile: brand left, search icon right next to Starlight's menu toggle. */
+		> .search {
+			margin-inline-start: auto;
+		}
+
+		@media (min-width: 50rem) {
+			> .search {
+				flex: 1;
+				justify-content: center;
+				margin-inline-start: 0;
+			}
+		}
+
+		> .end {
+			align-items: center;
+			gap: 24px;
+		}
+
+		ul {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.item {
+			display: flex;
+			align-items: center;
+			height: 24px;
+			color: var(--color-base);
+			font-size: var(--font-size-16);
+			line-height: 1.4;
+			text-decoration: none;
+			white-space: nowrap;
+
+			&:hover,
+			&:active,
+			&.active {
+				color: var(--color-accent);
+			}
+
+			&.active {
+				font-weight: var(--font-weight-semibold);
+			}
+
+			/* Reserve the semibold width so switching to active doesn't shift the nav. */
+			> .text {
+				display: inline-flex;
+				flex-direction: column;
+
+				&::after {
+					content: attr(data-label);
+					height: 0;
+					overflow: hidden;
+					visibility: hidden;
+					font-weight: var(--font-weight-semibold);
+					user-select: none;
+					pointer-events: none;
+				}
+			}
+		}
+
+		.menu {
+			position: relative;
+
+			> summary {
+				cursor: pointer;
+				list-style: none;
+
+				&::-webkit-details-marker {
+					display: none;
+				}
+
+				> svg {
+					transition: transform 0.2s ease;
+				}
+			}
+
+			&[open] > summary > svg {
+				transform: rotate(180deg);
+			}
+		}
+
+		/* Dropdown panel, like the AtlSelect content. */
+		.dropdown {
+			position: absolute;
+			inset-block-start: calc(100% + var(--spacing-8));
+			inset-inline-start: 0;
+			z-index: 10;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			min-width: 12rem;
+			padding-block: var(--spacing-4);
+			background-color: var(--bgn-surface);
+			border: var(--border-width-04) solid var(--border-color-subtle);
+			border-radius: var(--border-radius-4);
+			box-shadow: var(--shadow-md);
+		}
+
+		.option {
+			display: block;
+			padding: var(--spacing-8) var(--spacing-12);
+			color: var(--color-base);
+			font-size: var(--font-size-16);
+			line-height: var(--line-height-label);
+			text-decoration: none;
+			white-space: nowrap;
+
+			&:hover {
+				background-color: var(--bgn-base);
+			}
+
+			&.active {
+				color: var(--color-accent);
+				font-weight: var(--font-weight-semibold);
+			}
+		}
+
+		/* Between tablet and wide desktop: smaller gaps, icon-only GitHub, search shrinks first. */
+		@media (min-width: 50rem) and (max-width: 79.99rem) {
+			gap: var(--spacing-16);
+
+			> .end,
+			ul {
+				gap: var(--spacing-16);
+			}
+
+
+			.github {
+				padding-inline: var(--spacing-8);
+
+				> .github-label {
+					position: absolute;
+					width: 1px;
+					height: 1px;
+					overflow: hidden;
+					clip-path: inset(50%);
+					white-space: nowrap;
+				}
+			}
+		}
+
+		/* Narrow desktop: the search collapses to a 40px icon button. */
+		@media (min-width: 50rem) and (max-width: 63.99rem) {
+			> .search {
+				flex: 0 0 auto;
+
+				:global(button[data-open-modal]) {
+					width: var(--size-40);
+					max-width: none;
+					padding: 0;
+					justify-content: center;
+				}
+
+				:global(button[data-open-modal] > :is(span, kbd)) {
+					display: none !important;
+				}
+			}
+		}
+
+		.github {
+			display: flex;
+			align-items: center;
+			gap: var(--spacing-4);
+			padding: var(--spacing-8) var(--spacing-16);
+			border-radius: var(--border-radius-4);
+			color: var(--color-base);
+			font-size: var(--font-size-16);
+			font-weight: var(--font-weight-semibold);
+			line-height: 1.4;
+			text-decoration: none;
+
+			&:hover {
+				color: var(--color-accent);
+			}
+		}
+	}
+</style>
+
+<script>
+	// Close the Toolkit menu on outside click or Escape.
+	const menus = document.querySelectorAll<HTMLDetailsElement>('.atl-docs-header details.menu');
+	document.addEventListener('click', (event) => {
+		menus.forEach((menu) => {
+			if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+		});
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		menus.forEach((menu) => {
+			if (menu.open) {
+				menu.open = false;
+				menu.querySelector('summary')?.focus();
+			}
+		});
+	});
+</script>
