@@ -46,6 +46,31 @@
 		}
 	}
 
+	/* Semantic kinds: declared here so they win over the base rule above. */
+	&.info {
+		background-color: var(--bgn-info);
+		border-color: var(--border-color-info);
+		color: var(--color-info);
+	}
+
+	&.success {
+		background-color: var(--bgn-success);
+		border-color: var(--border-color-success);
+		color: var(--color-success);
+	}
+
+	&.warning {
+		background-color: var(--bgn-warning);
+		border-color: var(--border-color-warning);
+		color: var(--color-warning);
+	}
+
+	&.error {
+		background-color: var(--bgn-error);
+		border-color: var(--border-color-error);
+		color: var(--color-error);
+	}
+
 	&.disabled {
 		background-color: var(--bgn-surface);
 		border-color: var(--border-color-disable);
