@@ -23,7 +23,7 @@
 	background-color: var(--_fill);
 	color: var(--_on-fill);
 	font-size: var(--font-size-16);
-	font-weight: var(--font-weight-semibold);
+	font-weight: var(--font-weight-regular);
 	line-height: 1;
 	text-decoration: var(--text-decoration-none);
 	cursor: var(--cursor-pointer);
@@ -93,6 +93,7 @@
 	&.ghost {
 		background-color: transparent;
 		color: var(--_ink);
+		font-weight: var(--font-weight-semibold);
 
 		&:hover,
 		&:active {

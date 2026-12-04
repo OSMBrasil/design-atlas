@@ -2,6 +2,7 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlTextInput } from "@atlas/TextInput";
 import { AtlField } from "@atlas/Field";
+import { AtlButton } from "@atlas/Button";
 import { expect, userEvent, within } from "storybook/test";
 
 const meta = {
@@ -86,7 +87,7 @@ export const NativeValidation: Story = {
 			<AtlField label="Email" required>
 				<AtlTextInput {...args} type="email" placeholder="name@example.com" />
 			</AtlField>
-			<button type="submit">Save</button>
+			<AtlButton type="submit">Save</AtlButton>
 		</form>
 	),
 	play: async ({ canvasElement }) => {

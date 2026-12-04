@@ -2,6 +2,7 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlTextArea } from "@atlas/TextArea";
 import { AtlField } from "@atlas/Field";
+import { AtlButton } from "@atlas/Button";
 import { expect, userEvent, within } from "storybook/test";
 
 // AtlTextArea is only the box: label and description come from AtlField.
@@ -204,7 +205,7 @@ export const NativeValidation: Story = {
 			<AtlField label="Changeset comment" required>
 				<AtlTextArea {...args} minLength={10} />
 			</AtlField>
-			<button type="submit">Save</button>
+			<AtlButton type="submit">Save</AtlButton>
 		</form>
 	),
 	play: async ({ canvasElement }) => {

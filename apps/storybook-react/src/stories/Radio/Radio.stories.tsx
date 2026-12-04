@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlRadio, AtlRadioGroup } from "@atlas/Radio";
 import { AtlField } from "@atlas/Field";
+import { AtlButton } from "@atlas/Button";
 import { expect, userEvent, within } from "storybook/test";
 
 const meta = {
@@ -109,7 +110,7 @@ export const NativeValidation: Story = {
 					<AtlRadio value="express" label="Express delivery" />
 				</AtlRadioGroup>
 			</AtlField>
-			<button type="submit">Continue</button>
+			<AtlButton type="submit">Continue</AtlButton>
 		</form>
 	),
 	play: async ({ canvasElement }) => {
