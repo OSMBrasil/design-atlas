@@ -456,6 +456,12 @@ export interface AtlMenuButtonProps
 	 */
 	direction?: MenuButtonDirection;
 	/**
+	 * Visual style of the text trigger (and split buttons). `"solid"` matches a solid accent `AtlButton`.
+	 * Ignored for `iconOnly`, which always renders a ghost neutral `AtlButton`.
+	 * @default "outline"
+	 */
+	variant?: "outline" | "solid";
+	/**
 	 * Accessible label for the dropdown toggle in ComboButton (split) mode.
 	 * @default "More actions"
 	 */
@@ -498,6 +504,7 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 			align = "start",
 			direction = "bottom",
 			menuToggleLabel = "More actions",
+			variant = "outline",
 			onAction,
 			moreThan99ItemsText = "More than 99 items",
 			itemsCountLabel = defaultItemsCountLabel,
@@ -509,7 +516,7 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 		ref,
 	) {
 		const isSplit = Boolean(onAction) && !iconOnly;
-		const rootClass = ["atl-menu-button", isSplit && "split", className]
+		const rootClass = ["atl-menu-button", isSplit && "split", !iconOnly && variant === "solid" && "solid", className]
 			.filter(Boolean)
 			.join(" ");
 

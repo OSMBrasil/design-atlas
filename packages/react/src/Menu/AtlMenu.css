@@ -143,6 +143,31 @@
 		}
 	}
 
+	/* Solid: same fill and ink as a solid accent AtlButton */
+	&.solid {
+		>.trigger,
+		>.primary {
+			border-color: var(--bgn-accent);
+			background-color: var(--bgn-accent);
+			color: var(--color-inverse);
+			font-weight: var(--font-weight-semibold, 600);
+
+			&:hover:not(:disabled) {
+				border-color: var(--bgn-accent-hover);
+				background-color: var(--bgn-accent-hover);
+			}
+
+			&:active:not(:disabled),
+			&[data-state="open"] {
+				background-color: var(--bgn-accent-active);
+			}
+		}
+
+		&.split>.trigger.split {
+			border-inline-start: var(--border-width-1) solid var(--bgn-accent-active);
+		}
+	}
+
 	&.split {
 		>.primary {
 			border-start-end-radius: 0;
