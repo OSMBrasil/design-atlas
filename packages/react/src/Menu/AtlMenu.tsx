@@ -535,6 +535,11 @@ export interface AtlMenuButtonProps
 	 */
 	modal?: boolean;
 	/**
+	 * Element the open menu is rendered into. Defaults to `document.body`; pass the
+	 * enclosing dialog or popover when the button lives in the browser top layer.
+	 */
+	portalContainer?: HTMLElement | null;
+	/**
 	 * Disables the menu button.
 	 * @default false
 	 */
@@ -594,6 +599,7 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 			open,
 			defaultOpen,
 			onOpenChange,
+			portalContainer,
 			modal = false,
 			disabled = false,
 			align = "start",
@@ -678,7 +684,7 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 						)}
 					</DropdownMenu.Trigger>
 
-					<DropdownMenu.Portal>
+					<DropdownMenu.Portal container={portalContainer ?? undefined}>
 						<DropdownMenu.Content
 							className="atl-menu"
 							side={direction}

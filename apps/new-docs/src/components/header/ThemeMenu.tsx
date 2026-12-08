@@ -3,7 +3,7 @@
  * an icon-only trigger (light_mode, dark_mode or language for System) with a small
  * caret, opening an Atlas menu. Keeps Starlight's storage key and data-theme contract.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AtlMenuButton, AtlMenuRadioGroup, AtlMenuRadioItem } from '@design-atlas/react';
 
 type Theme = 'light' | 'dark' | 'auto';
@@ -29,6 +29,10 @@ function apply(theme: Theme) {
 
 export default function ThemeMenu() {
 	const [theme, setTheme] = useState<Theme>('auto');
+	// Inside Starlight's mobile menu (a top-layer popover), render the menu there so it shows above it.
+	const wrapRef = useRef<HTMLDivElement>(null);
+	const [container, setContainer] = useState<HTMLElement | null>(null);
+	useEffect(() => setContainer(wrapRef.current?.closest<HTMLElement>('[popover]') ?? null), []);
 
 	useEffect(() => {
 		setTheme(load());
@@ -46,11 +50,12 @@ export default function ThemeMenu() {
 	const current = options.find((o) => o.value === theme) ?? options[2];
 
 	return (
-		<div className="atl-theme-menu-wrap">
+		<div className="atl-theme-menu-wrap" ref={wrapRef}>
 		<AtlMenuButton
 			className="atl-theme-menu"
 			icon={current.icon}
 			align="end"
+			portalContainer={container}
 			aria-label={`Theme: ${current.label}`}
 		>
 			<AtlMenuRadioGroup value={theme} onValueChange={(v) => apply(parse(v))}>
