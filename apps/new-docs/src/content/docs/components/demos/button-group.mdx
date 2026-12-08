@@ -2,63 +2,65 @@
 title: "ButtonGroup"
 ---
 
-import Message from '~/components/Message.astro';
+import DoDont from '~/components/DoDont.astro';
+import * as D from '~/components/demos/ButtonDemos';
 
-A ButtonGroup consists of a set of two or more normal buttons. Buttons in such a group signal a number of equally important actions that will occur when the user taps on them.
+A ButtonGroup places two or more related [Buttons](/components/demos/button/) together.
 
-<Message kind="warning" title="Working in progress">
-
-This component is still under development. It is not yet available in releases of Atlas.
-
-</Message>
-
-## Overview
+<D.GroupDemo client:load />
 
 ### When to use ButtonGroup
 
-Use the ButtonGroup component when you want users to choose actions from a set of actions, with the restriction that only one can be active at a time. If you want to enable users to select one or multiple options from a set of options, use ToggleButtonGroup instead.*.*
+Use a ButtonGroup for a few related actions of the same importance, such as export formats or zoom controls.
+
+To choose one option that stays selected, use a [ToggleButton](/components/demos/toggle-button/) group instead.
 
 ### About ButtonGroup
 
-ButtonGroup consists of a minimum of two neutral normal Buttons, which include the following elements.
+#### Buttons
+Each Button in the group keeps its own label, icon and action.
 
-#### Label
-Each button within the ButtonGroup must have a label. Button labels should be as short as possible, with text that clearly states what action will be taken once the button is pressed (e.g. download, submit form, search).*.*
-
-* **Do:** Customize the content of each button, allowing for superscript, subscript, or special characters.  
-* **Do:** Use numbers instead of text if needed  
-* **Don't:** Highlight what users should avoid when using this element.
-
-#### Icon (optional)
-Icons simplify user recognition and provide the ability to shorten button labels to a minimum.
-
-* **Do:** Mix text-only and icon-only buttons exclusively when using the ‘ellipsis‘ icon to indicate additional actions.  
-* **Don't:** In order to ensure consistency, avoid mixing different types of button contents within the same ButtonGroup.
+<DoDont kind="do">Keep labels short and similar in length.</DoDont>
+<DoDont kind="do">Use the same variant and tone for every Button in the group.</DoDont>
+<DoDont kind="dont">Avoid more than about five Buttons in one group.</DoDont>
 
 ## Examples
 
 ### Basic usage
 
-### With icon
+The example at the top of this page: three separate Buttons with a small gap.
 
-Use an icon with the button label when you need to convey meaning through both textual and visual elements.
+### Attached
 
-### Icon-only buttons
+`attached` joins the Buttons into one bar, without a gap.
 
-For icon-only buttons, the label will be visually hidden and available only to users of assistive technology.
+<D.AttachedDemo client:visible />
 
-* **Do:** Icon-only buttons may be used to form a ButtonGroup but only if the icons used are universally understood and do not require accompanying text.
+### Size
 
-### Icon-only buttons
+`size` on the group sets the size of every Button in it.
 
-When the ButtonGroup is too large to fit on one line, the buttons overflow to the next line.
+<D.GroupSizeDemo client:visible />
 
 ## Technical implementation
+
+`AtlButtonGroup` renders a `<div role="group">`. Give it an `ariaLabel` that names the group.
+
+```tsx
+import { AtlButtonGroup, AtlButton } from '@design-atlas/react';
+```
+
+### AtlButtonGroup props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `attached` | `boolean` | `false` | Joins the Buttons into one bar. |
+| `size` | `"sm" \| "md" \| "lg"` | | Size for every Button in the group. |
+| `ariaLabel` | `string` | | Accessible name of the group. |
 
 ## Keyboard navigation
 
 | Key | Function |
 | :---- | :---- |
-| <kbd>Tab</kbd> | It moves the focus to the next Button within the group or to the next interactive element in tab order when the focus is placed on the last Button of the group. |
-| <kbd>Shift</kbd> \+ <kbd>Tab</kbd> | It moves the focus to the previous Button within the group or to the previous interactive element when the focus is placed on the first Button of the group. |
-| <kbd>Enter</kbd> / <kbd>Space</kbd> | If the focus is placed on one of the buttons, it activates that Button. |
+| <kbd>Tab</kbd> | Moves the focus from one Button to the next. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Runs the action of the focused Button. |

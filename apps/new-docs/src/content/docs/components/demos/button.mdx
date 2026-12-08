@@ -2,90 +2,93 @@
 title: "Button"
 ---
 
-import Message from '~/components/Message.astro';
+import DoDont from '~/components/DoDont.astro';
+import ButtonSandbox from '~/components/sandbox/ButtonSandbox';
+import * as D from '~/components/demos/ButtonDemos';
 
-A Button triggers an action when the user clicks or taps on it.
+A Button runs an action when the user selects it.
 
-<Message kind="warning" title="Working in progress">
-
-This component is still under development. It is not yet available in releases of Atlas.
-
-</Message>
-
-## Overview
+<ButtonSandbox client:load />
 
 ### When to use Button
 
-Use the Button component when you want to trigger an action or toggle something in the user's current context.
+Use a Button to run an action or change something in the current view, such as saving, uploading or deleting.
 
-Avoid using Button when:
-
-* The action is to navigate the user to a new resource, which would take them away from the current context. In such cases, consider Link instead. Learn more about using links and buttons.  
-* You need to represent state-persistent user actions. In this case, use ToggleButton instead.
+Do not use a Button to go to another page; use a [Link](/components/demos/link/) instead. Learn more about [using links and buttons](/style-guide/using-links-and-buttons/). For an on and off state that stays, use a [ToggleButton](/components/demos/toggle-button/).
 
 ### About Button
 
-Button includes the following elements.
+#### Label
+Text that says what the Button does.
 
-#### label  
-Button labels should be as short as possible, with text that clearly states what action follows clicking the button (e.g. download, submit form, search).
+<DoDont kind="do">Start with a verb that names the action, such as "Upload changes".</DoDont>
+<DoDont kind="do">Write in sentence case.</DoDont>
+<DoDont kind="dont">Avoid verbs that depend on sight, such as "See", or vague words.</DoDont>
 
-Buttons labels should ideally be fewer than 38 characters in English, as translations average 42 characters. Logographic and Arabic-script languages are generally shorter, while Romance, some Germanic, Slavic, Austronesian, and others like Greek and Finnish tend to be longer, averaging 45–53 characters.
+#### Icon (optional)
+An icon before or after the label helps users recognize the action.
 
-* **Do:** Use descriptive, accessible verbs to encourage action. Concise & Accessible
-* **Do:** Write in sentence case, capitalizing only the first word. Consistent  
-* **Do:** Answer direct questions in titles or body copy using the same terminology. Clear  
-* **Don't:** Avoid using similar words for different actions. Clear
-
-* **Don't:** Avoid verbs that imply visual or sensory abilities such as "see", or are idiomatic or vague. Accessible & Translatable
-
-#### Icon (optional)  
-Icons simplify user recognition and provide the ability to shorten Button labels to a minimum. When the Button includes a label, the icon is optional and should be used to add a clear visual reinforcement to the label. If the Button is icon-only, it should use a universally recognizable icon, such as the “edit” action.
-
-* **Do:** Ensure that icons used in buttons are relevant and easily recognizable.  
-* **Don't:** Avoid using icons that are difficult to recognize or do not clearly convey their purpose.
+<DoDont kind="do">Use icons that are easy to recognize and match the action.</DoDont>
+<DoDont kind="do">Give an icon-only Button an `aria-label`.</DoDont>
 
 ## Examples
 
-### Button weight
+### Variants
 
-A Button can convey one of three `weight` types.
+`solid` is for the main action of a view, `outline` for secondary actions and `ghost` for the least important ones.
 
-1. **Outline**  
-   When designing a project, outline buttons are the default choice.  
-2. **Primary**  
-   Primary buttons signal the main action in a given view – a page or a dialog. As they should guide the user to the most important action (“call to action”), there should only be one primary button per view.  
-3. **Tertiary**  
-   Use quiet buttons for an easily recognizable action that does not detract focus from the content. For example, the icon-only edit buttons alongside sections in an article on mobile Wikipedia.
-4. **Danger**
-    Reserve danger buttons for actions that involve removal or limitation, such as deleting a item or blocking a user. Avoid using them for actions like cancel buttons.
+<D.VariantsDemo client:visible />
 
-### With icon
+<DoDont kind="do">Use only one `solid` accent Button per view.</DoDont>
 
-Use an icon with the button label when you need to convey meaning through both textual and visual elements.
+### Tones
 
-### Icon-only button
+`accent` is the default. `neutral` is for actions that should not stand out. `danger` is for destructive actions.
 
-Use an icon-only button for actions that can be universally recognized through the icon alone. For an icon-only Button, the label is visually hidden but available to assistive technology users.
+<D.TonesDemo client:visible />
 
-<Message kind="warning" title="WARNING">
+### Sizes
 
-Due to the lack of descriptive text, icon-only buttons require one of the following attributes: `aria-label` or `aria-hidden`.
-The attribute `aria-label` has to be used on icon-only buttons to be understandable by assistive technology users.
+<D.SizesDemo client:visible />
 
-</Message>
+### With icon and icon only
 
-### Disabled button
+A Button with only an icon and no text becomes icon only automatically.
 
-Buttons may be disabled, but disabled buttons should be used sparingly.
+<D.IconDemo client:visible />
 
-* **Do:** Use disabled Buttons when they are related to a single input, therefore implying what must be completed to enable the Button.  
-* **Don't:** Avoid using disabled Buttons to prevent a user from attmepting to continue forward. Instead, rely on providing validation as a response to what might be incomplete or incorrect.
+### Disabled
+
+<D.DisabledDemo client:visible />
+
+<DoDont kind="do">Use a disabled Button when it depends on a single field, so it is clear what to fill in.</DoDont>
+<DoDont kind="dont">Avoid disabled Buttons as form validation. Show what is missing instead.</DoDont>
 
 ## Technical implementation
+
+`AtlButton` renders a `<button type="button">`, or an `<a>` when it has `href`. To group Buttons, see [ButtonGroup](/components/demos/button-group/).
+
+```tsx
+import { AtlButton } from '@design-atlas/react';
+```
+
+### AtlButton props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `variant` | `"solid" \| "outline" \| "ghost"` | `"solid"` | Visual weight. |
+| `tone` | `"accent" \| "neutral" \| "danger"` | `"accent"` | Color and meaning. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size. |
+| `icon` | `string \| IconDefinition` | | Icon name or definition. |
+| `iconPosition` | `"start" \| "end"` | `"start"` | Side of the icon. |
+| `iconOnly` | `boolean` | auto | Icon-only shape; set when there is an icon and no text. |
+| `href` | `string` | | Renders an `<a>`. |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | Button type in forms. |
+| `disabled` | `boolean` | `false` | Turns off the Button. |
 
 ## Keyboard navigation
 
 | Key | Function |
 | :---- | :---- |
-| <kbd>Enter</kbd> / <kbd>Space</kbd> | If the focus is placed on the Button, it activates the Button. |
+| <kbd>Tab</kbd> | Moves the focus to the Button. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Runs the action of the focused Button. |
