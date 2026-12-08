@@ -119,11 +119,34 @@ const shouldRenderSearch =
 			margin-inline-start: auto;
 		}
 
-		@media (min-width: 50rem) {
-			> .search {
-				flex: 1;
+		/* Search is a plain icon button at every width, placed before the nav. */
+		> .search {
+			flex: 0 0 auto;
+
+			:global(button[data-open-modal]) {
+				width: var(--size-40);
+				height: var(--size-40);
+				max-width: none;
+				padding: 0;
 				justify-content: center;
-				margin-inline-start: 0;
+				border: 0;
+				border-radius: var(--border-radius-4);
+				background: transparent;
+				color: var(--color-base);
+			}
+
+			:global(button[data-open-modal]:hover) {
+				background-color: var(--bgn-base);
+				color: var(--color-accent);
+			}
+
+			:global(button[data-open-modal] > svg) {
+				width: 24px;
+				height: 24px;
+			}
+
+			:global(button[data-open-modal] > :is(span, kbd)) {
+				display: none !important;
 			}
 		}
 
@@ -255,24 +278,6 @@ const shouldRenderSearch =
 					overflow: hidden;
 					clip-path: inset(50%);
 					white-space: nowrap;
-				}
-			}
-		}
-
-		/* Narrow desktop: the search collapses to a 40px icon button. */
-		@media (min-width: 50rem) and (max-width: 63.99rem) {
-			> .search {
-				flex: 0 0 auto;
-
-				:global(button[data-open-modal]) {
-					width: var(--size-40);
-					max-width: none;
-					padding: 0;
-					justify-content: center;
-				}
-
-				:global(button[data-open-modal] > :is(span, kbd)) {
-					display: none !important;
 				}
 			}
 		}
