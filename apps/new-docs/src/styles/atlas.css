@@ -467,7 +467,20 @@ h1#_top,
 	border-top: none;
 }
 
-/* Mobile menu toggle: flat, no drop shadow. */
+/* Mobile menu toggle: flat icon button in Atlas colors, like the search button. */
 .sl-menu-button {
 	box-shadow: none !important;
+	background-color: transparent !important;
+	color: var(--color-base) !important;
+	border-radius: var(--border-radius-4) !important;
+
+	&:hover {
+		background-color: var(--bgn-base) !important;
+		color: var(--color-accent) !important;
+	}
+
+	&:focus-visible {
+		outline: var(--border-width-2) solid var(--border-color-focus);
+		outline-offset: 2px;
+	}
 }
