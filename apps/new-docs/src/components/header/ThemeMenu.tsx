@@ -24,6 +24,7 @@ const systemScheme = () => (matchMedia('(prefers-color-scheme: light)').matches 
 function apply(theme: Theme) {
 	document.documentElement.dataset.theme = theme === 'auto' ? systemScheme() : theme;
 	localStorage.setItem(STORAGE_KEY, theme === 'auto' ? '' : theme);
+	document.documentElement.dataset.atlThemePref = theme;
 	window.dispatchEvent(new CustomEvent<Theme>(EVENT, { detail: theme }));
 }
 
