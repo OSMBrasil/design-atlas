@@ -70,9 +70,9 @@ const shouldRenderSearch =
 		<LanguageSelect />
 		{
 			github && (
-				<a href={github.href} class="github" rel="me">
-					<Icon name="github" size="1.25rem" />
-					<span class="github-label">GitHub</span>
+				<a href={github.href} class="github" rel="me" aria-label="GitHub">
+					<Icon name="github" size="1.5rem" />
+					<span class="github-label" aria-hidden="true">GitHub</span>
 				</a>
 			)
 		}
@@ -275,35 +275,53 @@ const shouldRenderSearch =
 				gap: var(--spacing-16);
 			}
 
-
-			.github {
-				padding-inline: var(--spacing-8);
-
-				> .github-label {
-					position: absolute;
-					width: 1px;
-					height: 1px;
-					overflow: hidden;
-					clip-path: inset(50%);
-					white-space: nowrap;
-				}
-			}
 		}
 
+		/* Icon-only GitHub link; its label shows as a tooltip (AtlTooltip look) on hover and focus. */
 		.github {
+			position: relative;
 			display: flex;
 			align-items: center;
-			gap: var(--spacing-4);
-			padding: var(--spacing-8) var(--spacing-16);
+			justify-content: center;
+			width: var(--size-40);
+			height: var(--size-40);
 			border-radius: var(--border-radius-4);
 			color: var(--color-base);
-			font-size: var(--font-size-16);
-			font-weight: var(--font-weight-semibold);
-			line-height: 1.4;
 			text-decoration: none;
 
 			&:hover {
+				background-color: var(--bgn-base);
 				color: var(--color-accent);
+			}
+
+			&:focus-visible {
+				outline: var(--border-width-2) solid var(--border-color-focus);
+				outline-offset: 2px;
+			}
+
+			> .github-label {
+				position: absolute;
+				inset-block-start: calc(100% + var(--spacing-4));
+				inset-inline-end: 0;
+				z-index: 1000;
+				width: max-content;
+				padding: var(--spacing-8) var(--spacing-4);
+				background-color: var(--color-base);
+				color: var(--color-inverse);
+				font-size: var(--font-size-12);
+				font-weight: var(--font-weight-regular);
+				line-height: var(--line-height-paragraph);
+				border-radius: var(--border-radius-4);
+				opacity: 0;
+				visibility: hidden;
+				pointer-events: none;
+				transition: opacity 0.15s ease;
+			}
+
+			&:hover > .github-label,
+			&:focus-visible > .github-label {
+				opacity: 1;
+				visibility: visible;
 			}
 		}
 	}
