@@ -186,7 +186,12 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 									))}
 								</DropdownMenu.RadioGroup>
 
-								{children}
+								{children && (
+									<>
+										<DropdownMenu.Separator className="divider" />
+										{children}
+									</>
+								)}
 
 								{actions && (
 									<>

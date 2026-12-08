@@ -38,11 +38,11 @@
 	width: var(--size-272);
 	padding-block: 0;
 
+	/* Accounts first, then a divider, then the regular menu options. */
 	> .accounts {
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-4);
-		padding-block: var(--spacing-8);
+		padding-block: var(--spacing-4);
 	}
 
 	> .accounts > .account {
@@ -50,15 +50,14 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-8);
-		min-height: var(--dimension-56);
-		padding: var(--spacing-8);
-		border-radius: var(--border-radius-4);
+		/* 40px avatar + 8px padding = 56px row; left edge lines up with the options. */
+		padding-block: var(--spacing-8);
+		padding-inline: var(--spacing-12) var(--spacing-16);
 		cursor: var(--cursor-pointer);
 		outline: none;
 
 		&[data-highlighted] {
 			background-color: var(--bgn-surface-hover);
-			border-radius: var(--border-radius-8);
 		}
 
 		&:focus-visible {
@@ -76,14 +75,14 @@
 		}
 	}
 
-	/* Options under the accounts. */
-	> .item {
-		padding-block: var(--spacing-4);
-		padding-inline: var(--spacing-8) var(--spacing-24);
+	/* Options keep the regular AtlMenu item spacing; this only adds room
+	   before the next divider (or the panel's bottom edge). */
+	> .item:last-of-type {
+		margin-block-end: var(--spacing-4);
 	}
 
 	> .divider {
-		margin: var(--spacing-4) 0 0;
+		margin: 0 0 var(--spacing-4);
 	}
 
 	> .actions {
@@ -94,8 +93,9 @@
 			display: flex;
 			align-items: center;
 			width: 100%;
-			gap: var(--spacing-4);
-			padding: var(--spacing-8) var(--spacing-16);
+			gap: var(--spacing-8);
+			padding-block: var(--spacing-8);
+			padding-inline: var(--spacing-12) var(--spacing-16);
 			border: none;
 			border-radius: var(--border-radius-4);
 			background: transparent;
