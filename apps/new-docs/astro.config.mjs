@@ -45,6 +45,7 @@ export default defineConfig({
 						{ label: 'How to contribute', slug: 'contributing' },
 						{ label: 'Design basics', slug: 'contributing/design-basics' },
 						{ label: 'Development basics', slug: 'contributing/development-basics' },
+						{ label: 'Using LLMs', slug: 'contributing/using-llms' },
 						{
 							label: 'Contributions',
 							items: [
