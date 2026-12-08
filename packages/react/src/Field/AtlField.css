@@ -1,0 +1,46 @@
+/* AtlField */
+.atl-field,
+.atl-fieldset {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-8);
+	width: 100%;
+	min-width: var(--size-272);
+	max-width: var(--size-416);
+	border: none;
+	padding: 0;
+	margin: 0;
+
+	&.disabled {
+		opacity: var(--opacity-50);
+		pointer-events: none;
+	}
+
+	&.nested {
+		min-width: 0;
+		max-width: none;
+		margin-block-start: 0;
+
+		.atl-label>.row>.text {
+			font-weight: var(--font-weight-regular);
+		}
+	}
+
+	&:has(> .control > .nested)>.atl-label {
+		padding-block-end: var(--spacing-16);
+	}
+
+	>.control {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-8);
+
+		&:has(> .nested) {
+			gap: var(--spacing-16);
+		}
+	}
+
+	>.help-text {
+		font-weight: var(--font-weight-regular);
+	}
+}

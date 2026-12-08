@@ -5,6 +5,7 @@
 	gap: var(--spacing-8);
 	width: 100%;
 	max-width: var(--size-416);
+	font-family: var(--font-family-sans-serif);
 
 	> .trigger {
 		display: flex;
@@ -16,6 +17,7 @@
 		background-color: transparent;
 		border: var(--border-width-1) solid var(--border-color-base);
 		border-radius: var(--border-radius-4);
+		font-family: inherit;
 		font-size: var(--font-size-16);
 		font-weight: var(--font-weight-regular);
 		line-height: var(--line-height-label);
@@ -77,9 +79,11 @@
 		}
 	}
 
-	> .error {
+	> p.error {
 		margin: 0;
+		font-family: inherit;
 		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-regular);
 		line-height: var(--line-height-label);
 		color: var(--border-color-error);
 	}
@@ -95,6 +99,7 @@
 	border: var(--border-width-04) solid var(--border-color-subtle);
 	border-radius: var(--border-radius-4);
 	box-shadow: var(--shadow-md);
+	font-family: var(--font-family-sans-serif);
 
 	> .viewport {
 		padding-block: var(--spacing-4);
@@ -120,7 +125,7 @@
 
 		&[data-state="checked"] {
 			background-color: var(--bgn-base);
-			font-weight: var(--font-weight-medium);
+			font-weight: var(--font-weight-medium, 500);
 		}
 
 		&[data-disabled] {

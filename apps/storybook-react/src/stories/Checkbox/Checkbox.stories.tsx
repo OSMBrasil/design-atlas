@@ -1,6 +1,8 @@
+import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
-import { AtlCheckbox } from "@atlas/Checkbox";
+import { AtlCheckbox, AtlCheckboxGroup } from "@atlas/Checkbox";
+import { AtlLabel } from "@atlas/Label";
 
 const meta: Meta<typeof AtlCheckbox> = {
   title: "Components/Checkbox",
@@ -12,8 +14,8 @@ const meta: Meta<typeof AtlCheckbox> = {
     disabled: false,
     readonly: false,
     required: false,
-    invalid: false,
-    invalidText: "",
+    error: false,
+    errorText: "",
     label: "Receive map updates",
     description: "",
     hideLabel: false,
@@ -29,7 +31,7 @@ const meta: Meta<typeof AtlCheckbox> = {
       description: "Helper description displayed below the checkbox.",
       table: { category: "Content" },
     },
-    invalidText: {
+    errorText: {
       control: "text",
       description: "Validation error message displayed when invalid is true.",
       table: { category: "Content" },
@@ -66,7 +68,7 @@ const meta: Meta<typeof AtlCheckbox> = {
       description: "Marks the checkbox as required.",
       table: { category: "State" },
     },
-    invalid: {
+    error: {
       control: "boolean",
       description: "Applies invalid styling and aria-invalid='true'.",
       table: { category: "State" },
@@ -156,8 +158,8 @@ export const Readonly: Story = {
 export const Error: Story = {
   args: {
     label: "Accept terms of service",
-    invalid: true,
-    invalidText: "You must accept the terms to continue.",
+    error: true,
+    errorText: "You must accept the terms to continue.",
   },
 };
 
@@ -165,8 +167,8 @@ export const DisabledAndError: Story = {
   args: {
     label: "Accept terms of service",
     disabled: true,
-    invalid: true,
-    invalidText: "This option is currently unavailable.",
+    error: true,
+    errorText: "This option is currently unavailable.",
   },
 };
 
@@ -174,5 +176,31 @@ export const HiddenLabel: Story = {
   args: {
     label: "Select row",
     hideLabel: true,
+  },
+};
+
+export const CheckboxGroup: Story = {
+  render: () => {
+    const [selected, setSelected] = useState<string[]>(["roads", "buildings"]);
+
+    return (
+      <fieldset style={{ border: "none", padding: 0, margin: 0 }}>
+        <AtlLabel
+          isLegend
+          label="Map layers"
+          description="Select which layers are visible on the map."
+        />
+        <AtlCheckboxGroup
+          name="map-layers"
+          selected={selected}
+          onSelectedChange={setSelected}
+        >
+          <AtlCheckbox value="roads" label="Roads" />
+          <AtlCheckbox value="buildings" label="Buildings" />
+          <AtlCheckbox value="water" label="Waterways" />
+          <AtlCheckbox value="parks" label="Parks and green areas" />
+        </AtlCheckboxGroup>
+      </fieldset>
+    );
   },
 };

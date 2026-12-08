@@ -1,6 +1,7 @@
 import React, { forwardRef } from "react";
 import type { IconDefinition } from "@design-atlas/ms-icons";
 import { AtlIcon } from "../Icon";
+import { useAtlLocale } from "../LocaleProvider";
 import "./AtlLabel.css";
 
 /**
@@ -79,7 +80,7 @@ export const AtlLabel = forwardRef<
 		label,
 		icon = null,
 		optional = false,
-		optionalText = "(optional)",
+		optionalText,
 		visuallyHidden = false,
 		isLegend = false,
 		disabled = false,
@@ -90,6 +91,8 @@ export const AtlLabel = forwardRef<
 	},
 	ref,
 ) {
+	const { messages } = useAtlLocale();
+	const resolvedOptionalText = optionalText ?? messages.label.optional;
 	const resolvedFor = htmlFor || inputId || id || undefined;
 	const hasDescription =
 		description !== undefined && description !== null && description !== "";
@@ -110,7 +113,7 @@ export const AtlLabel = forwardRef<
 				</span>
 			)}
 			{children ?? label}
-			{optional && <span className="optional">{optionalText}</span>}
+			{optional && <span className="optional">{resolvedOptionalText}</span>}
 		</>
 	);
 

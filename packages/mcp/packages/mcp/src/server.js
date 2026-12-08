@@ -35,7 +35,7 @@ const TOOL_DEFINITIONS = [
   {
     name: 'code_search',
     description:
-      'Search Design Atlas component implementations, props, CSS custom properties, and CSS utilities across Svelte (@design-atlas/svelte), React (@design-atlas/react), and CSS (@design-atlas/css).',
+      'Search Design Atlas component implementations, props, CSS custom properties, and CSS utilities across React (@design-atlas/react) and CSS (@design-atlas/css).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -45,7 +45,7 @@ const TOOL_DEFINITIONS = [
         },
         framework: {
           type: 'string',
-          enum: ['all', 'svelte', 'react', 'css'],
+          enum: ['all', 'react', 'css'],
           description: 'Filter by target framework or CSS package (default: "all").'
         },
         includeSource: {
@@ -82,7 +82,7 @@ const TOOL_DEFINITIONS = [
   {
     name: 'code_audit',
     description:
-      'Validate single-file or batch (up to 50 files) Svelte, React, HTML, or CSS code against Design Atlas guidelines. Returns compact JSON with categorized issues, severity counts (e/w/i), autoFix suggestions, and optional Atlas doc context.',
+      'Validate single-file or batch (up to 50 files) React, HTML, or CSS code against Design Atlas guidelines. Returns compact JSON with categorized issues, severity counts (e/w/i), autoFix suggestions, and optional Atlas doc context.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -105,7 +105,7 @@ const TOOL_DEFINITIONS = [
         },
         framework: {
           type: 'string',
-          enum: ['auto', 'svelte', 'react', 'css', 'html'],
+          enum: ['auto', 'react', 'css', 'html'],
           description: 'Framework context for the audit (default: "auto").'
         },
         filename: {
@@ -130,14 +130,14 @@ const TOOL_DEFINITIONS = [
   {
     name: 'components_inventory',
     description:
-      'List all Design Atlas components and their cross-framework parity status across @design-atlas/svelte, @design-atlas/react, and documentation.',
+      'List all @design-atlas/react components and whether each one has a documentation page.',
     inputSchema: {
       type: 'object',
       properties: {
         filter: {
           type: 'string',
-          enum: ['all', 'missing-in-react', 'implemented-in-react'],
-          description: 'Filter components by React parity status (default: "all").'
+          enum: ['all', 'missing-docs', 'documented'],
+          description: 'Filter components by documentation status (default: "all").'
         }
       }
     }
@@ -295,14 +295,13 @@ export function createAtlasMcpHandler(options = {}) {
     if (name === 'components_inventory') {
       const filter = args.filter || 'all';
       const items = index.inventory.filter((item) => {
-        if (filter === 'missing-in-react') return !item.react;
-        if (filter === 'implemented-in-react') return Boolean(item.react);
+        if (filter === 'missing-docs') return !item.docs;
+        if (filter === 'documented') return Boolean(item.docs);
         return true;
       });
       return {
         totalComponents: index.inventory.length,
-        svelteCount: index.inventory.filter((i) => i.svelte).length,
-        reactCount: index.inventory.filter((i) => i.react).length,
+        documentedCount: index.inventory.filter((i) => i.docs).length,
         filter,
         components: items
       };
@@ -316,7 +315,7 @@ export function createAtlasMcpHandler(options = {}) {
       {
         uri: 'atlas://components/inventory',
         name: 'Design Atlas Components Inventory',
-        description: 'Cross-framework parity inventory for Svelte, React, and documentation.',
+        description: 'Inventory of @design-atlas/react components and their documentation pages.',
         mimeType: 'application/json'
       },
       {

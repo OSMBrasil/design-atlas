@@ -68,7 +68,8 @@ function flattenTokens(node, pathParts, out) {
 
   if ('$value' in node) {
     const tokenPath = pathParts.join('.');
-    const cssVarGuess = `--${pathParts.slice(1).join('-').replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase()}`;
+    const figmaVar = node.$extensions?.['com.figma.codeSyntax']?.Web?.match(/var\((--[^)]+)\)/)?.[1];
+    const cssVarGuess = figmaVar || `--${pathParts.slice(1).join('-').replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase()}`;
     out.push({
       path: tokenPath,
       group: pathParts[0] || 'core',
@@ -112,10 +113,10 @@ function extractCssVariables(cssContent, sourcePath) {
 }
 
 /**
- * Extracts component metadata and props from Svelte or React source files.
+ * Extracts component metadata and props from React source files.
  *
  * @param {string} content - Component source code.
- * @param {'svelte'|'react'} framework - Target framework.
+ * @param {'react'} framework - Target framework.
  * @param {string} filePath - Relative file path.
  * @returns {object} Component metadata record.
  */
@@ -123,16 +124,7 @@ function parseComponentSource(content, framework, filePath) {
   const fileName = basename(filePath, extname(filePath));
   const props = [];
 
-  if (framework === 'svelte') {
-    const propRegex = /export\s+let\s+([a-zA-Z0-9_]+)(?:\s*=\s*([^;]+))?;/g;
-    let match;
-    while ((match = propRegex.exec(content)) !== null) {
-      props.push({
-        name: match[1],
-        defaultValue: match[2] ? match[2].trim() : undefined
-      });
-    }
-  } else if (framework === 'react') {
+  if (framework === 'react') {
     const interfaceMatch = content.match(/export\s+interface\s+\w+Props\s*\{([\s\S]*?)\}/);
     if (interfaceMatch) {
       const lines = interfaceMatch[1].split('\n');
@@ -182,16 +174,18 @@ export function buildAtlasIndex(explicitRoot) {
 
   // 1. Index design tokens (JSON + CSS custom properties)
   const tokens = [];
-  const tokensJsonPath = join(root, 'packages/tokens/tokens.json');
-  if (existsSync(tokensJsonPath)) {
-    const raw = JSON.parse(readFileSync(tokensJsonPath, 'utf8'));
-    flattenTokens(raw, [], tokens);
+  // Figma token sources (one JSON file per collection, e.g. core/global.json, theme/light.json).
+  const tokensDir = join(root, 'packages/tokens/src/tokens');
+  const tokenFiles = walkFiles(tokensDir, (f) => f.endsWith('.json') && !basename(f).startsWith('$'));
+  for (const absPath of tokenFiles) {
+    const collection = relative(tokensDir, absPath).replace(/\\/g, '/').replace(/\.json$/, '');
+    flattenTokens(JSON.parse(readFileSync(absPath, 'utf8')), [collection], tokens);
   }
 
   const cssVariables = [];
   const cssTokenFiles = [
-    'packages/tokens/src/variables.css',
-    'packages/tokens/src/theme.css',
+    'packages/tokens/src/css/variables.css',
+    'packages/tokens/src/css/theme.css',
     'packages/css/src/_variables.css',
     'packages/css/src/theme.css'
   ];
@@ -234,17 +228,13 @@ export function buildAtlasIndex(explicitRoot) {
     };
   });
 
-  // 3. Index Svelte & React components + CSS utilities
-  const svelteFiles = walkFiles(join(root, 'packages/svelte/src'), (f) => f.endsWith('.svelte'));
+  // 3. Index React components + CSS utilities
   const reactFiles = walkFiles(join(root, 'packages/react/src'), (f) =>
     (f.endsWith('.tsx') || f.endsWith('.ts')) && !f.endsWith('index.ts')
   );
   const cssFiles = walkFiles(join(root, 'packages/css/src'), (f) => f.endsWith('.css'));
 
   const components = [
-    ...svelteFiles.map((absPath) =>
-      parseComponentSource(readFileSync(absPath, 'utf8'), 'svelte', relative(root, absPath).replace(/\\/g, '/'))
-    ),
     ...reactFiles.map((absPath) =>
       parseComponentSource(readFileSync(absPath, 'utf8'), 'react', relative(root, absPath).replace(/\\/g, '/'))
     )
@@ -259,7 +249,7 @@ export function buildAtlasIndex(explicitRoot) {
     };
   });
 
-  // 4. Build cross-framework parity inventory
+  // 4. Build the component inventory (React + docs)
   const inventoryMap = new Map();
   for (const comp of components) {
     const key = comp.canonicalName.toLowerCase();
@@ -269,7 +259,6 @@ export function buildAtlasIndex(explicitRoot) {
         canonicalName: comp.canonicalName,
         cssClass: comp.cssClass,
         webComponentTag: comp.webComponentTag,
-        svelte: null,
         react: null,
         docs: null
       });

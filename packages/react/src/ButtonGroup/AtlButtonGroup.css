@@ -1,0 +1,36 @@
+/* AtlButtonGroup */
+.atl-button-group {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--spacing-8);
+
+	&.attached {
+		flex-wrap: nowrap;
+		gap: 0;
+
+		> .atl-button {
+			border-radius: 0;
+
+			&:not(:first-child) {
+				margin-inline-start: calc(var(--border-width-1) * -1);
+			}
+
+			&:first-child {
+				border-start-start-radius: var(--border-radius-4);
+				border-end-start-radius: var(--border-radius-4);
+			}
+
+			&:last-child {
+				border-start-end-radius: var(--border-radius-4);
+				border-end-end-radius: var(--border-radius-4);
+			}
+
+			&:hover,
+			&:focus-visible {
+				position: relative;
+				z-index: 1;
+			}
+		}
+	}
+}

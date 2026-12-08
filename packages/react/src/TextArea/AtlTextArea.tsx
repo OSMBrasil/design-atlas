@@ -1,5 +1,6 @@
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
-import { AtlLabel } from "../Label";
+import { useAtlField } from "../Field";
+import { useNativeValidation } from "../utils/use-native-validation";
 import "./AtlTextArea.css";
 
 export type TextAreaStatus = "default" | "success" | "error";
@@ -11,16 +12,12 @@ export type TextAreaResize = "none" | "vertical" | "horizontal" | "both";
 export interface AtlTextAreaProps
 	extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "children"> {
 	/**
-	 * Marks the textarea as invalid (`aria-invalid="true"`).
+	 * Marks the textarea as having an error (`aria-invalid="true"`).
 	 * @default false
 	 */
-	invalid?: boolean;
+	error?: boolean;
 	/**
-	 * Inline error message displayed below the textarea when `invalid` is true.
-	 */
-	invalidText?: React.ReactNode;
-	/**
-	 * Visual validation status. Prefer `invalid` for error state; `"success"` remains supported.
+	 * Visual validation status. Prefer `error` for error state; `"success"` remains supported.
 	 * @default "default"
 	 */
 	status?: TextAreaStatus;
@@ -57,37 +54,23 @@ export interface AtlTextAreaProps
 	 * Maximum character count. Sets `maxLength` and displays a live character counter.
 	 */
 	maxCount?: number;
-	/**
-	 * Label text rendered via `AtlLabel`.
-	 */
-	label?: React.ReactNode;
-	/**
-	 * Marks the label as optional.
-	 * @default false
-	 */
-	optional?: boolean;
-	/**
-	 * Custom optional suffix text forwarded to `AtlLabel`.
-	 */
-	optionalText?: string;
-	/**
-	 * Visually hides the label while keeping it accessible to screen readers.
-	 * @default false
-	 */
-	visuallyHidden?: boolean;
-	/**
-	 * Renders the label as a `<legend>` element.
-	 * @default false
-	 */
-	isLegend?: boolean;
-	/**
-	 * Helper description rendered below the label.
-	 */
-	description?: React.ReactNode;
 }
 
 /**
- * Accessible multiline text area (`AtlTextArea`).
+ * Multiline text box (`AtlTextArea`).
+ *
+ * Renders only the box (and the optional character counter). Label,
+ * description and validation messages come from `AtlField`: inside one, the
+ * textarea takes its `id`, `aria-describedby`, `disabled`, `required` and
+ * error state. Standalone, give it an accessible name with `aria-label` or
+ * `aria-labelledby`.
+ *
+ * Native validation: constraints such as `required`, `minLength` and
+ * `maxLength` are checked by the browser. After the user leaves the field (or
+ * a form submit fails), an invalid value shows the error state and, inside
+ * `AtlField`, the browser's `validationMessage` as the field error (the
+ * native bubble is then suppressed). An explicit `invalid` or field `status`
+ * still wins.
  */
 export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 	function AtlTextArea(
@@ -95,10 +78,10 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 			id,
 			value,
 			defaultValue,
-			disabled = false,
+			disabled: disabledProp = false,
+			required: requiredProp,
 			readOnly = false,
-			invalid = false,
-			invalidText,
+			error = false,
 			status = "default",
 			resizable = true,
 			resize = "both",
@@ -109,22 +92,21 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 			useRowsHeight = true,
 			maxCount,
 			maxLength,
-			label,
-			optional = false,
-			optionalText,
-			visuallyHidden = false,
-			isLegend = false,
-			description,
 			className = "",
 			style,
 			onChange,
+			onBlur,
+			onInvalid,
 			"aria-describedby": ariaDescribedBy,
 			...restProps
 		},
 		forwardedRef,
 	) {
+		const field = useAtlField();
 		const fallbackId = useId();
-		const textareaId = id || fallbackId;
+		const textareaId = id || field?.fieldId || fallbackId;
+		const disabled = disabledProp || Boolean(field?.disabled);
+		const required = requiredProp ?? (field?.required || undefined);
 		const innerRef = useRef<HTMLTextAreaElement | null>(null);
 
 		const isControlled = value !== undefined;
@@ -133,34 +115,20 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 		);
 		const currentValue = isControlled ? String(value ?? "") : internalValue;
 
-		const resolvedStatus: TextAreaStatus = invalid ? "error" : status;
+		const native = useNativeValidation<HTMLTextAreaElement>({ onBlur, onInvalid });
+
+		const resolvedStatus: TextAreaStatus =
+			error || native.nativeInvalid || field?.status === "error" ? "error" : status;
 		const isSuccess = resolvedStatus === "success";
 		const isError = resolvedStatus === "error";
-
-		const hasLabel = label !== undefined && label !== null && label !== "";
-		const hasDescription =
-			hasLabel &&
-			description !== undefined &&
-			description !== null &&
-			description !== "";
-		const descriptionId = hasDescription
-			? `${textareaId}-description`
-			: undefined;
 
 		const currentLength = currentValue.length;
 		const isAtLimit = maxCount !== undefined && currentLength >= maxCount;
 		const counterId =
 			maxCount !== undefined ? `${textareaId}-counter` : undefined;
 
-		const hasInvalidText =
-			isError &&
-			invalidText !== undefined &&
-			invalidText !== null &&
-			invalidText !== "";
-		const invalidId = hasInvalidText ? `${textareaId}-error` : undefined;
-
 		const describedBy =
-			[ariaDescribedBy, descriptionId, counterId, invalidId]
+			[ariaDescribedBy, field?.describedBy, counterId]
 				.filter(Boolean)
 				.join(" ") || undefined;
 
@@ -184,6 +152,7 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 			if (!isControlled) {
 				setInternalValue(event.currentTarget.value);
 			}
+			native.revalidate(event.currentTarget);
 			onChange?.(event);
 		}
 
@@ -215,34 +184,16 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 
 		return (
 			<div className={rootClass}>
-				{(hasLabel || maxCount !== undefined) && (
-					<div className="header">
-						{hasLabel && (
-							<AtlLabel
-								htmlFor={textareaId}
-								descriptionId={descriptionId}
-								label={label}
-								optional={optional}
-								optionalText={optionalText}
-								visuallyHidden={visuallyHidden}
-								isLegend={isLegend}
-								disabled={disabled}
-								description={description}
-							/>
-						)}
-
-						{maxCount !== undefined && (
-							<span
-								id={counterId}
-								className={["counter", isAtLimit && "limit"]
-									.filter(Boolean)
-									.join(" ")}
-								aria-live="polite"
-							>
-								{currentLength}/{maxCount}
-							</span>
-						)}
-					</div>
+				{maxCount !== undefined && (
+					<span
+						id={counterId}
+						className={["counter", isAtLimit && "limit"]
+							.filter(Boolean)
+							.join(" ")}
+						aria-live="polite"
+					>
+						{currentLength}/{maxCount}
+					</span>
 				)}
 
 				<textarea
@@ -252,20 +203,17 @@ export const AtlTextArea = forwardRef<HTMLTextAreaElement, AtlTextAreaProps>(
 					value={currentValue}
 					rows={rows}
 					disabled={disabled}
+					required={required}
 					readOnly={readOnly}
 					maxLength={maxCount ?? maxLength}
 					aria-invalid={isError || undefined}
 					aria-describedby={describedBy}
 					onChange={handleChange}
+					onBlur={native.onBlur}
+					onInvalid={native.onInvalid}
 					style={inlineStyle}
 					{...restProps}
 				/>
-
-				{hasInvalidText && (
-					<p id={invalidId} className="error" role="alert">
-						{invalidText}
-					</p>
-				)}
 			</div>
 		);
 	},

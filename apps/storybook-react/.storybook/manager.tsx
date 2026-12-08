@@ -1,8 +1,14 @@
 import React, { useState } from "react";
 import { Select } from "storybook/internal/components";
 import { addons, types, useStorybookApi } from "storybook/manager-api";
+import { create } from "storybook/theming";
+import {
+  defaultConfig,
+  type TagBadgeParameters,
+} from "storybook-addon-tag-badges/manager-helpers";
 
-type Theme = "light" | "dark";
+// "system" follows the OS / browser preference via color-scheme: light dark.
+type Theme = "light" | "dark" | "system";
 type Direction = "ltr" | "rtl";
 
 const THEME_STORAGE_KEY = "atlas-sb-theme";
@@ -31,6 +37,19 @@ const MoonSvg = (
     />
   </svg>
 );
+
+const SystemSvg = (
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <circle cx="7" cy="7" r="5.25" stroke="currentColor" strokeWidth="1.3" />
+    <path d="M7 1.75a5.25 5.25 0 0 1 0 10.5Z" fill="currentColor" />
+  </svg>
+);
+
+const THEME_ICONS: Record<Theme, React.ReactElement> = {
+  system: SystemSvg,
+  light: SunSvg,
+  dark: MoonSvg,
+};
 
 const TransferSvg = (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -75,21 +94,22 @@ function readStored<T extends string>(key: string, fallback: T): T {
 function ThemeSelector() {
   const api = useStorybookApi();
   const [theme, setTheme] = useState<Theme>(() =>
-    readStored<Theme>(THEME_STORAGE_KEY, "light"),
+    readStored<Theme>(THEME_STORAGE_KEY, "system"),
   );
 
   return (
     <Select
       size="small"
       ariaLabel="Theme"
-      icon={theme === "dark" ? MoonSvg : SunSvg}
+      icon={THEME_ICONS[theme] ?? SystemSvg}
       defaultOptions={theme}
       options={[
+        { value: "system", title: "System", icon: SystemSvg },
         { value: "light", title: "Light", icon: SunSvg },
         { value: "dark", title: "Dark", icon: MoonSvg },
       ]}
       onSelect={(next) => {
-        const value = (next as Theme) || "light";
+        const value = (next as Theme) || "system";
         setTheme(value);
         try {
           sessionStorage.setItem(THEME_STORAGE_KEY, value);
@@ -148,4 +168,58 @@ addons.register("atlas/preview-controls", () => {
     match: ({ tabId }) => !tabId,
     render: () => <DirectionSelector />,
   });
+});
+
+// AtlChip colors for the manager, which has no Atlas tokens, so the token
+// values are written out. Warning: orange-100 / orange-700 (light),
+// orange-700 / yellow-400 (dark). Error: red-200 / red-500 (light),
+// brown-600 / red-400 (dark).
+const managerPrefersDark =
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+
+const chipWarning = managerPrefersDark
+  ? { background: "#8f4d00", ink: "#ffdd6d" }
+  : { background: "#fff5ea", ink: "#8f4d00" };
+
+const chipError = managerPrefersDark
+  ? { background: "#4c251b", ink: "#ff5252" }
+  : { background: "#ffd2d2", ink: "#e02d2d" };
+
+// Sidebar brand: project name plus a "Beta" chip in the AtlChip warning look.
+// brandTitle is rendered as HTML when no brandImage is set.
+const betaChip = `<span style="display:inline-block;margin-inline-start:8px;padding:2px 4px;border:1px solid ${chipWarning.ink};border-radius:100px;background:${chipWarning.background};color:${chipWarning.ink};font-size:12px;font-weight:400;line-height:1.2;vertical-align:middle">Beta</span>`;
+
+// Status badges (storybook-addon-tag-badges): alpha uses the error chip;
+// other tags keep the addon's defaults.
+addons.setConfig({
+  theme: create({
+    base: managerPrefersDark ? "dark" : "light",
+    brandTitle: `Design Atlas${betaChip}`,
+    brandUrl: "./",
+  }),
+  tagBadges: [
+    {
+      tags: "alpha",
+      badge: {
+        text: "Alpha",
+        shortText: "α",
+        style: {
+          backgroundColor: chipError.background,
+          borderColor: chipError.ink,
+          color: chipError.ink,
+          borderRadius: "100px",
+          fontSize: "12px",
+          fontWeight: 400,
+          lineHeight: 1.2,
+          padding: "2px 4px",
+        },
+        tooltip: {
+          title: "Alpha",
+          desc: "API and look can still change.",
+        },
+      },
+    },
+    ...defaultConfig,
+  ] satisfies TagBadgeParameters,
 });

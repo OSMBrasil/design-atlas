@@ -6,7 +6,7 @@ description: Figma Make and Figma MCP integration skill for Design Atlas. Config
 # Atlas Figma Make & Figma MCP Skill
 
 ## Mission
-Connect **Design Atlas** (`@design-atlas/mcp`) with **Figma Make** and **Figma MCP** so designs, variables, and prototypes stay synchronized with Atlas tokens, Svelte components, and React components.
+Connect **Design Atlas** (`@design-atlas/mcp`) with **Figma Make** and **Figma MCP** so designs, variables, and prototypes stay synchronized with Atlas tokens and React components.
 
 ## Repository Documentation Links
 - [Dual MCP Client Config Example](../../.mcp.json.example)

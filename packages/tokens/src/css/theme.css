@@ -1,0 +1,13 @@
+/*
+ * CSS-only tokens (Figma variables cannot hold composite borders).
+ * Edit here; appended to packages/css/src/theme.css by the tokens build.
+ */
+:root {
+  /* border style */
+  --border-style-base: var(--border-width-04) solid var(--border-color-base);
+  --border-style-accent: var(--border-width-1) solid var(--border-color-accent);
+  --border-style-focus: var(--border-width-2) solid var(--border-color-accent);
+  --border-style-active: var(--border-width-1) solid var(--border-color-accent);
+  --border-style-error: var(--border-width-1) solid var(--border-color-error);
+  --border-style-success: var(--border-width-1) solid var(--border-color-success);
+}

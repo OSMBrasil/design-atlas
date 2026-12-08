@@ -134,13 +134,15 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   // Create App.tsx with Button component
   console.log("🔧 Creating test component...");
   const appTsx = `
-import { Button } from '@design-atlas/react';
+import { AtlButton, AtlHeader } from '@design-atlas/react';
+import '@design-atlas/react/index.css';
 
 function App() {
   return (
     <div>
       <h1>Smoke Test</h1>
-      <Button>Test Button</Button>
+      <AtlHeader title="Smoke" />
+      <AtlButton>Test Button</AtlButton>
     </div>
   );
 }

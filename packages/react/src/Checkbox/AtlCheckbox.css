@@ -2,7 +2,7 @@
 .atl-checkbox {
 	display: inline-flex;
 	/* Avoid baseline alignment: the checked icon would otherwise shift the baseline and move the control. */
-	vertical-align: center;
+	vertical-align: top;
 	flex-direction: column;
 	gap: var(--spacing-4);
 	width: fit-content;
@@ -19,6 +19,9 @@
 			justify-content: center;
 			align-items: center;
 			flex-shrink: 0;
+			/* Optical centering: the label's ascender space makes a box centered on
+			   the line box read as sitting low next to the text. */
+			translate: 0 -1px;
 			height: var(--size-16);
 			width: var(--size-16);
 			padding: 0;
@@ -152,5 +155,20 @@
 			align-items: center;
 			gap: var(--spacing-4);
 		}
+	}
+}
+
+/* AtlCheckboxGroup */
+.atl-checkbox-group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-8);
+	padding-block-start: var(--spacing-8);
+
+	&.horizontal {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: var(--spacing-16);
+		padding-block-start: var(--spacing-16);
 	}
 }

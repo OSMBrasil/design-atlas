@@ -3,8 +3,10 @@ import { addons } from "storybook/preview-api";
 import { themes } from "storybook/theming";
 import "@design-atlas/css/atl-style.css";
 import "./preview.css";
+import { AtlasDocsContainer, DocsPage } from "./DocsPage";
 
-type Theme = "light" | "dark";
+// "system" follows the OS / browser preference via color-scheme: light dark.
+type Theme = "light" | "dark" | "system";
 type Direction = "ltr" | "rtl";
 
 const THEME_STORAGE_KEY = "atlas-sb-theme";
@@ -21,8 +23,8 @@ function readStored<T extends string>(key: string, fallback: T): T {
 
 let currentTheme: Theme =
   typeof window !== "undefined"
-    ? readStored<Theme>(THEME_STORAGE_KEY, "light")
-    : "light";
+    ? readStored<Theme>(THEME_STORAGE_KEY, "system")
+    : "system";
 
 let currentDirection: Direction =
   typeof window !== "undefined"
@@ -73,6 +75,12 @@ if (typeof document !== "undefined") {
   }
 }
 
+// The Docs page theme is picked once on load from the browser/OS preference
+// (Storybook does not switch it live; reload after changing the OS theme).
+const prefersDark =
+	typeof window !== "undefined" &&
+	window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+
 const preview: Preview = {
   tags: ["autodocs"],
   decorators: [
@@ -82,8 +90,15 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    options: {
+      storySort: {
+        method: "alphabetical",
+      },
+    },
     docs: {
-      theme: themes.dark,
+      theme: prefersDark ? themes.dark : themes.light,
+      page: DocsPage,
+      container: AtlasDocsContainer,
     },
     backgrounds: { disabled: true },
     a11y: {

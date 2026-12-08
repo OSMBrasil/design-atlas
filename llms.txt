@@ -4,7 +4,7 @@
 
 ## Naming Convention
 
-- Framework components (Svelte & React): `Atl*` PascalCase (e.g. `AtlButton`, `AtlAlert`, `AtlTextInput`)
+- React components: `Atl*` PascalCase (e.g. `AtlButton`, `AtlAlert`, `AtlTextInput`)
 - CSS classes: `.atl-*` kebab-case (e.g. `.atl-button`, `.atl-alert`, `.atl-field`)
 - Web Components (Custom Elements): `<atl-*>` kebab-case (e.g. `<atl-button>`, `<atl-alert>`)
 

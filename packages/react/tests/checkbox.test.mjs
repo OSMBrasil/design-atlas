@@ -2,7 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AtlCheckbox, getNextTristate } from "../dist/index.js";
+import {
+  AtlCheckbox,
+  AtlCheckboxGroup,
+  getNextTristate,
+} from "../dist/index.js";
 
 test("controlled: renders checked, unchecked, and indeterminate states", () => {
   const checkedHtml = renderToStaticMarkup(
@@ -89,14 +93,14 @@ test("readonly: sets aria-readonly and readonly class", () => {
   assert.match(html, /class="atl-checkbox readonly"/);
 });
 
-test("disabled + invalid: renders disabled, aria-invalid, aria-live='polite', and aria-describedby without role='alert'", () => {
+test("disabled + error: renders disabled, aria-invalid, aria-live='polite', and aria-describedby without role='alert'", () => {
   const html = renderToStaticMarkup(
     React.createElement(AtlCheckbox, {
       id: "cb-err",
       label: "Terms",
       disabled: true,
-      invalid: true,
-      invalidText: "This field is required.",
+      error: true,
+      errorText: "This field is required.",
     })
   );
   assert.match(html, /disabled=""/);
@@ -117,4 +121,23 @@ test("hideLabel: applies sr-only class to label", () => {
     })
   );
   assert.match(html, /class="label regular sr-only"/);
+});
+
+test("AtlCheckboxGroup: renders group role, orientation, and selected children", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(
+      AtlCheckboxGroup,
+      {
+        name: "layers",
+        orientation: "horizontal",
+        defaultSelected: ["roads"],
+      },
+      React.createElement(AtlCheckbox, { value: "roads", label: "Roads" }),
+      React.createElement(AtlCheckbox, { value: "water", label: "Water" }),
+    )
+  );
+  assert.match(html, /class="atl-checkbox-group horizontal"/);
+  assert.match(html, /role="group"/);
+  assert.match(html, /aria-checked="true"/);
+  assert.match(html, /aria-checked="false"/);
 });

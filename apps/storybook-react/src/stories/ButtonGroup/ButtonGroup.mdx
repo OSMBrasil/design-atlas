@@ -1,0 +1,37 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ButtonGroupStories from "./ButtonGroup.stories";
+
+<Meta of={ButtonGroupStories} />
+
+# ButtonGroup
+
+## Overview
+
+`AtlButtonGroup` places related `AtlButton` actions side by side and passes a shared `size` to them.
+
+<Canvas of={ButtonGroupStories.BasicUsage} />
+
+<Controls of={ButtonGroupStories.BasicUsage} />
+
+## Examples
+
+### Attached
+
+`attached` joins the buttons and shares their borders. Use it for a short set of equal actions.
+
+<Canvas of={ButtonGroupStories.Attached} />
+
+<Canvas of={ButtonGroupStories.AttachedIconOnly} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | — | Size for every button (a button's own `size` wins). |
+| `attached` | `boolean` | `false` | Joins buttons edge to edge. |
+| `ariaLabel` | `string` | — | Accessible name of the group. |
+
+## Accessibility
+
+- Renders `role="group"`; give it an `ariaLabel` when the purpose is not obvious.
+- For a choice between options, use `AtlToggleGroup` instead.

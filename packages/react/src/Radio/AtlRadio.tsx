@@ -1,6 +1,8 @@
 import React, { createContext, forwardRef, useContext, useId, useState } from "react";
 import { reportFill } from "@design-atlas/ms-icons";
+import { useAtlField } from "../Field";
 import { AtlIcon } from "../Icon";
+import { useNativeValidation } from "../utils/use-native-validation";
 import "./AtlRadio.css";
 
 interface AtlRadioGroupContextValue {
@@ -9,7 +11,10 @@ interface AtlRadioGroupContextValue {
 	disabled: boolean;
 	readOnly: boolean;
 	required: boolean;
-	invalid: boolean;
+	error: boolean;
+	/** Native validation state shared by every radio in the group. */
+	nativeInvalid: boolean;
+	setNativeInvalid: (invalid: boolean) => void;
 	selectValue: (value: string) => void;
 }
 
@@ -57,10 +62,10 @@ export interface AtlRadioGroupProps
 	 */
 	required?: boolean;
 	/**
-	 * Propagates invalid state to all radio options in the group.
+	 * Propagates error state to all radio options in the group.
 	 * @default false
 	 */
-	invalid?: boolean;
+	error?: boolean;
 	/**
 	 * Shared `name` attribute for native Arrow-key cycling; auto-generated when omitted.
 	 */
@@ -80,7 +85,7 @@ export const AtlRadioGroup = forwardRef<HTMLDivElement, AtlRadioGroupProps>(
 			disabled = false,
 			readOnly = false,
 			required = false,
-			invalid = false,
+			error = false,
 			name,
 			className = "",
 			children,
@@ -95,7 +100,9 @@ export const AtlRadioGroup = forwardRef<HTMLDivElement, AtlRadioGroupProps>(
 			defaultValue,
 		);
 		const currentValue = isControlled ? value : internalValue;
-		const isInvalid = !disabled && !readOnly && invalid;
+		const isError = !disabled && !readOnly && error;
+		// The browser validates a required group as a whole: share its state.
+		const [nativeInvalid, setNativeInvalid] = useState(false);
 
 		function selectValue(nextValue: string) {
 			if (disabled || readOnly) return;
@@ -122,7 +129,9 @@ export const AtlRadioGroup = forwardRef<HTMLDivElement, AtlRadioGroupProps>(
 					disabled,
 					readOnly,
 					required,
-					invalid: isInvalid,
+					error: isError,
+					nativeInvalid,
+					setNativeInvalid,
 					selectValue,
 				}}
 			>
@@ -158,14 +167,14 @@ export interface AtlRadioProps
 	 */
 	description?: React.ReactNode;
 	/**
-	 * Marks the radio button as invalid (`aria-invalid="true"`).
+	 * Marks the radio button as having an error (`aria-invalid="true"`).
 	 * @default false
 	 */
-	invalid?: boolean;
+	error?: boolean;
 	/**
-	 * Inline validation error message displayed when `invalid` is true.
+	 * Inline validation error message displayed when `error` is true.
 	 */
-	invalidText?: React.ReactNode;
+	errorText?: React.ReactNode;
 	/**
 	 * Visually hides the label while keeping it accessible to screen readers.
 	 * @default false
@@ -196,8 +205,8 @@ export const AtlRadio = forwardRef<HTMLInputElement, AtlRadioProps>(
 			disabled = false,
 			readOnly = false,
 			required = false,
-			invalid = false,
-			invalidText,
+			error = false,
+			errorText,
 			hideLabel = false,
 			visuallyHidden = false,
 			id,
@@ -207,22 +216,36 @@ export const AtlRadio = forwardRef<HTMLInputElement, AtlRadioProps>(
 			onClick,
 			onKeyDown,
 			onChange,
+			onBlur,
+			onInvalid,
 			"aria-describedby": ariaDescribedBy,
 			...restProps
 		},
 		ref,
 	) {
+		const field = useAtlField();
 		const fallbackId = useId();
 		const resolvedId = id || fallbackId;
 		const groupContext = useContext(AtlRadioGroupContext);
+		const native = useNativeValidation<HTMLInputElement>({
+			onBlur,
+			onInvalid,
+			report: groupContext
+				? (message) => groupContext.setNativeInvalid(message !== null)
+				: undefined,
+		});
 
 		const isDisabled = disabled || Boolean(groupContext?.disabled);
 		const isReadOnly = readOnly || Boolean(groupContext?.readOnly);
-		const isRequired = required || Boolean(groupContext?.required);
+		const isRequired =
+			required || Boolean(groupContext?.required) || Boolean(field?.required);
+		const nativeInvalid = groupContext
+			? groupContext.nativeInvalid
+			: native.nativeInvalid;
 		const isError =
 			!isDisabled &&
 			!isReadOnly &&
-			(invalid || Boolean(groupContext?.invalid));
+			(error || Boolean(groupContext?.error) || nativeInvalid);
 
 		const useGroup = Boolean(groupContext) && value !== undefined;
 		const isControlledStandalone = !useGroup && checked !== undefined;
@@ -247,9 +270,9 @@ export const AtlRadio = forwardRef<HTMLInputElement, AtlRadioProps>(
 			: undefined;
 		const hasErrorMessage =
 			isError &&
-			invalidText !== undefined &&
-			invalidText !== null &&
-			invalidText !== "";
+			errorText !== undefined &&
+			errorText !== null &&
+			errorText !== "";
 		const errorId = hasErrorMessage ? `${resolvedId}-error` : undefined;
 		const resolvedDescribedBy =
 			[ariaDescribedBy, descriptionId, errorId].filter(Boolean).join(" ") ||
@@ -296,6 +319,7 @@ export const AtlRadio = forwardRef<HTMLInputElement, AtlRadioProps>(
 			} else if (!isControlledStandalone) {
 				setInternalChecked(event.currentTarget.checked);
 			}
+			native.revalidate(event.currentTarget);
 			onChange?.(event);
 		}
 
@@ -319,6 +343,8 @@ export const AtlRadio = forwardRef<HTMLInputElement, AtlRadioProps>(
 							onClick={handleClick}
 							onKeyDown={handleKeyDown}
 							onChange={handleChange}
+							onBlur={native.onBlur}
+							onInvalid={native.onInvalid}
 							{...restProps}
 						/>
 					</span>
@@ -349,7 +375,7 @@ export const AtlRadio = forwardRef<HTMLInputElement, AtlRadioProps>(
 						{hasErrorMessage && (
 							<div id={errorId} className="error">
 								<AtlIcon icon={reportFill} size="16px" />
-								<span>{invalidText}</span>
+								<span>{errorText}</span>
 							</div>
 						)}
 					</div>

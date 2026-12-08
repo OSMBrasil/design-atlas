@@ -1,16 +1,16 @@
 # @design-atlas/mcp
 
-Model Context Protocol (MCP) server for the **Design Atlas** design system (OpenStreetMap). Inspired by [`carbon-design-system/carbon-mcp`](https://github.com/carbon-design-system/carbon-mcp), it gives AI coding agents and Figma Make direct, structured access to Atlas design tokens, Svelte & React components, documentation, and code auditing.
+Model Context Protocol (MCP) server for the **Design Atlas** design system (OpenStreetMap). Inspired by [`carbon-design-system/carbon-mcp`](https://github.com/carbon-design-system/carbon-mcp), it gives AI coding agents and Figma Make direct, structured access to Atlas design tokens, React components, documentation, and code auditing.
 
 ## Tools
 
 | Tool | Description |
 | :--- | :--- |
 | `docs_search` | Search component guidelines, style guides, token docs, and ADRs in `apps/docs`. |
-| `code_search` | Retrieve component source code, props, and CSS custom properties across `@design-atlas/svelte`, `@design-atlas/react`, and `@design-atlas/css`. |
+| `code_search` | Retrieve component source code, props, and CSS custom properties across `@design-atlas/react` and `@design-atlas/css`. |
 | `tokens_search` | Query `packages/tokens/tokens.json` and CSS variables (`--bgn-*`, `--color-*`, `--spacing-*`) including WCAG `AA`/`AAA` annotations. |
-| `code_audit` | Audit Svelte, React, HTML, or CSS against Atlas rules (no hardcoded hex colors, no non-Atlas Tailwind color classes, Material Symbols icons, `aria-label` on icon-only buttons). |
-| `components_inventory` | Inspect cross-framework parity between `@design-atlas/svelte` and `@design-atlas/react`. |
+| `code_audit` | Audit React, HTML, or CSS against Atlas rules (no hardcoded hex colors, no non-Atlas Tailwind color classes, Material Symbols icons, `aria-label` on icon-only buttons). |
+| `components_inventory` | List `@design-atlas/react` components and which ones have a docs page. |
 
 ## Quick Start
 

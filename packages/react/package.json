@@ -13,9 +13,13 @@
       "require": "./dist/index.cjs"
     },
     "./styles.css": "./dist/index.css",
-    "./dist/index.css": "./dist/index.css"
+    "./dist/index.css": "./dist/index.css",
+    "./index.css": "./dist/index.css",
+    "./package.json": "./package.json"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
     "dist",
     "README.md",
@@ -59,7 +63,12 @@
     "url": "git+https://github.com/OSMBrasil/design-atlas.git",
     "directory": "packages/react"
   },
+  "homepage": "https://github.com/OSMBrasil/design-atlas/tree/main/packages/react#readme",
+  "bugs": {
+    "url": "https://github.com/OSMBrasil/design-atlas/issues"
+  },
   "dependencies": {
+    "@design-atlas/i18n": "workspace:*",
     "@design-atlas/ms-icons": "workspace:*",
     "radix-ui": "^1.8.1"
   }

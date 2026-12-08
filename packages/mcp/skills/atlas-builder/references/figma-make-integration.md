@@ -19,14 +19,14 @@ Figma Make allows connecting external MCP servers via Custom Connectors so Figma
    - Enable the tools: `docs_search`, `code_search`, `tokens_search`, `code_audit`, `components_inventory`.
 
 ## Direction B: Connect Figma MCP + Design Atlas MCP Together in Your IDE
-When translating Figma Make or Figma Design frames into React or Svelte code in Cursor, VS Code, or Claude Code, configure **both** servers in `.mcp.json` (see `.mcp.json.example` at the repo root):
-- `design-atlas` (local `stdio`): provides Atlas tokens, Svelte/React components, and `code_audit`.
+When translating Figma Make or Figma Design frames into React code in Cursor, VS Code, or Claude Code, configure **both** servers in `.mcp.json` (see `.mcp.json.example` at the repo root):
+- `design-atlas` (local `stdio`): provides Atlas tokens, React components, and `code_audit`.
 - `figma-remote` (`https://mcp.figma.com/mcp`) or `figma-desktop` (`http://127.0.0.1:3845/mcp`): provides live Figma node context, variables, and Figma Make project resources.
 
 ### Recommended Prompting Workflow
 1. Paste a Figma Design or Figma Make frame link in your AI IDE.
 2. Ask the agent to fetch the Figma node context via Figma MCP.
-3. Instruct the agent (via `atlas-builder` skill) to map Figma variables to `tokens_search`, check component availability via `components_inventory`, and validate the generated React/Svelte code with `code_audit`.
+3. Instruct the agent (via `atlas-builder` skill) to map Figma variables to `tokens_search`, check component availability via `components_inventory`, and validate the generated React code with `code_audit`.
 
-## Code Connect Readiness (React & Svelte)
+## Code Connect Readiness (React)
 When `@design-atlas/react` components are implemented, add `*.figma.tsx` Code Connect files (following Carbon's pattern) so Figma Dev Mode and Figma MCP emit `@design-atlas/react` imports directly.

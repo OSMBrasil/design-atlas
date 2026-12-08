@@ -1,0 +1,105 @@
+/* AtlToggleButton and AtlToggleGroup */
+.atl-toggle-button,
+.atl-toggle-group > .item {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--spacing-8);
+	min-height: var(--dimension-40);
+	padding-block: 0;
+	padding-inline: var(--spacing-16);
+	border: var(--border-width-1) solid transparent;
+	border-radius: var(--border-radius-4);
+	background-color: transparent;
+	color: var(--color-base);
+	font-size: var(--font-size-16);
+	font-weight: var(--font-weight-semibold);
+	line-height: 1;
+	cursor: var(--cursor-pointer);
+
+	&:hover {
+		background-color: var(--bgn-surface-hover);
+		color: var(--color-base-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--border-width-2) solid var(--border-color-focus);
+		outline-offset: var(--border-width-2);
+	}
+
+	&[data-state="on"] {
+		background-color: var(--bgn-foreground);
+		color: light-dark(var(--olive-700), var(--olive-100));
+	}
+
+	&.sm {
+		min-height: var(--dimension-32);
+		padding-inline: var(--spacing-12);
+		font-size: 0.875rem; /* no 14px font-size token yet */
+	}
+
+	&.lg {
+		min-height: var(--dimension-48);
+		padding-inline: var(--spacing-24);
+	}
+
+	&.icon-only {
+		width: var(--dimension-40);
+		padding-inline: 0;
+
+		&.sm {
+			width: var(--dimension-32);
+		}
+
+		&.lg {
+			width: var(--dimension-48);
+		}
+	}
+
+	&:disabled,
+	&[data-disabled] {
+		background-color: transparent;
+		color: var(--color-disable);
+		cursor: var(--cursor-not-allowed);
+		pointer-events: none;
+	}
+}
+
+/* Standalone toggle: outlined so it reads as a button at rest. */
+.atl-toggle-button {
+	border-color: var(--border-color-base);
+
+	&[data-state="on"] {
+		border-color: var(--border-color-accent);
+	}
+
+	&:disabled {
+		border-color: var(--border-color-disable);
+	}
+}
+
+.atl-toggle-group {
+	display: inline-flex;
+	gap: var(--spacing-2);
+	width: fit-content;
+	padding: var(--spacing-2);
+	border: var(--border-width-1) solid var(--border-color-base);
+	border-radius: var(--border-radius-4);
+
+	> .item {
+		border-radius: var(--border-radius-4);
+	}
+
+	/* Items sit inside the group's padding, so keep the outer height on scale. */
+	&.sm > .item {
+		min-height: calc(var(--dimension-32) - 2 * var(--spacing-2) - 2px);
+	}
+
+	&.md > .item {
+		min-height: calc(var(--dimension-40) - 2 * var(--spacing-2) - 2px);
+	}
+
+	&.lg > .item {
+		min-height: calc(var(--dimension-48) - 2 * var(--spacing-2) - 2px);
+	}
+}

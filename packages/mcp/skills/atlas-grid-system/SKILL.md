@@ -14,7 +14,6 @@ Build consistent, responsive layouts using Design Atlas spacing, sizing, and con
 - [Breakpoint Tokens (WIP — currently empty)](../../apps/docs/design-tokens/breakpoint.md)
 - [Content Overflow Guide](../../apps/docs/style-guide/content-overflow.md)
 - [Container Component Demo](../../apps/docs/components/demos/container.md)
-- [Container Svelte Implementation](../../packages/svelte/src/lib/AtlContainer.svelte)
 - [CSS Variables Source](../../packages/tokens/src/variables.css)
 
 ## Responsive 12-Column Grid Specification

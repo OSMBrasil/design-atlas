@@ -55,6 +55,12 @@ Focusable read-only guard (`aria-readonly="true"`) that blocks pointer and keybo
 
 <Canvas of={CheckboxStories.HiddenLabel} />
 
+### Checkbox Group
+
+Group related checkboxes with `AtlCheckboxGroup` and a semantic `<AtlLabel isLegend />` inside a `<fieldset>`.
+
+<Canvas of={CheckboxStories.CheckboxGroup} />
+
 ## Technical implementation
 
 ### Events
@@ -62,6 +68,7 @@ Focusable read-only guard (`aria-readonly="true"`) that blocks pointer and keybo
 | Component | Event (Callback Prop) | Payload | Description |
 | --- | --- | --- | --- |
 | `AtlCheckbox` | `onCheckedChange` | `(checked: CheckedState) => void` | Called whenever the checked state changes (`true \| false \| "indeterminate"`). |
+| `AtlCheckboxGroup` | `onSelectedChange` | `(selected: string[]) => void` | Called with the updated array of selected values when any option toggles. |
 
 ### Props
 
@@ -82,6 +89,13 @@ Focusable read-only guard (`aria-readonly="true"`) that blocks pointer and keybo
 | `AtlCheckbox` | `id` | `string` | auto-generated | Unique ID linking the checkbox control and `<label>`. |
 | `AtlCheckbox` | `name` | `string` | `undefined` | Native `name` attribute for form submission. |
 | `AtlCheckbox` | `value` | `string` | `"on"` | Native form value when checked. |
+| `AtlCheckboxGroup` | `selected` | `string[]` | `undefined` | Controlled array of selected option values. |
+| `AtlCheckboxGroup` | `defaultSelected` | `string[]` | `[]` | Initial selected option values when uncontrolled. |
+| `AtlCheckboxGroup` | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Layout direction of the checkbox options. |
+| `AtlCheckboxGroup` | `disabled` | `boolean` | `false` | Disables all checkboxes in the group. |
+| `AtlCheckboxGroup` | `readonly` | `boolean` | `false` | Makes all checkboxes in the group read-only. |
+| `AtlCheckboxGroup` | `invalid` | `boolean` | `false` | Propagates invalid state to all checkboxes in the group. |
+| `AtlCheckboxGroup` | `name` | `string` | `undefined` | Shared `name` attribute propagated to child checkboxes. |
 
 ## Keyboard Navigation
 

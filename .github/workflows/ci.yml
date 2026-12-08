@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/svelte-5-runes, form-controls]
+    branches: [main, develop, react-components]
   pull_request:
-    branches: [main, feat/svelte-5-runes, form-controls]
+    branches: [main, develop, react-components]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -35,14 +35,5 @@ jobs:
       - name: Build packages
         run: pnpm -r build
 
-      - name: Run Svelte contract & SSR tests
-        run: pnpm --filter @design-atlas/svelte test
-
-      - name: Check Svelte API with sveld
-        run: pnpm --filter @design-atlas/svelte check:api
-
-      - name: Install Playwright Chromium for Storybook tests
-        run: pnpm --filter @design-atlas/storybook exec playwright install --with-deps chromium
-
-      - name: Run Storybook interaction & axe accessibility tests
-        run: pnpm test:storybook
+      - name: Test React package
+        run: pnpm --filter @design-atlas/react test

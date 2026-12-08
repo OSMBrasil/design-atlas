@@ -1,0 +1,18 @@
+/* AtlAvatarGroup */
+.atl-avatar-group {
+	display: inline-flex;
+	align-items: center;
+
+	/* Each avatar overlaps the next (8 / 16 / 24px). */
+	&.sm > .atl-avatar:not(:last-child) {
+		margin-inline-end: calc(var(--dimension-8) * -1);
+	}
+
+	&.md > .atl-avatar:not(:last-child) {
+		margin-inline-end: calc(var(--dimension-16) * -1);
+	}
+
+	&.lg > .atl-avatar:not(:last-child) {
+		margin-inline-end: calc(var(--dimension-24) * -1);
+	}
+}

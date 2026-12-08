@@ -1,0 +1,10 @@
+{
+  "tokenSetOrder": [
+    "core/global",
+    "theme/light",
+    "theme/dark",
+    "screens/desktop",
+    "screens/tablet",
+    "screens/phone"
+  ]
+}

@@ -5,7 +5,7 @@
 	width: 100%;
 	max-width: var(--size-416);
 
-	> .control {
+	>.control {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--spacing-8);
@@ -17,7 +17,7 @@
 		background-color: transparent;
 		transition: border-color 0.2s;
 
-		> .input {
+		>.input {
 			flex: 1 1 auto;
 			min-width: 0;
 			width: 100%;
@@ -31,12 +31,15 @@
 			outline: none;
 
 			&::placeholder {
-				color: var(--color-disable);
+				color: var(--color-subtle);
 			}
 		}
 
-		> .counter {
+		>.counter {
+			display: inline-flex;
+			align-items: center;
 			flex-shrink: 0;
+			margin: 0;
 			font-size: var(--font-size-12);
 			line-height: 1;
 			color: var(--color-base);
@@ -47,7 +50,7 @@
 			}
 		}
 
-		> .icon {
+		>.icon {
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
@@ -57,71 +60,40 @@
 			color: var(--color-base);
 			pointer-events: none;
 		}
-
-		> .clear {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			flex-shrink: 0;
-			width: var(--size-24);
-			height: var(--size-24);
-			padding: 0;
-			border: none;
-			border-radius: var(--border-radius-4);
-			background: transparent;
-			color: var(--color-base);
-			cursor: var(--cursor-pointer);
-
-			&:hover {
-				opacity: var(--opacity-80);
-			}
-
-			&:focus-visible {
-				outline: 2px solid var(--border-color-focus);
-				outline-offset: 1px;
-			}
-		}
 	}
 
-	&:not(.disabled):not(.readonly):not(.success):not(.error) > .control:hover {
+	&:not(.disabled):not(.readonly):not(.success):not(.error)>.control:hover {
 		border-color: var(--border-color-accent);
 	}
 
-	&:not(.disabled) > .control:focus-within {
+	&:not(.disabled):not(.readonly)>.control:focus-within {
 		border-color: var(--border-color-focus);
 		outline: 2px solid var(--border-color-focus);
 		outline-offset: -1px;
 	}
 
-	&.success > .control {
+	&.success>.control {
 		border-color: var(--border-color-success);
 	}
 
-	&.error > .control {
+	&.error>.control {
 		border-color: var(--border-color-error);
 	}
 
-	&.disabled > .control {
+	&.disabled>.control {
 		background-color: var(--bgn-base);
 		cursor: var(--cursor-not-allowed);
 
-		> .input {
+		>.input {
 			cursor: var(--cursor-not-allowed);
 		}
 
-		> .icon {
+		>.icon {
 			opacity: var(--opacity-30);
 		}
 	}
 
-	&.readonly > .control > .icon {
+	&.readonly>.control>.icon {
 		opacity: var(--opacity-50);
-	}
-
-	> .error {
-		margin: var(--spacing-4) 0 0;
-		font-size: var(--font-size-12);
-		line-height: var(--line-height-label);
-		color: var(--border-color-error);
 	}
 }

@@ -10,10 +10,11 @@ import {
 	checkCircleFill,
 	warningFill,
 	reportFill,
-	close as closeIcon,
 	type IconDefinition,
 } from "@design-atlas/ms-icons";
+import { AtlCloseButton } from "../CloseButton";
 import { AtlIcon } from "../Icon";
+import { useAtlLocale } from "../LocaleProvider";
 import "./AtlMessage.css";
 
 export type AtlMessageKind = "neutral" | "info" | "success" | "warning" | "error";
@@ -124,7 +125,7 @@ export const AtlMessage = forwardRef<HTMLDivElement, AtlMessageProps>(
 			subtitle,
 			icon = null,
 			allowUserDismiss = false,
-			dismissText = "Close",
+			dismissText,
 			fadeIn = false,
 			timeout = false,
 			role,
@@ -139,6 +140,8 @@ export const AtlMessage = forwardRef<HTMLDivElement, AtlMessageProps>(
 		},
 		forwardedRef,
 	) {
+		const { messages } = useAtlLocale();
+		const resolvedDismissText = dismissText ?? messages.alert.dismiss;
 		const isControlled = open !== undefined;
 		const [internalOpen, setInternalOpen] = useState(Boolean(defaultOpen));
 		const isOpen = isControlled ? Boolean(open) : internalOpen;
@@ -347,14 +350,10 @@ export const AtlMessage = forwardRef<HTMLDivElement, AtlMessageProps>(
 
 				{canDismiss && (
 					<div className="close">
-						<button
-							type="button"
-							className="button"
-							aria-label={dismissText}
+						<AtlCloseButton
+							closeText={resolvedDismissText}
 							onClick={() => dismiss(false)}
-						>
-							<AtlIcon icon={closeIcon} size="16px" />
-						</button>
+						/>
 					</div>
 				)}
 			</div>

@@ -25,7 +25,7 @@ test("AtlSelect renders combobox trigger, label, description, and placeholder", 
 	assert.match(html, /aria-describedby="country-description"/);
 });
 
-test("AtlSelect supports invalid, invalidText, icon, variant, and disabled", () => {
+test("AtlSelect supports error, errorText, icon, variant, and disabled", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(
 			AtlSelect,
@@ -33,8 +33,8 @@ test("AtlSelect supports invalid, invalidText, icon, variant, and disabled", () 
 				id: "role",
 				icon: "person",
 				variant: "active",
-				invalid: true,
-				invalidText: "Role is required",
+				error: true,
+				errorText: "Role is required",
 				disabled: true,
 			},
 			React.createElement(AtlSelectItem, { value: "admin" }, "Admin"),

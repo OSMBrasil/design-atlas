@@ -4,15 +4,15 @@ Refactor the input Figma design into accessible, production-ready React componen
 
 ## FIRST ACTIONS (MANDATORY)
 1. Call `@design-atlas/mcp` tools before writing any code:
-   - `components_inventory` to verify which components exist in `@design-atlas/react` vs `@design-atlas/svelte`.
-   - `code_search` for every component you plan to use or port from Svelte.
+   - `components_inventory` to verify which components exist in `@design-atlas/react`.
+   - `code_search` for every component you plan to use.
    - `tokens_search` for every color, spacing, border, and typography token.
    - `docs_search` for accessibility and usage rules.
 2. Do NOT inspect `node_modules` or guess token names in place of MCP calls.
 3. Include an `MCP-PROVENANCE` JSON block in your response mapping every Atlas symbol/token to the MCP tool call that retrieved it.
 
 ## STYLING & ACCESSIBILITY RULES
-- Follow the official naming convention: `Atl*` for React/Svelte components (`AtlButton`, `AtlAlert`), `.atl-*` for CSS classes (`.atl-button`), and `<atl-*>` for Web Components (`<atl-button>`).
+- Follow the official naming convention: `Atl*` for React components (`AtlButton`, `AtlAlert`), `.atl-*` for CSS classes (`.atl-button`), and `<atl-*>` for Web Components (`<atl-button>`).
 - Style exclusively with `@design-atlas/tokens/css` variables (`--bgn-*`, `--color-*`, `--spacing-*`, `--font-size-*`, `--border-radius-*`) and `@design-atlas/css` ADR-03 utility classes.
 - Use **native CSS nesting (`&`)** up to 3 levels deep; never emit `@mixin`, `@include`, or `$var:` Sass syntax.
 - Use **Google Material Symbols** for all icons.
