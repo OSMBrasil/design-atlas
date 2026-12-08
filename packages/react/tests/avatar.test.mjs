@@ -12,11 +12,11 @@ test("getAvatarInitials derives up to two initials", () => {
 	assert.equal(getAvatarInitials(undefined), "");
 });
 
-test("AtlAvatar renders initials fallback with size and shape classes", () => {
+test("AtlAvatar renders initials fallback with size class", () => {
 	const html = renderToStaticMarkup(
-		React.createElement(AtlAvatar, { name: "Ada Lovelace", size: "lg", shape: "square" }),
+		React.createElement(AtlAvatar, { name: "Ada Lovelace", size: "lg" }),
 	);
-	assert.match(html, /class="atl-avatar lg square bgn-surface"/);
+	assert.match(html, /class="atl-avatar lg"/);
 	assert.match(html, /role="img"/);
 	assert.match(html, /aria-label="Ada Lovelace"/);
 	assert.match(html, />AL</);
@@ -26,6 +26,14 @@ test("AtlAvatar renders custom fallback content", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlAvatar, { fallback: "?" }),
 	);
-	assert.match(html, /class="atl-avatar md circle bgn-surface"/);
+	assert.match(html, /class="atl-avatar md"/);
 	assert.match(html, />\?</);
+});
+
+test("AtlAvatar shows a person icon without name or fallback", () => {
+	const html = renderToStaticMarkup(
+		React.createElement(AtlAvatar, { "aria-label": "Guest" }),
+	);
+	assert.match(html, /class="atl-avatar md"/);
+	assert.match(html, /<svg[^>]*class="[^"]*person/);
 });

@@ -1,9 +1,9 @@
 import React, { forwardRef } from "react";
 import { Avatar } from "radix-ui";
+import { AtlIcon } from "../Icon";
 import "./AtlAvatar.css";
 
 export type AtlAvatarSize = "sm" | "md" | "lg";
-export type AtlAvatarShape = "circle" | "square";
 
 /**
  * Props for AtlAvatar.
@@ -19,7 +19,8 @@ export interface AtlAvatarProps
 	 */
 	name?: string;
 	/**
-	 * Custom fallback content (overrides the initials derived from `name`).
+	 * Custom fallback content. Overrides the initials derived from `name`;
+	 * with neither, a person icon is shown.
 	 */
 	fallback?: React.ReactNode;
 	/**
@@ -27,11 +28,6 @@ export interface AtlAvatarProps
 	 * @default "md"
 	 */
 	size?: AtlAvatarSize;
-	/**
-	 * Avatar shape.
-	 * @default "circle"
-	 */
-	shape?: AtlAvatarShape;
 	/**
 	 * Delay in milliseconds before rendering the fallback, avoiding a flash while the image loads.
 	 * @default 0
@@ -58,7 +54,7 @@ export function getAvatarInitials(name?: string): string {
 }
 
 /**
- * User avatar (`AtlAvatar`) with image and fallback, built on `radix-ui` `Avatar`.
+ * User avatar (`AtlAvatar`) with a photo, initials or a person icon, built on `radix-ui` `Avatar`.
  */
 export const AtlAvatar = forwardRef<HTMLSpanElement, AtlAvatarProps>(
 	function AtlAvatar(
@@ -67,7 +63,6 @@ export const AtlAvatar = forwardRef<HTMLSpanElement, AtlAvatarProps>(
 			name,
 			fallback,
 			size = "md",
-			shape = "circle",
 			fallbackDelayMs,
 			onLoadingStatusChange,
 			className = "",
@@ -75,10 +70,13 @@ export const AtlAvatar = forwardRef<HTMLSpanElement, AtlAvatarProps>(
 		},
 		ref,
 	) {
-		const rootClass = ["atl-avatar", size, shape, "bgn-surface", className]
+		const rootClass = ["atl-avatar", size, className]
 			.filter(Boolean)
 			.join(" ");
-		const fallbackContent = fallback ?? getAvatarInitials(name);
+		const initials = getAvatarInitials(name);
+		const fallbackContent =
+			fallback ??
+			(initials || <AtlIcon icon="person-fill" size="125%" className="person" />);
 
 		return (
 			<Avatar.Root
@@ -97,7 +95,7 @@ export const AtlAvatar = forwardRef<HTMLSpanElement, AtlAvatarProps>(
 					/>
 				) : null}
 				<Avatar.Fallback
-					className="fallback color-subtle semibold"
+					className="fallback"
 					delayMs={fallbackDelayMs}
 					aria-hidden={name ? true : undefined}
 				>

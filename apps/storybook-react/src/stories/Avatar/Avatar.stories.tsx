@@ -10,11 +10,9 @@ const meta = {
 		name: "Ada Lovelace",
 		src: "https://avatars.githubusercontent.com/u/9919?v=4",
 		size: "md",
-		shape: "circle",
 	},
 	argTypes: {
 		size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-		shape: { control: "inline-radio", options: ["circle", "square"] },
 	},
 } satisfies Meta<typeof AtlAvatar>;
 
@@ -28,18 +26,23 @@ export const Fallback: Story = {
 		<div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
 			<AtlAvatar name="Ada Lovelace" />
 			<AtlAvatar name="Broken image" src="https://invalid.example/x.png" />
-			<AtlAvatar fallback="?" aria-label="Unknown user" />
+			<AtlAvatar aria-label="Guest" />
 		</div>
 	),
 };
 
 export const Sizes: Story = {
 	render: () => (
-		<div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-			<AtlAvatar name="Ada Lovelace" size="sm" />
-			<AtlAvatar name="Ada Lovelace" size="md" />
-			<AtlAvatar name="Ada Lovelace" size="lg" />
-			<AtlAvatar name="Ada Lovelace" size="lg" shape="square" />
+		<div style={{ display: "grid", gridTemplateColumns: "repeat(3, max-content)", alignItems: "center", gap: "24px" }}>
+			<AtlAvatar size="lg" aria-label="Guest" />
+			<AtlAvatar size="md" aria-label="Guest" />
+			<AtlAvatar size="sm" aria-label="Guest" />
+			<AtlAvatar size="lg" name="Gustavo Soares" />
+			<AtlAvatar size="md" name="Gustavo Soares" />
+			<AtlAvatar size="sm" name="Gustavo Soares" />
+			<AtlAvatar size="lg" name="Ada Lovelace" src="https://avatars.githubusercontent.com/u/9919?v=4" />
+			<AtlAvatar size="md" name="Ada Lovelace" src="https://avatars.githubusercontent.com/u/9919?v=4" />
+			<AtlAvatar size="sm" name="Ada Lovelace" src="https://avatars.githubusercontent.com/u/9919?v=4" />
 		</div>
 	),
 };
