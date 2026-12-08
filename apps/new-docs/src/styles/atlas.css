@@ -400,3 +400,8 @@ h1#_top,
 	font-family: inherit;
 	text-wrap: nowrap;
 }
+
+/* Line the "On this page" heading up with the page title (h1). */
+.right-sidebar-panel {
+	padding-block-start: 2.5rem;
+}
