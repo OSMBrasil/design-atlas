@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react";
-import { AtlAvatar, type AtlAvatarSize } from "../Avatar/AtlAvatar";
+import { AtlAvatar, type AtlAvatarSize } from "./AtlAvatar";
 import "./AtlAvatarGroup.css";
 
 /**

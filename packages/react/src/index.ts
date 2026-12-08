@@ -1,7 +1,9 @@
-export { AtlAvatar, getAvatarInitials } from "./Avatar";
-export type { AtlAvatarProps, AtlAvatarSize } from "./Avatar";
-export { AtlAvatarGroup } from "./AvatarGroup";
-export type { AtlAvatarGroupProps } from "./AvatarGroup";
+export { AtlAvatar, AtlAvatarGroup, getAvatarInitials } from "./Avatar";
+export type {
+	AtlAvatarProps,
+	AtlAvatarSize,
+	AtlAvatarGroupProps,
+} from "./Avatar";
 export { AtlBadge } from "./Badge";
 export type { AtlBadgeProps, AtlBadgeVariant } from "./Badge";
 export { AtlButton } from "./Button";

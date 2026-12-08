@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AtlAvatar } from "@atlas/Avatar";
+import { AtlAvatar, AtlAvatarGroup } from "@atlas/Avatar";
 import avatarExample from "./avatar-example.png";
 
 const meta = {
@@ -46,4 +46,30 @@ export const Sizes: Story = {
 			<AtlAvatar size="sm" name="Rick Astley" src={avatarExample} />
 		</div>
 	),
+};
+
+const people = (
+	<>
+		<AtlAvatar name="Rick Astley" src={avatarExample} />
+		<AtlAvatar name="Rick Astley" src={avatarExample} />
+		<AtlAvatar name="Rick Astley" src={avatarExample} />
+		<AtlAvatar name="Rick Astley" src={avatarExample} />
+		<AtlAvatar name="Gustavo Soares" />
+		<AtlAvatar name="Ada Lovelace" />
+		<AtlAvatar name="Alan Turing" />
+	</>
+);
+
+export const Group: Story = {
+	render: () => (
+		<div style={{ display: "grid", gap: "32px", justifyItems: "start" }}>
+			<AtlAvatarGroup size="lg" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
+			<AtlAvatarGroup size="md" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
+			<AtlAvatarGroup size="sm" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
+		</div>
+	),
+};
+
+export const GroupWithoutMax: Story = {
+	render: () => <AtlAvatarGroup aria-label="Contributors">{people}</AtlAvatarGroup>,
 };
