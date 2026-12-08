@@ -170,10 +170,10 @@ addons.register("atlas/preview-controls", () => {
   });
 });
 
-// Status badges (storybook-addon-tag-badges). The alpha badge copies the
-// AtlChip "warning" look; the manager has no Atlas tokens, so the token
-// values are written out (light: orange-100 / orange-700, dark: orange-700 /
-// yellow-400). Other tags keep the addon's defaults.
+// AtlChip colors for the manager, which has no Atlas tokens, so the token
+// values are written out. Warning: orange-100 / orange-700 (light),
+// orange-700 / yellow-400 (dark). Error: red-200 / red-500 (light),
+// brown-600 / red-400 (dark).
 const managerPrefersDark =
   typeof window !== "undefined" &&
   window.matchMedia?.("(prefers-color-scheme: dark)").matches;
@@ -182,10 +182,16 @@ const chipWarning = managerPrefersDark
   ? { background: "#8f4d00", ink: "#ffdd6d" }
   : { background: "#fff5ea", ink: "#8f4d00" };
 
+const chipError = managerPrefersDark
+  ? { background: "#4c251b", ink: "#ff5252" }
+  : { background: "#ffd2d2", ink: "#e02d2d" };
+
 // Sidebar brand: project name plus a "Beta" chip in the AtlChip warning look.
 // brandTitle is rendered as HTML when no brandImage is set.
 const betaChip = `<span style="display:inline-block;margin-inline-start:8px;padding:2px 4px;border:1px solid ${chipWarning.ink};border-radius:100px;background:${chipWarning.background};color:${chipWarning.ink};font-size:12px;font-weight:400;line-height:1.2;vertical-align:middle">Beta</span>`;
 
+// Status badges (storybook-addon-tag-badges): alpha uses the error chip;
+// other tags keep the addon's defaults.
 addons.setConfig({
   theme: create({
     base: managerPrefersDark ? "dark" : "light",
@@ -199,9 +205,9 @@ addons.setConfig({
         text: "Alpha",
         shortText: "α",
         style: {
-          backgroundColor: chipWarning.background,
-          borderColor: chipWarning.ink,
-          color: chipWarning.ink,
+          backgroundColor: chipError.background,
+          borderColor: chipError.ink,
+          color: chipError.ink,
           borderRadius: "100px",
           fontSize: "12px",
           fontWeight: 400,

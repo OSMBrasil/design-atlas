@@ -18,6 +18,20 @@ export function DocsPage() {
 
 	return (
 		<>
+			<AtlMessage
+				kind="warning"
+				title="Beta docs"
+				inline={false}
+				style={{ marginBlockEnd: "16px" }}
+			>
+				You're viewing the docs for the beta version of Design Atlas, which
+				may contain features that have not been released yet. Design Atlas
+				users should visit the{" "}
+				<a href="https://design-atlas.vercel.app/" target="_blank" rel="noreferrer">
+					official docs
+				</a>
+				.
+			</AtlMessage>
 			<Title />
 			<Subtitle />
 			{isAlpha && (
