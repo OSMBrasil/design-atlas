@@ -405,3 +405,37 @@ h1#_top,
 .right-sidebar-panel {
 	padding-block-start: 2.5rem;
 }
+
+/*
+ * Wide-screen layout, VitePress-like: the article and the "On this page"
+ * column form one block centered in the space right of the left sidebar,
+ * with a 4rem gutter between them. Starlight's default centers the article
+ * on the whole viewport and glues the TOC to it.
+ */
+@media (min-width: 72rem) {
+	:root {
+		--atl-toc-width: 16rem;
+		--atl-toc-gutter: 4rem;
+	}
+
+	.right-sidebar-container {
+		width: calc(
+			var(--atl-toc-width) + var(--atl-toc-gutter) +
+				(100% - var(--atl-toc-width) - var(--atl-toc-gutter) - var(--sl-content-width) - 3rem) / 2
+		);
+	}
+
+	.right-sidebar {
+		width: var(--atl-toc-width);
+		margin-inline-start: var(--atl-toc-gutter);
+		border-inline-start: 0;
+	}
+
+	.right-sidebar-panel {
+		padding-inline: 0;
+	}
+
+	.content-panel .sl-container {
+		margin-inline-end: 0;
+	}
+}
