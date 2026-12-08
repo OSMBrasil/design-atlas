@@ -1,14 +1,15 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlAvatar } from "@atlas/Avatar";
+import avatarExample from "./avatar-example.png";
 
 const meta = {
 	title: "Components/Avatar",
 	component: AtlAvatar,
 	tags: ["autodocs"],
 	args: {
-		name: "Ada Lovelace",
-		src: "https://avatars.githubusercontent.com/u/9919?v=4",
+		name: "Rick Astley",
+		src: avatarExample,
 		size: "md",
 	},
 	argTypes: {
@@ -40,9 +41,9 @@ export const Sizes: Story = {
 			<AtlAvatar size="lg" name="Gustavo Soares" />
 			<AtlAvatar size="md" name="Gustavo Soares" />
 			<AtlAvatar size="sm" name="Gustavo Soares" />
-			<AtlAvatar size="lg" name="Ada Lovelace" src="https://avatars.githubusercontent.com/u/9919?v=4" />
-			<AtlAvatar size="md" name="Ada Lovelace" src="https://avatars.githubusercontent.com/u/9919?v=4" />
-			<AtlAvatar size="sm" name="Ada Lovelace" src="https://avatars.githubusercontent.com/u/9919?v=4" />
+			<AtlAvatar size="lg" name="Rick Astley" src={avatarExample} />
+			<AtlAvatar size="md" name="Rick Astley" src={avatarExample} />
+			<AtlAvatar size="sm" name="Rick Astley" src={avatarExample} />
 		</div>
 	),
 };
