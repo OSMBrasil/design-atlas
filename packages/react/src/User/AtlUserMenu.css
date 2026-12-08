@@ -56,10 +56,12 @@
 		cursor: var(--cursor-pointer);
 		outline: none;
 
-		/* Radix moves focus onto the item under the pointer, so the highlight
-		   (pointer and keyboard alike) is shown with a background, not a ring. */
 		&[data-highlighted] {
 			background-color: var(--bgn-surface-hover);
+		}
+
+		&:focus-visible {
+			box-shadow: inset 0 0 0 var(--border-width-2) var(--border-color-focus);
 		}
 
 		> .atl-user {
@@ -108,6 +110,10 @@
 				background-color: var(--bgn-surface-hover);
 			}
 
+			&:focus-visible {
+				outline: var(--border-width-2) solid var(--border-color-focus);
+				outline-offset: calc(var(--border-width-2) * -1);
+			}
 
 			> .icon {
 				display: inline-flex;
