@@ -55,7 +55,7 @@ test("AtlMenuButton renders trigger, overflow, and split combo modes", () => {
 			items: [{ label: "Share" }],
 		}),
 	);
-	assert.match(overflowHtml, /class="trigger icon-only"/);
+	assert.match(overflowHtml, /class="atl-button ghost neutral md icon-only"/);
 	assert.match(overflowHtml, /aria-label="More options"/);
 
 	const splitHtml = renderToStaticMarkup(
