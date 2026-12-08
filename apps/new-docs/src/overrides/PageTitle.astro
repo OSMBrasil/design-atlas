@@ -6,6 +6,7 @@
  * the right. Every other page keeps a plain title.
  */
 import { AtlChip } from '@design-atlas/react';
+import FrameworkChips from '~/components/header/FrameworkChips';
 import ComponentHeaderControls from '~/components/header/ComponentHeaderControls';
 
 const { entry, id } = Astro.locals.starlightRoute;
@@ -34,14 +35,7 @@ const chip = statusChip[status as keyof typeof statusChip];
 			<div class="meta">
 				<div class="tags">
 					<AtlChip kind={chip.kind}>{chip.label}</AtlChip>
-					{allFrameworks.map((name) => {
-						const available = frameworks.includes(name);
-						return (
-							<AtlChip className={available ? 'framework available' : 'framework unavailable'} iconLeft={available ? 'check' : 'cancel'} title={available ? `Available in ${name}` : `Not available in ${name} yet`}>
-								{name}
-							</AtlChip>
-						);
-					})}
+					<FrameworkChips client:load all={allFrameworks} available={frameworks} />
 				</div>
 				<ComponentHeaderControls client:load frameworks={frameworks} />
 			</div>
@@ -105,6 +99,7 @@ const chip = statusChip[status as keyof typeof statusChip];
 			> .tags {
 				:global(.framework.available > .icon) { color: var(--color-success); }
 				:global(.framework.unavailable > .icon) { color: var(--color-error); }
+				:global(.atl-tooltip > .trigger) { display: inline-flex; border-radius: 100px; }
 
 				display: flex;
 				flex-wrap: wrap;
