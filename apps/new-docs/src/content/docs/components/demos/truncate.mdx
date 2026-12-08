@@ -2,154 +2,90 @@
 title: "Truncate"
 ---
 
-import Message from '~/components/Message.astro';
+import DoDont from '~/components/DoDont.astro';
+import TruncateSandbox from '~/components/sandbox/TruncateSandbox';
+import * as D from '~/components/demos/TruncateDemos';
 
-Truncate clips text that exceeds its container, keeping layouts stable while offering ways to reveal the full content.
+Truncate shortens text that does not fit its space and adds an ellipsis, so the layout stays stable. It can also offer a way to read the full text.
 
-<Message kind="warning" title="Working in progress">
-
-This component is still under development. It is not yet available in releases of Atlas.
-
-</Message>
-
-## Overview
+<TruncateSandbox client:load />
 
 ### When to use Truncate
 
-Use Truncate when a string can grow beyond the space reserved for it and breaking the layout is worse than hiding part of the text: file paths, container image names, log lines, table cells, and card descriptions.
+Use Truncate when a string can be longer than its space and breaking the layout is worse than hiding part of it: file paths, addresses, table cells and card descriptions.
 
-- Use `clamp="front"` when the end of the string matters most (paths, URLs, identifiers).
-- Use `lines` above `1` for paragraph-like content where a few lines of context help.
-- Use `reveal="tooltip"` when the full text is occasional reference information.
-- Use `reveal="expand"` when readers are likely to need the full text in place.
+* Use `clamp="front"` when the end of the string matters most, such as paths and file names.
+* Use `lines` above 1 when a few lines of context help.
+* Use `reveal="tooltip"` when the full text is occasional reference information.
+* Use `reveal="expand"` when readers are likely to need the full text in place.
 
-### When not to use Truncate
+Do not truncate text that users must read to finish a task, such as error instructions or form validation. Do not truncate button or navigation labels; shorten the wording instead.
 
-- Do not truncate content the user must read to complete a task (error instructions, legal text, form validation). Show it in full or link to a detail view.
-- Do not truncate interactive labels such as button text or navigation items; shorten the wording instead.
-- Do not use Truncate to hide overflowing layout problems that should be fixed with responsive design.
-
-## About Truncate
-
-Truncate includes the following elements.
+### About Truncate
 
 #### Clipped text
+The text is cut with an ellipsis at the end, at the start (`clamp="front"`) or after a number of lines. Screen readers always read the full text.
 
-The text is clipped with an ellipsis at the end (single line), at the front (single line, `clamp="front"`), or after a fixed number of lines (`lines > 1`). The full text stays in the accessibility tree, so screen readers always read the complete content. Content is wrapped in `<bdi>` so mixed-direction strings keep their own directionality.
+<DoDont kind="do">Give the text a real width limit, such as a sized container or a table cell.</DoDont>
+<DoDont kind="dont">Avoid using Truncate to hide layout problems that responsive design should fix.</DoDont>
 
 #### Tooltip (optional)
+With `reveal="tooltip"`, cut text can receive focus and shows the full text on hover and focus.
 
-With `reveal="tooltip"`, clipped text becomes focusable and shows the full text in a tooltip on hover and focus. `Escape` hides it. Text that fits stays plain and out of the tab order.
+<DoDont kind="dont">Avoid the tooltip as the only way to read essential content; it does not work on touch screens.</DoDont>
 
 #### Expand button (optional)
-
-With `reveal="expand"`, a ghost button appears only while the text is clipped. It toggles between the full text and the clamp, with labels from the `truncate` locale messages (`View more` / `View less` in English, `Ver mais` / `Ver menos` in the example pt-BR catalog).
+With `reveal="expand"`, a "Show more" button appears only while the text is cut. It switches between the full and the short text.
 
 ## Examples
 
 ### Single line
 
-The default clips at the end of the line inside a width-constrained container.
+<D.EndDemo client:visible />
 
-```svelte
-<script>
-  import { AtlTruncate } from "@design-atlas/svelte";
-</script>
+### Front clamp
 
-<div style="max-width: 20rem;">
-  <AtlTruncate>
-    Deployment of revision 214 failed because the container image
-    registry.acme.dev/payments-api:2.4.1-rc3 exceeded the memory limit.
-  </AtlTruncate>
-</div>
-```
+The start of the string is cut, so the file name stays visible.
 
-### Front clamp for paths
+<D.FrontDemo client:visible />
 
-```svelte
-<AtlTruncate clamp="front">
-  /var/log/clusters/production/payments-api/pods/payments-api-7f9c8d6b4d-x2kql/container.log
-</AtlTruncate>
-```
+### Tooltip
+
+<D.TooltipDemo client:visible />
 
 ### Multiline with expand
 
-```svelte
-<AtlTruncate reveal="expand" lines={2}>
-  The nightly reconciliation job stopped after three retries because the
-  upstream billing service returned inconsistent invoice totals.
-</AtlTruncate>
-```
+<D.ExpandDemo client:visible />
 
-### Action on any element
-
-The `truncate` action applies the same clipping without wrapper markup. Wrap front-clamped text in `<bdi>`.
-
-```svelte
-<script>
-  import { truncate } from "@design-atlas/svelte";
-</script>
-
-<h4 use:truncate>Long heading that exceeds the available width</h4>
-<h4 use:truncate={{ clamp: "front" }}><bdi>/var/log/production/container.log</bdi></h4>
-<p use:truncate={{ lines: 3 }}>Long paragraph…</p>
-```
-
-### Inline use
-
-`tag="span"` needs a constrained wrapper inside a block ancestor so the surrounding line height is preserved.
-
-```svelte
-<p>
-  Rollout paused for image
-  <span style="display: inline-flex; max-width: 9rem; vertical-align: bottom;">
-    <AtlTruncate tag="span">registry.acme.dev/payments-api:2.4.1-rc3</AtlTruncate>
-  </span>
-  while health checks run.
-</p>
-```
-
-## Variants and states
-
-| Variant | Props | Behavior |
-| :---- | :---- | :---- |
-| End clamp (default) | `clamp="end"`, `lines={1}` | Ellipsis at the end of the line. |
-| Front clamp | `clamp="front"`, `lines={1}` | Ellipsis at the front; the end of the text stays visible. |
-| Multiline | `lines={n}` (n > 1) | Clamps after `n` lines, always from the end. |
-| Tooltip reveal | `reveal="tooltip"` | Clipped text is focusable; full text on hover/focus; `Escape` hides. |
-| Expand reveal | `reveal="expand"` | Ghost button toggles the clamp; bindable `expanded`. |
-| Expanded | `expanded={true}` | Clamp removed; button shows the collapse label. |
-
-## Styling
-
-Truncate uses the following `@design-atlas/css` tokens:
-
-- Text and tooltip: `--color-base`, `--color-inverse`, `--font-family-sans-serif`, `--font-size-12`, `--font-weight-regular`, `--line-height-paragraph`.
-- Focus outline: `--border-color-focus`, `--border-width-2`.
-- Tooltip geometry: `--spacing-4`, `--spacing-8`, `--dimension-240`, `--border-radius-4`.
-- Expand button spacing: `--spacing-4` (inherits all `AtlButton` ghost tokens).
-
-The clipping itself is applied as inline styles by the shared `truncate` action, so the component and the action always behave identically.
-
-## Content guidelines
-
-- Keep the meaningful part of the string visible: choose `clamp="front"` for paths and identifiers, `clamp="end"` for prose.
-- Prefer `reveal="expand"` over `reveal="tooltip"` on touch-first surfaces, where hover is unavailable.
-- Write expand/collapse labels that describe the action, not the content (`View more`, not `Details`).
-
-* **Do:** Give the truncated element a real width constraint (a sized container, table cell, or flex item).
-* **Do:** Use `tag="div"` when the slot content is a block element.
-* **Don't:** Truncate text inside another paragraph with the default `tag="p"`; paragraphs cannot nest.
-* **Don't:** Rely on the tooltip as the only way to read essential content.
+<DoDont kind="do">Prefer the expand button on touch-first pages, where hover is not available.</DoDont>
 
 ## Technical implementation
 
-See the [Truncate Storybook page](http://localhost:6006/?path=/docs/components-truncate--docs) for the full props, action parameters, slots, and accessibility tables (run `pnpm --filter @design-atlas/storybook dev` locally). Source code lives in [`packages/svelte/src/lib/Truncate/`](https://github.com/OSMBrasil/design-atlas/tree/main/packages/svelte/src/lib/Truncate).
+The text is wrapped in `<bdi>`, so strings in another writing direction keep their own direction. Use `tag="div"` when the content is a block element; the default `<p>` cannot hold other paragraphs.
+
+```tsx
+import { AtlTruncate } from '@design-atlas/react';
+```
+
+### AtlTruncate props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `clamp` | `"end" \| "front"` | `"end"` | Where the text is cut (single line only). |
+| `lines` | `number` | `1` | Number of visible lines. |
+| `reveal` | `"none" \| "tooltip" \| "expand"` | `"none"` | How to show the full text. |
+| `tag` | `string` | `"p"` | HTML element to render. |
+| `expanded` | `boolean` | | Controlled expanded state (`reveal="expand"`). |
+| `defaultExpanded` | `boolean` | `false` | Initial expanded state. |
+| `onExpandedChange` | `(expanded) => void` | | Called when the text expands or collapses. |
+| `expandText` | `string` | `"Show more"` | Label of the expand button. |
+| `collapseText` | `string` | `"Show less"` | Label of the collapse button. |
+| `tooltipAlign` | `TooltipDirection` | `"top"` | Side of the tooltip. |
 
 ## Keyboard navigation
 
 | Key | Function |
 | :---- | :---- |
-| <kbd>Tab</kbd> / <kbd>Shift</kbd> \+ <kbd>Tab</kbd> | Moves focus into or out of the clipped text when `reveal="tooltip"` and the text is clipped. |
-| <kbd>Escape</kbd> | Hides the tooltip while the clipped text is hovered or focused. |
-| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activates the focused expand/collapse button when `reveal="expand"`. |
+| <kbd>Tab</kbd> | Moves the focus to cut text with `reveal="tooltip"`, or to the expand button. |
+| <kbd>Esc</kbd> | Hides the tooltip. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Expands or collapses the text when the button has focus. |
