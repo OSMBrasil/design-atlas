@@ -45,8 +45,9 @@
 	&.lg {
 		gap: var(--spacing-16);
 
-		> .text {
-			gap: var(--spacing-4);
+		/* Name and caption sit together; the stats get a little room. */
+		> .text > .stats {
+			margin-block-start: var(--spacing-4);
 		}
 
 		> .text > .name {
