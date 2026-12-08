@@ -14,7 +14,7 @@ import avatarExample from "../Avatar/avatar-example.png";
 const meta = {
 	title: "Components/User",
 	component: AtlUser,
-	tags: ["autodocs"],
+	tags: ["autodocs", "alpha"],
 	args: { name: "Rick Astley", caption: "@rick_astley", src: avatarExample, size: "md" },
 	argTypes: {
 		size: { control: "inline-radio", options: ["sm", "md", "lg"] },

@@ -7,7 +7,7 @@ import avatarExample from "./avatar-example.png";
 const meta = {
 	title: "Components/Avatar",
 	component: AtlAvatar,
-	tags: ["autodocs"],
+	tags: ["autodocs", "alpha"],
 	args: {
 		name: "Rick Astley",
 		src: avatarExample,
