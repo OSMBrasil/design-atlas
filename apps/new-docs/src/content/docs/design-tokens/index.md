@@ -9,8 +9,7 @@ We use tokens:
   single source of truth instead of hard-coded style values or single-use variables
 - To ensure that only systematic decisions are used to style components and features
 
-Tokens can be used in several formats: CSS custom properties, Less variables, SCSS variables,
-ES6 variables and JSON files.
+The `@design-atlas/tokens` package provides the tokens as CSS custom properties (`@design-atlas/tokens/css`) and as a JSON file (`@design-atlas/tokens`). The `@design-atlas/css` package includes them too, together with the theme and utility classes.
 
 Each token category has a demo page where you can check each token's name and value, a demo of the
 token, and information about where the token value comes from.

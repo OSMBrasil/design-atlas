@@ -2,39 +2,31 @@
 title: "Box-shadow"
 ---
 
-## Shadow (shorthand)
+Shadows show depth: they lift an element above the surface of the page. Pair a shadow with a border to keep the edge of the element visible, especially in dark mode, where shadows are much less visible.
 
-Shadows are used to show depth on the surface of a page. Borders are used alongside shadows to further emphasize the edge of a shape, especially in dark mode, where shadows are far more subtle.
+Use a stronger shadow the higher an element sits above the page:
 
-The "light source" for these shadows is oriented between the top and center of the object which has the shadow applied. There are two levels of shadows in Codex represented as `small`, `medium`, and `large`.
+- **`shadow-sm`** for elements that rest just above the surface, such as cards and sticky headers.
+- **`shadow-md`** and **`shadow-lg`** for elements that open on top of the content next to their trigger, such as menus, popovers and tooltips.
+- **`shadow-xl`** and **`shadow-2xl`** for elements that cover the whole page or need extra attention, such as dialogs and toasts.
+- **`shadow-inner`** for pressed or sunken surfaces.
 
-- **Small** should be used for elements which other content disappears behind, and are on the lowest possible elevated plane, such as ProgressBars, toolbars, and collapsed headers.
-- **Medium** should be used for elements which appear overtop of other content, but are triggered from a directly related element on the page, such as Menus.
-- **Large** should be used for elements which appear overtop of an entire page or surface area, or require extra attention, such as Dialogs, Toasts, previews, and bottom sheets.
+Keep the level of an element when it opens inside another one. A menu inside a dialog still uses the menu's shadow.
 
-*Shadow levels should not change when a new plane is created. For example, a Menu which appears within a Dialog should still have a `medium` box-shadow.*
-
-
-| shadow                                                               | Token          | value     |
-| -------------------------------------------------------------------- | -------------- | ---------------- |
-| <div class="example" style="box-shadow: var(--shadow-sm);"></div>    | `shadow-sm`    | 0 4px 6px -1px rgb(0 0 0 / 0.1)     |
-| <div class="example" style="box-shadow: var(--shadow-md);"></div>    | `shadow-md`    | 0 10px 15px -3px rgb(0 0 0 / 0.1)   |
-| <div class="example" style="box-shadow: var(--shadow-xl);"></div>    | `shadow-xl`    | 0 20px 25px -5px rgb(0 0 0 / 0.1)   |
-| <div class="example" style="box-shadow: var(--shadow-2xl);"></div>   | `shadow-2xl`   | 0 25px 50px -12px rgb(0 0 0 / 0.25) |
-| <div class="example" style="box-shadow: var(--shadow-inner);"></div> | `shadow-inner` | 0 25px 50px -12px rgb(0 0 0 / 0.25) |
-
+| Shadow | Token | Value |
+| --- | --- | --- |
+| <div class="example" style="box-shadow: var(--shadow-sm);"></div> | `shadow-sm` | `2px 2px 2px 0 #0000001a` |
+| <div class="example" style="box-shadow: var(--shadow-md);"></div> | `shadow-md` | `0 4px 6px -1px #0000001a` |
+| <div class="example" style="box-shadow: var(--shadow-lg);"></div> | `shadow-lg` | `0 10px 15px -3px #0000001a` |
+| <div class="example" style="box-shadow: var(--shadow-xl);"></div> | `shadow-xl` | `0 20px 25px -5px #0000001a` |
+| <div class="example" style="box-shadow: var(--shadow-2xl);"></div> | `shadow-2xl` | `0 25px 50px -12px #00000040` |
+| <div class="example" style="box-shadow: var(--shadow-inner);"></div> | `shadow-inner` | `inset 0 4px 4px 0 #00000040` |
 
 <style>
-        .example {
-            width: 3rem;
-            height: 3rem;
-            border-radius: 0.25rem;
-            background-color: none;
-        }
-
-        .border {
-                border: var(--border-width-2) solid var(--border-color-base);
-                box-shadow: none;
-            }
-
+	.example {
+		width: 3rem;
+		height: 3rem;
+		border-radius: var(--border-radius-4);
+		background-color: var(--bgn-surface);
+	}
 </style>

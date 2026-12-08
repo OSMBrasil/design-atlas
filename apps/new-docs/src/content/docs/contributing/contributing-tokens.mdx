@@ -30,10 +30,10 @@ Atlas has two layers of tokens. See [Definition and structure](/design-tokens/de
 
 | Layer | Holds | Example |
 | --- | --- | --- |
-| Option tokens | Raw values with neutral names. | `olive-500` is `#57814c`. |
-| Decision tokens | A purpose, pointing to an option token. | `color-accent` uses `olive-500`. |
+| Global tokens | Raw values with neutral names. | `olive-500` is `#57814c`. |
+| Theme tokens | A purpose, pointing to a global token. | `color-accent` uses `olive-500`. |
 
-Most needs are met by a new decision token that points to an existing option. Add a new option token only when no value in the scale works. Decision tokens that change with the theme need a value for both light and dark.
+Most needs are met by a new theme token that points to an existing global token. Add a new global token only when no value in the scale works. Theme tokens that change with the theme need a value for both light and dark.
 
 Share the proposal in the issue and update it based on feedback. Resolve every open question before you hand it off.
 
@@ -49,8 +49,8 @@ Tokens are defined as JSON in `packages/tokens/src/tokens/`, split into sets:
 
 | Set | Use |
 | --- | --- |
-| `core/global` | Option tokens. |
-| `theme/light`, `theme/dark` | Decision tokens for each theme. |
+| `core/global` | Global tokens. |
+| `theme/light`, `theme/dark` | Theme tokens for each mode. |
 | `screens/desktop`, `screens/tablet`, `screens/phone` | Values that change with screen size. |
 
 Add the token to the right set, then build the package to generate the CSS variables:

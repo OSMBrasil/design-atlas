@@ -4,7 +4,7 @@ title: "Colors"
 
 For documentation on how all colors are applied, visit [Theme](/style-guide/theme/). 
 
-## base
+## Base
 <div class="color-card">
     <div class="color-card-wrapper">
       <div class="color start" style=
@@ -166,7 +166,7 @@ For documentation on how all colors are applied, visit [Theme](/style-guide/them
     </div>
   </div>
 
-## Indigo Geay
+## Indigo Gray
   <div class="color-card">
     <div class="color-card-wrapper">
       <div class="color start" style=
@@ -383,13 +383,13 @@ For documentation on how all colors are applied, visit [Theme](/style-guide/them
             "background: var(--pink-400);
             color: var(--black);">
             pink-400
-            <span class="hex">#f759b9</span>
+            <span class="hex">#f31f9f</span>
           </div>
           <div class="color" style=
             "background: var(--pink-500);
             color: var(--white);">
             pink-500
-            <span class="hex">#f759b9</span>
+            <span class="hex">#f31f9f</span>
           </div>
           <div class="color" style=
             "background: var(--pink-600);

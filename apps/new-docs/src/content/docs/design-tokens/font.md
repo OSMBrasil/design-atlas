@@ -18,6 +18,7 @@ title: "Font"
 | | `font-size-24`  | 24px (1.5rem)  |
 | | `font-size-32`  | 32px (2rem)    |
 | | `font-size-40`  | 40px (2.5rem)  |
+| | `font-size-48`  | 48px (3rem)    |
 | | `font-size-60`  | 60px (3.75rem) |
 | | `font-size-76`  | 76px (4.75rem) |
 | | `font-size-96`  | 96px (6rem)    |
@@ -34,7 +35,7 @@ title: "Font"
 
 ## Line height
 
-| Example      | Token           | PX (rem)       |
+| Example      | Token           | Value       |
 | ------------ | -------------- | ---------------- |
 | <p style="line-height: var(--line-height-header);"> The quick brown fox jumps over the lazy dog.</p>  | `line-height-header`  | 1.25 |
 | <p style="line-height: var(--line-height-paragraph);"> The quick brown fox jumps over the lazy dog.</p>  | `line-height-paragraph`  | 1.4 |
@@ -44,7 +45,7 @@ title: "Font"
 
 | Token                        | Value          | PX (rem)       |
 | ---------------------------- | -------------- | -------------- |
-| `parapgraph-spacing-body-sm` | `dimension-12` | 12px (0.75rem) |
+| `paragraph-spacing-body-sm` | `dimension-12` | 12px (0.75rem) |
 | `paragraph-spacing-body-md`  | `dimension-16` | 16px (1rem)    |
 
 ## Text decoration

@@ -1,5 +1,5 @@
 ---
-title: "Definition and Structure"
+title: "Definition and structure"
 ---
 
 import Message from '~/components/Message.astro';
@@ -47,13 +47,13 @@ scale.
 There are three types of tokens, depending on their function and level of
 abstraction:
 
-#### global tokens
-Option tokens are context-agnostic tokens that encapsulate the primitive visual
+#### Global tokens
+Global tokens are context-agnostic tokens that encapsulate the primitive visual
 foundations of the system. Their name does not reflect a specific use case,
-rather they use the simplest possible name. They have raw values, e.g.
-`olive-500: #57814c`
+rather they use the simplest possible name. They hold raw values, for example
+`olive-500: #57814c`.
 
-![option token naming scheme: category, name and value](/assets/design-tokens-overview/what-are-design-tokens-global-token.png)
+![global token naming scheme: category, name and value](/assets/design-tokens-overview/what-are-design-tokens-global-token.png)
 
 Global tokens are not used to style components. Their only purpose is to
 document raw values, and to be consumed by the next token typology: theme
@@ -61,7 +61,7 @@ tokens.
 
 <Message kind="warning" title="Prefix only in Figma">
 
-In Figma, Colors and Typography are used as prefixes to organize design tokens, but these prefixes are typically removed when the tokens are transformed into CSS variables
+In Figma, Colors and Typography are used as prefixes to organize design tokens, but these prefixes are removed when the tokens become CSS variables.
 
 </Message>
 
@@ -69,20 +69,21 @@ In Figma, Colors and Typography are used as prefixes to organize design tokens, 
 
 Theme tokens consume global tokens as values. They represent design decisions
 that can be reused to style system components. For this reason, theme tokens
-are documented in our [Theme token demo](/style-guide/theme/). They communicate their
-intended use case via their name (so are not agnostic, like option tokens), e.g.
-`border-color-accent`.
+are documented on the [Theme](/style-guide/theme/) page. Their name says what they are for
+(unlike global tokens), for example `border-color-accent`. Many theme tokens have a
+different value in light and dark mode.
 
-![decision token naming scheme: property, category and variant](/assets/design-tokens-overview/what-are-design-tokens-theme-token.png)
+![theme token naming scheme: property, category and variant](/assets/design-tokens-overview/what-are-design-tokens-theme-token.png)
 
-Decision tokens are used to style system components and elements.
+Theme tokens are the ones you use to style components and elements.
 
-#### Component decision tokens
+#### Component tokens
 In the context of Atlas, component tokens are used to document and define
 specific component styles that cannot be documented as shared decisions due to
 their single-use application. The names of component tokens include the name of
-the specific component and the property they define. Like decision tokens, they
-consume option tokens as values, e.g. `color-link-visited: purple-600`.
+the specific component and the property they define. Like theme tokens, they
+consume global tokens as values, for example `color-link-visited`, which uses
+`purple-600` in light mode.
 
 Component tokens embody exceptions, and are directly applied to style specific
 component properties. If a pattern arises (i.e. the component token can be used
@@ -98,9 +99,8 @@ designers can reuse the Atlas visual principles as Figma styles and variables wh
 
 <Message kind="info" title="Note">
 
-Please note that tokens are context-specific: use them accordingly to the
-intended purpose expressed by their name. E.g. Apply content colors only to
-text.
+Tokens are context-specific: use each one for the purpose its name states.
+For example, apply `color-*` tokens only to text and icons.
 
 </Message>
 
@@ -112,6 +112,5 @@ CSS properties.
 
 ![Design tokens when applied in code, here screenshot of primary button variant](/assets/design-tokens-overview/using-tokens.png)
 
-Please find all current design system token category demos in this section of
-the Atlas docs, starting at [Border](/design-tokens/border/) and ending at
-[Spacing](/design-tokens/spacing/).
+Every token category has its own page in this section, from
+[Border](/design-tokens/border/) to [Spacing](/design-tokens/spacing/).
