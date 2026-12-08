@@ -510,11 +510,11 @@ h1#_top,
 	}
 }
 .sl-markdown-content .sg-attribution {
-	margin-top: var(--spacing-48);
+	margin-top: var(--spacing-40);
 	padding-top: var(--spacing-16);
 	border-top: 1px solid var(--border-color-subtle);
 	color: var(--color-subtle);
-	font-size: var(--font-size-14);
+	font-size: 0.875rem; /* 14px; no --font-size-14 token yet */
 }
 .sl-markdown-content {
 	.cdx-docs-example { margin-block: var(--spacing-24); img { width: 100%; height: auto; } }
