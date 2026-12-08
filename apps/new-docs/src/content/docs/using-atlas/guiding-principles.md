@@ -2,69 +2,53 @@
 title: "Guiding principles"
 ---
 
-## Who we're serving
+## Who we serve
 
-### Set high accessibility, internationalization, and browser/device coverage standards
+### Everyone, in any language, on any device
 
-OpenStreetMap intends to serve everyone. We will follow [Wikimedia's accessibility principles](https://design.wikimedia.org/style-guide/design-principles_accessibility.html) and aim to support many languages.
+OpenStreetMap is made by and for people all over the world. Atlas sets a high bar for accessibility, internationalization and device support:
 
-Atlas follows MediaWiki's [browser support matrix](https://www.mediawiki.org/wiki/Compatibility#Browsers).
-Atlas supports the subset of the “Modern” support list, with the difference being that only
-ES6-compatible browsers are supported. This excludes Internet Explorer 11 and Safari 9 and 10.
+- **Accessibility.** Components aim for [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) level AA. See [Accessibility](/style-guide/accessibility/).
+- **Languages.** Every user-facing string can be translated, and every component works in right-to-left languages. See [Bidirectionality](/style-guide/bidirectionality/).
+- **Devices.** Components adapt to screen sizes from phones to desktops, and work with touch, mouse and keyboard.
+- **Browsers.** Atlas targets the current versions of evergreen browsers (Chrome, Edge, Firefox and Safari). It uses modern CSS, such as nesting and logical properties, so older browsers are not supported.
 
-Components should be thoughtfully designed and developed to work across device widths.
+### The OpenStreetMap community
 
-### Designed and built for the wider MediaWiki ecosystem
+Atlas is for the tools, websites and apps that the OpenStreetMap community builds: editors, map viewers, community portals and data tools. It stays free of any single product, so each project can adopt it without taking on another one's needs.
 
-We intend to serve those working both within MediaWiki (core, skins, and extensions) and in the
-wider ecosystem, including web-based tools, static web applications, Jamstack applications, and
-some of our mobile apps. Platform-agnosticism will enable us to use this library as we continue
-expanding this ecosystem.
+### People who use the library
 
-To keep our code flexible, we will aim to avoid entirely MediaWiki-specific components. When they
-can't be avoided, we will clearly denote and separate out the MediaWiki-specific parts.
+Building an interface with Atlas should be quick and pleasant, for beginners and experts alike. When a choice has to be made, the library takes on the complexity so the people using it do not have to.
 
-### Prioritize developer experience of library users
+## How we work together
 
-We want to make building user interfaces straightforward, fast, and enjoyable. We aim to serve users
-of varying experience levels and to reduce barriers to onboarding new users. When possible, we will
-prefer to house complexity in the library code rather than exposing it to the library user.
+### In the open
 
-## Collaboration principles
-
-### Transparency
-
-We work in the open and aim to provide consumers as much information as possible about what we're
-working on and how we're prioritizing that work.
+Planning, decisions and discussion happen in public on [GitHub](https://github.com/OSMBrasil/design-atlas). Important technical decisions are recorded as [architecture decisions](/using-atlas/adrs/).
 
 ### Enable rather than enforce
 
-The Atlas maintainers welcome contributions from everyone and wish to collaboratively build
-resources to enable others to easily contribute to the library.
+Contributions are welcome from everyone. We write down how things work so that new people can contribute without asking for permission first. See [Contributing](/contributing/).
 
-### Knowledge sharing rather than knowledge silos
+### Share knowledge
 
-Contributors should have support and access to resources that allow them to understand and influence
-the system's workflows, methodologies, standards, and infrastructure.
+Anyone should be able to understand and influence how Atlas is designed, built and released. Knowledge that lives only in one person's head is a risk for the project.
 
-## Code design patterns
+## How we write code
 
-### Composition over complexity
+### Small pieces that combine
 
-Smaller components are easier to understand and more reusable.
+Small components are easier to understand, test and reuse. Build larger patterns by combining them.
 
-### Clarity over brevity
+### Clear over clever
 
-It's better for code to be easily understandable than to be as short or as clever as possible.
+Code is read more often than it is written. Prefer the version that is easy to follow, even if it is longer.
 
-### Use existing patterns
+### Familiar patterns
 
-Sticking to patterns established in the wider front-end community enables more people to contribute.
-Following consistent patterns within the library makes the code easier to write, review, and
-maintain.
+Use patterns the wider front-end community already knows, such as [Radix UI](https://www.radix-ui.com/) primitives for interactive components, and stay consistent with the rest of the library. Familiar code is easier to write, review and maintain.
 
-### Keep the template simple
+### Accessible by default
 
-The template within [single file Svelte components (SFCs)](https://svelte.dev/docs/svelte/svelte-files)
-can be a tool to clearly illustrate what a component is and does. Consider moving everything but the
-most basic JavaScript code to the `<script>`.
+Keyboard support, focus handling and accessible names are part of every component from the start, not added later. Consumers should get an accessible result without extra work.

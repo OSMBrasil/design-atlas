@@ -2,6 +2,8 @@
 title: "ADR-02 - Adoption of Svelte as Frontend Framework"
 ---
 
+> **Note:** This decision is under review. [ADR: Move to React-first](https://github.com/OSMBrasil/design-atlas/issues/82) proposes making React the main framework. The current component library is `@design-atlas/react`; the Svelte library is kept on the `svelte-components` branch.
+
 **Date:** 31-05-2025  
 **Status:** accepted  
 

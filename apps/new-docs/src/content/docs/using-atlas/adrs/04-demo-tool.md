@@ -2,6 +2,8 @@
 title: "ADR-04: Demo tool"
 ---
 
+> **Note:** This decision is out of date. The documentation moved from VitePress to [Astro Starlight](https://starlight.astro.build/), with live examples from `@design-atlas/react`. See also [ADR: Move to React-first](https://github.com/OSMBrasil/design-atlas/issues/82).
+
 **Date:** 14-06-2025
 **Status:** Accepted
 
