@@ -3,12 +3,10 @@
  *
  * A component page wraps this in a small island (e.g. CheckboxSandbox.tsx) that passes the
  * component and a list of controls. The sandbox renders a live preview, a controls table
- * (props + slots + reading direction), generated JSX and a reset button.
+ * (props + slots), generated JSX and a reset button.
  */
-import React, { useEffect, useId, useMemo, useState } from "react";
+import React, { useId, useMemo, useState } from "react";
 import {
-  AtlRadio,
-  AtlRadioGroup,
   AtlSelect,
   AtlTextInput,
   AtlToggleSwitch,
@@ -100,10 +98,8 @@ export function Sandbox({
   const [values, setValues] = useState<Record<string, Value>>(() =>
     initialValues(controls),
   );
-  const pageDir = usePageDir();
-  const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
-  // Follow the direction select in the page header.
-  useEffect(() => setDir(pageDir), [pageDir]);
+  // Reading direction comes from the direction picker in the page header.
+  const dir = usePageDir();
   const [resetKey, setResetKey] = useState(0);
   const uid = useId();
 
@@ -119,7 +115,6 @@ export function Sandbox({
 
   const reset = () => {
     setValues(initialValues(controls));
-    setDir("ltr");
     setResetKey((k) => k + 1);
   };
 
@@ -187,19 +182,6 @@ export function Sandbox({
         <div className="cell head">Value</div>
         {section("Props", props)}
         {section("Slots", slots)}
-        <div className="cell name">Reading direction</div>
-        <div className="cell value">
-          <AtlRadioGroup
-            name={`${uid}-dir`}
-            orientation="horizontal"
-            value={dir}
-            onValueChange={(next) => setDir(next as "ltr" | "rtl")}
-            aria-label="Reading direction"
-          >
-            <AtlRadio value="ltr" label="Left to right (LTR)" />
-            <AtlRadio value="rtl" label="Right to left (RTL)" />
-          </AtlRadioGroup>
-        </div>
       </div>
     </div>
   );
