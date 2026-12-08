@@ -8,6 +8,12 @@
       "port": 6007
     },
     {
+      "name": "new-docs",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@design-atlas/new-docs", "dev", "--port", "4321"],
+      "port": 4321
+    },
+    {
       "name": "docs",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "@design-atlas/docs", "dev", "--port", "5173"],
