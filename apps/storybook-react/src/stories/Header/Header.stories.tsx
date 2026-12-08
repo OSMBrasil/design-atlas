@@ -173,6 +173,7 @@ export const LoggedIn: Story = {
 						currentAccountId={current}
 						onAccountSelect={setCurrent}
 						align="end"
+						size="sm"
 						actions={
 							<>
 								<AtlMenuItem icon="person_add" label="Add another account" />
