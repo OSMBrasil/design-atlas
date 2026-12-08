@@ -20,8 +20,14 @@
 		min-width: 0;
 		max-width: none;
 		margin-block-start: 0;
+		gap: var(--spacing-4);
 
-		.atl-label>.row>.text {
+		>.atl-label,
+		>.atl-label>.text {
+			color: var(--color-base);
+		}
+
+		>.atl-label>.text {
 			font-weight: var(--font-weight-regular);
 		}
 	}
