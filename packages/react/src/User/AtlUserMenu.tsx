@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from "react";
+import React, { forwardRef, useRef, useState } from "react";
 import { DropdownMenu, Tooltip } from "radix-ui";
 import { arrowDropDown, checkCircleFill } from "@design-atlas/ms-icons";
 import { AtlAvatar, type AtlAvatarSize } from "../Avatar/AtlAvatar";
@@ -119,11 +119,25 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 		const [innerOpen, setInnerOpen] = useState(defaultOpen ?? false);
 		const menuOpen = open ?? innerOpen;
 		const [tooltipOpen, setTooltipOpen] = useState(false);
+		// When the menu closes, focus returns to the trigger, which would open the
+		// tooltip again. Ignore that until the pointer enters or leaves the trigger,
+		// or focus moves away.
+		const suppressTooltip = useRef(false);
 
 		function handleMenuOpenChange(next: boolean) {
 			setInnerOpen(next);
-			if (next) setTooltipOpen(false);
+			setTooltipOpen(false);
+			if (!next) suppressTooltip.current = true;
 			onOpenChange?.(next);
+		}
+
+		function handleTooltipOpenChange(next: boolean) {
+			if (next && suppressTooltip.current) return;
+			setTooltipOpen(next);
+		}
+
+		function releaseTooltip() {
+			suppressTooltip.current = false;
 		}
 
 		const current =
@@ -135,7 +149,15 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 
 		const trigger = (
 			<DropdownMenu.Trigger asChild>
-				<button ref={ref} type="button" className="trigger" aria-label={label}>
+				<button
+					ref={ref}
+					type="button"
+					className="trigger"
+					aria-label={label}
+					onPointerEnter={releaseTooltip}
+					onPointerLeave={releaseTooltip}
+					onBlur={releaseTooltip}
+				>
 					<AtlAvatar
 						src={current?.src}
 						name={current?.name}
@@ -160,7 +182,7 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 						<Tooltip.Provider delayDuration={400}>
 							<Tooltip.Root
 								open={tooltipOpen && !menuOpen}
-								onOpenChange={setTooltipOpen}
+								onOpenChange={handleTooltipOpenChange}
 							>
 								<Tooltip.Trigger asChild>{trigger}</Tooltip.Trigger>
 								<Tooltip.Portal>
