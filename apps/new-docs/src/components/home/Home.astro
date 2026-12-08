@@ -1,0 +1,286 @@
+---
+/**
+ * New docs home page: hero with a live component preview, entry points by role,
+ * what every Atlas feature includes, and credits.
+ */
+import HomeShowcase from './HomeShowcase';
+
+const paths = [
+	{
+		title: 'Design',
+		text: 'Principles, color, typography and patterns for consistent OpenStreetMap interfaces.',
+		href: '/style-guide/',
+		cta: 'Read the style guide',
+	},
+	{
+		title: 'Build',
+		text: 'Accessible React components with live examples, props and code you can copy.',
+		href: '/components/',
+		cta: 'Browse components',
+	},
+	{
+		title: 'Style',
+		text: 'Design tokens for color, spacing, size and type that keep code in sync with Figma.',
+		href: '/design-tokens/',
+		cta: 'See the tokens',
+	},
+	{
+		title: 'Contribute',
+		text: 'Propose components, report issues and help shape Atlas with the community.',
+		href: '/contributing/',
+		cta: 'Start contributing',
+	},
+];
+
+const pillars = [
+	{ title: 'Accessible by default', text: 'Keyboard support, visible focus and screen reader names are part of every component.' },
+	{ title: 'Ready for any language', text: 'Layouts and icons work in right-to-left scripts and with long translated text.' },
+	{ title: 'Light and dark', text: 'Every token has a light and a dark value, so themes switch without extra work.' },
+	{ title: 'Open source', text: 'Built in the open with the OSM community, free to use and adapt.' },
+];
+---
+
+<div class="atl-home not-content">
+	<section class="hero">
+		<div class="intro">
+			<p class="eyebrow">Design system for OpenStreetMap</p>
+			<h1 class="title">Atlas</h1>
+			<p class="lead">
+				Components, design tokens and guidelines for building map tools that are consistent,
+				accessible and ready for every language.
+			</p>
+			<div class="cta">
+				<a class="btn primary" href="/using-atlas/accessing-atlas/">Get started</a>
+				<a class="btn secondary" href="/components/">Browse components</a>
+			</div>
+		</div>
+		<div class="preview" aria-label="Live example built with Atlas components">
+			<HomeShowcase client:load />
+		</div>
+	</section>
+
+	<section class="section">
+		<h2>Find your path</h2>
+		<ul class="paths">
+			{
+				paths.map((p) => (
+					<li>
+						<a class="path" href={p.href}>
+							<span class="path-title">{p.title}</span>
+							<span class="path-text">{p.text}</span>
+							<span class="path-cta">{p.cta} →</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="section">
+		<h2>Built into every component</h2>
+		<ul class="pillars">
+			{
+				pillars.map((p) => (
+					<li>
+						<span class="pillar-title">{p.title}</span>
+						<span class="pillar-text">{p.text}</span>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<p class="credits">
+		Atlas was inspired by <a href="https://doc.wikimedia.org/codex/latest/">Wikimedia Codex</a>, an
+		open-source design system by the Wikimedia Foundation. Some guidelines and design tokens were
+		adapted from Codex.
+	</p>
+</div>
+
+<style>
+	.atl-home {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-64, 4rem);
+		padding-block: var(--spacing-32) var(--spacing-48, 3rem);
+		color: var(--color-base);
+	}
+
+	.hero {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--spacing-32);
+		align-items: center;
+
+		@media (min-width: 64rem) {
+			grid-template-columns: 1.1fr 1fr;
+			gap: var(--spacing-48, 3rem);
+		}
+	}
+
+	.eyebrow {
+		margin: 0 0 var(--spacing-8);
+		color: var(--color-accent);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-semibold);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.title {
+		margin: 0;
+		color: var(--color-emphasized, var(--color-base));
+		font-size: clamp(3rem, 8vw, 4.5rem);
+		font-weight: var(--font-weight-bold);
+		line-height: 1.05;
+	}
+
+	.lead {
+		max-width: 34rem;
+		margin: var(--spacing-16) 0 0;
+		font-size: var(--font-size-20);
+		line-height: 1.5;
+	}
+
+	.cta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-12);
+		margin-top: var(--spacing-32);
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		height: var(--size-40);
+		padding-inline: var(--spacing-16);
+		border: var(--border-width-1) solid var(--border-color-accent, var(--color-accent));
+		border-radius: var(--border-radius-4);
+		font-weight: var(--font-weight-semibold);
+		text-decoration: none;
+
+		&.primary {
+			background-color: var(--bgn-accent, var(--color-accent));
+			color: var(--color-inverse);
+		}
+
+		&.secondary {
+			background-color: transparent;
+			color: var(--color-accent);
+		}
+
+		&:hover {
+			filter: brightness(0.95);
+		}
+
+		&:focus-visible {
+			outline: var(--border-width-2) solid var(--border-color-focus);
+			outline-offset: 2px;
+		}
+	}
+
+	.preview {
+		padding: var(--spacing-24);
+		background-color: var(--bgn-surface);
+		border: var(--border-width-1) solid var(--border-color-subtle);
+		border-radius: var(--border-radius-8, 8px);
+		box-shadow: var(--shadow-md);
+	}
+
+	.section > h2 {
+		margin: 0 0 var(--spacing-24);
+		font-size: var(--font-size-24);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.paths,
+	.pillars {
+		display: grid;
+		gap: var(--spacing-16);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	}
+
+	.path {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-8);
+		height: 100%;
+		padding: var(--spacing-24);
+		border: var(--border-width-1) solid var(--border-color-subtle);
+		border-radius: var(--border-radius-8, 8px);
+		color: var(--color-base);
+		text-decoration: none;
+		transition: border-color 0.15s ease;
+
+		&:hover {
+			border-color: var(--color-accent);
+
+			> .path-cta {
+				text-decoration: underline;
+			}
+		}
+
+		&:focus-visible {
+			outline: var(--border-width-2) solid var(--border-color-focus);
+			outline-offset: 2px;
+		}
+	}
+
+	.path-title,
+	.pillar-title {
+		font-size: var(--font-size-18, 1.125rem);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.path-text,
+	.pillar-text {
+		line-height: 1.5;
+	}
+
+	.path-cta {
+		margin-top: auto;
+		color: var(--color-accent);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.pillars > li {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-8);
+		padding-inline-start: var(--spacing-16);
+		border-inline-start: var(--border-width-2) solid var(--color-accent);
+	}
+
+	.credits {
+		margin: 0;
+		padding-top: var(--spacing-24);
+		border-top: var(--border-width-1) solid var(--border-color-subtle);
+		font-size: var(--font-size-14);
+		line-height: 1.5;
+
+		> a {
+			color: var(--color-accent);
+		}
+	}
+
+	.atl-home :global(.atl-home-showcase) {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-16);
+
+		> :global(.chips) {
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--spacing-8);
+		}
+
+		> :global(.actions) {
+			display: flex;
+			justify-content: flex-end;
+			gap: var(--spacing-8);
+		}
+	}
+</style>

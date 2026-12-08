@@ -14,6 +14,8 @@ const { title, description, status = 'stable', frameworks = ['React'] } = entry.
 /** Every framework Atlas targets; the ones a component does not ship in get an x. */
 const allFrameworks = ['React', 'Svelte', 'WebComponents'];
 const isComponent = id.startsWith('components/demos/');
+/** The home page draws its own hero. */
+const isHome = id === '' || id === 'index';
 
 const statusChip = {
 	stable: { label: 'Stable', kind: 'info' },
@@ -25,7 +27,7 @@ const chip = statusChip[status as keyof typeof statusChip];
 ---
 
 {
-	isComponent ? (
+	isHome ? null : isComponent ? (
 		<header class="atl-component-header">
 			<div class="intro">
 				<h1 id="_top">{title}</h1>

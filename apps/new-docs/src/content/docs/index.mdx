@@ -1,36 +1,9 @@
 ---
 title: Atlas
-description: Design System for OpenStreetMap.
+description: Design system for OpenStreetMap.
 template: splash
-hero:
-  tagline: Design System for OpenStreetMap.
-  actions:
-    - text: Start using
-      link: /using-atlas/accessing-atlas/
-      icon: right-arrow
-    - text: GitHub
-      link: https://github.com/OSMBrasil/design-atlas
-      icon: github
-      variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import Home from '~/components/home/Home.astro';
 
-<CardGrid>
-	<Card title="Svelte-Powered" icon="rocket">
-		Components optimized with Svelte for efficient rendering and zero runtime overhead.
-	</Card>
-	<Card title="Flexible Theming" icon="seti:css">
-		Native support for light/dark themes and customizations using design tokens.
-	</Card>
-	<Card title="Community-Driven" icon="heart">
-		Built collaboratively with the OSM community, open to contributions and adaptable to diverse
-		mapping needs.
-	</Card>
-</CardGrid>
-
----
-
-This project was inspired by [Wikimedia's Codex](https://doc.wikimedia.org/codex/latest/), an
-open-source design system developed by the Wikimedia Foundation. Many of the guidelines and Design
-Tokens in this Design System were adapted or reused from Codex.
+<Home />
