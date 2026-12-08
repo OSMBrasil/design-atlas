@@ -5,7 +5,7 @@
  * component and a list of controls. The sandbox renders a live preview, a controls table
  * (props + slots + reading direction), generated JSX and a reset button.
  */
-import React, { useId, useMemo, useState } from "react";
+import React, { useEffect, useId, useMemo, useState } from "react";
 import {
   AtlRadio,
   AtlRadioGroup,
@@ -16,6 +16,7 @@ import {
 import "@design-atlas/react/index.css";
 import "./Sandbox.css";
 import { DemoFrame } from "./DemoFrame";
+import { usePageDir } from "../header/pageDir";
 
 type Value = string | boolean;
 
@@ -99,7 +100,10 @@ export function Sandbox({
   const [values, setValues] = useState<Record<string, Value>>(() =>
     initialValues(controls),
   );
+  const pageDir = usePageDir();
   const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
+  // Follow the direction select in the page header.
+  useEffect(() => setDir(pageDir), [pageDir]);
   const [resetKey, setResetKey] = useState(0);
   const uid = useId();
 

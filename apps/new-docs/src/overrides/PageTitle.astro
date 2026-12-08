@@ -1,0 +1,145 @@
+---
+/**
+ * Starlight PageTitle override. Component pages get the Atlas component header
+ * (Figma: Alexandria, node 6054:6372): title and description, a divider, then
+ * status and framework chips on the left and framework / direction selects on
+ * the right. Every other page keeps a plain title.
+ */
+import { AtlChip } from '@design-atlas/react';
+import ComponentHeaderControls from '~/components/header/ComponentHeaderControls';
+
+const { entry, id } = Astro.locals.starlightRoute;
+const { title, description, status = 'stable', frameworks = ['React'] } = entry.data;
+const isComponent = id.startsWith('components/demos/');
+
+const statusChip = {
+	stable: { label: 'Stable', kind: 'info' },
+	beta: { label: 'Beta', kind: 'warning' },
+	alpha: { label: 'Alpha', kind: 'error' },
+	deprecated: { label: 'Deprecated', kind: 'default' },
+} as const;
+const chip = statusChip[status as keyof typeof statusChip];
+---
+
+{
+	isComponent ? (
+		<header class="atl-component-header">
+			<div class="intro">
+				<h1 id="_top">{title}</h1>
+				{description && <p class="description">{description}</p>}
+			</div>
+			<hr />
+			<div class="meta">
+				<div class="tags">
+					<AtlChip kind={chip.kind}>{chip.label}</AtlChip>
+					{frameworks.map((name: string) => (
+						<AtlChip iconLeft="check">{name}</AtlChip>
+					))}
+				</div>
+				<ComponentHeaderControls client:load frameworks={frameworks} />
+			</div>
+		</header>
+	) : (
+		<h1 id="_top">{title}</h1>
+	)
+}
+
+<style>
+	h1 {
+		margin-top: 1rem;
+		font-size: var(--sl-text-h1);
+		line-height: var(--sl-line-height-headings);
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+
+	.atl-component-header {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-12);
+		margin-top: 1rem;
+
+		> .intro {
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-4);
+			padding-block-end: var(--spacing-8);
+			color: var(--color-base);
+
+			> h1 {
+				margin: 0;
+				font-size: var(--font-size-48);
+				line-height: 1.25;
+				font-weight: var(--font-weight-semibold);
+				color: var(--color-base);
+			}
+
+			> .description {
+				margin: 0;
+				font-size: var(--font-size-16);
+				line-height: 1.4;
+			}
+		}
+
+		> hr {
+			width: 100%;
+			margin: 0;
+			border: 0;
+			border-top: var(--border-width-1) solid var(--border-color-subtle);
+		}
+
+		> .meta {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--spacing-8);
+
+			> .tags {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--spacing-8);
+			}
+		}
+	}
+
+	.atl-component-header :global(.selects) {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-8);
+
+		:global(.item) {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			height: 24px;
+			color: var(--color-base);
+			cursor: pointer;
+		}
+
+		:global(select) {
+			appearance: none;
+			border: 0;
+			background: transparent;
+			color: inherit;
+			font: inherit;
+			font-size: var(--font-size-16);
+			line-height: 1.4;
+			padding-inline-end: 24px;
+			cursor: pointer;
+		}
+
+		:global(select:focus-visible) {
+			outline: var(--border-width-2) solid var(--border-color-focus);
+			outline-offset: 2px;
+			border-radius: var(--border-radius-4);
+		}
+
+		:global(.caret) {
+			position: absolute;
+			inset-inline-end: 0;
+			pointer-events: none;
+		}
+	}
+</style>

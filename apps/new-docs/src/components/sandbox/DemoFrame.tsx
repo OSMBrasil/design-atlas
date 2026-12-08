@@ -5,6 +5,7 @@
 import React, { useState } from "react";
 import "@design-atlas/react/index.css";
 import "./Sandbox.css";
+import { usePageDir } from "../header/pageDir";
 
 export interface DemoFrameProps {
   /** Source shown when "Show code" is open. */
@@ -52,7 +53,7 @@ export function highlight(code: string): React.ReactNode[] {
 
 export function DemoFrame({
   code,
-  dir = "ltr",
+  dir: dirProp,
   onReset,
   standalone = true,
   children,
@@ -60,6 +61,9 @@ export function DemoFrame({
   const [showCode, setShowCode] = useState(false);
   const [copied, setCopied] = useState(false);
   const [resetKey, setResetKey] = useState(0);
+  const pageDir = usePageDir();
+  // Page examples follow the header direction select; the Sandbox passes its own.
+  const dir = dirProp ?? pageDir;
   const source = code.trim();
 
   const frame = (
