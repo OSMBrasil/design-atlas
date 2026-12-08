@@ -16,7 +16,7 @@ import { AtlIcon } from "@atlas/Icon";
 const meta = {
 	title: "Components/Header",
 	component: AtlHeader,
-	tags: ["autodocs"],
+	tags: ["autodocs", "alpha"],
 	parameters: {
 		layout: "fullscreen",
 	},
