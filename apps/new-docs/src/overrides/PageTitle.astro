@@ -104,42 +104,39 @@ const chip = statusChip[status as keyof typeof statusChip];
 		}
 	}
 
+	/* Pickers look like the top-nav items: plain text, accent on hover and open. */
 	.atl-component-header :global(.selects) {
 		display: flex;
 		align-items: center;
-		gap: var(--spacing-8);
+		gap: var(--spacing-16);
 
-		:global(.item) {
-			position: relative;
-			display: inline-flex;
+		:global(.atl-menu-button.nav-select > .trigger) {
+			display: flex;
 			align-items: center;
+			gap: var(--spacing-4);
 			height: 24px;
-			color: var(--color-base);
-			cursor: pointer;
-		}
-
-		:global(select) {
-			appearance: none;
+			min-height: 0;
+			padding: 0;
 			border: 0;
+			border-radius: var(--border-radius-4);
 			background: transparent;
-			color: inherit;
-			font: inherit;
+			box-shadow: none;
+			color: var(--color-base);
 			font-size: var(--font-size-16);
+			font-weight: var(--font-weight-regular);
 			line-height: 1.4;
-			padding-inline-end: 24px;
 			cursor: pointer;
 		}
 
-		:global(select:focus-visible) {
+		:global(.atl-menu-button.nav-select > .trigger:hover),
+		:global(.atl-menu-button.nav-select > .trigger[data-state="open"]) {
+			background: transparent;
+			color: var(--color-accent);
+		}
+
+		:global(.atl-menu-button.nav-select > .trigger:focus-visible) {
 			outline: var(--border-width-2) solid var(--border-color-focus);
 			outline-offset: 2px;
-			border-radius: var(--border-radius-4);
-		}
-
-		:global(.caret) {
-			position: absolute;
-			inset-inline-end: 0;
-			pointer-events: none;
 		}
 	}
 </style>
