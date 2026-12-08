@@ -432,6 +432,15 @@ h1#_top,
 		padding-inline-start: calc(var(--sl-sidebar-width) + var(--atl-frame-gutter));
 		padding-inline-end: var(--atl-frame-gutter);
 	}
+
+	/* Pages without a sidebar (the splash home) are centered in the frame. */
+	.page:not(:has(.sidebar-pane)) .main-frame {
+		padding-inline-start: var(--atl-frame-gutter);
+
+		.content-panel .sl-container {
+			margin-inline: auto;
+		}
+	}
 }
 
 @media (min-width: 72rem) {
