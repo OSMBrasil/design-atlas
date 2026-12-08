@@ -62,7 +62,8 @@ export interface AtlUserMenuProps
 	 */
 	actions?: React.ReactNode;
 	/**
-	 * Small links at the bottom (e.g. terms and privacy), as `AtlLink`s.
+	 * Small links at the bottom (e.g. terms and privacy), as `AtlLink`s
+	 * with `size="sm"`.
 	 */
 	links?: React.ReactNode;
 	open?: boolean;

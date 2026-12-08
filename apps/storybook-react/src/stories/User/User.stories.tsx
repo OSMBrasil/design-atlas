@@ -47,9 +47,9 @@ export const UserMenu: Story = {
 					}
 					links={
 						<>
-							<AtlLink href="#">Terms of use</AtlLink>
-							<AtlLink href="#">Privacy policy</AtlLink>
-							<AtlLink href="#">Contributor terms</AtlLink>
+							<AtlLink href="#" size="sm">Terms of use</AtlLink>
+							<AtlLink href="#" size="sm">Privacy policy</AtlLink>
+							<AtlLink href="#" size="sm">Contributor terms</AtlLink>
 						</>
 					}
 				>
