@@ -101,7 +101,8 @@ const chip = statusChip[status as keyof typeof statusChip];
 			> .tags {
 				:global(.framework.available > .icon) { color: var(--color-success); }
 				:global(.framework.unavailable > .icon) { color: var(--color-error); }
-				:global(.atl-tooltip > .trigger) { display: inline-flex; border-radius: 100px; }
+				:global(.atl-tooltip) { display: flex; }
+				:global(.atl-tooltip > .trigger) { display: flex; border-radius: 100px; }
 
 				display: flex;
 				flex-wrap: wrap;
