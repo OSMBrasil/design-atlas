@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useState } from "react";
 import { DropdownMenu, Tooltip } from "radix-ui";
 import { arrowDropDown, checkCircleFill } from "@design-atlas/ms-icons";
 import { AtlAvatar, type AtlAvatarSize } from "../Avatar/AtlAvatar";
@@ -114,6 +114,18 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 		},
 		ref,
 	) {
+		// Track the menu state (controlled or not) so the tooltip can be closed
+		// while the menu is open instead of sitting under it.
+		const [innerOpen, setInnerOpen] = useState(defaultOpen ?? false);
+		const menuOpen = open ?? innerOpen;
+		const [tooltipOpen, setTooltipOpen] = useState(false);
+
+		function handleMenuOpenChange(next: boolean) {
+			setInnerOpen(next);
+			if (next) setTooltipOpen(false);
+			onOpenChange?.(next);
+		}
+
 		const current =
 			accounts.find((account) => account.id === currentAccountId) ??
 			accounts[0];
@@ -141,13 +153,15 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 				className={["atl-user-menu", className].filter(Boolean).join(" ")}
 			>
 				<DropdownMenu.Root
-					open={open}
-					defaultOpen={defaultOpen}
-					onOpenChange={onOpenChange}
+					open={menuOpen}
+					onOpenChange={handleMenuOpenChange}
 				>
 					{tooltipText ? (
 						<Tooltip.Provider delayDuration={400}>
-							<Tooltip.Root>
+							<Tooltip.Root
+								open={tooltipOpen && !menuOpen}
+								onOpenChange={setTooltipOpen}
+							>
 								<Tooltip.Trigger asChild>{trigger}</Tooltip.Trigger>
 								<Tooltip.Portal>
 									<Tooltip.Content
