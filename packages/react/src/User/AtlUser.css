@@ -30,4 +30,46 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
+
+	/* sm: name only, 12px. */
+	&.sm {
+		gap: var(--spacing-4);
+
+		> .text > .name {
+			font-size: var(--font-size-12);
+			line-height: var(--line-height-paragraph);
+		}
+	}
+
+	/* lg: 24px name, caption and a row of stats. */
+	&.lg {
+		gap: var(--spacing-16);
+
+		> .text {
+			gap: var(--spacing-4);
+		}
+
+		> .text > .name {
+			font-size: var(--font-size-24);
+		}
+	}
+
+	> .text > .stats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-8);
+		color: var(--color-base);
+		font-size: var(--font-size-12);
+		line-height: var(--line-height-paragraph);
+
+		> .stat {
+			display: inline-flex;
+			gap: var(--spacing-2);
+			white-space: nowrap;
+
+			> .count {
+				font-weight: var(--font-weight-bold);
+			}
+		}
+	}
 }

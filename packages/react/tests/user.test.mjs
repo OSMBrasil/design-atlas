@@ -10,7 +10,7 @@ test("AtlUser renders avatar, name and caption", () => {
 	const html = renderToStaticMarkup(
 		h(AtlUser, { name: "Rick Astley", caption: "@rick_astley" }),
 	);
-	assert.match(html, /class="atl-user"/);
+	assert.match(html, /class="atl-user md"/);
 	assert.match(html, /class="atl-avatar md"/);
 	assert.match(html, /class="name">Rick Astley</);
 	assert.match(html, /class="caption">@rick_astley</);
@@ -36,4 +36,27 @@ test("AtlUserMenu renders an avatar trigger with a dropdown arrow", () => {
 	assert.match(html, /aria-haspopup="menu"/);
 	assert.match(html, /aria-label="Never Gonna: account menu"/);
 	assert.match(html, />NG</);
+});
+
+test("AtlUser shows stats at lg and hides the caption at sm", () => {
+	const lg = renderToStaticMarkup(
+		h(AtlUser, {
+			name: "Rick Astley",
+			caption: "@rick_astley",
+			size: "lg",
+			stats: [
+				{ value: 42, label: "Edits" },
+				{ value: 42, label: "Followers" },
+			],
+		}),
+	);
+	assert.match(lg, /class="atl-user lg"/);
+	assert.match(lg, /class="count">42<\/span><span class="stat-name">Edits</);
+	assert.match(lg, /Followers/);
+
+	const sm = renderToStaticMarkup(
+		h(AtlUser, { name: "Rick Astley", caption: "@rick_astley", size: "sm" }),
+	);
+	assert.match(sm, /class="atl-user sm"/);
+	assert.doesNotMatch(sm, /class="caption"/);
 });

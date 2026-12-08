@@ -30,6 +30,26 @@ export const WithInitials: Story = {
 	args: { src: undefined, name: "Never Gonna", caption: "@never_gonna" },
 };
 
+export const Sizes: Story = {
+	render: () => (
+		<div style={{ display: "grid", gap: "24px", justifyItems: "start" }}>
+			<AtlUser
+				size="lg"
+				name="Rick Astley"
+				caption="@rick_astley"
+				src={avatarExample}
+				stats={[
+					{ value: 42, label: "Edits" },
+					{ value: 42, label: "Followers" },
+					{ value: 42, label: "Following" },
+				]}
+			/>
+			<AtlUser size="md" name="Rick Astley" caption="@rick_astley" src={avatarExample} />
+			<AtlUser size="sm" name="Rick Astley" src={avatarExample} />
+		</div>
+	),
+};
+
 const accounts = [
 	{ id: "rick", name: "Rick Astley", caption: "@rick_astley", src: avatarExample },
 	{ id: "never", name: "Never Gonna", caption: "@never_gonna", src: avatarExample },
