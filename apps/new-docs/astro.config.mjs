@@ -19,6 +19,7 @@ export default defineConfig({
 				MobileTableOfContents: './src/overrides/MobileTableOfContents.astro',
 				Pagination: './src/overrides/Pagination.astro',
 				PageTitle: './src/overrides/PageTitle.astro',
+				ThemeSelect: './src/overrides/ThemeSelect.astro',
 			},
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/OSMBrasil/design-atlas' }],
 			sidebar: [
