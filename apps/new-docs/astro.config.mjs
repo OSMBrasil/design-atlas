@@ -129,7 +129,59 @@ export default defineConfig({
 					label: 'Components',
 					items: [
 						{ label: 'Overview', slug: 'components' },
-						{ autogenerate: { directory: 'components/demos' } },
+						{
+							label: 'Actions',
+							collapsed: true,
+							items: [
+								{ label: 'Button', slug: 'components/demos/button' },
+								{ label: 'ButtonGroup', slug: 'components/demos/button-group' },
+								{ label: 'ToggleButton', slug: 'components/demos/toggle-button' },
+								{ label: 'Link', slug: 'components/demos/link' },
+								{ label: 'Menu', slug: 'components/demos/menu' },
+							],
+						},
+						{
+							label: 'Forms',
+							collapsed: true,
+							items: [
+								{ label: 'Checkbox', slug: 'components/demos/checkbox' },
+								{ label: 'Field', slug: 'components/demos/field' },
+								{ label: 'Label', slug: 'components/demos/label' },
+								{ label: 'Radio', slug: 'components/demos/radio' },
+								{ label: 'Select', slug: 'components/demos/select' },
+								{ label: 'TextArea', slug: 'components/demos/text-area' },
+								{ label: 'TextInput', slug: 'components/demos/textinput' },
+								{ label: 'ToggleSwitch', slug: 'components/demos/toggleswitch' },
+							],
+						},
+						{
+							label: 'Feedback and status',
+							collapsed: true,
+							items: [
+								{ label: 'Badge', slug: 'components/demos/badge' },
+								{ label: 'Chip', slug: 'components/demos/chip' },
+								{ label: 'Message', slug: 'components/demos/message' },
+								{ label: 'Tooltip', slug: 'components/demos/tooltip' },
+							],
+						},
+						{
+							label: 'Navigation',
+							collapsed: true,
+							items: [
+								{ label: 'Pagination', slug: 'components/demos/pagination' },
+								{ label: 'Tabs', slug: 'components/demos/tabs' },
+							],
+						},
+						{
+							label: 'Layout and content',
+							collapsed: true,
+							items: [
+								{ label: 'Accordion', slug: 'components/demos/accordion' },
+								{ label: 'Container', slug: 'components/demos/container' },
+								{ label: 'HR', slug: 'components/demos/hr' },
+								{ label: 'Truncate', slug: 'components/demos/truncate' },
+							],
+						},
 					],
 				},
 			],
