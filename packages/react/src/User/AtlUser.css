@@ -1,0 +1,33 @@
+/* AtlUser */
+.atl-user {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--spacing-8);
+	min-width: 0;
+
+	> .text {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		text-align: start;
+	}
+
+	> .text > .name {
+		color: var(--color-emphasized);
+		font-size: var(--font-size-16);
+		font-weight: var(--font-weight-regular);
+		line-height: var(--line-height-label);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	> .text > .caption {
+		color: var(--color-base);
+		font-size: var(--font-size-12);
+		line-height: var(--line-height-paragraph);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}

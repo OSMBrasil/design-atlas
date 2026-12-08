@@ -14,6 +14,7 @@ export interface RenderIconOptions {
 
 export declare const add: IconDefinition;
 export declare const arrowBack: IconDefinition;
+export declare const arrowDropDown: IconDefinition;
 export declare const arrowForward: IconDefinition;
 export declare const cancelFill: IconDefinition;
 export declare const cancel: IconDefinition;
@@ -62,6 +63,7 @@ export declare const locationCityFill: IconDefinition;
 export declare const locationCity: IconDefinition;
 export declare const locationOnFill: IconDefinition;
 export declare const locationOn: IconDefinition;
+export declare const logout: IconDefinition;
 export declare const mapFill: IconDefinition;
 export declare const map: IconDefinition;
 export declare const menu: IconDefinition;
@@ -76,6 +78,7 @@ export declare const notifications: IconDefinition;
 export declare const openInNew: IconDefinition;
 export declare const personFill: IconDefinition;
 export declare const person: IconDefinition;
+export declare const personAdd: IconDefinition;
 export declare const pinDropFill: IconDefinition;
 export declare const pinDrop: IconDefinition;
 export declare const publicIcon: IconDefinition;

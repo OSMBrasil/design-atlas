@@ -35,9 +35,10 @@ interface AtlMenuContextValue {
 	itemsCountLabel: (count: number) => string;
 }
 
-const defaultItemsCountLabel = (count: number) => `${count} items`;
+export const defaultItemsCountLabel = (count: number) => `${count} items`;
 
-const AtlMenuContext = createContext<AtlMenuContextValue>({
+/** @internal Lets other dropdowns (e.g. AtlUserMenu) render AtlMenuItem. */
+export const AtlMenuContext = createContext<AtlMenuContextValue>({
 	inDropdown: false,
 	moreThan99ItemsText: "More than 99 items",
 	itemsCountLabel: defaultItemsCountLabel,
