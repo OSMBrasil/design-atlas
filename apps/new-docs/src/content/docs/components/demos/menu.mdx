@@ -3,11 +3,12 @@ title: "Menu"
 ---
 
 import DoDont from '~/components/DoDont.astro';
+import MenuSandbox from '~/components/sandbox/MenuSandbox';
 import * as D from '~/components/demos/MenuDemos';
 
 A Menu shows a temporary list of actions or options. It opens from a button and closes after the user picks an item.
 
-<D.BasicDemo client:load />
+<MenuSandbox client:load />
 
 ### When to use Menu
 
@@ -44,7 +45,9 @@ An item that opens a second list.
 
 ### Basic usage
 
-The example at the top of this page: a menu button with text, shortcuts and a destructive item.
+A menu button with text opens the Menu.
+
+<D.BasicDemo client:visible />
 
 ### Icon only
 
