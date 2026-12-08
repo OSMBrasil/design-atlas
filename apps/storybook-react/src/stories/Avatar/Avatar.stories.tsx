@@ -1,6 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlAvatar, AtlAvatarGroup } from "@atlas/Avatar";
+import { AtlTooltip } from "@atlas/Tooltip";
 import avatarExample from "./avatar-example.png";
 
 const meta = {
@@ -45,6 +46,14 @@ export const Sizes: Story = {
 			<AtlAvatar size="md" name="Rick Astley" src={avatarExample} />
 			<AtlAvatar size="sm" name="Rick Astley" src={avatarExample} />
 		</div>
+	),
+};
+
+export const WithTooltip: Story = {
+	render: () => (
+		<AtlTooltip text="@rick_astley" direction="bottom">
+			<AtlAvatar name="Rick Astley" src={avatarExample} />
+		</AtlTooltip>
 	),
 };
 
