@@ -529,6 +529,12 @@ export interface AtlMenuButtonProps
 	 */
 	onOpenChange?: (open: boolean) => void;
 	/**
+	 * When true, the page behind the open menu cannot scroll or be clicked.
+	 * Off by default, so opening the menu does not hide the scrollbar or shift the layout.
+	 * @default false
+	 */
+	modal?: boolean;
+	/**
 	 * Disables the menu button.
 	 * @default false
 	 */
@@ -588,6 +594,7 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 			open,
 			defaultOpen,
 			onOpenChange,
+			modal = false,
 			disabled = false,
 			align = "start",
 			direction = "bottom",
@@ -630,6 +637,7 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 				)}
 
 				<DropdownMenu.Root
+					modal={modal}
 					open={open}
 					defaultOpen={defaultOpen}
 					onOpenChange={onOpenChange}

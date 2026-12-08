@@ -70,6 +70,12 @@ export interface AtlUserMenuProps
 	defaultOpen?: boolean;
 	onOpenChange?: (open: boolean) => void;
 	/**
+	 * When true, the page behind the open menu cannot scroll or be clicked.
+	 * Off by default, so opening the menu does not hide the scrollbar or shift the layout.
+	 * @default false
+	 */
+	modal?: boolean;
+	/**
 	 * Menu alignment relative to the trigger.
 	 * @default "end"
 	 */
@@ -108,6 +114,7 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 			open,
 			defaultOpen,
 			onOpenChange,
+			modal = false,
 			align = "end",
 			className = "",
 			...rest
@@ -175,6 +182,7 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 				className={["atl-user-menu", className].filter(Boolean).join(" ")}
 			>
 				<DropdownMenu.Root
+					modal={modal}
 					open={menuOpen}
 					onOpenChange={handleMenuOpenChange}
 				>
