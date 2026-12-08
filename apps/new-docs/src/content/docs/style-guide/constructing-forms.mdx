@@ -2,7 +2,7 @@
 title: "Constructing forms"
 ---
 
-An overarching guide for constructing forms using Codex. A form consists of at least one Field.
+An overarching guide for constructing forms using Atlas. A form consists of at least one Field.
 
 ## Usability, accessibility, and inclusion
 
@@ -26,7 +26,7 @@ Making forms to be as usable, accessible, and inclusive as possible is not only 
 
 ### Width
 
-A form and its fields should span the entire parent container of the page or container it is within. Where horizontal space is available and a form is long, consider breaking the form into intentional sections and use a table of contents. Fields may use a maximum width of `size-4000` (equivalent to `640px` in the default Codex theme) when a table of contents is not used. In either case, all fields should be the same width as one another, whether 100% of the container or page, or as set to a maximum width.
+A form and its fields should span the entire parent container of the page or container it is within. Where horizontal space is available and a form is long, consider breaking the form into intentional sections and use a table of contents. Fields may use a maximum width of `size-4000` (`640px`) when a table of contents is not used. In either case, all fields should be the same width as one another, whether 100% of the container or page, or as set to a maximum width.
 
 When other components exist within the form, but are not form elements such as fields, these components can span to 100% of the container, similar to the header and footer. Examples of such components are those which warrant more horizontal space, like a Table or [Accordion](/components/demos/accordion/).
 
@@ -103,7 +103,7 @@ The visual example above shows a section called “Duration” and the fields, �
 
 Conditional fields appear as a result of another field or input within a field, and can be nested, or spatially indented, if desired.
 
-When using a visually nested field that is spatially indented, each further nested field should be indented `16px` from its parent field. An example of this type of pattern can be found when creating a new function in Wikifunctions.
+When using a visually nested field that is spatially indented, each further nested field should be indented `16px` from its parent field.
 
 <div class="cdx-docs-example">
 
@@ -195,17 +195,17 @@ There are two stages at which inline validation can occur:
 
 ## Spacing
 
-- Between a form and other elements on the page, including its own table of contents and footer, should use the `spacing-150` token (equivalent to `24px` in the default Codex theme).
-- Between elements within a form (including section headings and fields from one another) should use the `spacing-100` token (equivalent to `16px` in the default Codex theme).
-- Between sections within a form should use the `spacing-150` token (equivalent to `24px` in the default Codex theme).
-- Between labels and their associated input or fieldset should use the `spacing-25` token (equivalent to `4px` in the default Codex theme) on desktop or `spacing-50` token (equivalent to `8px` in the default Codex theme) on mobile. This is built into the [Field](/components/demos/field/) component.
-- Modules with an entire form inside should have an interior padding between the edge of the module and any element within the module of `spacing-150` (equivalent to `24px` in the default Codex theme).
-- Modules with fields inside should have an interior padding between the edge of the module and any element within the module of `spacing-75` (equivalent to `12px` in the default Codex theme).
-- Between multi-column fields not within a module should use the `spacing-150` token (equivalent to `24px` in the default Codex theme).
-- Between elements within a module grouping multiple fields and/or actions should use the `spacing-100` token (equivalent to `16px` in the default Codex theme).
-- Between two or more options within a component (such as [Checkbox](/components/demos/checkbox/) or [Radio](/components/demos/radio/)) should use the `spacing-75` token (equivalent to `12px` in the default Codex theme). This is built into Checkbox and Radio.
-- Between elements within a footer (such as the disclaimer and actions) should use the `spacing-100` token (equivalent to `16px` in the default Codex theme). For guidance on spacing between Buttons in a group, visit [Using links and buttons](/style-guide/using-links-and-buttons/#group-of-buttons).
-- Between actions in a footer should use the `spacing-75` token (equivalent to `12px` in the default Codex theme).
+- Between a form and other elements on the page, including its own table of contents and footer, should use the `--spacing-24` token.
+- Between elements within a form (including section headings and fields from one another) should use the `--spacing-16` token.
+- Between sections within a form should use the `--spacing-24` token.
+- Between labels and their associated input or fieldset should use the `--spacing-4` token on desktop or `--spacing-8` token on mobile. This is built into the [Field](/components/demos/field/) component.
+- Modules with an entire form inside should have an interior padding between the edge of the module and any element within the module of `--spacing-24`.
+- Modules with fields inside should have an interior padding between the edge of the module and any element within the module of `--spacing-12`.
+- Between multi-column fields not within a module should use the `--spacing-24` token.
+- Between elements within a module grouping multiple fields and/or actions should use the `--spacing-16` token.
+- Between two or more options within a component (such as [Checkbox](/components/demos/checkbox/) or [Radio](/components/demos/radio/)) should use the `--spacing-12` token. This is built into Checkbox and Radio.
+- Between elements within a footer (such as the disclaimer and actions) should use the `--spacing-16` token. For guidance on spacing between Buttons in a group, visit [Using links and buttons](/style-guide/using-links-and-buttons/#group-of-buttons).
+- Between actions in a footer should use the `--spacing-12` token.
 
 <div class="cdx-docs-example">
 
@@ -225,7 +225,7 @@ The spacing should remain the same at all breakpoints and screen sizes.
 
 ## Responsive behavior
 
-A form that uses multi-column fields should respond to a vertically stacked form starting at the `min-width-breakpoint-tablet` breakpoint (equivalent to `640px` in the default Codex theme). The fields and actions should span 100% of the width of the page or container. A table of contents should appear at the top of the form.
+A form that uses multi-column fields should respond to a vertically stacked form starting at the `min-width-breakpoint-tablet` breakpoint (`640px`). The fields and actions should span 100% of the width of the page or container. A table of contents should appear at the top of the form.
 
 ## Field type usage
 
@@ -241,7 +241,7 @@ A form that uses multi-column fields should respond to a vertically stacked form
 
 - Semantic label for an input or fieldset. We recommend using the Field component, which outputs a Label, instead of directly using the Label component.
 
-[**TextInput**](https://doc.wikimedia.org/codex/latest/components/demos/text-input.html)
+[**TextInput**](/components/demos/textinput/)
 
 - Short form text (inputType=’text’)
 - Numbers (inputType=’number’)
@@ -250,23 +250,23 @@ A form that uses multi-column fields should respond to a vertically stacked form
 - Phone numbers (inputType=’tel’)
 - URL (inputType=’url’)
 - Time (inputType=’time’)
-- For a full list of types, visit [TextInput](https://doc.wikimedia.org/codex/latest/components/demos/text-input.html).
+- For a full list of types, visit [TextInput](/components/demos/textinput/).
 
 [**TextArea**](/components/demos/text-area/)
 
 - Long form text.
 
-[**ChipInput**](https://doc.wikimedia.org/codex/latest/components/demos/chip-input.html)
+**ChipInput**
 
 - Multiple custom inputted items.
 
-[**Combobox**](https://doc.wikimedia.org/codex/latest/components/demos/combobox.html)
+**Combobox**
 
 - Search for an option from a predetermined list.
 - Select an option from a predetermined list.
 - Short lists of options.
 
-[**Lookup**](https://doc.wikimedia.org/codex/latest/components/demos/lookup.html)
+**Lookup**
 
 - Search for an option from a predetermined list.
 - Long lists of options.
@@ -286,7 +286,7 @@ A form that uses multi-column fields should respond to a vertically stacked form
 - Choose only one option.
 - Usually a list of less than 5 items.
 
-[**ToggleSwitch**](https://doc.wikimedia.org/codex/latest/components/demos/toggle-switch.html)
+[**ToggleSwitch**](/components/demos/toggleswitch/)
 
 - Toggle between two binary options with an immediate response.
 - A submit button is not being used.
@@ -294,7 +294,7 @@ A form that uses multi-column fields should respond to a vertically stacked form
 - Alternatively, if a ToggleSwitch must be used within a form that has a submit button, the description for the ToggleSwitch should explain that changes will not be instant, and instead will be made on submission of the entire form.
 
 :::note
-[TypeaheadSearch](https://doc.wikimedia.org/codex/latest/components/demos/typeahead-search.html) is not designed to be used inside of a form. Consider using [Lookup](https://doc.wikimedia.org/codex/latest/components/demos/lookup.html) or [SearchInput](https://doc.wikimedia.org/codex/latest/components/demos/search-input.html) instead.
+TypeaheadSearch is not designed to be used inside of a form. Consider using Lookup or SearchInput instead.
 :::
 
 ### Readonly and disabled inputs

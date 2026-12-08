@@ -8,13 +8,13 @@ An overarching guide for when to use links, buttons, and groups of both.
 
 ## Links versus buttons
 
-Use a [Link](https://doc.wikimedia.org/codex/latest/components/mixins/link.html) when navigating to a different resource or section on the same page, and use a [Button](/components/demos/button/) to perform an action.
+Use a [Link](/components/demos/link/) when navigating to a different resource or section on the same page, and use a [Button](/components/demos/button/) to perform an action.
 
 Making the difference between Links and Buttons is important to help inform the user of an expected interaction, especially for keyboard and screen reader users. **A Button should not be styled as a Link and a Link should not be styled as a Button.**
 
-<DoDont kind="dont">Avoid styling an anchor `<a>` element as a button and instead use a Codex [Button](/components/demos/button/).</DoDont>
+<DoDont kind="dont">Avoid styling an anchor `<a>` element as a button and instead use an Atlas [Button](/components/demos/button/).</DoDont>
 
-<DoDont kind="dont">Avoid styling a `<button>` element as a link and instead use a Codex [Link](https://doc.wikimedia.org/codex/latest/components/mixins/link.html).</DoDont>
+<DoDont kind="dont">Avoid styling a `<button>` element as a link and instead use an Atlas [Link](/components/demos/link/).</DoDont>
 
 
 There are, however, exceptions to this guidance, where the visual style is absolutely necessary to emphasize a link. In such cases, such as “Donate” or “Register” actions which link to another page, [use these guidelines](/components/demos/button/#link-buttons-and-other-elements) to implement a Link which visually appears as a Button, but is semantically a different type of element.
@@ -31,36 +31,35 @@ Links and Buttons can be used in the same group next to one another.
 
 ### Spacing
 
-A Button next to a Link or another Button should have `@spacing-75` (equivalent to 12px in the default Codex theme) as the default [spacing token](https://doc.wikimedia.org/codex/latest/design-tokens/spacing.html). Links next to Links should also have `@spacing-75` as the default spacing token.
+A Button next to a Link or another Button should have `--spacing-12` as the default [spacing token](/design-tokens/spacing/). Links next to Links should also have `--spacing-12` as the default spacing token.
 
 ## Links
 
-Use Link to provide users with a clickable element to navigate to other pages or to other sections of the same page (such as citations and other wiki pages).
+Use Link to provide users with a clickable element to navigate to other pages or to other sections of the same page (such as map features and other pages).
 
 Avoid using Link to perform an action (such as “hide” or "edit" when using VisualEditor). In the case of an action that appears as a button, but loads a different page, a link should still be used (such as “edit” when *not* using VisualEditor).
 
 **Links are not underlined by default.**
 - By default, links are only underlined when they are hovered over or pressed.
-- In MediaWiki, to suit user preferences and for accessibility reasons, having links underlined by default can be enabled within Preferences > Appearance > Advanced options.
 
 **Links are used as text only.**
-- An exception to this is a Link that opens in a new tab or window, such as the [External links](https://en.wikipedia.org/wiki/Wikipedia#External_links) at the bottom of a Wikipedia article. These external links must use the external link icon, `cdxIconLinkExternal`, in addition to the text to denote a destination outside of the current domain.
+- An exception to this is a Link that opens in a new tab or window, such as links to external sources at the bottom of a page. These external links must use the external link icon, `cdxIconLinkExternal`, in addition to the text to denote a destination outside of the current domain.
 - Links should not be icons alone.
 
 **Link font styling can be changed as needed.**
 
-- Any of the Codex font size tokens can be used.
+- Any of the Atlas font size tokens can be used.
 - Fonts should remain the size of the surrounding text when a part of other content.
 - Use the Regular weight by default for Links.
 - Links may be Bold or Italic when a part of surrounding text where that text is also Bold or Italic or when they need to be emphasized apart from default Links, such as in examples provided on the [main page](https://en.wikipedia.org/wiki/Main_Page) of Wikipedia.
 
 ### Base Link
 
-Use [base Links](https://doc.wikimedia.org/codex/latest/components/mixins/link.html#base-link) (blue) as the default Link type.
+Use [base Links](/components/demos/link/) (blue) as the default Link type.
 
 ### Red Link
 
-Use [red Links](https://doc.wikimedia.org/codex/latest/components/mixins/link.html#red-link) only to represent wiki pages that do not exist yet.
+Use red Links only to represent pages that do not exist yet.
 
 ## Group of links
 
@@ -68,15 +67,15 @@ When Link content is related, it's advisable to combine them into a group. A gro
 
 ### Spacing
 
-Use `@spacing-75` as the default spacing token between Links in a group, both horizontal and vertical (stacked).
+Use `--spacing-12` as the default spacing token between Links in a group, both horizontal and vertical (stacked).
 
 Group of multiple links can be presented in various ways:
 
-1. As a single vertical column, such as the Table of Contents on an [article page](https://en.wikipedia.org/wiki/Wikipedia).
+1. As a single vertical column, such as the table of contents on a documentation page.
 
-2. When there are too many links, they can be organized into different columns, such as the link groups within the languages panel on [wikipedia.org](https://www.wikipedia.org/).
+2. When there are too many links, they can be organized into different columns, such as the link groups within a site footer.
 
-3. As a horizontal line, such as the footer links on an [article page](https://en.wikipedia.org/wiki/Wikipedia).
+3. As a horizontal line, such as the footer links on a page.
 
 ## Buttons
 
@@ -121,7 +120,7 @@ Buttons may be disabled, but disabled buttons should be used sparingly.
 
 ## Group of buttons
 
-A group of Buttons usually includes 2 to 3 Buttons. When more actions are needed in a group of Buttons, use a [MenuButton](https://doc.wikimedia.org/codex/latest/components/demos/menu-button.html), which triggers a menu with any additional actions.
+A group of Buttons usually includes 2 to 3 Buttons. When more actions are needed in a group of Buttons, use a [MenuButton](/components/demos/menu/), which triggers a menu with any additional actions.
 
 Buttons should be combined in a group when they relate to the same affected general element, such as footer actions within a Dialog and actions at the end of a form or the top of a Table.
 
@@ -129,7 +128,7 @@ When actions are direct siblings of one another, affecting a more focused elemen
 
 ### Spacing
 
-Use `@spacing-75` as the default spacing token between Buttons in a group, both horizontal and vertical (stacked). This spacing guidance does not pertain to [ButtonGroup](/components/demos/button-group/) or [ToggleButtonGroup](https://doc.wikimedia.org/codex/latest/components/demos/toggle-button-group.html).
+Use `--spacing-12` as the default spacing token between Buttons in a group, both horizontal and vertical (stacked). This spacing guidance does not pertain to [ButtonGroup](/components/demos/button-group/) or [ToggleButtonGroup](/components/demos/toggle-button/).
 
 ### Types and Order of Buttons
 
@@ -146,7 +145,7 @@ Using the right action, weight, and order of Buttons is important to help users 
 
 <DoDont kind="dont">Avoid using only a progressive and destructive action together, without a neutral action, to prevent the user from having to make a polarizing, permanent decision.</DoDont>
 
-<DoDont kind="do">When using a destructive Button, keep in mind that the color outweighs progressive and neutral colors (in the default Codex theme).</DoDont>
+<DoDont kind="do">When using a destructive Button, keep in mind that the color outweighs progressive and neutral colors.</DoDont>
 
 
 
