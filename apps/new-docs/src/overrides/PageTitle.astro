@@ -10,6 +10,8 @@ import ComponentHeaderControls from '~/components/header/ComponentHeaderControls
 
 const { entry, id } = Astro.locals.starlightRoute;
 const { title, description, status = 'stable', frameworks = ['React'] } = entry.data;
+/** Every framework Atlas targets; the ones a component does not ship in get an x. */
+const allFrameworks = ['React', 'Svelte', 'WebComponents'];
 const isComponent = id.startsWith('components/demos/');
 
 const statusChip = {
@@ -32,9 +34,14 @@ const chip = statusChip[status as keyof typeof statusChip];
 			<div class="meta">
 				<div class="tags">
 					<AtlChip kind={chip.kind}>{chip.label}</AtlChip>
-					{frameworks.map((name: string) => (
-						<AtlChip iconLeft="check">{name}</AtlChip>
-					))}
+					{allFrameworks.map((name) => {
+						const available = frameworks.includes(name);
+						return (
+							<AtlChip iconLeft={available ? 'check' : 'close'} title={available ? `Available in ${name}` : `Not available in ${name} yet`}>
+								{name}
+							</AtlChip>
+						);
+					})}
 				</div>
 				<ComponentHeaderControls client:load frameworks={frameworks} />
 			</div>
