@@ -416,6 +416,7 @@ h1#_top,
 	:root {
 		--atl-toc-width: 16rem;
 		--atl-toc-gutter: 4rem;
+		--sl-content-width: 50rem;
 	}
 
 	.right-sidebar-container {
