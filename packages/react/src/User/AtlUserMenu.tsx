@@ -146,7 +146,7 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 					onOpenChange={onOpenChange}
 				>
 					{tooltipText ? (
-						<Tooltip.Provider delayDuration={300}>
+						<Tooltip.Provider delayDuration={400}>
 							<Tooltip.Root>
 								<Tooltip.Trigger asChild>{trigger}</Tooltip.Trigger>
 								<Tooltip.Portal>

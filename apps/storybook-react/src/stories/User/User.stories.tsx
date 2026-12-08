@@ -39,14 +39,10 @@ const accounts = [
 export const UserMenu: Story = {
 	render: () => {
 		const [current, setCurrent] = useState("rick");
-		// Start from the theme in use; "system" resolves to the OS preference.
-		const [theme, setTheme] = useState(() => {
-			const stored = document.documentElement.dataset.atlTheme;
-			if (stored === "light" || stored === "dark") return stored;
-			return window.matchMedia("(prefers-color-scheme: dark)").matches
-				? "dark"
-				: "light";
-		});
+		// Start from the theme in use ("system" follows the OS preference).
+		const [theme, setTheme] = useState(
+			() => document.documentElement.dataset.atlTheme ?? "system",
+		);
 
 		// Applies the theme to the story the same way the toolbar's theme switch does.
 		function changeTheme(next: string) {
@@ -80,6 +76,7 @@ export const UserMenu: Story = {
 						<AtlMenuRadioGroup value={theme} onValueChange={changeTheme}>
 							<AtlMenuRadioItem value="light" label="Light" />
 							<AtlMenuRadioItem value="dark" label="Dark" />
+							<AtlMenuRadioItem value="system" label="System" />
 						</AtlMenuRadioGroup>
 					</AtlMenuSub>
 					<AtlMenuItem label="Log out" />
