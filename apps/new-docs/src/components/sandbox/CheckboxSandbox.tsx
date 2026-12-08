@@ -7,6 +7,7 @@ import { Sandbox, type SandboxControl } from './Sandbox';
 
 const props: SandboxControl[] = [
 	{ name: 'indeterminate', label: 'Indeterminate', type: 'boolean' },
+	{ name: 'tristate', label: 'Tristate', type: 'boolean' },
 	{ name: 'disabled', label: 'Disabled', type: 'boolean' },
 	{ name: 'readonly', label: 'Read only', type: 'boolean' },
 	{ name: 'error', label: 'Error', type: 'boolean' },
