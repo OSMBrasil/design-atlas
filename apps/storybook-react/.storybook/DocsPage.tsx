@@ -8,16 +8,16 @@ import {
 	Title,
 	useOf,
 } from "@storybook/addon-docs/blocks";
+import { DocsContainer, type DocsContainerProps } from "@storybook/addon-docs/blocks";
 import { AtlMessage } from "@atlas/Message";
 
-// Storybook's default autodocs layout, plus a warning for components tagged
-// "alpha" (the same tag that draws the sidebar badge).
-export function DocsPage() {
-	const { preparedMeta } = useOf("meta");
-	const isAlpha = preparedMeta.tags?.includes("alpha");
-
+// Wraps every docs page (autodocs and attached MDX) with the beta notice.
+export function AtlasDocsContainer({
+	children,
+	...props
+}: React.PropsWithChildren<DocsContainerProps>) {
 	return (
-		<>
+		<DocsContainer {...props}>
 			<AtlMessage
 				kind="warning"
 				title="Beta docs"
@@ -32,6 +32,19 @@ export function DocsPage() {
 				</a>
 				.
 			</AtlMessage>
+			{children}
+		</DocsContainer>
+	);
+}
+
+// Storybook's default autodocs layout, plus a warning for components tagged
+// "alpha" (the same tag that draws the sidebar badge).
+export function DocsPage() {
+	const { preparedMeta } = useOf("meta");
+	const isAlpha = preparedMeta.tags?.includes("alpha");
+
+	return (
+		<>
 			<Title />
 			<Subtitle />
 			{isAlpha && (
