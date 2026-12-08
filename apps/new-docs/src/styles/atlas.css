@@ -466,3 +466,8 @@ h1#_top,
 .content-panel + .content-panel {
 	border-top: none;
 }
+
+/* Mobile menu toggle: flat, no drop shadow. */
+.sl-menu-button {
+	box-shadow: none !important;
+}
