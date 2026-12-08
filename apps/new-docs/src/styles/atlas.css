@@ -509,9 +509,6 @@ h1#_top,
 		> .sg-text { margin-top: var(--spacing-8); > .sg-label { font-weight: 600; margin: 0; } }
 	}
 }
-.sg-text-styles {
-	th { vertical-align: top; code { display: block; margin-top: var(--spacing-4); } }
-}
 .sl-markdown-content .sg-attribution {
 	margin-top: var(--spacing-48);
 	padding-top: var(--spacing-16);
