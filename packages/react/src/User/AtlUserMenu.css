@@ -85,49 +85,6 @@
 		margin: 0 0 var(--spacing-4);
 	}
 
-	> .actions {
-		display: flex;
-		flex-direction: column;
-
-		> .item {
-			display: flex;
-			align-items: center;
-			width: 100%;
-			gap: var(--spacing-8);
-			padding-block: var(--spacing-8);
-			padding-inline: var(--spacing-12) var(--spacing-16);
-			border: none;
-			border-radius: var(--border-radius-4);
-			background: transparent;
-			color: var(--color-base);
-			font-family: inherit;
-			line-height: var(--line-height-paragraph);
-			text-align: start;
-			cursor: var(--cursor-pointer);
-			outline: none;
-
-			&[data-highlighted] {
-				background-color: var(--bgn-surface-hover);
-			}
-
-			&:focus-visible {
-				outline: var(--border-width-2) solid var(--border-color-focus);
-				outline-offset: calc(var(--border-width-2) * -1);
-			}
-
-			> .icon {
-				display: inline-flex;
-			}
-
-			font-size: var(--font-size-12);
-			font-weight: var(--font-weight-bold);
-
-			> .label {
-				font-weight: var(--font-weight-bold);
-			}
-		}
-	}
-
 	> .links {
 		display: flex;
 		flex-wrap: wrap;

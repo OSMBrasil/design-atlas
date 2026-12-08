@@ -57,8 +57,8 @@ export interface AtlUserMenuProps
 	 */
 	children?: React.ReactNode;
 	/**
-	 * Account actions after a divider (e.g. "Add another account").
-	 * Use `AtlMenuItem` with an `icon`.
+	 * Account actions after a divider (e.g. "Add another account"), as
+	 * `AtlMenuItem`s.
 	 */
 	actions?: React.ReactNode;
 	/**
@@ -74,6 +74,19 @@ export interface AtlUserMenuProps
 	 * @default "end"
 	 */
 	align?: "start" | "center" | "end";
+}
+
+/** Lists child elements, looking inside fragments. */
+function flattenChildren(children: React.ReactNode): React.ReactElement[] {
+	return React.Children.toArray(children).flatMap((child) => {
+		if (!React.isValidElement(child)) return [];
+		if (child.type === React.Fragment) {
+			return flattenChildren(
+				(child.props as { children?: React.ReactNode }).children,
+			);
+		}
+		return [child];
+	});
 }
 
 /**
@@ -197,14 +210,21 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 								{actions && (
 									<>
 										<DropdownMenu.Separator className="divider" />
-										<div className="actions">{actions}</div>
+										{actions}
 									</>
 								)}
 
 								{links && (
 									<>
 										<DropdownMenu.Separator className="divider" />
-										<div className="links">{links}</div>
+										{/* Each link is a menu item so arrow keys reach it. */}
+										<div className="links">
+											{flattenChildren(links).map((link, index) => (
+												<DropdownMenu.Item key={link.key ?? index} asChild>
+													{link}
+												</DropdownMenu.Item>
+											))}
+										</div>
 									</>
 								)}
 							</AtlMenuContext.Provider>
