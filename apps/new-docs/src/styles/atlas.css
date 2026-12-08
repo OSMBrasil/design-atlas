@@ -461,3 +461,8 @@ h1#_top,
 		margin-inline-end: 0;
 	}
 }
+
+/* No divider between the page title panel and the content panel. */
+.content-panel + .content-panel {
+	border-top: none;
+}
