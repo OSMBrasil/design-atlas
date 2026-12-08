@@ -1,0 +1,161 @@
+---
+title: "Content Overflow"
+---
+
+An overarching guide for managing text and element content overflow in layouts.
+
+## Types of content overflow
+
+Content overflow occurs when the content within a component or element exceeds the designated space. This overflow can include:
+1. **Text overflow:** When lengthy text exceeds the available space within a component, such as lengthy text within a button.
+2. **Element overflow:** When all elements within a component are not visible due to space constraints, such as items requiring scrolling within a container.
+
+To address the challenges posed by content overflow, we can use the following solutions:
+- Wrap text or content onto multiple lines.
+- Use an ellipsis to truncate overlong text.
+- Implement a fade effect to indicate that content can be scrolled to reveal additional information.
+
+<div class="cdx-docs-example">
+
+![A mix of elements: Tabs using an ellipsis on one of the tabs and fade to indicate scroll in the rest of tabs, a paragraph, and a group of accordions, one with a long label wrapped.](/assets/codex/design-principles/content-overflow/content-overflow-types.svg)
+
+</div>
+
+## Wrapping
+
+Content wrapping involves allowing text or elements to overflow onto multiple lines. It is suitable for components where the height is not fixed or where vertical expansion is acceptable.
+
+<div class="sg-rules not-content-wrap">
+
+<div class="sg-rule do">
+<div class="sg-media">
+
+![A group of accordions: one accordion has a label wrapping onto two lines.](/assets/codex/design-principles/content-overflow/content-overflow-wrapping-do.svg)
+
+</div>
+
+<div class="sg-text">
+<p class="sg-label">Do</p>
+
+- Use wrapping as the base solution to content overflow, enabling text to extend onto multiple lines when it doesn’t affect the fixed height of the component.
+
+</div>
+</div>
+
+<div class="sg-rule dont">
+<div class="sg-media">
+
+![A collection of form items where the Select component appears taller than the other elements due to inappropriate text wrapping.](/assets/codex/design-principles/content-overflow/content-overflow-wrapping-dont.svg)
+
+</div>
+
+<div class="sg-text">
+<p class="sg-label">Don't</p>
+
+- Use wrapping in elements where uniformity in height is crucial.
+
+</div>
+</div>
+
+</div>
+
+## Truncation with ellipses
+
+Ellipses truncation can condense text in cases where the text becomes longer than expected.
+
+<div class="sg-rules not-content-wrap">
+
+<div class="sg-rule do">
+<div class="sg-media">
+
+![A Select component with its label truncated by an ellipsis.](/assets/codex/design-principles/content-overflow/content-overflow-ellipsis-do.svg)
+
+</div>
+
+<div class="sg-text">
+<p class="sg-label">Do</p>
+
+- Use an ellipsis to maintain consistency when component height is essential.
+- Use an ellipsis to prevent disparities in the heights of element groups, such as a collection of chips or a group of buttons.
+- Include tooltip support for truncated text, enabling users to access full content as needed.
+
+</div>
+</div>
+
+<div class="sg-rule dont">
+<div class="sg-media">
+
+![An article title wrongly truncated by an ellipsis.](/assets/codex/design-principles/content-overflow/content-overflow-ellipsis-dont.svg)
+
+</div>
+
+<div class="sg-text">
+<p class="sg-label">Don't</p>
+
+- Use an ellipsis in elements where uniformity in height is not crucial.
+
+</div>
+</div>
+
+</div>
+
+### Optional ellipses truncation
+
+Ellipses truncation can also be used to optionally customize the number of lines for lengthy descriptions in specific components, like [Card](https://doc.wikimedia.org/codex/latest/components/demos/card.html) or [Menu](/components/demos/menu/). In such cases, tooltips are unnecessary for displaying the entire description, as they are primarily used to display the label's content.
+
+<div class="cdx-docs-example">
+
+![Two cards with ellipsis truncation when the description is longer than three lines.](/assets/codex/design-principles/content-overflow/content-overflow-customizable-ellipsis.svg)
+
+</div>
+
+### Bidirectionality for ellipses truncation
+
+In left-to-right (LTR) languages, the ellipsis typically appears on the right side of the truncated text. In right-to-left (RTL) languages, such as Arabic or Hebrew, the ellipsis is typically situated on the left side, aligning with the natural flow of reading.
+
+Refer to the [Bidirectionality guidelines](/style-guide/bidirectionality/) for more information about handling LTR and RTL behaviors.
+
+<div class="cdx-docs-grid cdx-docs-grid-columns-2">
+    <img src="/assets/codex/design-principles/content-overflow/content-overflow-ellipsis-LTR.svg" alt="A Button with lengthy text in left-to-right (LTR) direction, truncating its label with an ellipsis." />
+    <img src="/assets/codex/design-principles/content-overflow/content-overflow-ellipsis-RTL.svg" alt="A Button with lengthy text in right-to-left (RTL) direction, truncating its label with an ellipsis." />
+</div>
+
+## Truncation with fade
+
+Fade effects can be used as visual indicators of scroll within a group of elements, and they should not be used to indicate text truncation.
+
+<div class="sg-rules not-content-wrap">
+
+<div class="sg-rule do">
+<div class="sg-media">
+
+![Tabs using a fade effect to indicate that there is a scroll to reveal the rest of the tabs.](/assets/codex/design-principles/content-overflow/content-overflow-fade-do.svg)
+
+</div>
+
+<div class="sg-text">
+<p class="sg-label">Do</p>
+
+- Reserve fade effects to indicate that a group of elements can be scrolled.
+
+</div>
+</div>
+
+<div class="sg-rule dont">
+<div class="sg-media">
+
+![A Popup using a fade effect for truncating the long text.](/assets/codex/design-principles/content-overflow/content-overflow-fade-dont.svg)
+
+</div>
+
+<div class="sg-text">
+<p class="sg-label">Don't</p>
+
+- Use fade effects for truncating text. Instead, use an ellipsis for text truncation.
+
+</div>
+</div>
+
+</div>
+
+<p class="sg-attribution">This page is adapted from the <a href="https://github.com/wikimedia/design-codex/blob/main/packages/codex-docs/docs/style-guide/content-overflow.md">Wikimedia Codex style guide</a> by the Wikimedia Foundation and contributors, licensed under <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a>. Changes were made for Atlas.</p>
