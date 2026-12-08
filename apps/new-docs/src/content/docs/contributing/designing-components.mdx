@@ -4,65 +4,52 @@ title: "Designing components"
 
 import Message from '~/components/Message.astro';
 
-## Component architecture
+Start designing only after the component issue is approved. See [Reporting and validating](/contributing/reporting-and-validating/).
 
-Before designing, it's important to identify the building blocks of the component. Ask yourself: Are they unique elements or existing components?
+## Break the component into parts
 
-There are three possible scenarios:
-1. **Standalone component**: Built from styled elements, but functions as a single unit (e.g. Button).
-2. **Composite of existing components**: Combines components that already exist in Atlas (e.g. Combobox is built with a combination of TextInput + Button).
-3. **Composite with non-existing components**: Includes components that don’t exist yet in Atlas. In this case, each sub-component must includes its own task and follow its own design and implementation process.
+List the parts the component is made of, and check which ones Atlas already has. A component is usually one of three types:
 
-## Visual style and interaction
+1. **A single piece**, built from styles and tokens only, such as Button.
+2. **A combination of existing components**, such as a search field made of TextInput and Button.
+3. **A combination that needs new parts.** Each missing part gets its own issue and goes through the full process first.
 
-All Atlas components should follow the visual guidelines defined in the [style guide](/style-guide/). Design tokens can help support the visual definition of components, as they represent pre-made systematic decisions. If you need to use a token that is not documented yet, or you need to apply it in a different context of use, please read the [Contributing tokens](/contributing/contributing-tokens/) guidelines.
+## Visual style and behavior
 
-You can also use [Material Symbols](https://fonts.google.com/icons).
+Use the [style guide](/style-guide/) and [design tokens](/design-tokens/) for every visual decision, and [Material Symbols](https://fonts.google.com/icons) for icons. Tokens keep the component consistent with the rest of Atlas and with the light and dark themes.
 
-<Message kind="info" title="Note">
+<Message kind="info" title="Turn on the library">
 
-You will need to [enable the Atlas design library](/using-atlas/designing/#enable-the-library) to reuse the existing components and tokens.
+[Enable the Atlas Figma library](/using-atlas/designing/#enable-the-library) to reuse existing components and tokens in your file.
 
 </Message>
 
-In order to provide a consistent experience, ensure the component's behavior and states align with Atlas design principles.
+Plan the behavior together with the visuals:
 
-When defining the interactive behavior of new components, make sure to include:
-
-- **Internationalization**: to support different languages and reading directions. Refer to the [Bidirectionality](/style-guide/bidirectionality/) guidelines for more details.
-- **Responsiveness**: make sure to specify the appropriate behavior for the different [breakpoints](/design-tokens/breakpoint/) and devices.
-- **Accessibility**: follow the best practices established for each component and specify the keyboard navigation when the component includes interactive states. Read more about [accessibility principles and resources](/style-guide/accessibility/).
+- **Languages and direction.** Show the component in a right-to-left language and with long translations. See [Bidirectionality](/style-guide/bidirectionality/).
+- **Screen sizes.** Show how it adapts at each [breakpoint](/design-tokens/breakpoint/).
+- **Accessibility.** Define focus, keyboard support and accessible names. See [Accessibility](/style-guide/accessibility/).
 
 ## Specification sheet
 
-Once the component’s visual style and behavior are defined, create a specification sheet to document its functionality. This will serve as a guide during implementation. You can use this [component specification sheet template](https://www.figma.com/file/6hNSvvL4CoyfemXECihJD5/Component-spec-sheet-(exploration-file-template)?node-id=501%3A22874) to get started.
+The specification is what developers build from. Include what applies to your component:
 
-Below is a list of elements which can help when specifying the component:
+| Section | What it covers |
+| --- | --- |
+| Tokens and parts | The tokens and existing components the design uses. |
+| When to use | Situations where the component fits, and alternatives where it does not. |
+| Anatomy | Each part, and which parts are optional. |
+| Limits | Minimum and maximum sizes, item counts or text length. |
+| Direction | The layout in left-to-right and right-to-left languages. |
+| Variants | Each visual variant and property. |
+| States | Default, hover, active, focus, disabled and any other state. |
+| Guidance | Do and Don't examples. |
+| Keyboard | The keys and what each one does, for interactive components. |
 
-1. **Guides**: List all tokens and sub-components used to build the component.
-2. **When to use**: Explain when and when not to use the component.
-3. **Anatomy**: Define the component’s anatomy and optional elements.
-4. **Limitations**: Define minimum and maximum constraints like element count or character limits.
-5. **Bidirectionality**: Show how the component adapts to LTR and RTL reading directions.
-6. **Properties or variants** (if needed): Detail the component’s variants and properties.
-7. **Interaction states**: If the component includes interaction, document all necessary interactive states.
-8. **Best practices**: Offer guidance on optimal usage for each component, including both do's and dont's with practical examples.
-9. **Keyboard navigation** (if needed): Detail the keys for interacting with the component via keyboard. This section applies only to components with interactive states.
+## Hand off for implementation
 
-<Message kind="info" title="Note">
+When feedback is addressed and the design is final:
 
-These elements are not all required, as every component is different. Use your own discretion as to what is needed and what will be most beneficial during implementation.
-
-</Message>
-
-Once the design proposal and specification sheet are complete, share them in the Phabricator task to gather feedback. Iterate as needed, and consider testing the component in realistic scenarios.
-
-## Prepare for implementation
-
-Once the component’s design proposal has been discussed, iterated on and finished, the designer will share the link to the final version in the Phabricator task to prepare it for implementation.
-
-The following actions are required by the designer:
-
-1. Link the design spec in the task's description.
-2. Post a comment explaining that the task is ready to be implemented.
-3. Move the task to the next relevant column in the board.
+1. Add the link to the final design to the issue description.
+2. Comment in the issue that the design is ready for implementation.
+3. Move the issue to the next column in the [project board](https://github.com/users/Gustavo22Soaresh/projects/8).

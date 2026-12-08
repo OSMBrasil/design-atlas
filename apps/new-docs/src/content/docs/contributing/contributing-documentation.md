@@ -2,130 +2,66 @@
 title: "Contributing documentation"
 ---
 
-This page outlines how to contribute to the Atlas documentation site.
+Good documentation is as important as good code. This page explains how to change this site.
 
-## Reporting and validating
+## Report and validate
 
-### Create a issue
+Small fixes, such as a typo or a broken link, need no issue: open a pull request and describe the fix.
 
-For very small documentation changes, such as updating a link or fixing a typo, you do not need to
-create a GitHub issue—simply include the details of the change in the commit message of your
-patch.
+For anything larger, such as a new page or a rewrite, open an issue in the [Atlas repository](https://github.com/OSMBrasil/design-atlas/issues/new) first. Explain what is missing or wrong and what the finished page should contain. Existing work is listed under the [documentation label](https://github.com/OSMBrasil/design-atlas/labels/documentation).
 
-For all other contributions, we recommend creating a issue on the
- [Atlas GitHub Repository](https://github.com/Gustavo22Soaresh/Design-Atlas) explaining the background of
-the change and the acceptance criteria. You can also find existing documentation-related tasks via
-the [documentation issue filter](https://github.com/Gustavo22Soaresh/Design-Atlas/labels/documentation).
+Changes that affect the look or navigation of the site need a designer's review before you start.
 
-### Validate the issue
+## How the site is built
 
-Before starting the issue, ensure it has a full list of acceptance criteria. This may require review
-from a designer if the change involves significant updates to the visual design or user experience
-of the documentation site.
+The site is built with [Astro Starlight](https://starlight.astro.build/) and lives in `apps/new-docs`:
 
-Once the issue is validated and the need is clearly established, you can move forward with the next
-steps in the contribution process.
+| Path | What it holds |
+| --- | --- |
+| `src/content/docs/` | The pages, written in Markdown or MDX. |
+| `src/components/demos/` | Live component examples. See [Component demos](/contributing/component-demos/). |
+| `src/components/sandbox/` | The interactive sandbox at the top of each component page. |
+| `src/overrides/` | Atlas versions of Starlight parts, such as the header and the page title. |
+| `src/styles/atlas.css` | Site styles on top of the Atlas CSS. |
+| `astro.config.mjs` | Site settings, including the sidebar. |
 
-## Getting started
+Before you start, set up your machine with [Getting started with development](/contributing/development-basics/).
 
-The Atlas documentation site is built with [VitePress](https://vitepress.vuejs.org/). The code for
-the site lives in `atlas-docs`:
+## Writing tips
 
-- Most documentation pages can be found in `atlas-docs/docs`.
-- Component demos can be found in `atlas-docs/component-demos`. Visit
-[Component demos](/contributing/component-demos/) to learn more about adding and updating these demos.
-- Site configuration lives in `atlas-docs/docs/.vitepress/config.js`, including the
-definitions of the site navigation and sidebars.
-- Custom components, composables, and utility functions built for the site can be found in `atlas-docs/src`.
+- **Follow the style guide.** Write with the [Voice and tone](/style-guide/voice-and-tone/) and [Writing for copy](/style-guide/writing-for-copy/) guidelines: short sentences, common words, sentence case.
+- **Write in English.** All documentation is in English, so it reaches the widest audience and can be translated.
+- **Copy the patterns around you.** Read the related pages and follow their structure, headings and components.
+- **Link with site paths**, such as `/style-guide/accessibility/`, instead of full URLs.
+- **Prefer live examples to images.** Screenshots of components go out of date; a live example always shows the current version.
+- **Use the site components.** Use `Message` for notes and warnings, and `DoDont` for guidance:
 
-### Setup
+```mdx
+import Message from '~/components/Message.astro';
 
-First, familiarize yourself with the [basics of developing Atlas](/contributing/development-basics/). You'll
-need a  GitHub account, the Atlas code, and an understanding of the code review process.
-If you need help getting set up for Atlas development, [get in touch](/using-atlas/contact/)
-with us.
-
-## Development tips
-
-### Markdown
-
-Every page on the site is written in a [Markdown](https://www.markdownguide.org/) file. VitePress
-provides several helpful [Markdown extensions](https://vitepress.dev/guide/markdown) that we use
-extensively. For example, we use [syntax highlighting](https://vitepress.dev/guide/markdown#syntax-highlighting-in-code-blocks)
-for code blocks and [custom containers](https://vitepress.dev/guide/markdown#custom-containers) to
-
-### Custom components
-
-We have a number of custom Vue components used throughout the site. For example, the Wrapper
-component provides the interface for demoing components, with a code sample, reset button,
-configuration controls, and more. We also have a suite of components used to demonstrate design
-tokens. All custom components can be found in `Atlas-docs/src` and generally follow the
-same code quality and testing standards as Atlas components.
-
-### Miscellaneous
-
-- Use simple, direct language to serve a global audience. Follow the
-  [Voice and tone](https://doc.wikimedia.org Atlas/main/style-guide/voice-and-tone.html) and
-  [Writing for copy](https://doc.wikimedia.org Atlas/main/style-guide/writing-for-copy.html)
-  guidelines.
-- Follow patterns established in other files. Familiarize yourself with the file you're working in
-  and related pages, then follow the structure and syntax used there.
-- Use relative links to pages within the site (e.g. `../using Atlas/contact.md` instead of
-  `https://doc.wikimedia.org Atlas/latest/using Atlas/contact.html`).
-- Use imagery minimally, especially for things that may change over time like component design.
-
-## Local development
-
-Even when making simple changes to Markdown files, we recommend previewing the site to ensure your
-changes look correct. Once you've cloned the Atlas repository locally, `cd` to it and run the
-following:
-
-```bash
-npm run doc:dev
+<Message kind="info" title="Note">
+Text of the note.
+</Message>
 ```
 
-This will serve the docs site at `http://localhost:5173`. As you make changes to Markdown files, Vue
-components, or Atlas components, design tokens, or icons, the site will automatically refresh.
+## Preview your changes
+
+Preview every change, even a small one. Build the packages once, then start the site:
+
+```bash
+pnpm -r build
+pnpm --filter @design-atlas/new-docs dev
+```
+
+The site reloads as you save pages. If you change a package, such as `@design-atlas/react`, rebuild it and restart the site.
+
+### New pages
+
+A new page appears in the sidebar only after you add it to `astro.config.mjs`, in the right group.
 
 ### Troubleshooting
 
-If you run into errors, try the following steps:
-
-- Ensure you're using the correct version of Node. Refer to `.nvmrc` in the root of the Atlas
-  repository. If you have [nvm](https://github.com/nvm-sh/nvm) installed, run `nvm use`.
-- Run `npm ci` to clear out and install node modules. This is often necessary after a build update
-  is merged.
-- Run `npm run build-all` to build all packages. This is sometimes necessary, e.g. when a new icon
-  is added.
-
-## Production sites
-
-### Official site
-
-The canonical, "official" Atlas docs site is https://doc.wikimedia.org Atlas/latest/. This site is
-updated each time a new version of the Atlas library is released. When communicating with Atlas
-users, you should always use this site to ensure they're getting the official and polished version
-of the site.
-
-### Staging site
-
-Another version of the site is hosted at https://doc.wikimedia.org Atlas/main/. This version of the
-site is based on the `main` git branch, meaning any time a patch is merged, its changes will be
-reflected on the main version of the site. This site is useful for seeing changes before a release,
-and it includes [work in progress components](/contributing/developing-components/#wip-components).
-
-### Patch preview
-
-For each open Gerrit patch, a Netlify deploy preview is launched with an iteration of the site
-based on that patch. The preview will update each time a new patchset is pushed. This is done via
-the `branchdeploy` CI job - if the preview is not displaying properly, you should check to see if
-the CI job failed for some reason.
-
-These previews are useful for testing changes on the site without having to pull the patch locally,
-which can be helpful to those doing code review or people who do not have the site set up locally.
-
-To view the preview for a patch:
-- Add the patch number and two dashes to the beginning of the URL https://wikimedia Atlas.netlify.app/.
-- For example, for the patch https://gerrit.wikimedia.org/r/c/design Atlas/+/1111342, the Netlify
-preview is hosted at https://1111342--wikimedia Atlas.netlify.app/.
-- You can also view the development sandbox at https://1111342--wikimedia Atlas.netlify.app/sandbox.
+- **Wrong Node version.** Run `nvm use` in the repository root to switch to the version in `.nvmrc`.
+- **Missing or outdated dependencies.** Run `pnpm install`, especially after pulling changes.
+- **Examples do not respond.** Rebuild `@design-atlas/react` and restart the dev server.
+- **A page shows old content.** Stop the dev server and start it again.

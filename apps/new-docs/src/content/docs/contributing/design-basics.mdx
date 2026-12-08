@@ -4,49 +4,45 @@ title: "Getting started with design"
 
 import Message from '~/components/Message.astro';
 
-<Message kind="success" title="Before you dive into contributing design:">
+<Message kind="success" title="Before you design:">
 
-- Read the [general contribution guidelines](/contributing/)
-- Check out our [guiding principles](/using-atlas/guiding-principles/)
+- Read the [general contribution guidelines](/contributing/).
+- Check the [guiding principles](/using-atlas/guiding-principles/).
 
 </Message>
 
-## Access the Atlas Figma library
+## Get access to the Figma library
 
-To begin contributing to design, ensure you have access to the [Atlas Figma library](https://www.figma.com/design/2vheURjyvYg2oyBeuQOxQ1/%F0%9F%92%A0-Atlas---Design-System?node-id=187-40&t=BdrEA52jrEJyfHYd-1). Figma is the primary and officially maintained design library.
+Atlas designs live in the [Atlas Figma library](https://www.figma.com/design/2vheURjyvYg2oyBeuQOxQ1/%F0%9F%92%A0-Atlas---Design-System?node-id=187-40). It holds the components, tokens and icons that match the code. To use them in your own files, turn the library on as described in [Designing with Atlas](/using-atlas/designing/#enable-the-library).
 
-Depending on your Figma account type, access may vary. Refer to the [Designing with Atlas](/using-atlas/designing/#enable-the-library) guidelines for more information on how to enable the Figma library.
+## What you can contribute
 
-## Types of contributions
+### Fixes to the library
 
-Design contributions generally fall into two categories:
+Small improvements keep the library trustworthy. For example:
 
-### Library updates
+- A Figma component that no longer matches the React component.
+- A missing state, such as hover, focus or disabled.
+- Spacing, alignment or naming that breaks the conventions.
+- Old assets that should be removed.
 
-If you detect that something in the design library could be improved or fixed, feel free to contribute by proposing or making the necessary fix. Changes to the existing Atlas library could include, among others:
+Open an issue that describes the problem, and attach a screenshot when it helps.
 
-- Updating components or tokens to match the latest code implementation.
-- Adding missing variants or visual states.
-- Fixing inconsistencies or bugs in existing components.
-- Improving layout alignment.
-- Renaming or reorganizing components to follow naming conventions.
-- Cleaning up deprecated assets.
+### New tokens, icons and components
 
-### Additions to Atlas
+Add something new only when more than one product or screen needs it. A one-off need is better solved inside the product that has it.
 
-Apart from making library updates, designers can also contribute to Atlas by designing new tokens, icons, or components.
+Every addition goes through the same path:
 
-All design contributions should follow a structured and iterative process:
+1. **Show the need.** Collect the places where the new element would be used, and explain why the current system does not cover them.
+2. **Research.** Look at what Atlas already has, and at how other design systems solve the same problem.
+3. **Design.** Explore options, pick one, and write a specification that a developer can build from.
+4. **Get feedback.** Share the proposal in the GitHub issue and change it based on what people say.
+5. **Hand off.** Link the final design in the issue and mark it ready for implementation.
+6. **Sign off.** Compare the built result with the design, and ask for changes when they differ.
+7. **Publish.** Add the approved element to the Figma library.
 
-1. **Identify the need**: Determine whether the new component, token, or icon will be reused across different use cases or projects. If it’s intended for a single use, avoid creating it; if it can be used in multiple contexts, proceed with the contribution.
-2. **Research and explore**: Review existing system elements, usage in products, and new projects needs. Consider doing a comparative analysis to understand how similar solutions are approached outside Wikimedia projects to gain perspective and identify best practices.
-3. **Design**: Once the need is validated, start designing the new system element. Create clear and complete specification sheets so developers can implement it more easily.
-4. **Review and iterate**: Share your design in the corresponding Phabricator task to gather feedback from Wikimedia designers and the community, and iterate the design as needed.
-5. **Prepare for implementation**: Finalize designs and specifications and share them in the task so it's ready for implementation.
-6. **Design sign-off**: Once the implementation is complete, verify that it matches the design.
-7. **Publish and reuse**: Add and publish the approved system element in the design library to be reused by other designers.
-
-For specific types of contributions, refer to:
+Each type of contribution has its own page:
 
 - [Contributing tokens](/contributing/contributing-tokens/)
 - [Contributing icons](/contributing/contributing-icons/)

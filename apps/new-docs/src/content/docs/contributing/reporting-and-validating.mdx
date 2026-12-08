@@ -4,33 +4,29 @@ title: "Reporting and validating"
 
 import Message from '~/components/Message.astro';
 
-## File a Issue
+## Open an issue
 
-If the Issue doesn’t already exist in the [Project board](https://github.com/users/Gustavo22Soaresh/projects/8), create one using one of the following Issue templates, making sure to file in as much information as possible in the predefined sections:
+Search the [project board](https://github.com/users/Gustavo22Soaresh/projects/8) first. If nobody has reported the need yet, open an issue with one of the templates:
 
-- [New component](https://github.com/Gustavo22Soaresh/Design-Atlas/issues/new?template=-componentname---add--componentname--component-to-atlas.md): Use this Issue template if you're proposing a new component that doesn't yet exist in Atlas. Only the MVP version of the component will be built initially, with future features handled in separate Issues.
-- [Update an existing component](https://github.com/Gustavo22Soaresh/Design-Atlas/issues/new?template=update--componentname--component-in-atlas.md): Use this Issue template to propose updates to an existing Atlas component, such as adding a new property or variant, refining its visual style, or improving its behavior.
+- [New component](https://github.com/OSMBrasil/design-atlas/issues/new?template=-componentname---add--componentname--component-to-atlas.md): for a component Atlas does not have.
+- [Update a component](https://github.com/OSMBrasil/design-atlas/issues/new?template=update--componentname--component-in-atlas.md): for changes to an existing component.
 
-## Create an inventory
+Fill in every section of the template you can. Missing context is the most common reason an issue waits.
 
-Create an initial inventory with the relevant use cases where this component will be reused. You can check the following resources to collect relevant information:
+## List the use cases
 
-- [Atlas component demos](/components/): verify whether the needed component has already been implemented, or whether it can be designed based on any of the existing ones. Make sure to compare components in the same category or with similar characteristics that could influence the approach.
-products.
+Collect the places where the component would be used. Good sources are:
 
-<Message kind="info" title="Note">
+- [Atlas components](/components/): check that nothing existing already does the job, or could with a small change.
+- OpenStreetMap community tools and products that would adopt the component.
+- Other design systems, to see how they name and shape a similar component.
 
-Include the use cases from the inventory in the Issue description to support validation and help prioritize the component’s implementation.
+<Message kind="info" title="Add the list to the issue">
+
+Paste the use cases in the issue description. They are the main argument for building the component, and they help decide its priority.
 
 </Message>
 
-## Validate the Issue
+## Get the issue approved
 
-Make sure the Issue has been reviewed, validated, and approved before starting any work. This includes confirming that the component is truly needed.
-
-Once the Issue is validated and the need is clearly established, you can move forward with the next steps in the contribution process.
-
-
-[new-component-Issue-template](https://github.com/Gustavo22Soaresh/Design-Atlas/issues/new?template=-componentname---add--componentname--component-to-atlas.md)
-
-[update-component-Issue-template]:
+Wait for a maintainer to review the issue and confirm the need before you start designing or coding. Approval avoids work on something that will not be merged.

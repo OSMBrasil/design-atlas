@@ -4,30 +4,21 @@ title: "Contributing components"
 
 import Message from '~/components/Message.astro';
 
-This page outlines the steps that collaborators should follow to contribute a Codex component.
+A new component, or a big change to an existing one, moves through design, code and documentation. Different people can take different steps, so each step ends with something the next person can pick up.
 
-<Message kind="info" title="Note">
+<Message kind="info" title="Need help?">
 
-If you need support or have questions during the contribution process, [get in touch](/using-atlas/contact/) with us.
-
-</Message>
-
-## Steps to complete the contribution
-
-The following steps represents the full process of adding a Codex component. These steps may be completed by a number of different contributors, including designers and developers.
-
-1. Create a new component issue in GitHub
-1. Create an inventory
-1. Work with the design team to create a scope of work
-1. Await the design specification sheet before implementing the component
-1. Implement the component
-1. Test the component
-1. Create a demo of the component
-1. Collect feedback from design and product
-1. Iterate if needed
-
-<Message kind="info" title="Note">
-
-Learn more about each step in detail by navigating to the next few pages.
+If you get stuck at any step, [get in touch](/using-atlas/contact/) with the team.
 
 </Message>
+
+## The steps
+
+1. **[Open and validate an issue](/contributing/reporting-and-validating/)** with the use cases the component would cover.
+2. **[Design the component](/contributing/designing-components/)** and write its specification.
+3. **[Build it](/contributing/developing-components/)** in `@design-atlas/react`, following the specification.
+4. **[Test it](/contributing/testing-components/)** with unit tests and keyboard checks.
+5. **[Document it](/contributing/component-demos/)** with a Storybook story and a page in this site.
+6. **[Review and sign off](/contributing/reviewing-and-documenting/)**: design checks the result, and the component is published in Figma.
+
+Each step can send the work back to an earlier one. That is expected: feedback during review often changes the design or the code.
