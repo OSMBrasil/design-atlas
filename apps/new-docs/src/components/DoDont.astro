@@ -28,6 +28,11 @@ const label = kind === 'do' ? 'Do:' : "Don't:";
 		font-size: var(--font-size-16);
 		line-height: 1.25;
 
+		/* First Do/Don't right after a live example: more room below the demo. */
+		:global(astro-island) + & {
+			margin-top: var(--spacing-12);
+		}
+
 		> .icon {
 			flex-shrink: 0;
 			width: 20px;
