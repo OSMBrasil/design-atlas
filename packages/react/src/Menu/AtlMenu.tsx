@@ -4,6 +4,7 @@ import {
 	chevronRight,
 	keyboardArrowDown,
 	type IconDefinition,
+	checkCircleFill,
 } from "@design-atlas/ms-icons";
 import { AtlBadge } from "../Badge";
 import { AtlButton } from "../Button";
@@ -309,6 +310,92 @@ export function AtlMenuSub({
 				</DropdownMenu.SubContent>
 			</DropdownMenu.Portal>
 		</DropdownMenu.Sub>
+	);
+}
+
+/**
+ * Props for AtlMenuRadioGroup.
+ */
+export interface AtlMenuRadioGroupProps {
+	/**
+	 * Value of the checked item.
+	 */
+	value?: string;
+	/**
+	 * Called with the value of the item the user picks.
+	 */
+	onValueChange?: (value: string) => void;
+	children?: React.ReactNode;
+}
+
+/**
+ * Single-choice set of `AtlMenuRadioItem`s inside a dropdown menu
+ * (`AtlMenuButton`, `AtlMenuSub`, `AtlUserMenu`).
+ */
+export function AtlMenuRadioGroup({
+	value,
+	onValueChange,
+	children,
+}: AtlMenuRadioGroupProps) {
+	return (
+		<DropdownMenu.RadioGroup
+			className="radio-group"
+			value={value}
+			onValueChange={onValueChange}
+		>
+			{children}
+		</DropdownMenu.RadioGroup>
+	);
+}
+
+/**
+ * Props for AtlMenuRadioItem.
+ */
+export interface AtlMenuRadioItemProps {
+	/**
+	 * Value reported to `AtlMenuRadioGroup` when picked.
+	 */
+	value: string;
+	/**
+	 * Item text.
+	 */
+	label?: string;
+	/**
+	 * Optional leading icon.
+	 */
+	icon?: IconDefinition | string | null;
+	disabled?: boolean;
+	children?: React.ReactNode;
+}
+
+/**
+ * One option of `AtlMenuRadioGroup`. The checked one shows a check icon.
+ */
+export function AtlMenuRadioItem({
+	value,
+	label = "",
+	icon = null,
+	disabled = false,
+	children,
+}: AtlMenuRadioItemProps) {
+	return (
+		<DropdownMenu.RadioItem
+			value={value}
+			disabled={disabled}
+			className={["item", "radio", disabled && "disabled"]
+				.filter(Boolean)
+				.join(" ")}
+		>
+			{icon && (
+				<span className="icon" aria-hidden="true">
+					<AtlIcon icon={icon} size="20px" />
+				</span>
+			)}
+			<span className="label">{children ?? label}</span>
+			<DropdownMenu.ItemIndicator className="check">
+				<AtlIcon icon={checkCircleFill} size="20px" />
+			</DropdownMenu.ItemIndicator>
+		</DropdownMenu.RadioItem>
 	);
 }
 

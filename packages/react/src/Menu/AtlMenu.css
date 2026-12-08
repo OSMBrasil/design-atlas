@@ -10,7 +10,8 @@
 	font-family: var(--font-family-sans-serif);
 	z-index: 1000;
 
-	>.item {
+	>.item,
+	>.radio-group>.item {
 		position: relative;
 		display: flex;
 		align-items: center;
@@ -73,6 +74,14 @@
 
 		>.badge {
 			margin-inline-start: var(--spacing-4);
+		}
+
+		/* Checked state of AtlMenuRadioItem, matching the account check in AtlUserMenu. */
+		>.check {
+			margin-inline-start: auto;
+			display: inline-flex;
+			flex-shrink: 0;
+			color: var(--color-accent);
 		}
 
 		>.chevron {

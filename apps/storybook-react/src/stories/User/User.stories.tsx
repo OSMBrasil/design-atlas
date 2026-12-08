@@ -1,7 +1,13 @@
 import React, { useState } from "react";
+import { addons } from "storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlUser, AtlUserMenu } from "@atlas/User";
-import { AtlMenuItem, AtlMenuSub } from "@atlas/Menu";
+import {
+	AtlMenuItem,
+	AtlMenuRadioGroup,
+	AtlMenuRadioItem,
+	AtlMenuSub,
+} from "@atlas/Menu";
 import { AtlLink } from "@atlas/Link";
 import avatarExample from "../Avatar/avatar-example.png";
 
@@ -33,6 +39,21 @@ const accounts = [
 export const UserMenu: Story = {
 	render: () => {
 		const [current, setCurrent] = useState("rick");
+		// Start from the theme in use; "system" resolves to the OS preference.
+		const [theme, setTheme] = useState(() => {
+			const stored = document.documentElement.dataset.atlTheme;
+			if (stored === "light" || stored === "dark") return stored;
+			return window.matchMedia("(prefers-color-scheme: dark)").matches
+				? "dark"
+				: "light";
+		});
+
+		// Applies the theme to the story the same way the toolbar's theme switch does.
+		function changeTheme(next: string) {
+			setTheme(next);
+			addons.getChannel().emit("atlas/preview-state", { theme: next });
+		}
+
 		return (
 			<div style={{ display: "flex", justifyContent: "flex-end", width: "320px" }}>
 				<AtlUserMenu
@@ -56,9 +77,10 @@ export const UserMenu: Story = {
 					<AtlMenuItem label="Profile" />
 					<AtlMenuItem label="Settings" />
 					<AtlMenuSub label="Theme">
-						<AtlMenuItem label="Light" />
-						<AtlMenuItem label="Dark" />
-						<AtlMenuItem label="System" />
+						<AtlMenuRadioGroup value={theme} onValueChange={changeTheme}>
+							<AtlMenuRadioItem value="light" label="Light" />
+							<AtlMenuRadioItem value="dark" label="Dark" />
+						</AtlMenuRadioGroup>
 					</AtlMenuSub>
 					<AtlMenuItem label="Log out" />
 				</AtlUserMenu>

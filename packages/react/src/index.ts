@@ -126,11 +126,15 @@ export {
 	AtlMenuItem,
 	AtlMenuDivider,
 	AtlMenuSub,
+	AtlMenuRadioGroup,
+	AtlMenuRadioItem,
 	AtlMenuButton,
 } from "./Menu";
 export type {
 	AtlMenuProps,
 	AtlMenuItemProps,
+	AtlMenuRadioGroupProps,
+	AtlMenuRadioItemProps,
 	AtlMenuDividerProps,
 	AtlMenuSubProps,
 	AtlMenuButtonProps,
