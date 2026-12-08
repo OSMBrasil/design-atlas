@@ -548,7 +548,7 @@ export interface AtlMenuButtonProps
 	 * Ignored for `iconOnly`, which always renders a ghost neutral `AtlButton`.
 	 * @default "outline"
 	 */
-	variant?: "outline" | "solid";
+	kind?: "outline" | "solid";
 	/**
 	 * Accessible label for the dropdown toggle in ComboButton (split) mode.
 	 * @default "More actions"
@@ -592,7 +592,7 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 			align = "start",
 			direction = "bottom",
 			menuToggleLabel = "More actions",
-			variant = "outline",
+			kind = "outline",
 			onAction,
 			moreThan99ItemsText = "More than 99 items",
 			itemsCountLabel = defaultItemsCountLabel,
@@ -604,7 +604,7 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 		ref,
 	) {
 		const isSplit = Boolean(onAction) && !iconOnly;
-		const rootClass = ["atl-menu-button", isSplit && "split", !iconOnly && variant === "solid" && "solid", className]
+		const rootClass = ["atl-menu-button", isSplit && "split", !iconOnly && kind === "solid" && "solid", className]
 			.filter(Boolean)
 			.join(" ");
 
@@ -638,7 +638,7 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 						{iconOnly ? (
 							<AtlButton
 								ref={ref}
-								variant="ghost"
+								kind="ghost"
 								tone="neutral"
 								icon={icon}
 								iconOnly

@@ -135,7 +135,7 @@ export const AtlHeader = forwardRef<HTMLElement, AtlHeaderProps>(
 							</div>
 
 							<AtlButton
-								variant="ghost"
+								kind="ghost"
 								tone="neutral"
 								className="menu-toggle"
 								icon={isOpen ? close : menu}

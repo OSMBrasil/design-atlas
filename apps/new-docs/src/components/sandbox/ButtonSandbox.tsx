@@ -5,7 +5,7 @@ import { AtlButton } from '@design-atlas/react';
 import { Sandbox, type SandboxControl } from './Sandbox';
 
 const props: SandboxControl[] = [
-	{ name: 'variant', label: 'Variant', type: 'select', options: ['solid', 'outline', 'ghost'] },
+	{ name: 'kind', label: 'Kind', type: 'select', options: ['solid', 'outline', 'ghost'] },
 	{ name: 'tone', label: 'Tone', type: 'select', options: ['accent', 'neutral', 'danger'] },
 	{ name: 'size', label: 'Size', type: 'select', options: ['md', 'sm', 'lg'] },
 	{ name: 'icon', label: 'Icon', type: 'select', options: ['', 'add', 'download', 'delete', 'search'] },

@@ -187,7 +187,7 @@ export const AtlTruncate = forwardRef<HTMLElement, AtlTruncateProps>(
 
 				{reveal === "expand" && (isTruncated || isExpanded) && (
 					<span className="toggle">
-						<AtlButton variant="outline" onClick={handleToggleExpand}>
+						<AtlButton kind="outline" onClick={handleToggleExpand}>
 							{isExpanded ? collapseText : expandText}
 						</AtlButton>
 					</span>

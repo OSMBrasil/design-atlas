@@ -59,7 +59,7 @@ const brandLogo = (
 
 const headerActions = (
 	<>
-		<AtlButton variant="ghost" tone="neutral">
+		<AtlButton kind="ghost" tone="neutral">
 			Sign In
 		</AtlButton>
 		<AtlButton>Login</AtlButton>

@@ -9,13 +9,13 @@ const meta = {
 	tags: ["!autodocs"],
 	args: {
 		children: "Save",
-		variant: "solid",
+		kind: "solid",
 		tone: "accent",
 		size: "md",
 		disabled: false,
 	},
 	argTypes: {
-		variant: { control: "inline-radio", options: ["solid", "outline", "ghost"] },
+		kind: { control: "inline-radio", options: ["solid", "outline", "ghost"] },
 		tone: { control: "inline-radio", options: ["accent", "neutral", "danger"] },
 		size: { control: "inline-radio", options: ["sm", "md", "lg"] },
 		iconPosition: { control: "inline-radio", options: ["start", "end"] },
@@ -38,9 +38,9 @@ export const BasicUsage: Story = {};
 export const Variants: Story = {
 	render: () => (
 		<div style={row}>
-			<AtlButton variant="solid">Solid</AtlButton>
-			<AtlButton variant="outline">Outline</AtlButton>
-			<AtlButton variant="ghost">Ghost</AtlButton>
+			<AtlButton kind="solid">Solid</AtlButton>
+			<AtlButton kind="outline">Outline</AtlButton>
+			<AtlButton kind="ghost">Ghost</AtlButton>
 		</div>
 	),
 };
@@ -48,12 +48,12 @@ export const Variants: Story = {
 export const Tones: Story = {
 	render: () => (
 		<div style={{ display: "grid", gap: "12px" }}>
-			{(["solid", "outline", "ghost"] as const).map((variant) => (
-				<div key={variant} style={row}>
-					<AtlButton variant={variant} tone="accent">Accent</AtlButton>
-					<AtlButton variant={variant} tone="neutral">Neutral</AtlButton>
-					<AtlButton variant={variant} tone="danger">Danger</AtlButton>
-					<AtlButton variant={variant} disabled>Disabled</AtlButton>
+			{(["solid", "outline", "ghost"] as const).map((kind) => (
+				<div key={kind} style={row}>
+					<AtlButton kind={kind} tone="accent">Accent</AtlButton>
+					<AtlButton kind={kind} tone="neutral">Neutral</AtlButton>
+					<AtlButton kind={kind} tone="danger">Danger</AtlButton>
+					<AtlButton kind={kind} disabled>Disabled</AtlButton>
 				</div>
 			))}
 		</div>
@@ -74,7 +74,7 @@ export const WithIcon: Story = {
 	render: () => (
 		<div style={row}>
 			<AtlButton icon="add">New map</AtlButton>
-			<AtlButton variant="outline" icon="download" iconPosition="end">
+			<AtlButton kind="outline" icon="download" iconPosition="end">
 				Export
 			</AtlButton>
 		</div>
@@ -88,18 +88,18 @@ export const IconOnly: Story = {
 				<AtlButton size="sm" icon="add" aria-label="Add" />
 			</AtlTooltip>
 			<AtlTooltip text="Edit">
-				<AtlButton variant="outline" tone="neutral" icon="edit" aria-label="Edit" />
+				<AtlButton kind="outline" tone="neutral" icon="edit" aria-label="Edit" />
 			</AtlTooltip>
 			<AtlTooltip text="More options">
-				<AtlButton variant="ghost" tone="neutral" icon="more_horiz" aria-label="More options" />
+				<AtlButton kind="ghost" tone="neutral" icon="more_horiz" aria-label="More options" />
 			</AtlTooltip>
 			<AtlTooltip text="Delete">
-				<AtlButton size="lg" variant="ghost" tone="danger" icon="delete" aria-label="Delete" />
+				<AtlButton size="lg" kind="ghost" tone="danger" icon="delete" aria-label="Delete" />
 			</AtlTooltip>
 		</div>
 	),
 };
 
 export const AsLink: Story = {
-	args: { href: "#", variant: "ghost", children: "Read the docs" },
+	args: { href: "#", kind: "ghost", children: "Read the docs" },
 };

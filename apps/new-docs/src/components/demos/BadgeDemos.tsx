@@ -36,7 +36,7 @@ function DotPreview() {
 function WithButtonPreview() {
 	return (
 		<div style={row}>
-			<AtlButton variant="outline" tone="neutral">
+			<AtlButton kind="outline" tone="neutral">
 				Notifications <AtlBadge count={5} />
 			</AtlButton>
 		</div>
@@ -80,7 +80,7 @@ export function DotDemo() {
 export function WithButtonDemo() {
 	return (
 		<DemoFrame code={`
-<AtlButton variant="outline" tone="neutral">
+<AtlButton kind="outline" tone="neutral">
 	Notifications <AtlBadge count={5} />
 </AtlButton>
 `}>

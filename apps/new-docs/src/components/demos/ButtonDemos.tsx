@@ -16,17 +16,17 @@ const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var
 
 /* Button */
 
-export function VariantsDemo() {
+export function KindsDemo() {
 	return (
 		<DemoFrame code={`
 <AtlButton>Upload changes</AtlButton>
-<AtlButton variant="outline">Preview</AtlButton>
-<AtlButton variant="ghost">Cancel</AtlButton>
+<AtlButton kind="outline">Preview</AtlButton>
+<AtlButton kind="ghost">Cancel</AtlButton>
 `}>
 			<div style={row}>
 				<AtlButton>Upload changes</AtlButton>
-				<AtlButton variant="outline">Preview</AtlButton>
-				<AtlButton variant="ghost">Cancel</AtlButton>
+				<AtlButton kind="outline">Preview</AtlButton>
+				<AtlButton kind="ghost">Cancel</AtlButton>
 			</div>
 		</DemoFrame>
 	);
@@ -36,12 +36,12 @@ export function TonesDemo() {
 	return (
 		<DemoFrame code={`
 <AtlButton tone="accent">Save</AtlButton>
-<AtlButton tone="neutral" variant="outline">Edit</AtlButton>
+<AtlButton tone="neutral" kind="outline">Edit</AtlButton>
 <AtlButton tone="danger">Delete layer</AtlButton>
 `}>
 			<div style={row}>
 				<AtlButton tone="accent">Save</AtlButton>
-				<AtlButton tone="neutral" variant="outline">Edit</AtlButton>
+				<AtlButton tone="neutral" kind="outline">Edit</AtlButton>
 				<AtlButton tone="danger">Delete layer</AtlButton>
 			</div>
 		</DemoFrame>
@@ -67,12 +67,12 @@ export function SizesDemo() {
 export function IconDemo() {
 	return (
 		<DemoFrame code={`
-<AtlButton icon="download" variant="outline">Export GeoJSON</AtlButton>
-<AtlButton icon="search" variant="ghost" tone="neutral" aria-label="Search" />
+<AtlButton icon="download" kind="outline">Export GeoJSON</AtlButton>
+<AtlButton icon="search" kind="ghost" tone="neutral" aria-label="Search" />
 `}>
 			<div style={row}>
-				<AtlButton icon="download" variant="outline">Export GeoJSON</AtlButton>
-				<AtlButton icon="search" variant="ghost" tone="neutral" aria-label="Search" />
+				<AtlButton icon="download" kind="outline">Export GeoJSON</AtlButton>
+				<AtlButton icon="search" kind="ghost" tone="neutral" aria-label="Search" />
 			</div>
 		</DemoFrame>
 	);
@@ -94,15 +94,15 @@ export function GroupDemo() {
 	return (
 		<DemoFrame code={`
 <AtlButtonGroup ariaLabel="Export">
-	<AtlButton variant="outline" tone="neutral">GeoJSON</AtlButton>
-	<AtlButton variant="outline" tone="neutral">KML</AtlButton>
-	<AtlButton variant="outline" tone="neutral">CSV</AtlButton>
+	<AtlButton kind="outline" tone="neutral">GeoJSON</AtlButton>
+	<AtlButton kind="outline" tone="neutral">KML</AtlButton>
+	<AtlButton kind="outline" tone="neutral">CSV</AtlButton>
 </AtlButtonGroup>
 `}>
 			<AtlButtonGroup ariaLabel="Export">
-				<AtlButton variant="outline" tone="neutral">GeoJSON</AtlButton>
-				<AtlButton variant="outline" tone="neutral">KML</AtlButton>
-				<AtlButton variant="outline" tone="neutral">CSV</AtlButton>
+				<AtlButton kind="outline" tone="neutral">GeoJSON</AtlButton>
+				<AtlButton kind="outline" tone="neutral">KML</AtlButton>
+				<AtlButton kind="outline" tone="neutral">CSV</AtlButton>
 			</AtlButtonGroup>
 		</DemoFrame>
 	);
@@ -112,13 +112,13 @@ export function AttachedDemo() {
 	return (
 		<DemoFrame code={`
 <AtlButtonGroup attached ariaLabel="Zoom">
-	<AtlButton variant="outline" tone="neutral" icon="add" aria-label="Zoom in" />
-	<AtlButton variant="outline" tone="neutral" icon="remove" aria-label="Zoom out" />
+	<AtlButton kind="outline" tone="neutral" icon="add" aria-label="Zoom in" />
+	<AtlButton kind="outline" tone="neutral" icon="remove" aria-label="Zoom out" />
 </AtlButtonGroup>
 `}>
 			<AtlButtonGroup attached ariaLabel="Zoom">
-				<AtlButton variant="outline" tone="neutral" icon="add" aria-label="Zoom in" />
-				<AtlButton variant="outline" tone="neutral" icon="remove" aria-label="Zoom out" />
+				<AtlButton kind="outline" tone="neutral" icon="add" aria-label="Zoom in" />
+				<AtlButton kind="outline" tone="neutral" icon="remove" aria-label="Zoom out" />
 			</AtlButtonGroup>
 		</DemoFrame>
 	);
@@ -128,13 +128,13 @@ export function GroupSizeDemo() {
 	return (
 		<DemoFrame code={`
 <AtlButtonGroup size="sm" ariaLabel="History">
-	<AtlButton variant="outline" tone="neutral" icon="undo">Undo</AtlButton>
-	<AtlButton variant="outline" tone="neutral" icon="redo">Redo</AtlButton>
+	<AtlButton kind="outline" tone="neutral" icon="undo">Undo</AtlButton>
+	<AtlButton kind="outline" tone="neutral" icon="redo">Redo</AtlButton>
 </AtlButtonGroup>
 `}>
 			<AtlButtonGroup size="sm" ariaLabel="History">
-				<AtlButton variant="outline" tone="neutral" icon="undo">Undo</AtlButton>
-				<AtlButton variant="outline" tone="neutral" icon="redo">Redo</AtlButton>
+				<AtlButton kind="outline" tone="neutral" icon="undo">Undo</AtlButton>
+				<AtlButton kind="outline" tone="neutral" icon="redo">Redo</AtlButton>
 			</AtlButtonGroup>
 		</DemoFrame>
 	);

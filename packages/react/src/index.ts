@@ -18,7 +18,7 @@ export type { AtlBadgeProps, AtlBadgeVariant } from "./Badge";
 export { AtlButton } from "./Button";
 export type {
 	AtlButtonProps,
-	AtlButtonVariant,
+	AtlButtonKind,
 	AtlButtonTone,
 	AtlButtonSize,
 	AtlButtonIconPosition,
