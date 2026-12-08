@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import { Select } from "storybook/internal/components";
 import { addons, types, useStorybookApi } from "storybook/manager-api";
+import {
+  defaultConfig,
+  type TagBadgeParameters,
+} from "storybook-addon-tag-badges/manager-helpers";
 
 // "system" follows the OS / browser preference via color-scheme: light dark.
 type Theme = "light" | "dark" | "system";
@@ -163,4 +167,43 @@ addons.register("atlas/preview-controls", () => {
     match: ({ tabId }) => !tabId,
     render: () => <DirectionSelector />,
   });
+});
+
+// Status badges (storybook-addon-tag-badges). The alpha badge copies the
+// AtlChip "warning" look; the manager has no Atlas tokens, so the token
+// values are written out (light: orange-100 / orange-700, dark: orange-700 /
+// yellow-400). Other tags keep the addon's defaults.
+const managerPrefersDark =
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+
+const chipWarning = managerPrefersDark
+  ? { background: "#8f4d00", ink: "#ffdd6d" }
+  : { background: "#fff5ea", ink: "#8f4d00" };
+
+addons.setConfig({
+  tagBadges: [
+    {
+      tags: "alpha",
+      badge: {
+        text: "Alpha",
+        shortText: "α",
+        style: {
+          backgroundColor: chipWarning.background,
+          borderColor: chipWarning.ink,
+          color: chipWarning.ink,
+          borderRadius: "100px",
+          fontSize: "12px",
+          fontWeight: 400,
+          lineHeight: 1.2,
+          padding: "2px 4px",
+        },
+        tooltip: {
+          title: "Alpha",
+          desc: "API and look can still change.",
+        },
+      },
+    },
+    ...defaultConfig,
+  ] satisfies TagBadgeParameters,
 });
