@@ -3,6 +3,7 @@ import { addons } from "storybook/preview-api";
 import { themes } from "storybook/theming";
 import "@design-atlas/css/atl-style.css";
 import "./preview.css";
+import { DocsPage } from "./DocsPage";
 
 // "system" follows the OS / browser preference via color-scheme: light dark.
 type Theme = "light" | "dark" | "system";
@@ -96,6 +97,7 @@ const preview: Preview = {
     },
     docs: {
       theme: prefersDark ? themes.dark : themes.light,
+      page: DocsPage,
     },
     backgrounds: { disabled: true },
     a11y: {
