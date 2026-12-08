@@ -50,4 +50,34 @@ import ThemeMenu from '~/components/header/ThemeMenu';
 			outline-offset: 2px;
 		}
 	}
+
+	/* Tooltip (AtlTooltip look) on hover and keyboard focus; hidden while the menu is open. */
+	.atl-theme-menu-wrap {
+		position: relative;
+		display: inline-flex;
+
+		> .tip {
+			position: absolute;
+			inset-block-start: calc(100% + var(--spacing-4));
+			inset-inline-end: 0;
+			z-index: 1000;
+			width: max-content;
+			padding: var(--spacing-8) var(--spacing-4);
+			background-color: var(--color-base);
+			color: var(--color-inverse);
+			font-size: var(--font-size-12);
+			font-weight: var(--font-weight-regular);
+			line-height: var(--line-height-paragraph);
+			border-radius: var(--border-radius-4);
+			opacity: 0;
+			visibility: hidden;
+			pointer-events: none;
+			transition: opacity 0.15s ease;
+		}
+
+		&:is(:hover, :has(.trigger:focus-visible)):not(:has(.trigger[data-state='open'])) > .tip {
+			opacity: 1;
+			visibility: visible;
+		}
+	}
 </style>

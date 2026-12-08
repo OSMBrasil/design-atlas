@@ -46,6 +46,7 @@ export default function ThemeMenu() {
 	const current = options.find((o) => o.value === theme) ?? options[2];
 
 	return (
+		<div className="atl-theme-menu-wrap">
 		<AtlMenuButton
 			className="atl-theme-menu"
 			icon={current.icon}
@@ -58,5 +59,9 @@ export default function ThemeMenu() {
 				))}
 			</AtlMenuRadioGroup>
 		</AtlMenuButton>
+		<span className="tip" aria-hidden="true">
+			Theme: {current.label}
+		</span>
+		</div>
 	);
 }
