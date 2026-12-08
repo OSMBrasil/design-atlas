@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Select } from "storybook/internal/components";
 import { addons, types, useStorybookApi } from "storybook/manager-api";
+import { create } from "storybook/theming";
 import {
   defaultConfig,
   type TagBadgeParameters,
@@ -181,7 +182,16 @@ const chipWarning = managerPrefersDark
   ? { background: "#8f4d00", ink: "#ffdd6d" }
   : { background: "#fff5ea", ink: "#8f4d00" };
 
+// Sidebar brand: project name plus a "Beta" chip in the AtlChip warning look.
+// brandTitle is rendered as HTML when no brandImage is set.
+const betaChip = `<span style="display:inline-block;margin-inline-start:8px;padding:2px 4px;border:1px solid ${chipWarning.ink};border-radius:100px;background:${chipWarning.background};color:${chipWarning.ink};font-size:12px;font-weight:400;line-height:1.2;vertical-align:middle">Beta</span>`;
+
 addons.setConfig({
+  theme: create({
+    base: managerPrefersDark ? "dark" : "light",
+    brandTitle: `Design Atlas${betaChip}`,
+    brandUrl: "./",
+  }),
   tagBadges: [
     {
       tags: "alpha",
