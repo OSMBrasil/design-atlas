@@ -522,3 +522,8 @@ h1#_top,
 	.cdx-docs-blockquote { border-inline-start: 4px solid var(--border-color-subtle); padding-inline-start: var(--spacing-12); }
 	.example.border { border: 1px solid var(--border-color-subtle); border-radius: var(--border-radius-4); padding: var(--spacing-12); }
 }
+
+/* Plain page titles: the content panel follows the title without a second 24px gap. */
+.content-panel:has(> .sl-container > h1#_top) + .content-panel {
+	padding-top: 0;
+}
