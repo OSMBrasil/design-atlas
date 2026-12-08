@@ -134,7 +134,7 @@
   --text-case-none: none;
   --text-case-upper: uppercase;
   --text-case-cap: capitalize;
-  --text-case-lower: lowecase;
+  --text-case-lower: lowercase;
 
   /* text decoration */
   --text-decoration-none: none;
@@ -151,7 +151,7 @@
   --paragraph-spacing-body-md: var(--dimension-16);
 
   /* cursor */
-  --cursor-defaulft: default;
+  --cursor-default: default;
   --cursor-pointer: pointer;
   --cursor-disable: default;
   --cursor-text: text;
@@ -289,7 +289,7 @@
   --screen-min-height: var(--dimension-1024);
   --screen-gutter: var(--spacing-24);
   --screen-margin: var(--spacing-96);
-  --screen-count: var(--dimension-12);
+  --screen-count: 12;
 }
 
 /* tablet */
@@ -300,7 +300,7 @@
     --screen-min-height: 70.5rem;
     --screen-gutter: var(--spacing-16);
     --screen-margin: var(--spacing-24);
-    --screen-count: var(--dimension-12);
+    --screen-count: 12;
   }
 }
 
@@ -312,7 +312,7 @@
     --screen-min-height: 40rem;
     --screen-gutter: var(--spacing-16);
     --screen-margin: var(--spacing-16);
-    --screen-count: 0.125rem;
+    --screen-count: 2;
   }
 }
 

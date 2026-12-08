@@ -4,11 +4,10 @@ title: "Cursor"
 
 Cursor tokens set the mouse pointer for each kind of interaction.
 
-> **Note:** the default cursor token is spelled `cursor-defaulft` in the current release. Use that name until it is corrected.
 
 | cursor                                                                                        | token                 | value |
 | --------------------------------------------------------------------------------------------- | --------------------- | ----- |
-| <div class="example-cursor" style="cursor:var(--cursor-defaulft)"><p>mouse here</p></div>      | `cursor-defaulft`     | default |
+| <div class="example-cursor" style="cursor:var(--cursor-default)"><p>mouse here</p></div>      | `cursor-default`      | default |
 | <div class="example-cursor" style="cursor:var(--cursor-pointer)"><p>mouse here</p></div>      | `cursor-pointer`      | pointer |
 | <div class="example-cursor" style="cursor:var(--cursor-disable)"><p>mouse here</p></div>      | `cursor-disable`      | default (for disabled elements) |
 | <div class="example-cursor" style="cursor:var(--cursor-text)"><p>mouse here</p></div>         | `cursor-text`         | text |

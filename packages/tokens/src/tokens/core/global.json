@@ -623,7 +623,7 @@
             }
           },
           "$type": "text",
-          "$value": "lowecase"
+          "$value": "lowercase"
         }
       },
       "decoration": {
@@ -694,7 +694,7 @@
     }
   },
   "cursor": {
-    "defaulft": {
+    "default": {
       "$type": "text",
       "$value": "default"
     },
@@ -704,7 +704,7 @@
     },
     "disable": {
       "$type": "text",
-      "$value": "defaulft"
+      "$value": "default"
     },
     "text": {
       "$type": "text",
