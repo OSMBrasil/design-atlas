@@ -19,6 +19,23 @@ const tarballPath = join(
   `${packageName.replace("@", "").replace("/", "-")}-${packageVersion}.tgz`
 );
 
+// Sibling workspace packages are not on npm yet, so resolve them from the
+// local tarballs instead of the registry.
+const localTarball = (name, dir) => {
+  const { version } = JSON.parse(
+    readFileSync(join(process.cwd(), "packages", dir, "package.json"), "utf8")
+  );
+  return `file:${join(
+    process.cwd(),
+    "dist-tarballs",
+    `${name.replace("@", "").replace("/", "-")}-${version}.tgz`
+  )}`;
+};
+const overrides = {
+  "@design-atlas/i18n": localTarball("@design-atlas/i18n", "i18n"),
+  "@design-atlas/ms-icons": localTarball("@design-atlas/ms-icons", "ms-icons"),
+};
+
 try {
   console.log(`🧪 Testing ${packageName}...`);
 
@@ -35,6 +52,7 @@ try {
     scripts: {
       build: "tsc && vite build",
     },
+    pnpm: { overrides },
     dependencies: {
       react: "^18.2.0",
       "react-dom": "^18.2.0",
