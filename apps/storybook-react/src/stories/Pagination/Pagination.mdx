@@ -1,0 +1,103 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as PaginationStories from "./Pagination.stories";
+
+<Meta of={PaginationStories} />
+
+# Pagination
+
+## Overview
+
+The Pagination (`AtlPagination`) is a `<nav>` with a previous button, one button per page and a next button. With many pages it shows the first and last pages, the current page and `siblingCount` pages on each side; the rest is replaced by ellipsis buttons. Each ellipsis opens a menu (`AtlMenu`, built on Radix DropdownMenu) with the pages it hides, so every page is one or two steps away. The component works uncontrolled (`defaultPage`) or controlled (`page` + `onPageChange`).
+
+<Canvas of={PaginationStories.BasicUsage} />
+
+<Controls of={PaginationStories.BasicUsage} />
+
+## Examples
+
+### Long pagination
+
+With 20 pages and page 10 current, the bar shows `1 … 9 10 11 … 20`. The first ellipsis lists pages 2 to 8, the second lists 12 to 19. Picking a page in the menu calls `onPageChange`, closes the menu and returns focus to the trigger. The menu scrolls when the list is taller than 240px or the space left on screen.
+
+<Canvas of={PaginationStories.LongPagination} />
+
+### Controlled
+
+Pass `page` and update it in `onPageChange`. The component clamps `page` between 1 and `totalPages`, and does not call `onPageChange` when the page does not change.
+
+<Canvas of={PaginationStories.Controlled} />
+
+### Disabled
+
+`disabled` turns off all buttons. The ellipsis menus do not open.
+
+<Canvas of={PaginationStories.Disabled} />
+
+### Custom labels
+
+`aria-label`, `previousLabel`, `nextLabel`, `hiddenPagesLabel` and `pageLabel` replace the English defaults. Give each Pagination an `aria-label` that says what it pages through when a page has more than one.
+
+<Canvas of={PaginationStories.CustomLabels} />
+
+## Technical implementation
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `totalPages` | `number` | — | Number of pages. Required. Values below 1 become 1. |
+| `page` | `number` | — | Controlled current page, starting at 1. |
+| `defaultPage` | `number` | `1` | Initial page when not controlled. |
+| `onPageChange` | `(page: number) => void` | — | Called with the new page. |
+| `siblingCount` | `number` | `1` | Pages shown on each side of the current page. |
+| `disabled` | `boolean` | `false` | Turns off all buttons and menus. |
+| `previousLabel` | `string` | `"Previous page"` | Accessible label of the previous button. |
+| `nextLabel` | `string` | `"Next page"` | Accessible label of the next button. |
+| `pageLabel` | `(page: number) => string` | ``(page) => `Page ${page}` `` | Accessible label of each page button and menu item. |
+| `hiddenPagesLabel` | `string` | `"Show hidden pages"` | Accessible label of each ellipsis button. |
+| `aria-label` | `string` | `"Pagination"` | Accessible name of the `<nav>`. |
+
+### Helpers
+
+- `getPaginationRange(currentPage, totalPages, siblingCount?)` returns the visible items: page numbers and the markers `"ellipsis-start"` and `"ellipsis-end"`.
+- `getHiddenPages(items, index)` returns the pages hidden by the ellipsis at `index` in that list.
+
+## Keyboard navigation
+
+| Key | Function |
+| --- | --- |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Moves the focus between the buttons. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Goes to the page of the focused button, or opens the menu of an ellipsis. |
+| <kbd>↓</kbd> | On an ellipsis, opens the menu. |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | Moves between the pages in an open menu. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Moves to the first or last page in an open menu. |
+| <kbd>Esc</kbd> | Closes the menu and returns focus to the ellipsis. |
+
+## Accessibility
+
+- The root is a `<nav>` landmark named by `aria-label` (`"Pagination"` by default).
+- The current page has `aria-current="page"`; it is also shown by color and fill, not color alone.
+- Page buttons are named by `pageLabel` ("Page 3"), previous and next buttons by `previousLabel` and `nextLabel`.
+- The ellipsis is a `<button>` with `aria-haspopup="menu"` and `aria-expanded`, named by `hiddenPagesLabel`. The menu has `role="menu"` from Radix, with roving focus and type-ahead.
+- Previous and next buttons use the native `disabled` on the first and last page.
+- Icons use logical layout, but the chevrons are not mirrored in right-to-left pages.
+
+### Known limitations
+
+- Buttons are 28×36px, below the 48×48px touch target.
+- The previous and next chevrons point the same way in right-to-left pages.
+- The menu items show only the number; their label comes from `pageLabel`.
+- The menu items render as buttons without `role="menuitem"`: `AtlMenuItem` passes `role={undefined}` inside dropdowns, which overrides the role Radix sets. This comes from `AtlMenu`.
+- The menu portal renders into `document.body`; there is no prop to choose another container.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Range, hidden pages, nav landmark, current page, boundary buttons, ellipsis triggers | Automatic | Tested | `packages/react/tests/pagination.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Ellipsis menu by keyboard and page pick | Automatic | Tested | `LongPagination` play function, `pnpm vitest run src/stories/Pagination` in `apps/storybook-react` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |
