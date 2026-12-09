@@ -124,7 +124,8 @@
 		}
 
 		&[data-state="checked"] {
-			background-color: var(--bgn-base);
+			background-color: var(--bgn-foreground);
+			color: var(--color-accent-active);
 			font-weight: var(--font-weight-medium, 500);
 		}
 

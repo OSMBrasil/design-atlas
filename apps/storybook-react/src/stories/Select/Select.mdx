@@ -1,0 +1,110 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as SelectStories from "./Select.stories";
+
+<Meta of={SelectStories} />
+
+# Select
+
+## Overview
+
+The Select (`AtlSelect`) lets users choose one option from a short, predefined list that opens in a menu. It is built on the Radix UI Select, which handles focus, keyboard navigation and ARIA roles, and it includes its own label, description and error message. The selected option is highlighted in the list with a foreground background (`--bgn-foreground`) and the accent active text color (`--color-accent-active`).
+
+<Canvas of={SelectStories.BasicUsage} />
+
+<Controls of={SelectStories.BasicUsage} />
+
+## Examples
+
+### With icon
+
+`icon` shows an icon at the start of the trigger. The icon is decorative.
+
+<Canvas of={SelectStories.WithIcon} />
+
+### Controlled with groups
+
+Pass `AtlSelectGroup`, `AtlSelectLabel`, `AtlSelectItem` and `AtlSelectSeparator` as children, instead of `options`, to group the items. Use `value` and `onValueChange` when the selection lives in your app.
+
+<Canvas of={SelectStories.ControlledWithGroups} />
+
+### With Radio
+
+A Select and a Radio group can edit the same value. The Select saves space when the list is long; the Radio group shows every option at once and suits two to five options. Both controls here share one state, so a choice in one updates the other. Pick one control for a real form: using both for the same field is only to compare them.
+
+<Canvas of={SelectStories.WithRadio} />
+
+### Error
+
+`error` marks the trigger as invalid (`aria-invalid="true"`) and `errorText` shows the message below it.
+
+<Canvas of={SelectStories.error} />
+
+### Disabled
+
+`disabled` turns off the trigger. It cannot be focused or opened.
+
+<Canvas of={SelectStories.Disabled} />
+
+## Technical implementation
+
+### AtlSelect props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `(string \| { value, label, disabled? })[]` | — | Options. Each string is both value and label. Use children instead for groups. |
+| `value` / `defaultValue` | `string` | — | Controlled or initial value. |
+| `onValueChange` | `(value: string) => void` | — | Called when the choice changes. |
+| `placeholder` | `string` | `"Select an option"` | Text shown when nothing is selected. |
+| `label` | `React.ReactNode` | — | Visible label. |
+| `description` | `React.ReactNode` | — | Helper text below the label. |
+| `optional` | `boolean` | `false` | Adds the optional indicator to the label. |
+| `visuallyHidden` | `boolean` | `false` | Hides the label visually and keeps it for screen readers. |
+| `icon` | `IconDefinition \| string` | `null` | Icon at the start of the trigger. |
+| `variant` | `"default" \| "active" \| "icon"` | `"default"` | Trigger style. |
+| `error` / `errorText` | `boolean` / `React.ReactNode` | `false` / — | Invalid state and its message. |
+| `disabled` | `boolean` | `false` | Turns off the trigger. |
+| `required` | `boolean` | `false` | Marks the field as required. |
+| `portalContainer` | `HTMLElement \| null` | `document.body` | Where the open list is rendered. Pass the open `<dialog>` inside a modal. |
+| `aria-label` | `string` | — | Name of the trigger when there is no visible `label`. |
+
+`AtlSelectItem`, `AtlSelectGroup`, `AtlSelectLabel` and `AtlSelectSeparator` take the props of the matching Radix UI Select parts, such as `value` and `disabled` on the item.
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the trigger. |
+| `Enter` / `Space` / `Arrow down` | Opens the list when the trigger has focus. |
+| `Arrow up` / `Arrow down` | Moves focus between options. Disabled options are skipped. |
+| `Home` / `End` | Moves focus to the first or last option. |
+| Type a letter | Moves focus to the next option that starts with it. |
+| `Enter` / `Space` | Picks the focused option and closes the list. |
+| `Esc` | Closes the list without changing the choice and returns focus to the trigger. |
+
+## Accessibility
+
+- The trigger is a button with `role="combobox"` and `aria-expanded`. The open list uses `role="listbox"` with `role="option"` items, and the picked item has `aria-selected`.
+- The label is linked to the trigger. Without a visible `label`, set `aria-label`. `description` and `errorText` are linked with `aria-describedby`.
+- `error` sets `aria-invalid="true"`. The message is text with an icon, so the error is not shown by color alone.
+- The picked option is also shown with a heavier font weight, not only by color.
+- Focus returns to the trigger when the list closes.
+- Use `portalContainer` when the Select is inside a modal dialog, so the list is not hidden behind it.
+
+### Known limitations
+
+- The picked option uses `--color-accent-active` on `--bgn-foreground`. In the dark theme that is #57814c on #293f25, a contrast of about 2.5:1, below the 4.5:1 required for AA. In the light theme it is about 8.5:1.
+- The trigger is 40 px tall and the options are about 40 px, below the 48 × 48 px touch target recommended in the Atlas style guide.
+- The `variant` prop still has the name `variant`, while Button, Badge and Link use `kind`.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of the trigger, label, description, placeholder, `error`, `icon`, `variant` and `disabled` | Automatic | Tested | `packages/react/tests/select.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Colors of the picked option | Manual | Partially tested | Computed styles read in the browser pane (dark theme) |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (groups, controlled, error) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, arrows, `Home`, `End`, `Esc`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |
