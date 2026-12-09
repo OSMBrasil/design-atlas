@@ -14,7 +14,7 @@ export type {
 	AtlAvatarGroupProps,
 } from "./Avatar";
 export { AtlBadge } from "./Badge";
-export type { AtlBadgeProps, AtlBadgeVariant } from "./Badge";
+export type { AtlBadgeProps, AtlBadgeKind } from "./Badge";
 export { AtlButton } from "./Button";
 export type {
 	AtlButtonProps,

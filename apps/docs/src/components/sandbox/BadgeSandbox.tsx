@@ -5,7 +5,7 @@ import { AtlBadge } from '@design-atlas/react';
 import { Sandbox, type SandboxControl } from './Sandbox';
 
 const props: SandboxControl[] = [
-	{ name: 'variant', label: 'Variant', type: 'select', options: ['info', 'dot'] },
+	{ name: 'kind', label: 'Kind', type: 'select', options: ['info', 'dot'] },
 	{ name: 'count', label: 'Count', type: 'text', default: '8' },
 	{ name: 'max', label: 'Max', type: 'text', default: '99' },
 ];

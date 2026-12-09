@@ -2,7 +2,7 @@ import React, { forwardRef } from "react";
 import { useAtlLocale } from "../LocaleProvider";
 import "./AtlBadge.css";
 
-export type AtlBadgeVariant = "info" | "dot";
+export type AtlBadgeKind = "info" | "dot";
 
 /**
  * Props for AtlBadge.
@@ -12,9 +12,9 @@ export interface AtlBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 	 * Visual style of the badge: `"info"` (numeric/text pill) or `"dot"` (16px indicator circle).
 	 * @default "info"
 	 */
-	variant?: AtlBadgeVariant;
+	kind?: AtlBadgeKind;
 	/**
-	 * Numeric count displayed inside the badge when `variant="info"`.
+	 * Numeric count displayed inside the badge when `kind="info"`.
 	 */
 	count?: number;
 	/**
@@ -23,7 +23,7 @@ export interface AtlBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 	 */
 	max?: number;
 	/**
-	 * Custom badge content (takes precedence over `count` when `variant="info"`).
+	 * Custom badge content (takes precedence over `count` when `kind="info"`).
 	 */
 	children?: React.ReactNode;
 }
@@ -37,7 +37,7 @@ export interface AtlBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 export const AtlBadge = forwardRef<HTMLSpanElement, AtlBadgeProps>(
 	function AtlBadge(
 		{
-			variant = "info",
+			kind = "info",
 			count,
 			max = 99,
 			className = "",
@@ -48,7 +48,7 @@ export const AtlBadge = forwardRef<HTMLSpanElement, AtlBadgeProps>(
 		ref,
 	) {
 		const { messages } = useAtlLocale();
-		const isDot = variant === "dot";
+		const isDot = kind === "dot";
 
 		const displayValue =
 			children !== undefined

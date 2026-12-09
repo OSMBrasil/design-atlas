@@ -1,2 +1,2 @@
 export { AtlBadge } from "./AtlBadge";
-export type { AtlBadgeProps, AtlBadgeVariant } from "./AtlBadge";
+export type { AtlBadgeProps, AtlBadgeKind } from "./AtlBadge";

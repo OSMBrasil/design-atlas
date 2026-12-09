@@ -7,12 +7,12 @@ const meta = {
 	component: AtlBadge,
 	tags: ["autodocs"],
 	args: {
-		variant: "info",
+		kind: "info",
 		count: 120,
 		max: 99,
 	},
 	argTypes: {
-		variant: {
+		kind: {
 			control: "inline-radio",
 			options: ["info", "dot"],
 		},
@@ -30,7 +30,7 @@ export const Variants: Story = {
 			<AtlBadge count={5} />
 			<AtlBadge count={42} />
 			<AtlBadge count={120} />
-			<AtlBadge variant="dot" aria-label="Unread notifications" />
+			<AtlBadge kind="dot" aria-label="Unread notifications" />
 		</div>
 	),
 };

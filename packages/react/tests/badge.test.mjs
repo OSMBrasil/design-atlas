@@ -4,7 +4,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AtlBadge } from "../dist/index.js";
 
-test("AtlBadge renders info pill with count capping and dot variant", () => {
+test("AtlBadge renders info pill with count capping and dot kind", () => {
 	const countHtml = renderToStaticMarkup(
 		React.createElement(AtlBadge, { count: 120 }),
 	);
@@ -14,7 +14,7 @@ test("AtlBadge renders info pill with count capping and dot variant", () => {
 
 	const dotHtml = renderToStaticMarkup(
 		React.createElement(AtlBadge, {
-			variant: "dot",
+			kind: "dot",
 			"aria-label": "New alert",
 		}),
 	);

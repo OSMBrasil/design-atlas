@@ -28,7 +28,7 @@ function MaxPreview() {
 function DotPreview() {
 	return (
 		<div style={row}>
-			<AtlBadge variant="dot" aria-label="New messages" role="img" />
+			<AtlBadge kind="dot" aria-label="New messages" role="img" />
 		</div>
 	);
 }
@@ -70,7 +70,7 @@ export function MaxDemo() {
 export function DotDemo() {
 	return (
 		<DemoFrame code={`
-<AtlBadge variant="dot" role="img" aria-label="New messages" />
+<AtlBadge kind="dot" role="img" aria-label="New messages" />
 `}>
 			<DotPreview />
 		</DemoFrame>
