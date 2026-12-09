@@ -11,15 +11,21 @@ import {
 const meta = {
 	title: "Components/Menu",
 	component: AtlMenuButton,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		label: "Actions",
 		iconOnly: false,
 		disabled: false,
 		align: "start",
 		direction: "bottom",
+		kind: "outline",
 	},
 	argTypes: {
+		icon: { control: "select" },
+		kind: {
+			control: "inline-radio",
+			options: ["outline", "solid"],
+		},
 		align: {
 			control: "inline-radio",
 			options: ["start", "end"],
@@ -77,6 +83,43 @@ export const ComboButton: Story = {
 			<AtlMenuDivider />
 			<AtlMenuItem label="Discard changes" danger />
 		</AtlMenuButton>
+	),
+};
+
+export const ComboButtonSolid: Story = {
+	render: () => (
+		<AtlMenuButton
+			kind="solid"
+			label="Save"
+			icon="save"
+			onAction={() => {
+				/* primary save action */
+			}}
+		>
+			<AtlMenuItem label="Save as draft" shortcut="Ctrl+Shift+S" />
+			<AtlMenuItem label="Save and publish" />
+			<AtlMenuDivider />
+			<AtlMenuItem label="Discard changes" danger />
+		</AtlMenuButton>
+	),
+};
+
+export const ComboButtonKinds: Story = {
+	render: () => (
+		<div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px" }}>
+			<AtlMenuButton kind="solid" label="Publish" icon="upload" onAction={() => {}}>
+				<AtlMenuItem label="Publish now" />
+				<AtlMenuItem label="Schedule" />
+				<AtlMenuItem label="Publish as draft" />
+			</AtlMenuButton>
+			<AtlMenuButton label="Export" icon="download" onAction={() => {}}>
+				<AtlMenuItem label="Export GeoJSON" />
+				<AtlMenuItem label="Export CSV" />
+			</AtlMenuButton>
+			<AtlMenuButton kind="solid" label="Save" icon="save" disabled onAction={() => {}}>
+				<AtlMenuItem label="Save as draft" />
+			</AtlMenuButton>
+		</div>
 	),
 };
 

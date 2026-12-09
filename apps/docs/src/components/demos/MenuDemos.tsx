@@ -50,6 +50,17 @@ function ComboPreview() {
 	);
 }
 
+function ComboSolidPreview() {
+	return (
+		<AtlMenuButton kind="solid" label="Save" icon="save" onAction={() => {}}>
+			<AtlMenuItem label="Save as draft" shortcut="Ctrl+Shift+S" />
+			<AtlMenuItem label="Save and publish" />
+			<AtlMenuDivider />
+			<AtlMenuItem label="Discard changes" danger />
+		</AtlMenuButton>
+	);
+}
+
 export function BasicDemo() {
 	return (
 		<DemoFrame code={`
@@ -94,6 +105,21 @@ export function SubmenuDemo() {
 </AtlMenuButton>
 `}>
 			<SubmenuPreview />
+		</DemoFrame>
+	);
+}
+
+export function ComboSolidDemo() {
+	return (
+		<DemoFrame code={`
+<AtlMenuButton kind="solid" label="Save" icon="save" onAction={save}>
+	<AtlMenuItem label="Save as draft" shortcut="Ctrl+Shift+S" />
+	<AtlMenuItem label="Save and publish" />
+	<AtlMenuDivider />
+	<AtlMenuItem label="Discard changes" danger />
+</AtlMenuButton>
+`}>
+			<ComboSolidPreview />
 		</DemoFrame>
 	);
 }

@@ -64,6 +64,15 @@ With `onAction`, the button splits in two: the main part runs the action, and th
 
 <D.ComboDemo client:visible />
 
+### Combo button with a solid main action
+
+Set `kind="solid"` for the combo button that holds the main action of a view. It has the same fill as a solid accent [Button](/components/demos/button/), and the main part and the arrow share it.
+
+<D.ComboSolidDemo client:visible />
+
+<DoDont kind="do">Use only one `solid` combo button, or one `solid` Button, per view.</DoDont>
+<DoDont kind="do">Make the main part the most common action, and keep the related options in the Menu.</DoDont>
+
 ## Technical implementation
 
 The Menu is built on the Radix UI Dropdown Menu, which handles focus, keyboard navigation and ARIA roles.
