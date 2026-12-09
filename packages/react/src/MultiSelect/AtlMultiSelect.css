@@ -91,7 +91,7 @@
 .atl-multiselect-content {
 	z-index: 1000;
 	width: var(--radix-popover-trigger-width);
-	max-height: var(--dimension-208);
+	max-height: var(--dimension-320);
 	overflow-y: auto;
 	background-color: var(--bgn-surface);
 	border: var(--border-width-04) solid var(--border-color-subtle);
@@ -104,7 +104,7 @@
 	> .list {
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-8);
+		gap: var(--spacing-12);
 		padding-inline: var(--spacing-12);
 
 		> .item {
@@ -113,7 +113,11 @@
 		}
 
 		> .select-all {
-			padding-block-end: var(--spacing-8);
+			align-self: stretch;
+			width: auto;
+			margin-inline: calc(-1 * var(--spacing-12));
+			padding-inline: var(--spacing-12);
+			padding-block-end: var(--spacing-12);
 			border-block-end: var(--border-width-1) solid var(--border-color-subtle);
 		}
 	}
