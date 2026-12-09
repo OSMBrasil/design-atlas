@@ -4,56 +4,95 @@ title: "ADR-04: Demo tool"
 
 import Message from '~/components/Message.astro';
 
-<Message kind="info" title="Revised">
+<Message kind="warning" title="Superseded">
 
-This ADR replaces its first version, which chose VitePress for documentation and demos. The [original ADR-04](/using-atlas/adrs/outdated/04-demo-tool/) is kept for history. Discussion: [issue #76](https://github.com/OSMBrasil/design-atlas/issues/76).
+This decision is superseded by [ADR-06: Storybook per framework](/using-atlas/adrs/06-storybook-per-framework/).
 
 </Message>
 
-**Date:** 14-06-2025, revised 08-12-2026
-**Status:** Accepted, in transition
+**Date:** 14-06-2025
+**Status:** Superseded by [ADR-06](/using-atlas/adrs/06-storybook-per-framework/)
 
 ## Context
 
-The first version of this ADR adopted VitePress for documentation and component demos, following the approach of [Wikimedia's Codex](https://doc.wikimedia.org/codex/latest/). In practice it did not serve us well:
+We are developing Atlas, focusing on reusable components in **Svelte**, accessible documentation, and realistic demos for designers and developers.
 
-- We had several problems with VitePress.
-- Without native Svelte and React support, we could not build the demos we needed.
+The component demo tool is essential for:
 
-The first version had already expected Svelte to need workarounds. It rejected Storybook mainly for its weight, its React focus, unstable Svelte support, the artificial story format and the configuration effort. With React now the main framework (see [ADR-09: Move to React-first](/using-atlas/adrs/09-react-first/)), most of those concerns no longer apply.
+* Interactive visualization and documentation of components
+* Presentation of variations, states, and design tokens
+* Generation of reusable example code
+* Accessibility and visual regression testing
+* Long-term collaborative maintenance
 
-## Options considered
+The **Codex** project, used by the Wikimedia Foundation and based on Vue, uses **VitePress** for this purpose, in contrast with the more common use of **Storybook** in design system projects.
 
-| Option | Main benefit | Main cost |
-| --- | --- | --- |
-| A. Keep VitePress for everything (first version) | One site, lightweight | Svelte and React demos remain unsolved |
-| B. Storybook for demos and tests, a separate documentation site | Native demos, visual and accessibility testing | Two sites to maintain and link |
-| C. Storybook only | One kind of tool | Poor navigation; weak for long-form docs |
-| D. Another documentation tool | May solve demos and navigation | Needs evaluation and migration |
+We consider it necessary to evaluate which of these tools best fits our context (based on **Svelte**, focused on **accessibility**, **public documentation**, and **ease of maintenance**).
 
-## Decision
+### **Critical requirements for the demo tool**
 
-We adopt option B:
+* Realistic demos with reusable code
+* Visualization of all components, variants, and icons
+* Automatic generation of component usage documentation
+* Design token visualization
+* Hot Module Replacement (HMR) for development
+* Open source with an active community
+* Lightweight, with few dependencies
+* Support for accessibility, themes, and visual regression plugins
+* Visual and responsive testing
+* Simple to configure and maintain
+* Visual aligned with the Design Style Guide
 
-- **Storybook, in beta**, is the place for component demos and component tests: every variant and state, the API of each component, interaction tests and accessibility checks. It starts with `@design-atlas/react`.
-- **We are replacing VitePress** with [Astro Starlight](https://starlight.astro.build/) for the documentation site. Starlight renders the React components directly, so the docs show live examples without iframes. The VitePress site (`apps/docs`) stays online until the migration ends.
+## **Considered actions**
 
-## Consequences
+### 1. **Use Storybook**
 
-- Demos and tests live next to each framework, in its own Storybook.
-- The documentation site focuses on usage guidance and links to Storybook for the full API.
-- Dependencies, CI time and maintenance grow while both doc sites exist.
-- Storybook is in beta: its structure and story names may still change.
+**Advantages**
 
-### Open questions
+* Widely used and well-documented tool
+* Mature ecosystem with various plugins (a11y, viewport, visual testing, theming)
+* Integration with Chromatic for automated visual testing
+* De facto standard for design systems in various organizations
 
-- [ ] Which visual testing and accessibility tools will run in CI?
-- [ ] Where will Storybook be hosted?
-- [ ] When will the VitePress site be turned off?
+**Disadvantages**
 
-## References
+* Heavy, with many dependencies
+* Primary focus on **React**; **Svelte** support is still unstable, partial, and buggy
+* Documentation and examples usually do not cover Vue or Svelte well
+* "Stories" format is artificial and not very useful as a real example for end users
+* High configuration curve, with its own DSL and multiple layers of abstraction
 
-- [Original ADR-04](/using-atlas/adrs/outdated/04-demo-tool/)
-- [Storybook](https://storybook.js.org/)
-- [Astro Starlight](https://starlight.astro.build/)
-- [Wikimedia Codex](https://doc.wikimedia.org/codex/latest/)
+### 2. **Use VitePress (as in the Codex project)**
+
+**Advantages**
+
+* Lightweight, fast, with few dependencies
+* Demos are real components (requires plugins for Svelte), used practically and reusable
+* Direct integration with Vite
+* Markdown + component = simple and accessible documentation
+* Ideal for design systems that prioritize clarity, simplicity, and flexibility
+* Easy to maintain long term
+* Customizable visual to align with the Style Guide
+
+**Disadvantages**
+
+* Tool based on **Vue 3**, which requires adaptation to work with **Svelte**
+* Integration with Svelte is not native, requiring *workarounds*, custom loaders, or alternative solutions
+* New and experimental, with limited support for features specific to design systems
+* Not as feature-rich natively as Storybook
+* It will be necessary to develop extensions for theme control, custom views, and token/variable navigation
+
+## **Decision**
+
+We decided to **adopt VitePress as the main documentation and component demo tool** for the Foundation Design System. This will allow us to maintain a simple, accessible, and realistic workflow, centered on the transparent use of Svelte components for developers and designers.
+
+Missing functionalities, such as filters for variants, responsiveness, and visual regression, will be implemented incrementally as needed. The priority is to ensure that the design system is useful, clear, and sustainable for the OSM community.
+
+## **Consequences**
+
+* The documentation will be based on **Markdown + Svelte** over a **VitePress** structure, originally built for Vue
+* It will be necessary to configure **support for Svelte within VitePress**, via `vite.config.js`, adapters, and possible custom plugins
+* Some functionalities that would be automatic in Storybook will need to be implemented manually (visualizations, tokens, themes)
+* The use of VitePress may make external contributions more difficult if the Svelte configuration is not clear or well documented
+* On the other hand, we gain more control over the structure, layout, and style of the final documentation
+* The system remains lightweight, fast, and aligned with the Design System stack (Vite + Svelte), even with the extra integration effort
