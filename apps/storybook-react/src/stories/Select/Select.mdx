@@ -7,7 +7,7 @@ import * as SelectStories from "./Select.stories";
 
 ## Overview
 
-The Select (`AtlSelect`) lets users choose one option from a short, predefined list that opens in a menu. It is built on the Radix UI Select, which handles focus, keyboard navigation and ARIA roles, and it includes its own label, description and error message. The selected option is highlighted in the list with a foreground background (`--bgn-foreground`) and the accent active text color (`--color-accent-active`).
+The Select (`AtlSelect`) lets users choose one option from a short, predefined list that opens in a menu. It is built on the Radix UI Select, which handles focus, keyboard navigation and ARIA roles, and it includes its own label, description and error message. The selected option is highlighted in the list with a foreground background (`--bgn-foreground`) and the base hover text color (`--color-base-hover`).
 
 <Canvas of={SelectStories.BasicUsage} />
 
@@ -92,7 +92,7 @@ A Select and a Radio group can edit the same value. The Select saves space when 
 
 ### Known limitations
 
-- The picked option uses `--color-accent-active` on `--bgn-foreground`. In the dark theme that is #57814c on #293f25, a contrast of about 2.5:1, below the 4.5:1 required for AA. In the light theme it is about 8.5:1.
+- The picked option uses `--color-base-hover` on `--bgn-foreground`. Contrast of this pair has not been measured.
 - The trigger is 40 px tall and the options are about 40 px, below the 48 × 48 px touch target recommended in the Atlas style guide.
 - The `variant` prop still has the name `variant`, while Button, Badge and Link use `kind`.
 - There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
