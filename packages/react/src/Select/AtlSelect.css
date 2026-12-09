@@ -46,6 +46,7 @@
 
 		&.error {
 			border-color: var(--border-color-error);
+			color: var(--color-error);
 		}
 
 		&:disabled {
