@@ -18,7 +18,6 @@ const meta = {
 		label: "Map layers",
 		options: layerOptions,
 		defaultValue: ["roads", "buildings"],
-		clearable: true,
 		selectAll: true,
 		disabled: false,
 		error: false,

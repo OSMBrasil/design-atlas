@@ -4,7 +4,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AtlMultiSelect } from "../dist/index.js";
 
-test("AtlMultiSelect renders combobox trigger, selected chips, hidden inputs, and clear button", () => {
+test("AtlMultiSelect renders trigger summary, hidden inputs, and opt-in clear button", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlMultiSelect, {
 			id: "layers",
@@ -15,14 +15,14 @@ test("AtlMultiSelect renders combobox trigger, selected chips, hidden inputs, an
 				{ value: "water", label: "Waterways" },
 			],
 			defaultValue: ["roads"],
+			clearable: true,
 		}),
 	);
 
 	assert.match(html, /class="atl-multiselect"/);
-	assert.match(html, /role="combobox"/);
+	assert.match(html, /aria-haspopup="dialog"/);
 	assert.match(html, /type="hidden"[^>]*name="layers"[^>]*value="roads"/);
-	assert.match(html, /class="atl-chip selected"/);
-	assert.match(html, /Roads/);
+	assert.match(html, /class="value">Roads<\/span>/);
 	assert.match(html, /class="atl-close-button clear"/);
 });
 
@@ -39,4 +39,22 @@ test("AtlMultiSelect supports error, errorText, and disabled", () => {
 
 	assert.match(html, /aria-invalid="true"/);
 	assert.match(html, /role="alert">Pick one<\/p>/);
+});
+
+test("AtlMultiSelect shows placeholder and All (n) summary", () => {
+	const empty = renderToStaticMarkup(
+		React.createElement(AtlMultiSelect, { options: ["A", "B"], placeholder: "Select a option" }),
+	);
+	assert.match(empty, /class="value placeholder">Select a option</);
+	assert.doesNotMatch(empty, /atl-close-button/);
+
+	const all = renderToStaticMarkup(
+		React.createElement(AtlMultiSelect, { options: ["A", "B"], defaultValue: ["A", "B"] }),
+	);
+	assert.match(all, /class="value">All \(2\)</);
+
+	const some = renderToStaticMarkup(
+		React.createElement(AtlMultiSelect, { options: ["A", "B", "C"], defaultValue: ["A", "C"] }),
+	);
+	assert.match(some, /class="value">A, C</);
 });

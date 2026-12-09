@@ -1,11 +1,7 @@
 import React, { forwardRef, useId, useState } from "react";
 import { Popover } from "radix-ui";
-import {
-	check as checkIcon,
-	keyboardArrowDown,
-	type IconDefinition,
-} from "@design-atlas/ms-icons";
-import { AtlChip } from "../Chip";
+import { keyboardArrowDown, type IconDefinition } from "@design-atlas/ms-icons";
+import { AtlCheckbox, type CheckedState } from "../Checkbox";
 import { AtlCloseButton } from "../CloseButton";
 import { useAtlField } from "../Field";
 import { AtlIcon } from "../Icon";
@@ -75,7 +71,7 @@ export interface AtlMultiSelectProps
 	placeholder?: string;
 	/**
 	 * Displays a clear-all button when one or more options are selected.
-	 * @default true
+	 * @default false
 	 */
 	clearable?: boolean;
 	/**
@@ -91,6 +87,10 @@ export interface AtlMultiSelectProps
 	 * Label for the "Select all" option.
 	 */
 	selectAllText?: string;
+	/**
+	 * Word shown in the trigger when every option is selected, as `All (8)`.
+	 */
+	allText?: string;
 	/**
 	 * Optional leading icon displayed in the trigger.
 	 */
@@ -128,7 +128,7 @@ function normalizeOptions(
 }
 
 /**
- * Multi-value select dropdown (`AtlMultiSelect`), built on `radix-ui` `Popover`.
+ * Multi-value select (`AtlMultiSelect`): a trigger that summarizes the selection and a `radix-ui` `Popover` listing one `AtlCheckbox` per option, with an optional "Select all" checkbox.
  */
 export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>(
 	function AtlMultiSelect(
@@ -144,10 +144,11 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 			error = false,
 			errorText,
 			placeholder,
-			clearable = true,
+			clearable = false,
 			clearText,
 			selectAll = true,
 			selectAllText,
+			allText,
 			icon = null,
 			id,
 			label,
@@ -231,6 +232,25 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 			.map((val) => normalized.find((o) => o.value === val))
 			.filter((o): o is MultiSelectOption => Boolean(o));
 
+		const someEnabledSelected = enabledOptions.some((opt) =>
+			selectedValues.includes(opt.value),
+		);
+		const selectAllState: CheckedState = allEnabledSelected
+			? true
+			: someEnabledSelected
+				? "indeterminate"
+				: false;
+
+		const resolvedAllText = allText ?? messages.multiSelect.all;
+		const summary =
+			selectedOptions.length === 0
+				? null
+				: allEnabledSelected && selectedOptions.length === enabledOptions.length
+					? `${resolvedAllText} (${selectedOptions.length})`
+					: selectedOptions.map((opt) => opt.label).join(", ");
+
+		const listId = `${resolvedId}-list`;
+
 		return (
 			<div
 				{...restProps}
@@ -268,9 +288,8 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 							ref={ref}
 							id={resolvedId}
 							type="button"
-							role="combobox"
+							aria-haspopup="dialog"
 							aria-expanded={open}
-							aria-haspopup="listbox"
 							aria-required={isRequired || undefined}
 							aria-invalid={isError || undefined}
 							aria-describedby={describedBy}
@@ -285,21 +304,8 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 								</span>
 							)}
 
-							<span className="values">
-								{selectedOptions.length > 0 ? (
-									selectedOptions.map((opt) => (
-										<AtlChip
-											key={opt.value}
-											kind="selected"
-											label={opt.label}
-											removable={!isDisabled}
-											disabled={isDisabled}
-											onRemove={() => toggleOption(opt.value)}
-										/>
-									))
-								) : (
-									<span className="placeholder">{resolvedPlaceholder}</span>
-								)}
+							<span className={summary ? "value" : "value placeholder"}>
+								{summary ?? resolvedPlaceholder}
 							</span>
 
 							{clearable && selectedOptions.length > 0 && !isDisabled && (
@@ -311,7 +317,7 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 							)}
 
 							<span className="arrow" aria-hidden="true">
-								<AtlIcon icon={keyboardArrowDown} size="20px" />
+								<AtlIcon icon={keyboardArrowDown} size="24px" />
 							</span>
 						</button>
 					</Popover.Trigger>
@@ -321,62 +327,29 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 							className="atl-multiselect-content"
 							sideOffset={4}
 							align="start"
+							aria-labelledby={resolvedId}
 						>
-							<div
-								role="listbox"
-								aria-multiselectable="true"
-								className="listbox"
-							>
+							<div id={listId} role="group" className="list">
 								{selectAll && enabledOptions.length > 0 && (
-									<button
-										type="button"
-										role="option"
-										aria-selected={allEnabledSelected}
-										className={[
-											"option",
-											"select-all",
-											allEnabledSelected && "selected",
-										]
-											.filter(Boolean)
-											.join(" ")}
-										onClick={toggleSelectAll}
-									>
-										<span className="check" aria-hidden="true">
-											{allEnabledSelected && (
-												<AtlIcon icon={checkIcon} size="16px" />
-											)}
-										</span>
-										<span className="text">{resolvedSelectAllText}</span>
-									</button>
+									<AtlCheckbox
+										className="item select-all"
+										checked={selectAllState}
+										onCheckedChange={toggleSelectAll}
+										label={resolvedSelectAllText}
+									/>
 								)}
 
-								{normalized.map((opt) => {
-									const isSelected = selectedValues.includes(opt.value);
-									return (
-										<button
-											key={opt.value}
-											type="button"
-											role="option"
-											aria-selected={isSelected}
-											disabled={opt.disabled}
-											className={[
-												"option",
-												isSelected && "selected",
-												opt.disabled && "disabled",
-											]
-												.filter(Boolean)
-												.join(" ")}
-											onClick={() => !opt.disabled && toggleOption(opt.value)}
-										>
-											<span className="check" aria-hidden="true">
-												{isSelected && (
-													<AtlIcon icon={checkIcon} size="16px" />
-												)}
-											</span>
-											<span className="text">{opt.label}</span>
-										</button>
-									);
-								})}
+								{normalized.map((opt) => (
+									<AtlCheckbox
+										key={opt.value}
+										className="item"
+										value={opt.value}
+										checked={selectedValues.includes(opt.value)}
+										disabled={opt.disabled}
+										onCheckedChange={() => toggleOption(opt.value)}
+										label={opt.label}
+									/>
+								))}
 							</div>
 						</Popover.Content>
 					</Popover.Portal>

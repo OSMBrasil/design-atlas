@@ -12,7 +12,7 @@
 		gap: var(--spacing-8);
 		width: 100%;
 		min-height: var(--size-40);
-		padding: var(--spacing-4) var(--spacing-12);
+		padding: var(--spacing-8) var(--spacing-12);
 		background-color: transparent;
 		border: var(--border-width-1) solid var(--border-color-base);
 		border-radius: var(--border-radius-4);
@@ -58,16 +58,16 @@
 			color: inherit;
 		}
 
-		> .values {
-			display: flex;
+		> .value {
 			flex: 1 1 auto;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: var(--spacing-4);
 			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			color: var(--color-base-hover);
 
-			> .placeholder {
-				color: var(--color-subtle);
+			&.placeholder {
+				color: var(--color-disable);
 			}
 		}
 
@@ -105,65 +105,17 @@
 	box-shadow: var(--shadow-md);
 	font-family: var(--font-family-sans-serif);
 
-	> .listbox {
+	padding-block: var(--spacing-8);
+
+	> .list {
 		display: flex;
 		flex-direction: column;
-		padding-block: var(--spacing-4);
+		gap: var(--spacing-8);
+		padding-inline: var(--spacing-12);
 
-		> .option {
-			display: flex;
-			align-items: center;
-			gap: var(--spacing-8);
-			width: 100%;
-			box-sizing: border-box;
-			padding: var(--spacing-8) var(--spacing-12);
-			border: none;
-			background: transparent;
-			font-family: inherit;
-			font-size: var(--font-size-16);
-			font-weight: var(--font-weight-regular);
-			line-height: var(--line-height-label);
-			color: var(--color-base);
-			text-align: start;
-			cursor: var(--cursor-pointer);
-			transition: background-color 0.15s ease;
-
-			&:hover:not(:disabled) {
-				background-color: var(--bgn-surface-hover);
-			}
-
-			&:focus-visible {
-				outline: 2px solid var(--border-color-focus);
-				outline-offset: -2px;
-			}
-
-			&.select-all {
-				border-block-end: var(--border-width-1) solid var(--border-color-subtle);
-				margin-block-end: var(--spacing-4);
-			}
-
-			&.selected {
-				color: var(--color-accent);
-			}
-
-			&:disabled,
-			&.disabled {
-				color: var(--color-disable);
-				cursor: var(--cursor-not-allowed);
-			}
-
-			> .check {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				width: var(--size-16);
-				height: var(--size-16);
-				flex-shrink: 0;
-			}
-
-			> .text {
-				flex: 1 1 auto;
-			}
+		> .item {
+			min-height: var(--size-24);
+			justify-content: center;
 		}
 	}
 }
