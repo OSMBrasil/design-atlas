@@ -42,9 +42,9 @@ test("external link sets target, rel, sr-only hint and default icon", () => {
 	assert.match(html, /<svg /);
 });
 
-test("leftIcon places icon before children", () => {
+test("iconPosition start places icon before children", () => {
 	const html = renderToStaticMarkup(
-		h(AtlLink, { href: "/info", icon: "info", leftIcon: true }, "More info"),
+		h(AtlLink, { href: "/info", icon: "info", iconPosition: "start" }, "More info"),
 	);
 	const iconIdx = html.indexOf('class="atl-link__icon"');
 	const textIdx = html.indexOf("More info");

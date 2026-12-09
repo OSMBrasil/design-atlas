@@ -82,7 +82,7 @@ const prefersDark =
 	typeof window !== "undefined" &&
 	window.matchMedia?.("(prefers-color-scheme: dark)").matches;
 
-// Every icon prop (`icon`, `leftIcon`, `rightIcon`, ...) gets a select with the
+// Every icon prop (`icon`, `startIcon`, `endIcon`, `labelIcon`, ...) gets a select with the
 // available @design-atlas/ms-icons names instead of a free text field.
 const iconNames = Object.keys(icons).sort();
 
@@ -92,13 +92,13 @@ const preview: Preview = {
     (context) => {
       const result: Record<string, unknown> = {};
       for (const [name, argType] of Object.entries(context.argTypes)) {
-        if (!/^(icon|icon(Left|Right)|\w+Icon)$/.test(name)) continue;
+        if (!/^(icon|\w+Icon)$/.test(name)) continue;
         const { table, control } = argType as {
           table?: { disable?: boolean };
           control?: { type?: string } | string | false;
         };
         if (table?.disable) continue;
-        // Props such as Link's boolean `leftIcon` keep their own control.
+        // Boolean props that happen to end in `Icon` keep their own control.
         if ((typeof control === "string" ? control : control && control.type) === "boolean") continue;
         result[name] = {
           ...argType,

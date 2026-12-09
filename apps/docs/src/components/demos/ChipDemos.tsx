@@ -32,7 +32,7 @@ function FilterPreview() {
 				<AtlChip
 					key={name}
 					selected={active.includes(name)}
-					iconLeft={active.includes(name) ? 'check' : null}
+					startIcon={active.includes(name) ? 'check' : null}
 					onClick={() => toggle(name)}
 				>
 					{name}
@@ -58,9 +58,9 @@ function RemovablePreview() {
 function IconPreview() {
 	return (
 		<div style={row}>
-			<AtlChip iconLeft="map">Map</AtlChip>
-			<AtlChip iconLeft="location_city">City</AtlChip>
-			<AtlChip iconLeft="layers">3 layers</AtlChip>
+			<AtlChip startIcon="map">Map</AtlChip>
+			<AtlChip startIcon="location_city">City</AtlChip>
+			<AtlChip startIcon="layers">3 layers</AtlChip>
 		</div>
 	);
 }
@@ -99,7 +99,7 @@ const [active, setActive] = useState(['Roads']);
 	<AtlChip
 		key={name}
 		selected={active.includes(name)}
-		iconLeft={active.includes(name) ? 'check' : null}
+		startIcon={active.includes(name) ? 'check' : null}
 		onClick={() => toggle(name)}
 	>
 		{name}
@@ -126,9 +126,9 @@ export function RemovableDemo() {
 export function IconDemo() {
 	return (
 		<DemoFrame code={`
-<AtlChip iconLeft="map">Map</AtlChip>
-<AtlChip iconLeft="location_city">City</AtlChip>
-<AtlChip iconLeft="layers">3 layers</AtlChip>
+<AtlChip startIcon="map">Map</AtlChip>
+<AtlChip startIcon="location_city">City</AtlChip>
+<AtlChip startIcon="layers">3 layers</AtlChip>
 `}>
 			<IconPreview />
 		</DemoFrame>

@@ -38,7 +38,7 @@ export default function HomeShowcase() {
 					<AtlChip
 						key={name}
 						selected={selected.includes(name)}
-						iconLeft={selected.includes(name) ? 'check' : null}
+						startIcon={selected.includes(name) ? 'check' : null}
 						onClick={() => toggle(name)}
 					>
 						{name}

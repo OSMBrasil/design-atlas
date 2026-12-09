@@ -34,11 +34,11 @@ export interface AtlChipProps
 	/**
 	 * Optional leading icon definition or name from `@design-atlas/ms-icons`.
 	 */
-	iconLeft?: IconDefinition | string | null;
+	startIcon?: IconDefinition | string | null;
 	/**
 	 * Optional trailing icon definition or name from `@design-atlas/ms-icons`.
 	 */
-	iconRight?: IconDefinition | string | null;
+	endIcon?: IconDefinition | string | null;
 	/**
 	 * Renders a trailing remove button (`cancel` icon) when true or when `onRemove` is provided.
 	 * @default false
@@ -86,8 +86,8 @@ export const AtlChip = forwardRef<HTMLElement, AtlChipProps>(function AtlChip(
 		kind = "default",
 		selected = false,
 		label,
-		iconLeft = null,
-		iconRight = null,
+		startIcon = null,
+		endIcon = null,
 		removable = false,
 		removeText,
 		disabled = false,
@@ -119,15 +119,15 @@ export const AtlChip = forwardRef<HTMLElement, AtlChipProps>(function AtlChip(
 
 	const content = (
 		<>
-			{iconLeft && (
+			{startIcon && (
 				<span className="icon" aria-hidden="true">
-					<AtlIcon icon={iconLeft} size="16px" />
+					<AtlIcon icon={startIcon} size="16px" />
 				</span>
 			)}
 			<span className="label">{children ?? label}</span>
-			{iconRight && (
+			{endIcon && (
 				<span className="icon" aria-hidden="true">
-					<AtlIcon icon={iconRight} size="16px" />
+					<AtlIcon icon={endIcon} size="16px" />
 				</span>
 			)}
 		</>

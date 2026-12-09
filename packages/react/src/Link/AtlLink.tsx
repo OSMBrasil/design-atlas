@@ -39,10 +39,11 @@ export interface AtlLinkProps
 	 */
 	icon?: IconDefinition | string | null;
 	/**
-	 * Places the icon before the link text instead of after.
-	 * @default false
+	 * Side of the icon relative to the link text. `"start"` follows the reading
+	 * direction, so it flips in RTL.
+	 * @default "end"
 	 */
-	leftIcon?: boolean;
+	iconPosition?: "start" | "end";
 	/**
 	 * Screen-reader suffix announced for external links.
 	 * @default "(opens in a new tab)"
@@ -59,7 +60,7 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 			variant = "underline",
 			size = "md",
 			icon = null,
-			leftIcon = false,
+			iconPosition = "end",
 			externalText = "(opens in a new tab)",
 			rel,
 			target,
@@ -92,7 +93,7 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 				target={resolvedTarget}
 				className={classes}
 			>
-				{resolvedIcon && leftIcon && (
+				{resolvedIcon && iconPosition === "start" && (
 					<span className="atl-link__icon" aria-hidden="true">
 						<AtlIcon icon={resolvedIcon} size="1em" />
 					</span>
@@ -104,7 +105,7 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 					<span className="atl-link__sr-only"> {externalText}</span>
 				)}
 
-				{resolvedIcon && !leftIcon && (
+				{resolvedIcon && iconPosition !== "start" && (
 					<span className="atl-link__icon" aria-hidden="true">
 						<AtlIcon icon={resolvedIcon} size="1em" />
 					</span>

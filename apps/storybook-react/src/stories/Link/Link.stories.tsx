@@ -11,7 +11,7 @@ const meta: Meta<typeof AtlLink> = {
 		size: "md",
 		external: false,
 		inline: false,
-		leftIcon: false,
+		iconPosition: "end",
 	},
 	argTypes: {
 		icon: { control: "select" },
@@ -33,8 +33,9 @@ const meta: Meta<typeof AtlLink> = {
 			control: "boolean",
 			table: { category: "Layout" },
 		},
-		leftIcon: {
-			control: "boolean",
+		iconPosition: {
+			control: "inline-radio",
+			options: ["start", "end"],
 			table: { category: "Content" },
 		},
 	},
@@ -58,10 +59,10 @@ export const External: Story = {
 	},
 };
 
-export const WithLeftIcon: Story = {
+export const IconAtStart: Story = {
 	args: {
 		icon: "info",
-		leftIcon: true,
+		iconPosition: "start",
 		children: "More information",
 	},
 };

@@ -255,7 +255,7 @@
 | `variant` | `string` | `"underline"` | — |
 | `size` | `string` | `"md"` | — |
 | `icon` | `import("@design-atlas/ms-icons").IconDefinition \| string \| null` | `null` | — |
-| `leftIcon` | `boolean` | `false` | — |
+| `iconPosition` | `"start" \| "end"` | `"end"` | — |
 | `externalText` | `string` | `""` | — |
 | `externalLabel` | `string` | `""` | — |
 | `class` | `string` | `""` | — |

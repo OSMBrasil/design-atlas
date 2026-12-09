@@ -17,7 +17,7 @@ export default function FrameworkChips({ all, available }: Props) {
 				const text = ok ? `Available in ${name}` : `Not available in ${name} yet`;
 				return (
 					<AtlTooltip key={name} text={text} direction="bottom" aria-label={`${name}: ${text}`}>
-						<AtlChip className={`framework ${ok ? 'available' : 'unavailable'}`} iconLeft={ok ? 'check' : 'cancel'}>
+						<AtlChip className={`framework ${ok ? 'available' : 'unavailable'}`} startIcon={ok ? 'check' : 'cancel'}>
 							{name}
 						</AtlChip>
 					</AtlTooltip>
