@@ -54,8 +54,33 @@
 			}
 		}
 
+		/* Ellipsis: icon with a transparent native select stretched over it. */
 		&.ellipsis {
-			cursor: default;
+			position: relative;
+
+			&:hover:has(> .select:not(:disabled)) {
+				background-color: var(--bgn-surface-hover);
+				color: var(--color-base-hover);
+			}
+
+			&:has(> .select:focus-visible) {
+				outline: 2px solid var(--border-color-focus);
+				outline-offset: 2px;
+			}
+
+			> .select {
+				position: absolute;
+				inset: 0;
+				inline-size: 100%;
+				block-size: 100%;
+				opacity: 0;
+				cursor: var(--cursor-pointer);
+				font: inherit;
+
+				&:disabled {
+					cursor: var(--cursor-not-allowed);
+				}
+			}
 		}
 
 		&:disabled {

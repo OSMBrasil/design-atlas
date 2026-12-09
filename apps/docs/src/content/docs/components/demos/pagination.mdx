@@ -29,7 +29,7 @@ Move one page back or forward. They turn off on the first and last page.
 <DoDont kind="dont">Avoid removing the previous and next buttons, even when there are few pages.</DoDont>
 
 #### Ellipsis
-With many pages, an ellipsis (…) replaces the pages in between. The first and last pages, and the pages next to the current one, stay visible.
+With many pages, an ellipsis (…) replaces the pages in between. The first and last pages, and the pages next to the current one, stay visible. Select an ellipsis to open a menu with the hidden pages and jump straight to one.
 
 <DoDont kind="do">Keep the first and last pages visible so users know how many pages there are.</DoDont>
 
@@ -76,6 +76,7 @@ import { AtlPagination } from '@design-atlas/react';
 | `previousLabel` | `string` | `"Previous page"` | Accessible label of the previous button. |
 | `nextLabel` | `string` | `"Next page"` | Accessible label of the next button. |
 | `pageLabel` | `(page) => string` | | Accessible label of each page button. |
+| `hiddenPagesLabel` | `string` | `"Select page number"` | Accessible label of the menu each ellipsis opens with the hidden pages. |
 | `aria-label` | `string` | `"Pagination"` | Accessible name of the `<nav>`. |
 
 ## Keyboard navigation
@@ -84,3 +85,4 @@ import { AtlPagination } from '@design-atlas/react';
 | :---- | :---- |
 | <kbd>Tab</kbd> | Moves the focus between the buttons. |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Goes to the page of the focused button. |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | On an ellipsis, chooses a hidden page from the menu. |

@@ -46,6 +46,23 @@ export function getPaginationRange(
 }
 
 /**
+ * Returns the page numbers hidden behind an ellipsis marker.
+ *
+ * An ellipsis always sits between two visible page numbers, so the hidden
+ * pages are every number strictly between its neighbours in the range.
+ * Returns an empty array when the index does not point at an ellipsis.
+ */
+export function getHiddenPages(
+	items: PaginationRangeItem[],
+	index: number,
+): number[] {
+	const previous = items[index - 1];
+	const next = items[index + 1];
+	if (typeof previous !== "number" || typeof next !== "number") return [];
+	return Array.from({ length: next - previous - 1 }, (_, i) => previous + 1 + i);
+}
+
+/**
  * Props for AtlPagination.
  */
 export interface AtlPaginationProps
@@ -88,6 +105,12 @@ export interface AtlPaginationProps
 	 */
 	pageLabel?: (page: number) => string;
 	/**
+	 * Accessible label for the select menu opened from a truncation
+	 * ellipsis, which lists the hidden pages.
+	 * @default "Select page number"
+	 */
+	hiddenPagesLabel?: string;
+	/**
 	 * Callback invoked when the active page changes.
 	 */
 	onPageChange?: (page: number) => void;
@@ -99,6 +122,9 @@ const defaultPageLabel = (page: number) => `Page ${page}`;
  * Accessible pagination bar (`AtlPagination`).
  *
  * Matches Figma component `atl-pagination` (`833:4823`).
+ *
+ * When pages are truncated, each ellipsis opens a menu with the hidden
+ * pages, so any page can be reached in one step.
  */
 export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 	function AtlPagination(
@@ -111,6 +137,7 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 			previousLabel = "Previous page",
 			nextLabel = "Next page",
 			pageLabel = defaultPageLabel,
+			hiddenPagesLabel = "Select page number",
 			onPageChange,
 			className = "",
 			"aria-label": ariaLabel = "Pagination",
@@ -161,12 +188,35 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 						</button>
 					</li>
 
-					{items.map((entry) => {
+					{items.map((entry, index) => {
 						if (entry === "ellipsis-start" || entry === "ellipsis-end") {
+							// The ellipsis is a native <select> listing the hidden pages.
+							// The select is transparent and stretched over the icon, so a
+							// click opens the browser's own menu; keyboard, screen reader
+							// and mobile pickers come for free.
+							const hiddenPages = getHiddenPages(items, index);
 							return (
 								<li key={entry}>
-									<span className="item ellipsis" aria-hidden="true">
+									<span className="item ellipsis">
 										<AtlIcon icon={moreHoriz} size="20px" />
+										<select
+											className="select"
+											aria-label={hiddenPagesLabel}
+											disabled={disabled}
+											// Always reset to the empty option so picking a page
+											// fires onChange, and the menu never shows a selection.
+											value=""
+											onChange={(event) =>
+												goToPage(Number(event.target.value))
+											}
+										>
+											<option value="" hidden />
+											{hiddenPages.map((hiddenPage) => (
+												<option key={hiddenPage} value={hiddenPage}>
+													{hiddenPage}
+												</option>
+											))}
+										</select>
 									</span>
 								</li>
 							);
