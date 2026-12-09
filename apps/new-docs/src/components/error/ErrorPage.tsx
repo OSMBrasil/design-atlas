@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { AtlButton } from "@design-atlas/react";
 import "@design-atlas/react/index.css";
 
@@ -34,6 +35,10 @@ export interface ErrorPageProps {
 /** Error page body, from the Atlas "Error pages" Figma file. */
 export default function ErrorPage({ status }: ErrorPageProps) {
 	const page = pages[status];
+	// A missing page shows /404/ in the address bar; the HTTP status stays 404.
+	useEffect(() => {
+		if (status === 404 && location.pathname !== "/404/") history.replaceState(history.state, "", "/404/");
+	}, [status]);
 	return (
 		<div className="atl-error-page">
 			<div className="content">
