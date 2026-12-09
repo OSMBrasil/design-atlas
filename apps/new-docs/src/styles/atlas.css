@@ -314,18 +314,29 @@ h1#_top,
 	line-height: 1.33; /* 24px */
 }
 
-/* Links in page content use the Atlas link color. */
-.sl-markdown-content a:not(.sl-anchor-link, :where(.not-content *)) {
-	color: var(--color-link);
+/* Links in page content follow the AtlLink "underline" style. */
+.sl-markdown-content a:not(.sl-anchor-link, :where(.not-content *)),
+.atl-docs-message a {
+	color: var(--color-base);
+	text-decoration: var(--text-decoration-underline);
+	transition: color 0.2s;
+
+	&:visited {
+		color: var(--color-link-visited);
+	}
+
+	&:hover {
+		color: var(--color-link);
+	}
+
+	&:active {
+		color: var(--color-link-active);
+	}
 }
 
 /* Doc callouts render the React AtlMessage; keep Starlight's content flow spacing. */
 .sl-markdown-content .atl-docs-message {
 	margin-top: var(--spacing-16);
-}
-
-.atl-docs-message a {
-	color: var(--color-link);
 }
 
 /* Heading anchors like VitePress: a subtle "#" before the heading, shown on hover/focus. */
