@@ -620,26 +620,24 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 		const rootClass = ["atl-menu-button", isSplit && "split", !iconOnly && kind === "solid" && "solid", className]
 			.filter(Boolean)
 			.join(" ");
-
-		const triggerClass = [
-			"trigger",
-			isSplit && "split",
-		]
-			.filter(Boolean)
-			.join(" ");
+		// The trigger and the main action are regular buttons: outline neutral,
+		// or solid accent with kind="solid".
+		const buttonKind = kind === "solid" ? "solid" : "outline";
+		const buttonTone = kind === "solid" ? "accent" : "neutral";
 
 		return (
 			<div {...restProps} className={rootClass}>
 				{isSplit && (
-					<button
-						type="button"
+					<AtlButton
+						kind={buttonKind}
+						tone={buttonTone}
+						icon={icon}
 						className="primary"
 						disabled={disabled}
-						onClick={onAction}
+						onClick={onAction as React.MouseEventHandler<HTMLElement>}
 					>
-						{icon && <AtlIcon icon={icon} size="20px" />}
-						<span>{label}</span>
-					</button>
+						{label}
+					</AtlButton>
 				)}
 
 				<DropdownMenu.Root
@@ -659,28 +657,31 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 								disabled={disabled}
 								aria-label={ariaLabel || label || menuToggleLabel}
 							/>
+						) : isSplit ? (
+							<AtlButton
+								ref={ref}
+								kind={buttonKind}
+								tone={buttonTone}
+								icon={keyboardArrowDown}
+								iconOnly
+								className="trigger split"
+								disabled={disabled}
+								aria-label={menuToggleLabel}
+							/>
 						) : (
-						<button
-							ref={ref}
-							type="button"
-							className={triggerClass}
-							disabled={disabled}
-							aria-label={
-								isSplit
-									? menuToggleLabel
-									: iconOnly
-										? ariaLabel || label || menuToggleLabel
-										: ariaLabel
-							}
-						>
-							{!isSplit && icon && <AtlIcon icon={icon} size="20px" />}
-							{!isSplit && !iconOnly && label && <span>{label}</span>}
-							{(!iconOnly || isSplit) && (
-								<span className="chevron" aria-hidden="true">
-									<AtlIcon icon={keyboardArrowDown} size="20px" />
-								</span>
-							)}
-						</button>
+							<AtlButton
+								ref={ref}
+								kind={buttonKind}
+								tone={buttonTone}
+								icon={keyboardArrowDown}
+								iconPosition="end"
+								className="trigger"
+								disabled={disabled}
+								aria-label={ariaLabel}
+							>
+								{icon && <AtlIcon icon={icon} size="20px" />}
+								{label && <span>{label}</span>}
+							</AtlButton>
 						)}
 					</DropdownMenu.Trigger>
 

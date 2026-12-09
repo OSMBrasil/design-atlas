@@ -45,6 +45,7 @@ test("AtlMenuButton renders trigger, overflow, and split combo modes", () => {
 		}),
 	);
 	assert.match(menuBtnHtml, /class="atl-menu-button"/);
+	assert.match(menuBtnHtml, /class="atl-button outline neutral md icon-end trigger"/);
 	assert.match(menuBtnHtml, /Actions/);
 
 	const overflowHtml = renderToStaticMarkup(
@@ -66,8 +67,8 @@ test("AtlMenuButton renders trigger, overflow, and split combo modes", () => {
 		}),
 	);
 	assert.match(splitHtml, /class="atl-menu-button split"/);
-	assert.match(splitHtml, /class="primary"/);
-	assert.match(splitHtml, /class="trigger split"/);
+	assert.match(splitHtml, /class="atl-button outline neutral md primary"/);
+	assert.match(splitHtml, /class="atl-button outline neutral md icon-only trigger split"/);
 
 	const solidSplitHtml = renderToStaticMarkup(
 		React.createElement(AtlMenuButton, {
@@ -78,7 +79,7 @@ test("AtlMenuButton renders trigger, overflow, and split combo modes", () => {
 		}),
 	);
 	assert.match(solidSplitHtml, /class="atl-menu-button split solid"/);
-	assert.match(solidSplitHtml, /class="primary"/);
+	assert.match(solidSplitHtml, /class="atl-button solid accent md primary"/);
 });
 
 test("AtlMenuRadioItem shows a check on the selected option", async () => {

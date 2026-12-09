@@ -99,95 +99,46 @@
 	}
 }
 
-/* AtlMenuButton */
+/* AtlMenuButton: the trigger and the main action are AtlButton instances
+   (outline neutral by default, solid accent with kind="solid"). */
 .atl-menu-button {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
-	font-family: var(--font-family-sans-serif);
-
-	>.trigger,
-	>.primary {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--spacing-8);
-		min-height: var(--size-40);
-		padding: var(--spacing-8) var(--spacing-12);
-		border: var(--border-width-1) solid var(--border-color-base);
-		border-radius: var(--border-radius-4);
-		background-color: var(--bgn-surface);
-		color: var(--color-base);
-		font-family: inherit;
-		font-size: var(--font-size-16);
-		line-height: var(--line-height-label);
-		cursor: var(--cursor-pointer);
-		transition: background-color 0.2s, border-color 0.2s;
-
-		&:hover:not(:disabled) {
-			background-color: var(--bgn-surface-hover);
-			border-color: var(--border-color-accent);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--border-color-focus);
-			outline-offset: 2px;
-		}
-
-		&:disabled {
-			opacity: var(--opacity-50);
-			cursor: var(--cursor-not-allowed);
-		}
-	}
 
 	>.trigger {
-		>.chevron {
-			display: inline-flex;
-			align-items: center;
+		>.label-text {
+			gap: var(--spacing-8);
+		}
+
+		>.atl-icon {
 			transition: transform 0.2s ease;
 		}
 
-		&[data-state="open"]>.chevron {
+		&[data-state="open"]>.atl-icon {
 			transform: rotate(180deg);
 		}
 	}
 
-	/* Solid: same fill and ink as a solid accent AtlButton */
-	&.solid {
-		>.trigger,
-		>.primary {
-			border-color: var(--bgn-accent);
-			background-color: var(--bgn-accent);
-			color: var(--color-inverse);
-			font-weight: var(--font-weight-semibold, 600);
-
-			&:hover:not(:disabled) {
-				border-color: var(--bgn-accent-hover);
-				background-color: var(--bgn-accent-hover);
-			}
-
-			&:active:not(:disabled),
-			&[data-state="open"] {
-				background-color: var(--bgn-accent-active);
-			}
-		}
-
-		&.split>.trigger.split {
-			border-inline-start: var(--border-width-1) solid var(--bgn-accent-active);
-		}
-	}
-
+	/* Combo button: the two buttons share one outline, with a single divider */
 	&.split {
 		>.primary {
 			border-start-end-radius: 0;
 			border-end-end-radius: 0;
-			border-inline-end: none;
 		}
 
-		>.trigger.split {
+		>.trigger {
 			border-start-start-radius: 0;
 			border-end-start-radius: 0;
-			padding-inline: var(--spacing-8);
+		}
+
+		&:not(.solid)>.trigger {
+			border-inline-start-width: 0;
+		}
+
+		/* Solid: inverse-colored divider between the two filled buttons */
+		&.solid>.trigger {
+			border-inline-start-color: var(--color-inverse);
 		}
 	}
 }

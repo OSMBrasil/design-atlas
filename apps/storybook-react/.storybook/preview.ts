@@ -90,7 +90,8 @@ const preview: Preview = {
   tags: ["autodocs"],
   argTypesEnhancers: [
     (context) => {
-      const result: Record<string, unknown> = {};
+      // An enhancer returns the whole argTypes object, so keep every other entry.
+      const result: Record<string, unknown> = { ...context.argTypes };
       for (const [name, argType] of Object.entries(context.argTypes)) {
         if (!/^(icon|\w+Icon)$/.test(name)) continue;
         const { table, control } = argType as {
