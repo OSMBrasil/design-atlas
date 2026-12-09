@@ -5,7 +5,7 @@ import { AtlChip } from "@atlas/Chip";
 const meta = {
 	title: "Components/Chip",
 	component: AtlChip,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		kind: "default",
 		label: "Tags",

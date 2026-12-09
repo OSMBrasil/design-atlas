@@ -48,3 +48,21 @@ test("AtlChip renders interactive button and removable cancel button", () => {
 	assert.match(removableHtml, /class="remove"/);
 	assert.match(removableHtml, /aria-label="Remove Roads"/);
 });
+
+test("AtlChip renders startIcon and endIcon, but ignores endIcon when removable", () => {
+	const iconsHtml = renderToStaticMarkup(
+		React.createElement(AtlChip, { label: "Map", startIcon: "map", endIcon: "check" }),
+	);
+	assert.equal((iconsHtml.match(/class="icon"/g) ?? []).length, 2);
+
+	const removableHtml = renderToStaticMarkup(
+		React.createElement(AtlChip, {
+			label: "Map",
+			startIcon: "map",
+			endIcon: "check",
+			removable: true,
+		}),
+	);
+	assert.equal((removableHtml.match(/class="icon"/g) ?? []).length, 1);
+	assert.match(removableHtml, /class="remove"/);
+});

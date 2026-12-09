@@ -58,7 +58,7 @@ With `onClick`, the chip becomes a toggle button. `selected` shows the active st
 
 ### With icon
 
-Use `startIcon` or `endIcon` with an icon name from `@design-atlas/ms-icons`.
+Use `startIcon` or `endIcon` with an icon name from `@design-atlas/ms-icons`. A removable Chip cannot have an `endIcon`, because the remove button takes that position. Use `startIcon` instead.
 
 <D.IconDemo client:visible />
 
@@ -84,7 +84,7 @@ import { AtlChip } from '@design-atlas/react';
 | `selected` | `boolean` | `false` | Selected style; sets `aria-pressed` on interactive chips. |
 | `label` | `ReactNode` | | Label text, used when there are no `children`. |
 | `startIcon` | `string \| IconDefinition` | | Icon before the label. |
-| `endIcon` | `string \| IconDefinition` | | Icon after the label. |
+| `endIcon` | `string \| IconDefinition` | | Icon after the label. Ignored when the Chip is removable. |
 | `removable` | `boolean` | `false` | Shows the remove button. |
 | `removeText` | `string` | `"Close"` | Accessible label of the remove button. |
 | `disabled` | `boolean` | `false` | Turns off clicks and the remove button. |
