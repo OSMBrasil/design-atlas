@@ -1,0 +1,105 @@
+---
+title: "MultiSelect"
+description: "A MultiSelect is an input with a dropdown menu of checkboxes, for choosing any number of options from a list."
+---
+
+import DoDont from '~/components/DoDont.astro';
+import * as D from '~/components/demos/MultiSelectDemos';
+
+<D.BasicDemo client:load />
+
+## Overview
+
+### When to use MultiSelect
+
+Use the MultiSelect when users need to choose several options from a long list and the space on the page is small, such as filters or map layers.
+
+When not to use:
+
+* If users can choose only one option, use a [Select](/components/demos/select/).
+* If the list is short and space allows, use a [Checkbox](/components/demos/checkbox/) group so all options are visible at once.
+
+### About MultiSelect
+
+#### Label
+Names the field. It stays visible above the trigger.
+
+<DoDont kind="do">Name what is being chosen, such as "Map layers".</DoDont>
+
+#### Trigger
+Shows the selection as one line of text: the placeholder, the selected labels separated by commas, or `All (n)` when every option is selected.
+
+<DoDont kind="do">Write a placeholder that says what kind of options are in the list.</DoDont>
+<DoDont kind="dont">Don't rely on the trigger to show a long selection. Long text is cut off.</DoDont>
+
+#### Menu
+Lists one checkbox per option. "Select all" comes first, separated from the options by a divider, and the menu stays open while users check options.
+
+<DoDont kind="do">Keep option labels short and easy to tell apart.</DoDont>
+<DoDont kind="dont">Don't turn off "Select all" when users often need every option.</DoDont>
+
+## Examples
+
+### Basic usage
+
+Pass the options as strings or as objects with a `value`, a `label` and an optional `disabled` flag. The example at the start of this page shows it.
+
+### Controlled
+
+Use `value` and `onValueChange` when the selection lives in your app, for example to update the map as users check layers.
+
+<D.ControlledDemo client:visible />
+
+### Clearable
+
+`clearable` adds a button that clears the whole selection.
+
+<D.ClearableDemo client:visible />
+
+<DoDont kind="do">Turn on `clearable` when users often start over, such as with filters.</DoDont>
+
+### Invalid and disabled
+
+`error` and `errorText` show an inline message below the trigger. The message says what to do to fix the problem. `disabled` turns off the field.
+
+<D.InvalidAndDisabledDemo client:visible />
+
+<DoDont kind="do">Say how to fix the error, such as "Select at least one layer."</DoDont>
+
+## Technical implementation
+
+`AtlMultiSelect` is built on the [Radix UI Popover](https://www.radix-ui.com/primitives/docs/components/popover) and uses one [Checkbox](/components/demos/checkbox/) per option. With `name`, it renders one hidden input per selected value for form submission.
+
+```tsx
+import { AtlMultiSelect } from '@design-atlas/react';
+```
+
+### AtlMultiSelect props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `options` | `(string \| { value, label, disabled? })[]` | `[]` | Options. |
+| `value` | `string[]` | | Controlled selected values. |
+| `defaultValue` | `string[]` | `[]` | Initial values when uncontrolled. |
+| `onValueChange` | `(value: string[]) => void` | | Called when the selection changes. |
+| `placeholder` | `string` | `"Select options"` | Text shown when nothing is selected. |
+| `selectAll` | `boolean` | `true` | Shows the "Select all" checkbox. |
+| `allText` | `string` | `"All"` | Word in the `All (n)` summary. |
+| `clearable` | `boolean` | `false` | Shows a button that clears the selection. |
+| `icon` | `string \| IconDefinition` | | Leading icon. |
+| `label` | `ReactNode` | | Visible label. |
+| `description` | `ReactNode` | | Helper text below the label. |
+| `error` | `boolean` | `false` | Invalid state (`aria-invalid`). |
+| `errorText` | `ReactNode` | | Message shown when `error` is `true`. |
+| `name` | `string` | | Form field name. |
+| `disabled` | `boolean` | `false` | Turns off the MultiSelect. |
+| `required` | `boolean` | `false` | Marks the MultiSelect as required. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Opens or closes the menu when the focus is on the trigger. |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves the focus between the checkboxes in the open menu. |
+| <kbd>Space</kbd> | Checks or unchecks the focused checkbox. |
+| <kbd>Esc</kbd> | Closes the menu and returns the focus to the trigger. |

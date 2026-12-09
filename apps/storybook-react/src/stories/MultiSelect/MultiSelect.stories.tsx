@@ -13,7 +13,7 @@ const layerOptions = [
 const meta = {
 	title: "Components/MultiSelect",
 	component: AtlMultiSelect,
-	tags: ["autodocs", "alpha"],
+	tags: ["!autodocs"],
 	args: {
 		label: "Map layers",
 		options: layerOptions,
@@ -50,6 +50,15 @@ export const Controlled: Story = {
 				</span>
 			</div>
 		);
+	},
+};
+
+export const Clearable: Story = {
+	args: {
+		label: "Points of interest",
+		options: ["Hospitals", "Schools", "Pharmacies", "Bus stops"],
+		defaultValue: ["Hospitals", "Schools", "Pharmacies", "Bus stops"],
+		clearable: true,
 	},
 };
 
