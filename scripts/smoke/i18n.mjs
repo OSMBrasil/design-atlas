@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+
+import { execSync } from "child_process";
+import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "fs";
+import { join } from "path";
+import { tmpdir } from "os";
+
+const packageName = "@design-atlas/i18n";
+const root = process.cwd();
+const { version } = JSON.parse(
+  readFileSync(join(root, "packages/i18n/package.json"), "utf8")
+);
+const tarballPath = join(
+  root,
+  "dist-tarballs",
+  `${packageName.replace("@", "").replace("/", "-")}-${version}.tgz`
+);
+const tempDir = mkdtempSync(join(tmpdir(), "smoke-i18n-"));
+
+try {
+  console.log(`🧪 Testing ${packageName}...`);
+  process.chdir(tempDir);
+  writeFileSync(
+    "package.json",
+    JSON.stringify({ name: "smoke-test-i18n", private: true, type: "module" })
+  );
+  execSync(`pnpm add file:${tarballPath}`, { stdio: "inherit" });
+  writeFileSync(
+    "check.mjs",
+    `import { defaultMessagesEn, mergeMessages, ATL_LOCALE_CONTEXT_KEY } from "${packageName}";
+if (!defaultMessagesEn || typeof mergeMessages !== "function" || typeof ATL_LOCALE_CONTEXT_KEY !== "symbol") {
+  throw new Error("i18n exports missing");
+}
+const merged = mergeMessages({});
+if (Object.keys(merged).length === 0) throw new Error("mergeMessages returned empty catalog");
+`
+  );
+  execSync("node check.mjs", { stdio: "inherit" });
+  console.log("✅ i18n smoke ok");
+} catch (error) {
+  console.error("❌ i18n smoke test failed:", error.message);
+  process.exit(1);
+} finally {
+  process.chdir(root);
+  rmSync(tempDir, { recursive: true, force: true });
+}

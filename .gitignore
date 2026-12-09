@@ -50,3 +50,6 @@ packages/ms-icons/preview.html
 
 !packages/ms-icons/dist/
 !packages/ms-icons/dist/**
+
+# Logs
+debug.log
