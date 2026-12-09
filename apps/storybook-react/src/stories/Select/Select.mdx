@@ -27,9 +27,11 @@ Pass `AtlSelectGroup`, `AtlSelectLabel`, `AtlSelectItem` and `AtlSelectSeparator
 
 <Canvas of={SelectStories.ControlledWithGroups} />
 
-### Map style
+### Check icon on the picked option
 
-The same choice as the radio items in the Menu page, as a form field: a visible label, an icon, one picked value and a disabled option. `showCheck` marks the picked option with a check icon, like the radio items. Prefer `AtlSelect` when the choice is part of a form or needs a label. For a setting in a toolbar, see the radio items in [Menu](?path=/docs/components-menu--docs).
+By default the picked option is highlighted in the list. `showCheck` shows a check icon at the end of its row instead, the same mark used by the radio items in the Menu, and removes the highlight. Use it when the options read as a single choice, such as a map style. This example also has a visible label, an icon and a disabled option, and keeps the choice in `value` and `onValueChange`. The check is part of the list only: the trigger shows the picked text as usual.
+
+For a setting that is not part of a form, such as a toolbar control, see the [radio items in the Menu](?path=/docs/components-menu--docs).
 
 <Canvas of={SelectStories.MapStyle} />
 
