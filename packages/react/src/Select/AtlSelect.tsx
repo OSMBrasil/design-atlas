@@ -6,6 +6,7 @@ import {
 } from "@design-atlas/ms-icons";
 import { AtlIcon } from "../Icon";
 import { AtlLabel } from "../Label";
+import { AtlMessage } from "../Message";
 import "./AtlSelect.css";
 
 export type SelectVariant = "default" | "active" | "icon";
@@ -235,9 +236,11 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 				</Select.Root>
 
 				{hasErrorText && (
-					<p id={errorId} className="error" role="alert">
-						{errorText}
-					</p>
+					<div id={errorId} className="error">
+						<AtlMessage inline kind="error">
+							{errorText}
+						</AtlMessage>
+					</div>
 				)}
 			</div>
 		);

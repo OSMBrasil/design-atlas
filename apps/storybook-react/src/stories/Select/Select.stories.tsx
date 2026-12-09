@@ -82,7 +82,14 @@ export const WithMenuRadioGroup: Story = {
 	render: () => {
 		const [style, setStyle] = useState("streets");
 		return (
-			<AtlMenuButton className="semibold" label={`Map style: ${style}`} icon="map">
+			<AtlMenuButton
+				label={
+					<>
+						<span style={{ fontWeight: 600 }}>Map style:</span> {style}
+					</>
+				}
+				icon="map"
+			>
 				<AtlMenuRadioGroup value={style} onValueChange={setStyle}>
 					<AtlMenuRadioItem value="streets" label="Streets" />
 					<AtlMenuRadioItem value="satellite" label="Satellite" />

@@ -107,7 +107,6 @@
 	align-items: center;
 
 	>.trigger {
-		font-weight: inherit;
 		>.label-text {
 			gap: var(--spacing-8);
 		}

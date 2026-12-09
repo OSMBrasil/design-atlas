@@ -79,14 +79,6 @@
 		}
 	}
 
-	> p.error {
-		margin: 0;
-		font-family: inherit;
-		font-size: var(--font-size-12);
-		font-weight: var(--font-weight-regular);
-		line-height: var(--line-height-label);
-		color: var(--border-color-error);
-	}
 }
 
 /* Portaled Radix Select Content */

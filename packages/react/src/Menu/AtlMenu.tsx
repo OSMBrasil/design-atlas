@@ -501,8 +501,9 @@ export interface AtlMenuButtonProps
 	extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
 	/**
 	 * Visible label on the trigger button (required for MenuButton and ComboButton).
+	 * Accepts rich content, for example to set part of the text in bold.
 	 */
-	label?: string;
+	label?: React.ReactNode;
 	/**
 	 * Renders an icon-only overflow trigger (pair with `aria-label` for accessibility).
 	 * @default false
@@ -655,7 +656,11 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 								icon={icon}
 								iconOnly
 								disabled={disabled}
-								aria-label={ariaLabel || label || menuToggleLabel}
+								aria-label={
+									ariaLabel ||
+									(typeof label === "string" ? label : undefined) ||
+									menuToggleLabel
+								}
 							/>
 						) : isSplit ? (
 							<AtlButton
