@@ -85,6 +85,7 @@ export const MapStyle: Story = {
 				<AtlSelect
 					label="Map style"
 					icon="map"
+					showCheck
 					value={style}
 					onValueChange={setStyle}
 					options={[

@@ -115,7 +115,13 @@
 			background-color: var(--bgn-base);
 		}
 
-		/* Checked state shows a check icon, like AtlMenuRadioItem. */
+		&[data-state="checked"] {
+			background-color: var(--bgn-foreground);
+			color: var(--color-base-hover);
+			font-weight: var(--font-weight-medium, 500);
+		}
+
+
 		> .check {
 			margin-inline-start: auto;
 			padding-inline-start: var(--spacing-8);
@@ -129,6 +135,14 @@
 			cursor: var(--cursor-not-allowed);
 			opacity: var(--opacity-50);
 		}
+	}
+
+	/* With showCheck, the picked option shows a check icon, like
+	   AtlMenuRadioItem, and is not highlighted. */
+	&.with-check .item[data-state="checked"] {
+		background-color: transparent;
+		color: var(--color-base);
+		font-weight: var(--font-weight-regular);
 	}
 
 	.group-label {

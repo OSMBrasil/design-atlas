@@ -1,4 +1,4 @@
-import React, { forwardRef, useId } from "react";
+import React, { createContext, forwardRef, useContext, useId } from "react";
 import { Select } from "radix-ui";
 import {
 	checkCircleFill,
@@ -9,6 +9,8 @@ import { AtlIcon } from "../Icon";
 import { AtlLabel } from "../Label";
 import { AtlMessage } from "../Message";
 import "./AtlSelect.css";
+
+const AtlSelectCheckContext = createContext(false);
 
 export type SelectVariant = "default" | "active" | "icon";
 
@@ -50,6 +52,12 @@ export interface AtlSelectProps
 	 * Optional leading icon name or definition from `@design-atlas/ms-icons`.
 	 */
 	icon?: IconDefinition | string | null;
+	/**
+	 * Shows a check icon on the picked option, like the radio items of `AtlMenu`,
+	 * instead of highlighting it.
+	 * @default false
+	 */
+	showCheck?: boolean;
 	/**
 	 * Custom id for the trigger button. Auto-generated when omitted.
 	 */
@@ -118,6 +126,7 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 			portalContainer,
 			placeholder = "Select an option",
 			variant = "default",
+			showCheck = false,
 			icon = null,
 			id,
 			error = false,
@@ -208,10 +217,13 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 
 					<Select.Portal container={portalContainer ?? undefined}>
 						<Select.Content
-							className="atl-select-content"
+							className={["atl-select-content", showCheck && "with-check"]
+								.filter(Boolean)
+								.join(" ")}
 							position="popper"
 							sideOffset={4}
 						>
+							<AtlSelectCheckContext.Provider value={showCheck}>
 							<Select.Viewport className="viewport">
 								{children ??
 									options?.map((opt) => {
@@ -232,6 +244,7 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 										);
 									})}
 							</Select.Viewport>
+							</AtlSelectCheckContext.Provider>
 						</Select.Content>
 					</Select.Portal>
 				</Select.Root>
@@ -259,6 +272,7 @@ export interface AtlSelectItemProps
  */
 export const AtlSelectItem = forwardRef<HTMLDivElement, AtlSelectItemProps>(
 	function AtlSelectItem({ className = "", children, ...restProps }, ref) {
+		const showCheck = useContext(AtlSelectCheckContext);
 		return (
 			<Select.Item
 				ref={ref}
@@ -266,9 +280,11 @@ export const AtlSelectItem = forwardRef<HTMLDivElement, AtlSelectItemProps>(
 				className={`item ${className}`.trim()}
 			>
 				<Select.ItemText>{children}</Select.ItemText>
-				<Select.ItemIndicator className="check">
-					<AtlIcon icon={checkCircleFill} size="20px" />
-				</Select.ItemIndicator>
+				{showCheck && (
+					<Select.ItemIndicator className="check">
+						<AtlIcon icon={checkCircleFill} size="20px" />
+					</Select.ItemIndicator>
+				)}
 			</Select.Item>
 		);
 	},

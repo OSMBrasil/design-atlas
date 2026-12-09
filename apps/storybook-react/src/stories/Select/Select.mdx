@@ -7,7 +7,7 @@ import * as SelectStories from "./Select.stories";
 
 ## Overview
 
-The Select (`AtlSelect`) lets users choose one option from a short, predefined list that opens in a menu. It is built on the Radix UI Select, which handles focus, keyboard navigation and ARIA roles, and it includes its own label, description and error message. The picked option shows a check icon at the end of its row, like the radio items in the Menu.
+The Select (`AtlSelect`) lets users choose one option from a short, predefined list that opens in a menu. It is built on the Radix UI Select, which handles focus, keyboard navigation and ARIA roles, and it includes its own label, description and error message. The picked option is highlighted in the list with a foreground background (`--bgn-foreground`) and the base hover text color (`--color-base-hover`). With `showCheck`, it shows a check icon like the radio items in the Menu instead.
 
 <Canvas of={SelectStories.BasicUsage} />
 
@@ -29,7 +29,7 @@ Pass `AtlSelectGroup`, `AtlSelectLabel`, `AtlSelectItem` and `AtlSelectSeparator
 
 ### Map style
 
-The same choice as the radio items in the Menu page, as a form field: a visible label, an icon, one picked value and a disabled option. Prefer `AtlSelect` when the choice is part of a form or needs a label. For a setting in a toolbar, see the radio items in [Menu](?path=/docs/components-menu--docs).
+The same choice as the radio items in the Menu page, as a form field: a visible label, an icon, one picked value and a disabled option. `showCheck` marks the picked option with a check icon, like the radio items. Prefer `AtlSelect` when the choice is part of a form or needs a label. For a setting in a toolbar, see the radio items in [Menu](?path=/docs/components-menu--docs).
 
 <Canvas of={SelectStories.MapStyle} />
 
@@ -60,6 +60,7 @@ The same choice as the radio items in the Menu page, as a form field: a visible 
 | `optional` | `boolean` | `false` | Adds the optional indicator to the label. |
 | `visuallyHidden` | `boolean` | `false` | Hides the label visually and keeps it for screen readers. |
 | `icon` | `IconDefinition \| string` | `null` | Icon at the start of the trigger. |
+| `showCheck` | `boolean` | `false` | Shows a check icon on the picked option instead of highlighting it. |
 | `variant` | `"default" \| "active" \| "icon"` | `"default"` | Trigger style. |
 | `error` / `errorText` | `boolean` / `React.ReactNode` | `false` / — | Invalid state and its message. |
 | `disabled` | `boolean` | `false` | Turns off the trigger. |
@@ -86,13 +87,13 @@ The same choice as the radio items in the Menu page, as a form field: a visible 
 - The trigger is a button with `role="combobox"` and `aria-expanded`. The open list uses `role="listbox"` with `role="option"` items, and the picked item has `aria-selected`.
 - The label is linked to the trigger. Without a visible `label`, set `aria-label`. `description` and `errorText` are linked with `aria-describedby`.
 - `error` sets `aria-invalid="true"`. The message is text with an icon, so the error is not shown by color alone.
-- The picked option is shown with a check icon, not only by color.
+- The picked option is shown with a heavier font weight or a check icon (`showCheck`), not only by color.
 - Focus returns to the trigger when the list closes.
 - Use `portalContainer` when the Select is inside a modal dialog, so the list is not hidden behind it.
 
 ### Known limitations
 
-- The check icon uses the accent color. Its contrast on the list background has not been measured.
+- The highlight of the picked option uses `--color-base-hover` on `--bgn-foreground`, and the check icon (`showCheck`) uses the accent color. Contrast of these has not been measured.
 - The trigger is 40 px tall and the options are about 40 px, below the 48 × 48 px touch target recommended in the Atlas style guide.
 - The `variant` prop still has the name `variant`, while Button, Badge and Link use `kind`.
 - There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
@@ -102,7 +103,7 @@ The same choice as the radio items in the Menu page, as a form field: a visible 
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
 | Rendering of the trigger, label, description, placeholder, `error`, `icon`, `variant` and `disabled` | Automatic | Tested | `packages/react/tests/select.test.mjs`, `pnpm --filter @design-atlas/react test` |
-| Check icon on the picked option | Manual | Partially tested | Looked at in the browser pane (dark theme) |
+| Highlight and check icon of the picked option | Manual | Partially tested | Looked at in the browser pane (dark theme) |
 | Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
 | Default and advanced states (groups, controlled, error) | Manual | Not tested | |
 | Keyboard navigation (`Tab`, arrows, `Home`, `End`, `Esc`) | Manual | Not tested | |
