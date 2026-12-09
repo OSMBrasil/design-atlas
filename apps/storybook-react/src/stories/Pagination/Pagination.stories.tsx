@@ -6,7 +6,7 @@ import { AtlPagination } from "@atlas/Pagination";
 const meta = {
 	title: "Components/Pagination",
 	component: AtlPagination,
-	tags: ["alpha", "!autodocs"],
+	tags: ["beta", "!autodocs"],
 	args: {
 		totalPages: 5,
 		defaultPage: 2,
