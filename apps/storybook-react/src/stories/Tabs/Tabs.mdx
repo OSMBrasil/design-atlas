@@ -1,0 +1,105 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TabsStories from "./Tabs.stories";
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+## Overview
+
+Tabs (`AtlTabs`) split related content into panels and show one panel at a time. They are built on the Radix UI Tabs, which handles the roles, the link between each tab and its panel, and keyboard navigation. Compose them with `AtlTabList` (the row of tabs), `AtlTab` (each tab) and `AtlTabContent` (each panel). A tab and its panel are paired by the same `value`.
+
+<Canvas of={TabsStories.Default} />
+
+<Controls of={TabsStories.Default} />
+
+## Examples
+
+### With icons
+
+`icon` on `AtlTab` shows an icon at the start of the label. The icon is decorative and hidden from assistive technology, so the label must say what the tab is.
+
+<Canvas of={TabsStories.WithIcons} />
+
+### Disabled tab
+
+`disabled` on `AtlTab` turns off the tab. It cannot be picked and the arrow keys skip it. A disabled tab needs no panel.
+
+<Canvas of={TabsStories.DisabledTab} />
+
+### Flush panel
+
+`flush` on `AtlTabContent` removes the padding of the panel, for content that has its own spacing, such as a table or a map.
+
+<Canvas of={TabsStories.FlushPanel} />
+
+### Controlled
+
+`value` and `onValueChange` on `AtlTabs` keep the open tab in your app, for example to save it in the URL. Use `defaultValue` when only the first tab matters.
+
+<Canvas of={TabsStories.Controlled} />
+
+## Technical implementation
+
+### AtlTabs props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Controlled open tab. |
+| `defaultValue` | `string` | — | Open tab when uncontrolled. |
+| `onValueChange` | `(value: string) => void` | — | Called when the open tab changes. |
+| `activationMode` | `"automatic" \| "manual"` | `"automatic"` | With `manual`, arrow keys move focus and `Enter` or `Space` opens the tab. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Direction for the arrow keys. The styles support only the horizontal layout. |
+| `dir` | `"ltr" \| "rtl"` | inherited | Reading direction for the arrow keys. |
+
+### AtlTabList, AtlTab and AtlTabContent props
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlTabList` | `ariaLabel` | `string` | — | Name of the tab list (`aria-label`). `aria-label` also works. |
+| `AtlTabList` | `loop` | `boolean` | `true` | Arrow keys wrap from the last tab to the first. |
+| `AtlTab` | `value` | `string` | — | Pairs the tab with its panel (required). |
+| `AtlTab` | `label` | `React.ReactNode` | — | Label text. `children` takes precedence. |
+| `AtlTab` | `icon` | `IconDefinition \| string` | `null` | Icon at the start of the label. |
+| `AtlTab` | `disabled` | `boolean` | `false` | Turns off the tab. |
+| `AtlTabContent` | `value` | `string` | — | Pairs the panel with its tab (required). |
+| `AtlTabContent` | `flush` | `boolean` | `false` | Removes the padding of the panel. |
+| `AtlTabContent` | `forceMount` | `true` | — | Keeps the panel in the DOM while it is hidden. |
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the open tab, then into the open panel. |
+| `Shift + Tab` | Moves focus back. |
+| `Arrow left` / `Arrow right` | Moves focus to the previous or next tab and opens it. Disabled tabs are skipped. The keys follow the reading direction in RTL. |
+| `Home` / `End` | Moves focus to the first or last tab and opens it. |
+| `Enter` / `Space` | Opens the focused tab when `activationMode="manual"`. |
+
+## Accessibility
+
+- The list has `role="tablist"`, each tab `role="tab"` with `aria-selected` and `aria-controls`, and each panel `role="tabpanel"` with `aria-labelledby`. Radix UI sets them.
+- Give the list a name with `ariaLabel` that says what the tabs group, such as "Project views".
+- Only the open tab is in the `Tab` order (roving tab index). The arrow keys move between tabs.
+- The open tab is shown with the accent color and a 2 px accent bottom border, not by color alone.
+- Focus is shown with a 2 px outline (`:focus-visible`) that uses the focus border color token.
+- Icons are decorative (`aria-hidden="true"`).
+
+### Known limitations
+
+- There are no styles for `orientation="vertical"`: the arrow keys change, but the tabs stay in a row.
+- The tab list does not scroll or wrap. Many or long tabs overflow on small screens.
+- A tab is about 40 px tall, below the 48 × 48 px touch target recommended in the Atlas style guide.
+- Contrast of the disabled tab and of the hover states has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of the tablist, tabs, active panel, icon, disabled tab and flush panel | Automatic | Tested | `packages/react/tests/tabs.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (icons, disabled, controlled) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, arrows, `Home`, `End`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |
