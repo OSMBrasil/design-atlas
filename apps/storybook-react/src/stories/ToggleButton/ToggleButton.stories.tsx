@@ -9,7 +9,7 @@ import {
 const meta = {
 	title: "Components/ToggleButton",
 	component: AtlToggleButton,
-	tags: ["!autodocs"],
+	tags: ["!autodocs", "alpha"],
 	args: { children: "Follow location", icon: "my_location", size: "md", defaultPressed: false },
 	argTypes: {
 		size: { control: "inline-radio", options: ["sm", "md", "lg"] },
