@@ -538,3 +538,41 @@ h1#_top,
 .content-panel:has(> .sl-container > h1#_top) + .content-panel {
 	padding-top: 0;
 }
+
+/* 404 page (Figma: Error pages, node 4006:529), on the surface background. */
+.atl-not-found {
+	display: flex;
+	align-items: center;
+	min-height: calc(100vh - var(--sl-nav-height) - 2 * var(--spacing-24));
+	padding-inline-start: var(--screen-margin);
+	background-color: var(--bgn-surface);
+
+	> .content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		width: 22.75rem; /* 364px */
+		max-width: 100%;
+		color: var(--color-base);
+
+		> .title {
+			margin: 0;
+			font-size: var(--font-size-24);
+			font-weight: var(--font-weight-bold);
+			line-height: var(--line-height-header);
+			color: var(--color-emphasized);
+		}
+
+		> p {
+			margin: 0;
+		}
+
+		> .code {
+			text-decoration: var(--text-decoration-underline);
+		}
+
+		> .action {
+			margin-top: var(--spacing-16);
+		}
+	}
+}
