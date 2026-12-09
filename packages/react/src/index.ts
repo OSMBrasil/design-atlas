@@ -177,7 +177,7 @@ export { AtlTooltip } from "./Tooltip";
 export type {
 	AtlTooltipProps,
 	TooltipDirection,
-	TooltipVariant,
+	AtlTooltipKind,
 } from "./Tooltip";
 export { AtlTruncate } from "./Truncate";
 export type {

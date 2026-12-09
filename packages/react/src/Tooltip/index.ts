@@ -2,5 +2,5 @@ export { AtlTooltip } from "./AtlTooltip";
 export type {
 	AtlTooltipProps,
 	TooltipDirection,
-	TooltipVariant,
+	AtlTooltipKind,
 } from "./AtlTooltip";

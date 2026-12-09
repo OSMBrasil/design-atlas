@@ -9,3 +9,5 @@ Icon props are named by reading direction. `AtlChip` now uses `startIcon` and `e
 `AtlLabel` no longer has an `icon` prop, and `AtlField` no longer has `labelIcon`: a label is text only.
 
 `AtlLink` renames the `variant` prop to `kind` (`"underline" | "basic"`), and the `LinkVariant` type to `AtlLinkKind`, to match `AtlButton` and `AtlBadge`.
+
+`AtlTooltip` renames the `variant` prop to `kind` (`"default" | "definition" | "icon"`), and the `TooltipVariant` type to `AtlTooltipKind`.
