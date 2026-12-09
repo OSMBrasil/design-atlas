@@ -17,7 +17,8 @@
 	flex-shrink: 0;
 	gap: var(--spacing-8);
 	padding-block: 0;
-	padding-inline: var(--spacing-20);
+	--_pad: var(--spacing-20);
+	padding-inline: var(--_pad);
 	border: var(--border-width-1) solid transparent;
 	border-radius: var(--border-radius-4);
 	background-color: var(--_fill);
@@ -105,23 +106,23 @@
 	/* Sizes */
 	&.sm {
 		min-height: var(--dimension-32);
-		padding-inline: var(--spacing-12);
+		--_pad: var(--spacing-12);
 		font-size: 0.875rem;
 		/* no 14px font-size token yet */
 	}
 
 	&.lg {
 		min-height: var(--dimension-48);
-		padding-inline: var(--spacing-32);
+		--_pad: var(--spacing-32);
 	}
 
 	/* Icons */
 	&.icon-start {
-		padding-inline-start: calc(var(--spacing-20) - var(--spacing-4));
+		padding-inline-start: calc(var(--_pad) - var(--spacing-4));
 	}
 
 	&.icon-end {
-		padding-inline-end: calc(var(--spacing-20) - var(--spacing-4));
+		padding-inline-end: calc(var(--_pad) - var(--spacing-4));
 	}
 
 	&.icon-only {
