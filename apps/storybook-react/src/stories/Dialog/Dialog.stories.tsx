@@ -6,7 +6,7 @@ import { AtlButton } from "@atlas/Button";
 const meta = {
 	title: "Components/Dialog",
 	component: AtlDialog,
-	tags: ["!autodocs"],
+	tags: ["!autodocs", "alpha"],
 	args: {
 		title: "Dialog title",
 		description:
