@@ -1,0 +1,91 @@
+---
+title: "Truncate"
+description: "Truncate shortens text that does not fit its space and adds an ellipsis, so the layout stays stable. It can also offer a way to read the full text."
+status: alpha
+---
+
+import DoDont from '~/components/DoDont.astro';
+import TruncateSandbox from '~/components/sandbox/TruncateSandbox';
+import * as D from '~/components/demos/TruncateDemos';
+
+<TruncateSandbox client:load />
+
+### When to use Truncate
+
+Use Truncate when a string can be longer than its space and breaking the layout is worse than hiding part of it: file paths, addresses, table cells and card descriptions.
+
+* Use `clamp="front"` when the end of the string matters most, such as paths and file names.
+* Use `lines` above 1 when a few lines of context help.
+* Use `reveal="tooltip"` when the full text is occasional reference information.
+* Use `reveal="expand"` when readers are likely to need the full text in place.
+
+Do not truncate text that users must read to finish a task, such as error instructions or form validation. Do not truncate button or navigation labels; shorten the wording instead.
+
+### About Truncate
+
+#### Clipped text
+The text is cut with an ellipsis at the end, at the start (`clamp="front"`) or after a number of lines. Screen readers always read the full text.
+
+<DoDont kind="do">Give the text a real width limit, such as a sized container or a table cell.</DoDont>
+<DoDont kind="dont">Avoid using Truncate to hide layout problems that responsive design should fix.</DoDont>
+
+#### Tooltip (optional)
+With `reveal="tooltip"`, cut text can receive focus and shows the full text on hover and focus.
+
+<DoDont kind="dont">Avoid the tooltip as the only way to read essential content; it does not work on touch screens.</DoDont>
+
+#### Expand button (optional)
+With `reveal="expand"`, a "Show more" button appears only while the text is cut. It switches between the full and the short text.
+
+## Examples
+
+### Single line
+
+<D.EndDemo client:visible />
+
+### Front clamp
+
+The start of the string is cut, so the file name stays visible.
+
+<D.FrontDemo client:visible />
+
+### Tooltip
+
+<D.TooltipDemo client:visible />
+
+### Multiline with expand
+
+<D.ExpandDemo client:visible />
+
+<DoDont kind="do">Prefer the expand button on touch-first pages, where hover is not available.</DoDont>
+
+## Technical implementation
+
+The text is wrapped in `<bdi>`, so strings in another writing direction keep their own direction. Use `tag="div"` when the content is a block element; the default `<p>` cannot hold other paragraphs.
+
+```tsx
+import { AtlTruncate } from '@design-atlas/react';
+```
+
+### AtlTruncate props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `clamp` | `"end" \| "front"` | `"end"` | Where the text is cut (single line only). |
+| `lines` | `number` | `1` | Number of visible lines. |
+| `reveal` | `"none" \| "tooltip" \| "expand"` | `"none"` | How to show the full text. |
+| `tag` | `string` | `"p"` | HTML element to render. |
+| `expanded` | `boolean` | | Controlled expanded state (`reveal="expand"`). |
+| `defaultExpanded` | `boolean` | `false` | Initial expanded state. |
+| `onExpandedChange` | `(expanded) => void` | | Called when the text expands or collapses. |
+| `expandText` | `string` | `"Show more"` | Label of the expand button. |
+| `collapseText` | `string` | `"Show less"` | Label of the collapse button. |
+| `tooltipAlign` | `TooltipDirection` | `"top"` | Side of the tooltip. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to cut text with `reveal="tooltip"`, or to the expand button. |
+| <kbd>Esc</kbd> | Hides the tooltip. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Expands or collapses the text when the button has focus. |

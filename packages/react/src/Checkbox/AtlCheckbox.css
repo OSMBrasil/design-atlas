@@ -19,6 +19,9 @@
 			justify-content: center;
 			align-items: center;
 			flex-shrink: 0;
+			/* Optical centering: the label's ascender space makes a box centered on
+			   the line box read as sitting low next to the text. */
+			translate: 0 -1px;
 			height: var(--size-16);
 			width: var(--size-16);
 			padding: 0;

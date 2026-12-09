@@ -6,6 +6,8 @@ const config: StorybookConfig = {
   framework: "@storybook/react-vite",
   addons: [
     "@storybook/addon-a11y",
+    // Status badges (alpha, beta, deprecated...) from story tags.
+    "storybook-addon-tag-badges",
     {
       name: "@storybook/addon-docs",
       options: {

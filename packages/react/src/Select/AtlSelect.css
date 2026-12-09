@@ -159,3 +159,12 @@
 		max-height: 40vh;
 	}
 }
+
+/* Radix Select locks page scroll while open by hiding the body scrollbar and adding
+   a matching margin, which makes the layout jump. Keep the scrollbar visible instead;
+   wheel scrolling of the page stays blocked while the list is open, like a native select. */
+html body[data-scroll-locked] {
+	overflow: visible !important;
+	margin-right: 0 !important;
+	padding-right: 0 !important;
+}

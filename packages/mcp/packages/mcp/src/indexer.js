@@ -198,7 +198,7 @@ export function buildAtlasIndex(explicitRoot) {
 
   // 2. Index markdown documentation
   const docFiles = [
-    ...walkFiles(join(root, 'apps/docs'), (f) => f.endsWith('.md')),
+    ...walkFiles(join(root, 'apps/docs/src/content/docs'), (f) => /\.mdx?$/.test(f)),
     ...walkFiles(join(root, 'docs'), (f) => f.endsWith('.md'))
   ];
   if (existsSync(join(root, 'README.md'))) {

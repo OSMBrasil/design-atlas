@@ -1,0 +1,66 @@
+---
+title: "Contributing tokens"
+---
+
+import Message from '~/components/Message.astro';
+
+A token is a named design decision, such as a color or a spacing value, shared by design and code. A new token has to fit the existing scale and naming, so the maintainers take part in every step.
+
+## 1. Open an issue
+
+Check the [existing tokens](/design-tokens/) first. If none has the right value or the right meaning for your need, open an issue with the [new token template](https://github.com/OSMBrasil/design-atlas/issues/new?template=add-new--name--token-in-atlas.md).
+
+<Message kind="success" title="While you wait">
+
+You can use a fixed value in your design as a placeholder until the token exists. Replace it once the token is published.
+
+</Message>
+
+A maintainer reviews the issue and confirms the token is needed before design work starts.
+
+## 2. Research
+
+- Turn on the [Atlas Figma library](https://www.figma.com/design/2vheURjyvYg2oyBeuQOxQ1/%F0%9F%92%A0-Atlas---Design-System?node-id=187-40), where tokens are available as styles and variables.
+- Browse the [design tokens pages](/design-tokens/) to see the current values.
+- List where the new token would be used, and look at the tokens in the same category. The new value has to sit sensibly between its neighbors.
+
+## 3. Design the token
+
+Atlas has two layers of tokens. See [Definition and structure](/design-tokens/definition-and-structure/) for details.
+
+| Layer | Holds | Example |
+| --- | --- | --- |
+| Global tokens | Raw values with neutral names. | `olive-500` is `#57814c`. |
+| Theme tokens | A purpose, pointing to a global token. | `color-accent` uses `olive-500`. |
+
+Most needs are met by a new theme token that points to an existing global token. Add a new global token only when no value in the scale works. Theme tokens that change with the theme need a value for both light and dark.
+
+Share the proposal in the issue and update it based on feedback. Resolve every open question before you hand it off.
+
+<Message kind="warning" title="Approval required">
+
+A token is added only after a maintainer approves it in the issue.
+
+</Message>
+
+## 4. Build the token
+
+Tokens are defined as JSON in `packages/tokens/src/tokens/`, split into sets:
+
+| Set | Use |
+| --- | --- |
+| `core/global` | Global tokens. |
+| `theme/light`, `theme/dark` | Theme tokens for each mode. |
+| `screens/desktop`, `screens/tablet`, `screens/phone` | Values that change with screen size. |
+
+Add the token to the right set, then build the package to generate the CSS variables:
+
+```bash
+pnpm --filter @design-atlas/tokens build
+```
+
+Add a [changeset](https://github.com/changesets/changesets) with `pnpm changeset`, since the token is part of a published package.
+
+## 5. Sign off and publish
+
+The designer checks the built token: name, value in both themes, and where it is applied. Maintainers then add it to the Figma library as a style or variable, so it can be used in designs.

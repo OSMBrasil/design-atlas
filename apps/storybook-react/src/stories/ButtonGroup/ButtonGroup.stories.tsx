@@ -13,7 +13,7 @@ const meta = {
 	},
 	render: (args) => (
 		<AtlButtonGroup {...args}>
-			<AtlButton variant="outline" tone="neutral">Cancel</AtlButton>
+			<AtlButton kind="outline" tone="neutral">Cancel</AtlButton>
 			<AtlButton>Save</AtlButton>
 		</AtlButtonGroup>
 	),
@@ -28,9 +28,9 @@ export const Attached: Story = {
 	args: { attached: true, ariaLabel: "Clipboard" },
 	render: (args) => (
 		<AtlButtonGroup {...args}>
-			<AtlButton variant="outline" tone="neutral">Copy</AtlButton>
-			<AtlButton variant="outline" tone="neutral">Paste</AtlButton>
-			<AtlButton variant="outline" tone="neutral">Cut</AtlButton>
+			<AtlButton kind="outline" tone="neutral">Copy</AtlButton>
+			<AtlButton kind="outline" tone="neutral">Paste</AtlButton>
+			<AtlButton kind="outline" tone="neutral">Cut</AtlButton>
 		</AtlButtonGroup>
 	),
 };
@@ -39,8 +39,8 @@ export const AttachedIconOnly: Story = {
 	args: { attached: true, size: "sm", ariaLabel: "Zoom" },
 	render: (args) => (
 		<AtlButtonGroup {...args}>
-			<AtlButton variant="outline" tone="neutral" icon="add" aria-label="Zoom in" />
-			<AtlButton variant="outline" tone="neutral" icon="remove" aria-label="Zoom out" />
+			<AtlButton kind="outline" tone="neutral" icon="add" aria-label="Zoom in" />
+			<AtlButton kind="outline" tone="neutral" icon="remove" aria-label="Zoom out" />
 		</AtlButtonGroup>
 	),
 };

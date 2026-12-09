@@ -10,7 +10,8 @@
 	font-family: var(--font-family-sans-serif);
 	z-index: 1000;
 
-	>.item {
+	>.item,
+	>.radio-group>.item {
 		position: relative;
 		display: flex;
 		align-items: center;
@@ -75,6 +76,14 @@
 			margin-inline-start: var(--spacing-4);
 		}
 
+		/* Checked state of AtlMenuRadioItem, matching the account check in AtlUserMenu. */
+		>.check {
+			margin-inline-start: auto;
+			display: inline-flex;
+			flex-shrink: 0;
+			color: var(--color-accent);
+		}
+
 		>.chevron {
 			margin-inline-start: auto;
 			display: inline-flex;
@@ -132,11 +141,6 @@
 	}
 
 	>.trigger {
-		&.icon-only {
-			width: var(--size-40);
-			padding: 0;
-		}
-
 		>.chevron {
 			display: inline-flex;
 			align-items: center;
@@ -145,6 +149,31 @@
 
 		&[data-state="open"]>.chevron {
 			transform: rotate(180deg);
+		}
+	}
+
+	/* Solid: same fill and ink as a solid accent AtlButton */
+	&.solid {
+		>.trigger,
+		>.primary {
+			border-color: var(--bgn-accent);
+			background-color: var(--bgn-accent);
+			color: var(--color-inverse);
+			font-weight: var(--font-weight-semibold, 600);
+
+			&:hover:not(:disabled) {
+				border-color: var(--bgn-accent-hover);
+				background-color: var(--bgn-accent-hover);
+			}
+
+			&:active:not(:disabled),
+			&[data-state="open"] {
+				background-color: var(--bgn-accent-active);
+			}
+		}
+
+		&.split>.trigger.split {
+			border-inline-start: var(--border-width-1) solid var(--bgn-accent-active);
 		}
 	}
 

@@ -13,11 +13,11 @@ test("AtlButton renders solid accent md by default", () => {
 	assert.match(html, /Save/);
 });
 
-test("AtlButton supports variant, tone, size, icon and disabled", () => {
+test("AtlButton supports kind, tone, size, icon and disabled", () => {
 	const html = renderToStaticMarkup(
 		h(
 			AtlButton,
-			{ variant: "outline", tone: "danger", size: "lg", icon: "add", iconPosition: "end", disabled: true },
+			{ kind: "outline", tone: "danger", size: "lg", icon: "add", iconPosition: "end", disabled: true },
 			"Add",
 		),
 	);
@@ -27,7 +27,7 @@ test("AtlButton supports variant, tone, size, icon and disabled", () => {
 
 test("AtlButton becomes icon-only without children", () => {
 	const html = renderToStaticMarkup(
-		h(AtlButton, { icon: "edit", "aria-label": "Edit", variant: "ghost", size: "sm" }),
+		h(AtlButton, { icon: "edit", "aria-label": "Edit", kind: "ghost", size: "sm" }),
 	);
 	assert.match(html, /atl-button ghost accent sm icon-only/);
 	assert.match(html, /aria-label="Edit"/);
@@ -36,7 +36,7 @@ test("AtlButton becomes icon-only without children", () => {
 
 test("AtlButton renders anchor when href is provided", () => {
 	const html = renderToStaticMarkup(
-		h(AtlButton, { href: "/docs", variant: "ghost" }, "Docs"),
+		h(AtlButton, { href: "/docs", kind: "ghost" }, "Docs"),
 	);
 	assert.match(html, /<a[^>]*href="\/docs"/);
 	assert.match(html, /class="atl-button ghost accent md"/);
@@ -47,8 +47,8 @@ test("AtlButtonGroup passes size and renders attached group", () => {
 		h(
 			AtlButtonGroup,
 			{ size: "sm", attached: true, ariaLabel: "Clipboard" },
-			h(AtlButton, { variant: "outline" }, "Copy"),
-			h(AtlButton, { variant: "outline", size: "lg" }, "Paste"),
+			h(AtlButton, { kind: "outline" }, "Copy"),
+			h(AtlButton, { kind: "outline", size: "lg" }, "Paste"),
 		),
 	);
 	assert.match(html, /role="group"/);

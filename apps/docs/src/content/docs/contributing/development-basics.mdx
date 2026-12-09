@@ -1,0 +1,105 @@
+---
+title: "Getting started with development"
+---
+
+import Message from '~/components/Message.astro';
+
+<Message kind="success" title="Before you write code:">
+
+- Read the [general contribution guidelines](/contributing/).
+- Check the [guiding principles](/using-atlas/guiding-principles/).
+
+</Message>
+
+## Get the code
+
+The source lives in the [design-atlas repository](https://github.com/OSMBrasil/design-atlas) on GitHub. Fork it, then clone your fork:
+
+```bash
+git clone https://github.com/<your-user>/design-atlas.git
+cd design-atlas
+```
+
+## How code gets in
+
+1. **Pick or open an issue.** Every change starts from a GitHub issue, so the team can agree on the need before anyone writes code. See [Reporting and validating](/contributing/reporting-and-validating/).
+2. **Work on a branch.** Branch from `develop` and keep each branch focused on one issue.
+3. **Open a pull request** against `develop`. Link the issue, describe what changed and how you checked it, and add screenshots for visual changes.
+4. **Pass CI.** Every pull request installs dependencies, builds all packages and runs the React tests.
+5. **Get a review.** A maintainer reviews the change. Answer comments with new commits instead of force-pushing, so reviewers can see what changed.
+
+### What a pull request needs
+
+- Code that follows the [naming convention](#naming-convention).
+- Tests for new or changed behavior.
+- Updated Storybook stories and documentation when the public API changes.
+- A [changeset](https://github.com/changesets/changesets) when a published package changes: run `pnpm changeset` and describe the change for the release notes.
+
+## Set up your machine
+
+### Requirements
+
+- **Node.js 22** or later. The version is pinned in `.nvmrc`, so `nvm use` picks it up.
+- **pnpm 10**. The exact version is pinned in the root `package.json`; [Corepack](https://nodejs.org/api/corepack.html) can install it for you.
+
+```bash
+nvm use
+corepack enable
+pnpm install
+pnpm -r build
+```
+
+### Workspaces
+
+Atlas is a pnpm monorepo. Each package and app is a workspace with its own `package.json`. Run a script in one workspace with `--filter`, or in all of them with `-r`:
+
+```bash
+# Build only the React package
+pnpm --filter @design-atlas/react build
+
+# Run the React tests
+pnpm --filter @design-atlas/react test
+
+# Build everything
+pnpm -r build
+```
+
+### Directory structure
+
+| Path | What it holds |
+| --- | --- |
+| `packages/react` | The React component library, `@design-atlas/react`. |
+| `packages/css` | Global styles, reset and utility classes, `@design-atlas/css`. |
+| `packages/tokens` | Design tokens, `@design-atlas/tokens`. |
+| `packages/ms-icons` | Material Symbols icons as SVG data, `@design-atlas/ms-icons`. |
+| `packages/i18n` | Default UI strings for components, `@design-atlas/i18n`. |
+| `apps/storybook-react` | Storybook with the technical reference of every component. |
+| `apps/docs` | This documentation site, built with Astro Starlight. |
+| `scripts/smoke` | Smoke tests that install the packed packages like a real consumer. |
+
+### Useful scripts
+
+| Command | What it does |
+| --- | --- |
+| `pnpm -r build` | Builds every package. |
+| `pnpm --filter @design-atlas/react test` | Runs the component unit tests. |
+| `pnpm smoke:all` | Packs every package and runs the smoke tests against the tarballs. |
+| `pnpm --filter @design-atlas/storybook-react dev` | Starts Storybook. |
+| `pnpm --filter @design-atlas/docs dev` | Starts this documentation site. |
+| `pnpm changeset` | Records a change for the next release. |
+
+## Naming convention
+
+- **React components** use PascalCase with the `Atl` prefix: `AtlButton`, `AtlTextInput`. Prop interfaces follow the same rule: `AtlButtonProps`.
+- **CSS classes** use kebab-case with the `.atl-` prefix: `.atl-button`, `.atl-field`.
+- **Web components**, when they arrive, will use kebab-case tags with the `atl-` prefix: `<atl-button>`.
+
+## Linting and formatting
+
+The repository uses [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/). Set your editor to format on save with Prettier, and fix lint warnings before you open a pull request.
+
+<Message kind="info" title="Editor setup">
+
+In Visual Studio Code, install the ESLint and Prettier extensions and set Prettier as the default formatter for TypeScript, CSS and MDX files.
+
+</Message>

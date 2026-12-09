@@ -4,14 +4,24 @@
     {
       "name": "storybook-react",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@design-atlas/storybook-react", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "@design-atlas/storybook-react",
+        "dev"
+      ],
       "port": 6007
     },
     {
       "name": "docs",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@design-atlas/docs", "dev", "--port", "5173"],
-      "port": 5173
+      "runtimeArgs": [
+        "--filter",
+        "@design-atlas/docs",
+        "dev",
+        "--port",
+        "4321"
+      ],
+      "port": 4321
     }
   ]
 }

@@ -1,0 +1,93 @@
+---
+title: "Button"
+description: "A Button runs an action when the user selects it."
+---
+
+import DoDont from '~/components/DoDont.astro';
+import ButtonSandbox from '~/components/sandbox/ButtonSandbox';
+import * as D from '~/components/demos/ButtonDemos';
+
+<ButtonSandbox client:load />
+
+### When to use Button
+
+Use a Button to run an action or change something in the current view, such as saving, uploading or deleting.
+
+Do not use a Button to go to another page; use a [Link](/components/demos/link/) instead. Learn more about [using links and buttons](/style-guide/using-links-and-buttons/). For an on and off state that stays, use a [ToggleButton](/components/demos/toggle-button/).
+
+### About Button
+
+#### Label
+Text that says what the Button does.
+
+<DoDont kind="do">Start with a verb that names the action, such as "Upload changes".</DoDont>
+<DoDont kind="do">Write in sentence case.</DoDont>
+<DoDont kind="dont">Avoid verbs that depend on sight, such as "See", or vague words.</DoDont>
+
+#### Icon (optional)
+An icon before or after the label helps users recognize the action.
+
+<DoDont kind="do">Use icons that are easy to recognize and match the action.</DoDont>
+<DoDont kind="do">Give an icon-only Button an `aria-label`.</DoDont>
+
+## Examples
+
+### Kinds
+
+`solid` is for the main action of a view, `outline` for secondary actions and `ghost` for the least important ones.
+
+<D.KindsDemo client:visible />
+
+<DoDont kind="do">Use only one `solid` accent Button per view.</DoDont>
+
+### Tones
+
+`accent` is the default. `neutral` is for actions that should not stand out. `danger` is for destructive actions.
+
+<D.TonesDemo client:visible />
+
+### Sizes
+
+<D.SizesDemo client:visible />
+
+### With icon and icon only
+
+A Button with only an icon and no text becomes icon only automatically.
+
+<D.IconDemo client:visible />
+
+### Disabled
+
+<D.DisabledDemo client:visible />
+
+<DoDont kind="do">Use a disabled Button when it depends on a single field, so it is clear what to fill in.</DoDont>
+<DoDont kind="dont">Avoid disabled Buttons as form validation. Show what is missing instead.</DoDont>
+
+## Technical implementation
+
+`AtlButton` renders a `<button type="button">`, or an `<a>` when it has `href`. To group Buttons, see [ButtonGroup](/components/demos/button-group/).
+
+```tsx
+import { AtlButton } from '@design-atlas/react';
+```
+
+### AtlButton props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `kind` | `"solid" \| "outline" \| "ghost"` | `"solid"` | Visual weight. |
+| `tone` | `"accent" \| "neutral" \| "danger"` | `"accent"` | Color and meaning. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size. |
+| `icon` | `string \| IconDefinition` | | Icon name or definition. |
+| `iconPosition` | `"start" \| "end"` | `"start"` | Side of the icon. |
+| `iconOnly` | `boolean` | auto | Icon-only shape; set when there is an icon and no text. |
+| `href` | `string` | | Renders an `<a>`. |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | Button type in forms. |
+| `disabled` | `boolean` | `false` | Turns off the Button. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to the Button. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Runs the action of the focused Button. |

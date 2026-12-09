@@ -9,9 +9,9 @@ description: CSS architecture skill for Design Atlas. Enforces native CSS nestin
 Keep stylesheets clean, low-specificity, and framework-agnostic by combining **native CSS nesting** with Design Atlas's **ADR-03 class-first utility system**.
 
 ## Repository Documentation Links
-- [ADR-03: Adoption of Class-First Approach in CSS](../../apps/docs/using-atlas/adrs/03-adr-adoption-of-class-first-approach-in-css.md)
-- [ADR-01: Design Tokens](../../apps/docs/using-atlas/adrs/01-adr-design-tokens.md)
-- [Design Tokens Definition & Structure](../../apps/docs/design-tokens/definition-and-structure.md)
+- [ADR-03: Adoption of Class-First Approach in CSS](../../apps/docs/src/content/docs/using-atlas/adrs/03-adr-adoption-of-class-first-approach-in-css.md)
+- [ADR-01: Design Tokens](../../apps/docs/src/content/docs/using-atlas/adrs/01-adr-design-tokens.md)
+- [Design Tokens Definition & Structure](../../apps/docs/src/content/docs/design-tokens/definition-and-structure.mdx)
 - [Utility Classes (`@design-atlas/css`)](../../packages/css/src/utilities.css)
 - [Theme CSS (`@design-atlas/css`)](../../packages/css/src/theme.css)
 - [Reset CSS (`@design-atlas/css`)](../../packages/css/src/reset.css)

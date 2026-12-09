@@ -1,7 +1,7 @@
 # Design Atlas Accessibility Skill Reference
 
 ## Standard & Target
-Design Atlas targets **WCAG 2.0 / 2.1 Level AA** compliance across all OpenStreetMap interfaces (`apps/docs/style-guide/accessibility.md`).
+Design Atlas targets **WCAG 2.0 / 2.1 Level AA** compliance across all OpenStreetMap interfaces (`apps/docs/src/content/docs/style-guide/accessibility.mdx`).
 
 ## 1. Color & Contrast
 - **Never rely on color alone** to convey state (`error`, `success`, `warning`, `info`). Always pair color with an icon, text label, or border change.

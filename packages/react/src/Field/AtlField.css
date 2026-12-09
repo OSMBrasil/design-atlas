@@ -11,8 +11,8 @@
 	padding: 0;
 	margin: 0;
 
+	/* Only the control shows the disabled look; the label keeps its color. */
 	&.disabled {
-		opacity: var(--opacity-50);
 		pointer-events: none;
 	}
 
@@ -20,13 +20,19 @@
 		min-width: 0;
 		max-width: none;
 		margin-block-start: 0;
+		gap: var(--spacing-4);
 
-		.atl-label>.row>.text {
+		>.atl-label,
+		>.atl-label>.text {
+			color: var(--color-base);
+		}
+
+		>.atl-label>.text {
 			font-weight: var(--font-weight-regular);
 		}
 	}
 
-	&:has(> .control > .nested)>.atl-label {
+	&:has(> .control .nested)>.atl-label {
 		padding-block-end: var(--spacing-16);
 	}
 

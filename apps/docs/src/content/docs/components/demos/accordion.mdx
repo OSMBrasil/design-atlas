@@ -1,0 +1,102 @@
+---
+title: "Accordion"
+description: "An Accordion is an expandable and collapsible section of content, often featured in a vertically stacked list with other Accordions. Accordions are commonly used to organize content into collapsed sections, making the interface easier to navigate."
+---
+
+import DoDont from '~/components/DoDont.astro';
+import AccordionSandbox from '~/components/sandbox/AccordionSandbox';
+import * as D from '~/components/demos/AccordionDemos';
+
+<AccordionSandbox client:load />
+
+### When to use Accordion
+
+Use the Accordion component when you need to organize blocks of content into sections. Avoid using an Accordion when the user needs to read the content by default. In this case, use another component or group of elements instead.
+
+Expanded Accordion content can be as long as needed, and the type of content can vary contextually. Headings should be used to label each section of content.
+
+#### Title
+The title provides a brief description of the Accordion's content. Pressing on it expands or collapses the Accordion.
+
+<DoDont kind="do">Always make sure to emphasize the title more prominently than the expanded content.</DoDont>
+<DoDont kind="dont">Avoid customizing the title color as it may lead to contrast issues with the various states of the Accordion.</DoDont>
+<DoDont kind="dont">Avoid combining different text styles within the titles of the same Accordion group.</DoDont>
+<DoDont kind="dont">Avoid including links in the Accordion title.</DoDont>
+
+#### Content
+The expanded content can include paragraph text, links, images, videos, tables, or form items. There are no restrictions on the amount of content.
+
+<DoDont kind="do">Use sub-headers to represent different subsections within Accordion content.</DoDont>
+<DoDont kind="dont">Avoid nesting additional Accordions within an Accordion item to create subsections.</DoDont>
+
+## Examples
+
+### Basic usage
+
+An `AtlAccordion` holds one or more `AtlAccordionItem`. By default, several items can be open at the same time.
+
+<D.BasicDemo client:visible />
+
+### Single open item
+
+With `type="single"`, opening an item closes the one that was open. Give each item a `value` to open one by default with `defaultValue`.
+
+<D.SingleDemo client:visible />
+
+### Controlled
+
+Use `value` and `onValueChange` when the open items live in your app. With the default `type="multiple"`, the value is an array.
+
+<D.ControlledDemo client:visible />
+
+### Chevron at the start, without outline
+
+`align="start"` moves the chevron before the title, and `outline={false}` removes the outer border.
+
+<D.AlignStartDemo client:visible />
+
+### Disabled
+
+Disable a single item with `disabled` on `AtlAccordionItem`, or all of them with `disabled` on `AtlAccordion`.
+
+<D.DisabledDemo client:visible />
+
+## Technical implementation
+
+`AtlAccordion` is built on the [Radix UI Accordion](https://www.radix-ui.com/primitives/docs/components/accordion) primitive. It renders a list (`ul`/`li`); each title is a `button` inside a heading, with `aria-expanded` and `aria-controls` wired to its panel.
+
+```tsx
+import { AtlAccordion, AtlAccordionItem } from '@design-atlas/react';
+```
+
+### AtlAccordion props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `type` | `"multiple" \| "single"` | `"multiple"` | Whether several items or only one can be open. |
+| `value` | `string[]` (`string` when single) | | Controlled open items. |
+| `defaultValue` | `string[]` (`string` when single) | | Items open initially when uncontrolled. |
+| `onValueChange` | `(value) => void` | | Called when items open or close. |
+| `align` | `"end" \| "start"` | `"end"` | Position of the chevron. |
+| `outline` | `boolean` | `true` | Outer border with rounded corners. |
+| `disabled` | `boolean` | `false` | Disables all items. |
+
+### AtlAccordionItem props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `title` | `ReactNode` | | Title shown in the toggle button. |
+| `value` | `string` | auto | Identifies the item for `value` / `defaultValue`. |
+| `disabled` | `boolean` | `false` | Disables this item. |
+| `ariaLabel` | `string` | | Accessible label override for the toggle button. |
+| `children` | `ReactNode` | | Panel content. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to the next title or interactive element inside an open panel. |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves the focus to the previous title or interactive element. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Expands or collapses the focused item. |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | Moves the focus to the next or previous title. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Moves the focus to the first or last title. |

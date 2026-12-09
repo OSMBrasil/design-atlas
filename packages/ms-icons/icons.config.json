@@ -61,6 +61,14 @@
     { "name": "public", "fills": [0], "rtlMirror": false },
     { "name": "route", "fills": [0, 1], "rtlMirror": false },
     { "name": "satellite_alt", "fills": [0, 1], "rtlMirror": false },
-    { "name": "landscape", "fills": [0, 1], "rtlMirror": false }
+    { "name": "landscape", "fills": [0, 1], "rtlMirror": false },
+    { "name": "ios_share", "fills": [0], "rtlMirror": false },
+    { "name": "description", "fills": [0, 1], "rtlMirror": false },
+    { "name": "location_city", "fills": [0, 1], "rtlMirror": false },
+    { "name": "left_panel_close", "fills": [0], "rtlMirror": true },
+    { "name": "left_panel_open", "fills": [0], "rtlMirror": true },
+    { "name": "arrow_drop_down", "fills": [0], "rtlMirror": false },
+    { "name": "person_add", "fills": [0], "rtlMirror": false },
+    { "name": "logout", "fills": [0], "rtlMirror": false }
   ]
 }

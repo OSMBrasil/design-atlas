@@ -16,7 +16,7 @@ Avoid these recurring mistakes observed in Design Atlas and AI-generated UI code
 
 4. **Using third-party icon libraries**
    - *Pitfall*: Importing `lucide-react`, `@heroicons/react`, or `@carbon/icons-react`.
-   - *Fix*: Atlas standardizes on **Google Material Symbols** (`apps/docs/style-guide/icons.md`).
+   - *Fix*: Atlas standardizes on **Google Material Symbols** (`apps/docs/src/content/docs/style-guide/icons.mdx`).
 
 5. **Re-implementing behavior a Radix primitive already provides**
    - *Pitfall*: Hand-writing keyboard handling, focus management, or ARIA wiring for a checkbox, select, tabs, or tooltip.

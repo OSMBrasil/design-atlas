@@ -1,0 +1,86 @@
+---
+title: "Pagination"
+description: "Pagination splits long content into pages and lets users move between them."
+status: alpha
+---
+
+import DoDont from '~/components/DoDont.astro';
+import PaginationSandbox from '~/components/sandbox/PaginationSandbox';
+import * as D from '~/components/demos/PaginationDemos';
+
+<PaginationSandbox client:load />
+
+### When to use Pagination
+
+Use Pagination for long lists, search results and tables that are split into pages.
+
+Do not use it when the content fits on one screen, or when continuous scrolling is what users expect, such as a feed.
+
+### About Pagination
+
+#### Page buttons
+One button per page. The current page is highlighted.
+
+<DoDont kind="do">Make the current page clearly different from the others.</DoDont>
+
+#### Previous and next buttons
+Move one page back or forward. They turn off on the first and last page.
+
+<DoDont kind="dont">Avoid removing the previous and next buttons, even when there are few pages.</DoDont>
+
+#### Ellipsis
+With many pages, an ellipsis (…) replaces the pages in between. The first and last pages, and the pages next to the current one, stay visible.
+
+<DoDont kind="do">Keep the first and last pages visible so users know how many pages there are.</DoDont>
+
+## Examples
+
+### Simple pagination
+
+<D.SimpleDemo client:visible />
+
+### Long pagination
+
+With many pages, the ellipsis keeps the control short. `siblingCount` sets how many pages show on each side of the current one.
+
+<D.LongDemo client:visible />
+
+### Controlled
+
+Use `page` and `onPageChange` to show the right part of your content. Give the Pagination an `aria-label` that says what it pages through when there is more than one on the page.
+
+<D.ControlledDemo client:visible />
+
+### Disabled
+
+<D.DisabledDemo client:visible />
+
+## Technical implementation
+
+`AtlPagination` renders a `<nav>` with buttons. The current page has `aria-current="page"`, and each button has an accessible label such as "Page 3".
+
+```tsx
+import { AtlPagination } from '@design-atlas/react';
+```
+
+### AtlPagination props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `totalPages` | `number` | | Number of pages. Required. |
+| `page` | `number` | | Controlled current page, starting at 1. |
+| `defaultPage` | `number` | `1` | Initial page when not controlled. |
+| `onPageChange` | `(page) => void` | | Called with the new page. |
+| `siblingCount` | `number` | `1` | Pages shown on each side of the current page. |
+| `disabled` | `boolean` | `false` | Turns off all buttons. |
+| `previousLabel` | `string` | `"Previous page"` | Accessible label of the previous button. |
+| `nextLabel` | `string` | `"Next page"` | Accessible label of the next button. |
+| `pageLabel` | `(page) => string` | | Accessible label of each page button. |
+| `aria-label` | `string` | `"Pagination"` | Accessible name of the `<nav>`. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus between the buttons. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Goes to the page of the focused button. |

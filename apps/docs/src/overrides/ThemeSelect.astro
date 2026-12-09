@@ -1,0 +1,114 @@
+---
+/**
+ * Starlight ThemeSelect override: the Atlas theme menu (Figma: Alexandria, node 6170:891).
+ */
+import ThemeMenu from '~/components/header/ThemeMenu';
+---
+
+<ThemeMenu client:load />
+
+{/* Set the saved preference before paint, so the trigger icon (drawn by CSS) never flashes. */}
+<script is:inline>
+	document.documentElement.dataset.atlThemePref =
+		(typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme')) || 'auto';
+</script>
+
+<style is:global>
+	/* Icon trigger with a 12px arrow_drop_down caret; accent on hover and while open. */
+	.atl-menu-button.atl-theme-menu > .trigger {
+		display: flex;
+		align-items: center;
+		gap: 0;
+		height: var(--size-40);
+		min-height: 0;
+		padding: 0 var(--spacing-4);
+		border: 0;
+		border-radius: var(--border-radius-4);
+		background: transparent;
+		box-shadow: none;
+		color: var(--color-base);
+		cursor: pointer;
+
+		> .atl-icon {
+			width: 24px;
+			height: 24px;
+		}
+
+		> .chevron {
+			width: 12px;
+			height: 12px;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M464-376 306-533q-2-2-3.5-4.76-1.5-2.77-1.5-5.92 0-6.32 4.13-10.82 4.12-4.5 10.87-4.5h328q6.75 0 10.88 4.64 4.12 4.63 4.12 10.81 0 1.55-5 10.55L496-376q-3 3-7.06 5t-8.94 2q-4.87 0-8.94-2-4.06-2-7.06-5Z'/%3E%3C/svg%3E") center / 12px no-repeat;
+
+			> svg {
+				display: none;
+			}
+		}
+
+		&:hover,
+		&[data-state='open'] {
+			background: transparent;
+			color: var(--color-accent);
+		}
+
+		&:focus-visible {
+			outline: var(--border-width-2) solid var(--border-color-focus);
+			outline-offset: 2px;
+		}
+	}
+
+	/* Tooltip (AtlTooltip look) on hover and keyboard focus; hidden while the menu is open. */
+	.atl-theme-menu-wrap {
+		position: relative;
+		display: inline-flex;
+
+		> .tip {
+			position: absolute;
+			inset-block-start: calc(100% + var(--spacing-4));
+			inset-inline-end: 0;
+			z-index: 1000;
+			width: max-content;
+			padding: var(--spacing-8) var(--spacing-4);
+			background-color: var(--color-base);
+			color: var(--color-inverse);
+			font-size: var(--font-size-12);
+			font-weight: var(--font-weight-regular);
+			line-height: var(--line-height-paragraph);
+			border-radius: var(--border-radius-4);
+			opacity: 0;
+			visibility: hidden;
+			pointer-events: none;
+			transition: opacity 0.15s ease;
+		}
+
+		&:is(:hover, :has(.trigger:focus-visible)):not(:has(.trigger[data-state='open'])) > .tip {
+			opacity: 1;
+			visibility: visible;
+		}
+	}
+
+	/* Trigger icon follows html[data-atl-theme-pref], set before paint, instead of React state. */
+	.atl-menu-button.atl-theme-menu > .trigger {
+		> .atl-icon {
+			display: none;
+		}
+
+		&::before {
+			content: '';
+			width: 24px;
+			height: 24px;
+			background-color: currentColor;
+			mask: var(--atl-theme-icon) center / 24px no-repeat;
+		}
+	}
+
+	:root {
+		--atl-theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M323-111.5Q250-143 196-197t-85-127.5Q80-398 80-482t31-156.5Q142-711 196-765t127-84.5Q396-880 480-880t157 30.5Q710-819 764-765t85 126.5Q880-566 880-482t-31 157.5Q818-251 764-197t-127 85.5Q564-80 480-80t-157-31.5ZM480-138q35-36 58.5-82.5T577-331H384q14 60 37.5 108t58.5 85Zm-85-12q-25-38-43-82t-30-99H172q38 71 88 111.5T395-150Zm171-1q72-23 129.5-69T788-331H639q-13 54-30.5 98T566-151ZM152-391h159q-3-27-3.5-48.5T307-482q0-25 1-44.5t4-43.5H152q-7 24-9.5 43t-2.5 45q0 26 2.5 46.5T152-391Zm221 0h215q4-31 5-50.5t1-40.5q0-20-1-38.5t-5-49.5H373q-4 31-5 49.5t-1 38.5q0 21 1 40.5t5 50.5Zm275 0h160q7-24 9.5-44.5T820-482q0-26-2.5-45t-9.5-43H649q3 35 4 53.5t1 34.5q0 22-1.5 41.5T648-391Zm-10-239h150q-33-69-90.5-115T565-810q25 37 42.5 80T638-630Zm-254 0h194q-11-53-37-102.5T480-820q-32 27-54 71t-42 119Zm-212 0h151q11-54 28-96.5t43-82.5q-75 19-131 64t-91 115Z'/%3E%3C/svg%3E");
+	}
+	:root[data-atl-theme-pref='light'] {
+		--atl-theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M579-380.76q41-40.77 41-99Q620-538 579.24-579q-40.77-41-99-41Q422-620 381-579.24q-41 40.77-41 99Q340-422 380.76-381q40.77 41 99 41Q538-340 579-380.76ZM338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32Q57.25-510 70-510h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H70Zm720 0q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h100q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H790ZM458.5-768.63Q450-777.25 450-790v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63Zm0 720Q450-57.25 450-70v-100q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v100q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63ZM240-678l-57-56q-9-9-8.63-21.6.37-12.61 8.53-21.5 8.89-8.9 21.5-8.9 12.6 0 21.6 9l56 57q8 9 8 21t-8 20.5q-8 8.5-20.5 8.5t-21.5-8Zm494 495-56-57q-8-9-8-21.38 0-12.37 8.5-20.62 8.5-9 20.5-9t21 9l57 56q9 9 8.63 21.6-.37 12.61-8.53 21.5-8.89 8.9-21.5 8.9-12.6 0-21.6-9Zm-56-495q-9-9-9-21t9-21l56-57q9-9 21.6-8.63 12.61.37 21.5 8.53 8.9 8.89 8.9 21.5 0 12.6-9 21.6l-57 56q-8 8-20.36 8-12.37 0-21.64-8ZM182.9-182.9q-8.9-8.89-8.9-21.5 0-12.6 9-21.6l57-56q8.8-9 20.9-9 12.1 0 20.71 9 9.39 9 9.39 21t-9 21l-56 57q-9 9-21.6 8.63-12.61-.37-21.5-8.53ZM480-480Z'/%3E%3C/svg%3E");
+	}
+	:root[data-atl-theme-pref='dark'] {
+		--atl-theme-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-120q-150 0-255-105T120-480q0-135 79.5-229T408-830q20-5 34-1t22 15q8 10 7.5 25t-8.5 35q-9 23-14 47t-5 49q0 90 63 153t153 63q25 0 48.5-4.5T754-461q22-8 38-7t26 9q10 8 13 23t-2 36q-27 121-121 200.5T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.5 16.5T660-384q-115 0-195.5-80.5T384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z'/%3E%3C/svg%3E");
+	}
+</style>

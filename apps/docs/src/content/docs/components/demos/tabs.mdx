@@ -1,0 +1,93 @@
+---
+title: "Tabs"
+description: "Tabs consist of two or more tab items created for navigating between different sections of content."
+---
+
+import TabsSandbox from '~/components/sandbox/TabsSandbox';
+import * as D from '~/components/demos/TabsDemos';
+
+<TabsSandbox client:load />
+
+### When to use Tabs
+
+Use Tabs to navigate between different sections of content on the page, such as different edit views or topics within the same context.
+
+Avoid using Tabs to structure content meant to be consumed sequentially, like the sections within an article page.
+
+#### Selected tab
+Within the Tabs component, only one tab item can be selected at a time.
+
+#### Unselected tab
+The remaining tab items stay unselected. Users can choose them by clicking on them or by moving to them with the keyboard's arrow keys.
+
+## Examples
+
+### Basic usage
+
+`AtlTabs` holds an `AtlTabList` with the `AtlTab` triggers, and one `AtlTabContent` per tab, matched by `value`. Give the list an `ariaLabel` that describes the set of tabs.
+
+<D.BasicDemo client:visible />
+
+### With icons
+
+`icon` takes an icon name from `@design-atlas/ms-icons`.
+
+<D.IconsDemo client:visible />
+
+### Controlled
+
+Use `value` and `onValueChange` when the selected tab lives in your app.
+
+<D.ControlledDemo client:visible />
+
+### Disabled tab
+
+<D.DisabledDemo client:visible />
+
+## Technical implementation
+
+`AtlTabs` is built on the [Radix UI Tabs](https://www.radix-ui.com/primitives/docs/components/tabs) primitive: the list has `role="tablist"`, each trigger `role="tab"` and each panel `role="tabpanel"`, wired with `aria-controls` and `aria-labelledby`.
+
+```tsx
+import { AtlTab, AtlTabContent, AtlTabList, AtlTabs } from '@design-atlas/react';
+```
+
+### AtlTabs props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `value` | `string` | | Controlled selected tab. |
+| `defaultValue` | `string` | | Tab selected initially when uncontrolled. |
+| `onValueChange` | `(value: string) => void` | | Called when the selected tab changes. |
+| `activationMode` | `"automatic" \| "manual"` | `"automatic"` | Whether arrow keys also select the tab, or only move the focus. |
+
+### AtlTabList props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `ariaLabel` | `string` | | Accessible name of the tab list. |
+
+### AtlTab props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `value` | `string` | | Identifies the tab and its panel. |
+| `label` | `ReactNode` | | Tab text when there are no `children`. |
+| `icon` | `string \| IconDefinition` | | Leading icon. |
+| `disabled` | `boolean` | `false` | Disables the tab. |
+
+### AtlTabContent props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `value` | `string` | | Matches the `value` of its tab. |
+| `flush` | `boolean` | `false` | Removes the panel's vertical padding. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus into the tab list (to the selected tab), then to the panel. |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves the focus to the previous interactive element. |
+| <kbd>←</kbd> / <kbd>→</kbd> | Moves the focus to the previous or next tab and selects it. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Moves the focus to the first or last tab. |

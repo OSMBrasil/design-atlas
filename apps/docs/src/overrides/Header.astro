@@ -1,0 +1,347 @@
+---
+/**
+ * Starlight Header override styled after the Atlas header (Figma: Alexandria, node 6132:926).
+ * Keeps Starlight's own Search, ThemeSelect and LanguageSelect; adds the Atlas top navigation
+ * and GitHub button.
+ */
+import config from 'virtual:starlight/user-config';
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Search from 'virtual:starlight/components/Search';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { Icon } from '@astrojs/starlight/components';
+import { isActive, navItems, version } from './nav';
+
+const github = config.social?.find((link) => link.icon === 'github');
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const path = Astro.url.pathname;
+
+const shouldRenderSearch =
+	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+---
+
+<div class="atl-docs-header">
+	<a href={siteTitleHref} class="brand">
+		<span class="title">{siteTitle}</span>
+		<span class="version">({version})</span>
+	</a>
+
+	<div class="sl-flex print:hidden search">{shouldRenderSearch && <Search />}</div>
+
+	<div class="sl-hidden md:sl-flex print:hidden end">
+		<nav aria-label="Main">
+			<ul>
+				{
+					navItems.map((item) => {
+						const active = isActive(item.match, path);
+						const label = <span class="text" data-label={item.label}>{item.label}</span>;
+						return (
+							<li>
+								{item.items ? (
+									<details class="menu">
+										<summary class:list={['item', { active }]}>
+											{label}
+											<Icon name="down-caret" size="1rem" />
+										</summary>
+										<ul class="dropdown">
+											{item.items.map((sub) => {
+												const subActive = isActive(sub.match, path);
+												return (
+													<li>
+														<a href={sub.href} class:list={['option', { active: subActive }]} aria-current={subActive ? 'true' : undefined}>
+															{sub.label}
+														</a>
+													</li>
+												);
+											})}
+										</ul>
+									</details>
+								) : (
+									<a href={item.href} class:list={['item', { active }]} aria-current={active ? 'true' : undefined}>
+										{label}
+									</a>
+								)}
+							</li>
+						);
+					})
+				}
+			</ul>
+		</nav>
+		<ThemeSelect />
+		<LanguageSelect />
+		{
+			github && (
+				<a href={github.href} class="github" rel="me" aria-label="GitHub">
+					<Icon name="github" size="1.5rem" />
+					<span class="github-label" aria-hidden="true">GitHub</span>
+				</a>
+			)
+		}
+	</div>
+</div>
+
+<style>
+	.atl-docs-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--sl-nav-gap);
+		height: 100%;
+		font-family: var(--font-family-sans-serif);
+
+		> .brand {
+			display: flex;
+			align-items: baseline;
+			gap: 0.3em;
+			color: var(--color-emphasized);
+			text-decoration: none;
+			white-space: nowrap;
+
+			> .title {
+				font-size: var(--font-size-20);
+				font-weight: 700;
+				line-height: 1.25;
+			}
+
+			> .version {
+				font-size: var(--font-size-16);
+				font-weight: 400;
+				line-height: 1.25;
+			}
+		}
+
+		> .brand {
+			min-width: 0;
+			flex-shrink: 0;
+		}
+
+		/* Mobile: brand left, search icon right next to Starlight's menu toggle. */
+		> .search {
+			margin-inline-start: auto;
+		}
+
+		/* Search is a plain icon button at every width, placed before the nav. */
+		> .search {
+			flex: 0 0 auto;
+
+			:global(button[data-open-modal]) {
+				width: var(--size-40);
+				height: var(--size-40);
+				max-width: none;
+				padding: 0;
+				justify-content: center;
+				border: 0;
+				border-radius: var(--border-radius-4);
+				background: transparent;
+				color: var(--color-base);
+			}
+
+			:global(button[data-open-modal]:hover) {
+				background-color: var(--bgn-base);
+				color: var(--color-accent);
+			}
+
+			/* Material Symbols "search" (ms-icons) in place of Starlight's icon. */
+			:global(button[data-open-modal] > svg) {
+				display: none;
+			}
+
+			:global(button[data-open-modal])::before {
+				content: '';
+				width: 24px;
+				height: 24px;
+				background-color: currentColor;
+				mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z'/%3E%3C/svg%3E") center / 24px no-repeat;
+			}
+
+			:global(button[data-open-modal] > :is(span, kbd)) {
+				display: none !important;
+			}
+		}
+
+		> .end {
+			align-items: center;
+			gap: 24px;
+		}
+
+		ul {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.item {
+			display: flex;
+			align-items: center;
+			height: 24px;
+			color: var(--color-base);
+			font-size: var(--font-size-16);
+			line-height: 1.4;
+			text-decoration: none;
+			white-space: nowrap;
+
+			&:hover,
+			&:active,
+			&.active {
+				color: var(--color-accent);
+			}
+
+			&.active {
+				font-weight: var(--font-weight-semibold);
+			}
+
+			/* Reserve the semibold width so switching to active doesn't shift the nav. */
+			> .text {
+				display: inline-flex;
+				flex-direction: column;
+
+				&::after {
+					content: attr(data-label);
+					height: 0;
+					overflow: hidden;
+					visibility: hidden;
+					font-weight: var(--font-weight-semibold);
+					user-select: none;
+					pointer-events: none;
+				}
+			}
+		}
+
+		.menu {
+			position: relative;
+
+			> summary {
+				cursor: pointer;
+				list-style: none;
+
+				&::-webkit-details-marker {
+					display: none;
+				}
+
+				> svg {
+					transition: transform 0.2s ease;
+				}
+			}
+
+			&[open] > summary > svg {
+				transform: rotate(180deg);
+			}
+		}
+
+		/* Dropdown panel, like the AtlSelect content. */
+		.dropdown {
+			position: absolute;
+			inset-block-start: calc(100% + var(--spacing-8));
+			inset-inline-start: 0;
+			z-index: 10;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			min-width: 12rem;
+			padding-block: var(--spacing-4);
+			background-color: var(--bgn-surface);
+			border: var(--border-width-04) solid var(--border-color-subtle);
+			border-radius: var(--border-radius-4);
+			box-shadow: var(--shadow-md);
+		}
+
+		.option {
+			display: block;
+			padding: var(--spacing-8) var(--spacing-12);
+			color: var(--color-base);
+			font-size: var(--font-size-16);
+			line-height: var(--line-height-label);
+			text-decoration: none;
+			white-space: nowrap;
+
+			&:hover {
+				background-color: var(--bgn-base);
+			}
+
+			&.active {
+				color: var(--color-accent);
+				font-weight: var(--font-weight-semibold);
+			}
+		}
+
+		/* Between tablet and wide desktop: smaller gaps, icon-only GitHub, search shrinks first. */
+		@media (min-width: 50rem) and (max-width: 79.99rem) {
+			gap: var(--spacing-16);
+
+			> .end,
+			ul {
+				gap: var(--spacing-16);
+			}
+
+		}
+
+		/* Icon-only GitHub link; its label shows as a tooltip (AtlTooltip look) on hover and focus. */
+		.github {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: var(--size-40);
+			height: var(--size-40);
+			border-radius: var(--border-radius-4);
+			color: var(--color-base);
+			text-decoration: none;
+
+			&:hover {
+				background-color: var(--bgn-base);
+				color: var(--color-accent);
+			}
+
+			&:focus-visible {
+				outline: var(--border-width-2) solid var(--border-color-focus);
+				outline-offset: 2px;
+			}
+
+			> .github-label {
+				position: absolute;
+				inset-block-start: calc(100% + var(--spacing-4));
+				inset-inline-end: 0;
+				z-index: 1000;
+				width: max-content;
+				padding: var(--spacing-8) var(--spacing-4);
+				background-color: var(--color-base);
+				color: var(--color-inverse);
+				font-size: var(--font-size-12);
+				font-weight: var(--font-weight-regular);
+				line-height: var(--line-height-paragraph);
+				border-radius: var(--border-radius-4);
+				opacity: 0;
+				visibility: hidden;
+				pointer-events: none;
+				transition: opacity 0.15s ease;
+			}
+
+			&:hover > .github-label,
+			&:focus-visible > .github-label {
+				opacity: 1;
+				visibility: visible;
+			}
+		}
+	}
+</style>
+
+<script>
+	// Close the Toolkit menu on outside click or Escape.
+	const menus = document.querySelectorAll<HTMLDetailsElement>('.atl-docs-header details.menu');
+	document.addEventListener('click', (event) => {
+		menus.forEach((menu) => {
+			if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+		});
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		menus.forEach((menu) => {
+			if (menu.open) {
+				menu.open = false;
+				menu.querySelector('summary')?.focus();
+			}
+		});
+	});
+</script>

@@ -1,0 +1,55 @@
+---
+title: "Designing components"
+---
+
+import Message from '~/components/Message.astro';
+
+Start designing only after the component issue is approved. See [Reporting and validating](/contributing/reporting-and-validating/).
+
+## Break the component into parts
+
+List the parts the component is made of, and check which ones Atlas already has. A component is usually one of three types:
+
+1. **A single piece**, built from styles and tokens only, such as Button.
+2. **A combination of existing components**, such as a search field made of TextInput and Button.
+3. **A combination that needs new parts.** Each missing part gets its own issue and goes through the full process first.
+
+## Visual style and behavior
+
+Use the [style guide](/style-guide/) and [design tokens](/design-tokens/) for every visual decision, and [Material Symbols](https://fonts.google.com/icons) for icons. Tokens keep the component consistent with the rest of Atlas and with the light and dark themes.
+
+<Message kind="info" title="Turn on the library">
+
+[Enable the Atlas Figma library](/using-atlas/designing/#enable-the-library) to reuse existing components and tokens in your file.
+
+</Message>
+
+Plan the behavior together with the visuals:
+
+- **Languages and direction.** Show the component in a right-to-left language and with long translations. See [Bidirectionality](/style-guide/bidirectionality/).
+- **Screen sizes.** Show how it adapts at each [breakpoint](/design-tokens/breakpoint/).
+- **Accessibility.** Define focus, keyboard support and accessible names. See [Accessibility](/style-guide/accessibility/).
+
+## Specification sheet
+
+The specification is what developers build from. Include what applies to your component:
+
+| Section | What it covers |
+| --- | --- |
+| Tokens and parts | The tokens and existing components the design uses. |
+| When to use | Situations where the component fits, and alternatives where it does not. |
+| Anatomy | Each part, and which parts are optional. |
+| Limits | Minimum and maximum sizes, item counts or text length. |
+| Direction | The layout in left-to-right and right-to-left languages. |
+| Variants | Each visual variant and property. |
+| States | Default, hover, active, focus, disabled and any other state. |
+| Guidance | Do and Don't examples. |
+| Keyboard | The keys and what each one does, for interactive components. |
+
+## Hand off for implementation
+
+When feedback is addressed and the design is final:
+
+1. Add the link to the final design to the issue description.
+2. Comment in the issue that the design is ready for implementation.
+3. Move the issue to the next column in the [project board](https://github.com/users/Gustavo22Soaresh/projects/8).

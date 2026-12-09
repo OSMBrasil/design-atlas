@@ -1,0 +1,134 @@
+---
+title: "Checkbox"
+description: "A Checkbox is a binary input that can appear by itself or in a multiselect group. Checkboxes can be selected, unselected or in an indeterminate state."
+---
+
+import Message from '~/components/Message.astro';
+import DoDont from '~/components/DoDont.astro';
+import CheckboxSandbox from '~/components/sandbox/CheckboxSandbox';
+import * as D from '~/components/demos/CheckboxDemos';
+
+<CheckboxSandbox client:load />
+
+### When to use Checkbox
+
+Checkbox must feature a descriptive label. They may appear alone, such as in a disclaimer, or as a part of a group. A Checkbox may also have sub-options or child Checkboxes.
+
+Use the Checkbox component when you want users to make one or more selections from a list of options. A Checkbox can also be used to accept terms and conditions. Avoid using Checkbox when only one selection is allowed; in such cases, use Radio instead.
+
+#### Checkbox  
+The Checkbox’s input makes the selection visually distinct.
+
+<DoDont kind="do">Explain what users should do to use this element effectively.</DoDont>
+<DoDont kind="dont">Highlight what users should avoid when using this element.</DoDont>
+
+#### Label 
+The Checkbox must always contain a label, with the text size matching the base font size for consistency with the body text. Labels can include links and bold text and should be concise, clearly indicating the selected option.
+
+<DoDont kind="do">Keep the choices short and mutually exclusive. Concise, Clear & Trustworthy.</DoDont>
+<DoDont kind="do">Use text formatting like bold and italic sparingly in the label.</DoDont>
+<DoDont kind="do">Include standalone links within the label to provide additional information regarding a specific option when necessary.</DoDont>
+<DoDont kind="dont">Avoid linking the entire label as it could cause issues with the selection.</DoDont>
+
+## Examples
+
+### Basic usage
+
+A single Checkbox with a label. It is uncontrolled by default; use `defaultChecked` to set its initial state.
+
+<D.BasicDemo client:visible />
+
+### Label and description
+
+Checkboxes must always have a label and can also feature a description.
+
+<D.DescriptionDemo client:visible />
+
+### Form field and group
+
+Checkboxes are most typically used in groups. Wrap an `AtlCheckboxGroup` in `AtlField` with `isFieldset` to get a semantic legend, description, help text and validation messages. The group holds the selected values as an array of strings. See the [Field](/components/demos/field/) page for more information.
+
+<D.GroupDemo client:visible />
+
+<DoDont kind="do">Create a direct question or a complete sentence to precede the Checkboxes.</DoDont>
+<DoDont kind="do">Include inline error messages for both individual and groups of Checkboxes to inform users and guide them in fixing issues.</DoDont>
+
+### Inline Checkboxes
+
+Checkboxes can be horizontally stacked with `orientation="horizontal"` in some specific cases. However, the recommendation is to vertically stack them to maintain visual flow.
+
+<D.InlineDemo client:visible />
+
+<DoDont kind="do">Use inline Checkboxes for specific cases to prevent disruptions in the reading flow.</DoDont>
+<DoDont kind="dont">Avoid using inline Checkboxes if there are too many Checkboxes per line.</DoDont>
+<DoDont kind="dont">Avoid using inline Checkboxes if there is significant variation in the length of the Checkbox labels.</DoDont>
+
+### Indeterminate state
+
+In addition to selected and unselected, a Checkbox can be in an indeterminate state, passed as `checked="indeterminate"`. It is common for a parent checkbox with sub-options: if all sub-options are checked the parent is checked, if none are it is unchecked, and anything in between makes it indeterminate.
+
+<D.IndeterminateDemo client:visible />
+
+<DoDont kind="do">Use the indeterminate Checkbox when there is a long list of sub-checkboxes to select.</DoDont>
+<DoDont kind="do">Align secondary Checkboxes with the label of the indeterminate Checkbox.</DoDont>
+
+### Tristate
+
+With `tristate`, a single Checkbox cycles through all three states on click: unchecked → indeterminate → checked → unchecked. Use it for filters where the middle state has its own meaning, such as "any".
+
+<D.TristateDemo client:visible />
+
+### Error
+
+Set `error` to mark the Checkbox as invalid (`aria-invalid="true"`) and `errorText` to show the message below it.
+
+<D.ErrorDemo client:visible />
+
+## Technical implementation
+
+`AtlCheckbox` is built on the [Radix UI Checkbox](https://www.radix-ui.com/primitives/docs/components/checkbox) primitive, so it renders a `button` with `role="checkbox"` and a hidden native input for form submission.
+
+```tsx
+import { AtlCheckbox, AtlCheckboxGroup } from '@design-atlas/react';
+```
+
+### AtlCheckbox props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `label` | `string` | `""` | Label text. Use `children` for rich content (links, bold text). |
+| `description` | `ReactNode` | | Helper text below the label. |
+| `checked` | `boolean \| "indeterminate"` | | Controlled state. |
+| `defaultChecked` | `boolean \| "indeterminate"` | `false` | Initial state when uncontrolled. |
+| `onCheckedChange` | `(checked) => void` | | Called with the new state. |
+| `tristate` | `boolean` | `false` | Cycles unchecked → indeterminate → checked on click. |
+| `value` | `string` | `"on"` | Submitted value; identifies the option inside a group. |
+| `name` | `string` | | Form field name (inherited from the group). |
+| `disabled` | `boolean` | `false` | Disables interaction. |
+| `readonly` | `boolean` | `false` | Focusable but not changeable. |
+| `required` | `boolean` | `false` | Marks the checkbox as required. |
+| `error` | `boolean` | `false` | Invalid state (`aria-invalid`). |
+| `errorText` | `string` | `""` | Message shown when `error` is `true`. |
+| `hideLabel` | `boolean` | `false` | Hides the label visually, keeping it for screen readers. |
+| `id` | `string` | auto | Id of the control. |
+
+### AtlCheckboxGroup props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `selected` | `string[]` | | Controlled selected values. |
+| `defaultSelected` | `string[]` | `[]` | Initial values when uncontrolled. |
+| `onSelectedChange` | `(selected: string[]) => void` | | Called when any option toggles. |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Layout of the options. |
+| `name` | `string` | | Shared `name` for child checkboxes. |
+| `disabled` | `boolean` | `false` | Disables all options. |
+| `readonly` | `boolean` | `false` | Makes all options read only. |
+| `error` | `boolean` | `false` | Invalid state for all options. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to the next Checkbox within a group or to the next interactive element in tab order. |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves the focus to the previous Checkbox within a group or to the previous interactive element. |
+| <kbd>Space</kbd> | Toggles the state of the focused Checkbox. |

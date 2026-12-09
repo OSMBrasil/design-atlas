@@ -1,0 +1,60 @@
+/* AtlAvatar */
+.atl-avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	position: relative;
+	overflow: hidden;
+	vertical-align: middle;
+	user-select: none;
+	width: var(--size-40);
+	height: var(--size-40);
+	border: var(--border-width-1) solid var(--color-disable);
+	border-radius: 50%;
+	background-color: var(--bgn-base);
+	color: var(--color-base);
+	font-size: var(--font-size-20);
+	font-weight: var(--font-weight-semibold);
+
+	&.sm {
+		width: var(--size-24);
+		height: var(--size-24);
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-bold);
+	}
+
+	&.lg {
+		width: var(--size-64);
+		height: var(--size-64);
+		border-width: var(--border-width-2);
+		font-size: var(--font-size-32);
+		font-weight: var(--font-weight-regular);
+	}
+
+	> .image {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	> .fallback {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		line-height: 1;
+
+		/* The person icon is larger than the circle and drops below it, so
+		   only the head and shoulders show. */
+		> .person {
+			width: 125%;
+			height: 125%;
+			flex-shrink: 0;
+			margin-top: 30%;
+		}
+	}
+}

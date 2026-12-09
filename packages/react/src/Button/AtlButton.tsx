@@ -3,7 +3,7 @@ import type { IconDefinition } from "@design-atlas/ms-icons";
 import { AtlIcon } from "../Icon";
 import "./AtlButton.css";
 
-export type AtlButtonVariant = "solid" | "outline" | "ghost";
+export type AtlButtonKind = "solid" | "outline" | "ghost";
 export type AtlButtonTone = "accent" | "neutral" | "danger";
 export type AtlButtonSize = "sm" | "md" | "lg";
 export type AtlButtonIconPosition = "start" | "end";
@@ -31,7 +31,7 @@ export interface AtlButtonProps
 	 * Visual shape of the button.
 	 * @default "solid"
 	 */
-	variant?: AtlButtonVariant;
+	kind?: AtlButtonKind;
 	/**
 	 * Intent color of the button.
 	 * @default "accent"
@@ -81,7 +81,7 @@ export interface AtlButtonProps
 /**
  * Action trigger (`AtlButton`).
  *
- * Combines a `variant` (solid, outline, ghost), a `tone` (accent, neutral,
+ * Combines a `kind` (solid, outline, ghost), a `tone` (accent, neutral,
  * danger) and a `size` (sm, md, lg). Supports a leading or trailing icon,
  * icon-only mode, and link rendering when `href` is provided.
  */
@@ -90,7 +90,7 @@ export const AtlButton = forwardRef<
 	AtlButtonProps
 >(function AtlButton(
 	{
-		variant = "solid",
+		kind = "solid",
 		tone = "accent",
 		size,
 		type = "button",
@@ -115,7 +115,7 @@ export const AtlButton = forwardRef<
 
 	const classes = [
 		"atl-button",
-		variant,
+		kind,
 		tone,
 		resolvedSize,
 		isIconOnly && "icon-only",

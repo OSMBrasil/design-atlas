@@ -8,7 +8,7 @@ This file provides repository-wide instructions for AI coding agents (Claude Cod
 - `packages/react` (`@design-atlas/react`): Component library (`AtlButton`, `AtlMessage`, `AtlTextInput`, etc.; see `packages/react/ARCHITECTURE.md`). The earlier Svelte library is kept on the `svelte-components` branch.
 - `packages/mcp` (`@design-atlas/mcp`): Local/HTTP MCP server exposing `docs_search`, `code_search`, `tokens_search`, `code_audit`, and `components_inventory`.
 - `skills/atlas-builder`: Companion AI skill with detailed references for accessibility, grid system, CSS nesting, common pitfalls, and Figma Make integration.
-- `apps/docs`: VitePress documentation site (`apps/docs/components`, `apps/docs/design-tokens`, `apps/docs/style-guide`, `apps/docs/using-atlas/adrs`).
+- `apps/docs`: Astro Starlight documentation site. Pages are in `apps/docs/src/content/docs` (`components`, `design-tokens`, `style-guide`, `using-atlas/adrs`).
 - `apps/storybook-react`: Storybook workspace for React component demos.
 
 ## Mandatory Agent Rules

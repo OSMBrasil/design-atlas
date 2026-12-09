@@ -1,0 +1,123 @@
+---
+title: "Select"
+description: "A Select is an input with a dropdown menu of predefined, selectable options."
+---
+
+import DoDont from '~/components/DoDont.astro';
+import SelectSandbox from '~/components/sandbox/SelectSandbox';
+import * as D from '~/components/demos/SelectDemos';
+
+<SelectSandbox client:load />
+
+### When to use Select
+
+Use the Select component when users need to choose an option from a short, predefined list.
+
+When not to use:
+
+* If users need to be able to select multiple options, use a [Checkbox group](/components/demos/checkbox/) (for a short list of options) or MultiSelect (for a long list).
+* If there are only two to five options and space allows, consider a [Radio group](/components/demos/radio/) so all options are visible at once.
+
+#### Icon (optional)
+An icon can be included alongside the label to visually enhance the Select's purpose.
+
+<DoDont kind="do">Use a simple icon that is easily understandable to users.</DoDont>
+
+#### Label
+The Select displays the label of its selected item. If nothing is selected, the placeholder is displayed.
+
+<DoDont kind="do">Make the placeholder clearly indicate the kinds of options that follow.</DoDont>
+<DoDont kind="dont">Don't make the placeholder part of a sentence that is completed by the options.</DoDont>
+
+#### Menu
+When the Select is open, a menu with the options is displayed.
+
+<DoDont kind="do">Keep the list short; for long lists, group the options.</DoDont>
+
+## Examples
+
+### Basic usage
+
+Pass the options as an array of strings; each string is both the value and the label. Use `aria-label` when there is no visible label.
+
+<D.BasicDemo client:visible />
+
+### Values, labels and disabled options
+
+Options can also be objects with a `value`, a `label` and an optional `disabled` flag. Use `defaultValue` for the initial selection.
+
+<D.OptionsDemo client:visible />
+
+### With icon
+
+`icon` takes an icon name from `@design-atlas/ms-icons`.
+
+<D.IconDemo client:visible />
+
+### With groups
+
+For grouped options, pass `AtlSelectGroup`, `AtlSelectLabel`, `AtlSelectItem` and `AtlSelectSeparator` as children instead of `options`. Use `value` and `onValueChange` when the selection lives in your app.
+
+<D.GroupsDemo client:visible />
+
+### Label and description
+
+`AtlSelect` renders its own label and description with `label` and `description`.
+
+<D.LabelDemo client:visible />
+
+### Error
+
+Set `error` to mark the Select as invalid (`aria-invalid="true"`) and `errorText` to show the message below it.
+
+<D.ErrorDemo client:visible />
+
+### Disabled
+
+<D.DisabledDemo client:visible />
+
+## Technical implementation
+
+`AtlSelect` is built on the [Radix UI Select](https://www.radix-ui.com/primitives/docs/components/select) primitive: the trigger is a `button` with `role="combobox"` and the menu is a `listbox`. With `name`, it also renders a hidden native `select` for form submission.
+
+```tsx
+import {
+	AtlSelect,
+	AtlSelectGroup,
+	AtlSelectItem,
+	AtlSelectLabel,
+	AtlSelectSeparator,
+} from '@design-atlas/react';
+```
+
+### AtlSelect props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `options` | `(string \| { value, label, disabled? })[]` | | Options; or pass `AtlSelectItem` children. |
+| `value` | `string` | | Controlled selected value. |
+| `defaultValue` | `string` | | Initial value when uncontrolled. |
+| `onValueChange` | `(value: string) => void` | | Called when the selection changes. |
+| `placeholder` | `string` | `"Select an option"` | Text shown when nothing is selected. |
+| `icon` | `string \| IconDefinition` | | Leading icon. |
+| `label` | `ReactNode` | | Visible label. |
+| `description` | `ReactNode` | | Helper text below the label. |
+| `optional` | `boolean` | `false` | Shows the optional indicator next to the label. |
+| `visuallyHidden` | `boolean` | `false` | Hides the label visually, keeping it for screen readers. |
+| `error` | `boolean` | `false` | Invalid state (`aria-invalid`). |
+| `errorText` | `ReactNode` | | Message shown when `error` is `true`. |
+| `name` | `string` | | Form field name. |
+| `disabled` | `boolean` | `false` | Disables the Select. |
+| `required` | `boolean` | `false` | Marks the Select as required. |
+
+`AtlSelectItem` takes a `value`, an optional `disabled` flag and the label as children.
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Opens the menu when the focus is on the Select; selects the focused option when the menu is open. |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | Opens the menu, or moves the focus to the next or previous option. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Moves the focus to the first or last option. |
+| <kbd>Esc</kbd> | Closes the menu without changing the selection. |
+| Typing | Moves the focus to the option that starts with the typed characters. |

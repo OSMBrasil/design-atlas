@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlHeader } from "@atlas/Header";
 import { AtlButton } from "@atlas/Button";
@@ -11,12 +11,15 @@ import {
 	AtlNavigationMenuContent,
 } from "@atlas/NavigationMenu";
 import { AtlMenuItem, AtlMenuDivider } from "@atlas/Menu";
+import { AtlUserMenu } from "@atlas/User";
+import { AtlLink } from "@atlas/Link";
+import avatarExample from "../Avatar/avatar-example.png";
 import { AtlIcon } from "@atlas/Icon";
 
 const meta = {
 	title: "Components/Header",
 	component: AtlHeader,
-	tags: ["autodocs"],
+	tags: ["autodocs", "alpha"],
 	parameters: {
 		layout: "fullscreen",
 	},
@@ -56,7 +59,7 @@ const brandLogo = (
 
 const headerActions = (
 	<>
-		<AtlButton variant="ghost" tone="neutral">
+		<AtlButton kind="ghost" tone="neutral">
 			Sign In
 		</AtlButton>
 		<AtlButton>Login</AtlButton>
@@ -129,4 +132,67 @@ export const Mobile: Story = {
 			/>
 		</div>
 	),
+};
+
+const accounts = [
+	{ id: "rick", name: "Rick Astley", caption: "@rick_astley", src: avatarExample },
+	{ id: "never", name: "Never Gonna", caption: "@never_gonna", src: avatarExample },
+];
+
+// Signed-in state: the sign-in buttons are replaced by the user menu.
+export const LoggedIn: Story = {
+	args: {
+		size: "desktop",
+	},
+	render: (args) => {
+		const [current, setCurrent] = useState("rick");
+		return (
+			<AtlHeader
+				{...args}
+				logo={brandLogo}
+				navigation={
+					<AtlNavigationMenu aria-label="Main navigation">
+						<AtlNavigationMenuList>
+							<AtlNavigationMenuItem>
+								<AtlNavigationMenuLink href="#home" active>
+									Home
+								</AtlNavigationMenuLink>
+							</AtlNavigationMenuItem>
+							<AtlNavigationMenuItem>
+								<AtlNavigationMenuLink href="#about">About</AtlNavigationMenuLink>
+							</AtlNavigationMenuItem>
+							<AtlNavigationMenuItem>
+								<AtlNavigationMenuLink href="#team">Team</AtlNavigationMenuLink>
+							</AtlNavigationMenuItem>
+						</AtlNavigationMenuList>
+					</AtlNavigationMenu>
+				}
+				actions={
+					<AtlUserMenu
+						accounts={accounts}
+						currentAccountId={current}
+						onAccountSelect={setCurrent}
+						align="end"
+						size="sm"
+						actions={
+							<>
+								<AtlMenuItem icon="person_add" label="Add another account" />
+								<AtlMenuItem icon="logout" label="Log out of all accounts" />
+							</>
+						}
+						links={
+							<>
+								<AtlLink href="#" size="sm">Terms of use</AtlLink>
+								<AtlLink href="#" size="sm">Privacy policy</AtlLink>
+							</>
+						}
+					>
+						<AtlMenuItem label="Profile" />
+						<AtlMenuItem label="Settings" />
+						<AtlMenuItem label="Log out" />
+					</AtlUserMenu>
+				}
+			/>
+		);
+	},
 };

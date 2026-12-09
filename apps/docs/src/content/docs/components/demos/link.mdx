@@ -1,0 +1,89 @@
+---
+title: "Link"
+description: "A Link takes users to another page, view or section when they select it."
+---
+
+import DoDont from '~/components/DoDont.astro';
+import LinkSandbox from '~/components/sandbox/LinkSandbox';
+import * as D from '~/components/demos/LinkDemos';
+
+<LinkSandbox client:load />
+
+### When to use Link
+
+Use a Link to go to another page, a resource or a section of the same page. Links also work for:
+
+* Files, such as PDF documents.
+* Other websites (external links).
+* Other protocols, such as `mailto:` and `tel:`.
+
+Do not use a Link to run an action, such as saving or deleting. Use a [Button](/components/demos/button/) instead. Learn more about [using links and buttons](/style-guide/using-links-and-buttons/).
+
+### About Link
+
+#### Link text
+Text that describes where the link goes, as clearly as possible.
+
+<DoDont kind="do">Link only the words that name the destination.</DoDont>
+<DoDont kind="dont">Avoid "click", "tap" or "here" as link text. They do not say where the link goes, for screen reader users or anyone else.</DoDont>
+
+## Examples
+
+### Base link
+
+<D.BaseDemo client:visible />
+
+### Underline
+
+`underline`, the default, always shows the underline. `basic` shows it only on hover and focus.
+
+<D.VariantsDemo client:visible />
+
+<DoDont kind="do">Use `underline` for links inside text, so they do not depend on color only.</DoDont>
+
+### Inline
+
+`inline` lets the link flow with the text around it.
+
+<D.InlineDemo client:visible />
+
+### External link
+
+`external` opens the link in a new tab, adds the external icon and tells screen readers "(opens in a new tab)".
+
+<D.ExternalDemo client:visible />
+
+<DoDont kind="do">Use `external` for every link to another website.</DoDont>
+<DoDont kind="dont">Avoid replacing the external icon with another icon.</DoDont>
+
+### Sizes
+
+<D.SizesDemo client:visible />
+
+## Technical implementation
+
+`AtlLink` renders an `<a>`. Other attributes, such as `href` and `download`, are passed to it.
+
+```tsx
+import { AtlLink } from '@design-atlas/react';
+```
+
+### AtlLink props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `href` | `string` | | Link destination. |
+| `variant` | `"underline" \| "basic"` | `"underline"` | Always underlined, or only on hover and focus. |
+| `size` | `"md" \| "sm"` | `"md"` | Text size. |
+| `inline` | `boolean` | `false` | Flows with the surrounding text. |
+| `external` | `boolean` | `false` | Opens in a new tab with the external icon. |
+| `externalText` | `string` | `"(opens in a new tab)"` | Screen reader text for external links. |
+| `icon` | `string \| IconDefinition` | | Icon after the text (the external icon when `external`). |
+| `leftIcon` | `boolean` | `false` | Puts the icon before the text. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to the link. |
+| <kbd>Enter</kbd> | Opens the focused link. |

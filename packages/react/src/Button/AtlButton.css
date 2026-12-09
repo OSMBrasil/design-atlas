@@ -146,6 +146,12 @@
 		cursor: var(--cursor-not-allowed);
 		pointer-events: none;
 
+		/* --color-disable equals --bgn-disable in both themes, so solid
+		   buttons need a contrasting label on the disabled fill. */
+		&.solid {
+			color: var(--color-base);
+		}
+
 		&.outline {
 			background-color: transparent;
 			border-color: var(--border-color-disable);

@@ -1,0 +1,98 @@
+---
+title: "Label"
+description: "A Label gives an input or a group of inputs a clear, descriptive title."
+---
+
+import DoDont from '~/components/DoDont.astro';
+import Message from '~/components/Message.astro';
+import LabelSandbox from '~/components/sandbox/LabelSandbox';
+import * as D from '~/components/demos/LabelDemos';
+
+<LabelSandbox client:load />
+
+### When to use Label
+
+Every input needs a label. In a form, use [Field](/components/demos/field/), which already includes a Label and connects it to the input. Use Label on its own only when you build an input outside of a Field.
+
+For more on forms, see [constructing forms](/style-guide/constructing-forms/).
+
+### About Label
+
+#### Label text
+A short title that tells users what to enter.
+
+<DoDont kind="do">Keep the label text short, clear and easy to scan.</DoDont>
+<DoDont kind="do">Always provide label text. Hide it visually only when the context already makes the input clear.</DoDont>
+<DoDont kind="do">Use the regular font weight for nested fields so the hierarchy is clear. Field does this for you.</DoDont>
+
+#### Optional indicator (optional)
+Fields are required by default. Mark the ones that are not.
+
+<DoDont kind="do">Show the whole word "optional" so it can be translated.</DoDont>
+<DoDont kind="dont">Avoid marking required fields with an asterisk.</DoDont>
+
+#### Description (optional)
+Extra information about the field, shown under the label text.
+
+<DoDont kind="do">Keep descriptions short. Use only links and text formatting inside them.</DoDont>
+
+## Examples
+
+<Message kind="success" title="Tip">
+
+[Field](/components/demos/field/) includes Label and sets up `for`, `id` and `aria-describedby` for you. Use Label on its own only when you need custom behavior.
+
+</Message>
+
+### Basic usage
+
+Connect the label to its input with `inputId`, the `id` of the input.
+
+<D.BasicDemo client:visible />
+
+### Visually hidden label
+
+`visuallyHidden` hides the label on screen but keeps it for screen readers. Use it only when the input's purpose is clear from context, such as a search box.
+
+<D.HiddenDemo client:visible />
+
+### With description
+
+`description` adds text under the label. Give it a `descriptionId` and point the input's `aria-describedby` at it.
+
+<D.DescriptionDemo client:visible />
+
+### Optional
+
+<D.OptionalDemo client:visible />
+
+### Label and legend
+
+For a group of inputs, put the Label in a `<fieldset>` and set `isLegend`. It then renders a `<legend>` instead of a `<label>`.
+
+<D.LegendDemo client:visible />
+
+## Technical implementation
+
+```tsx
+import { AtlLabel } from '@design-atlas/react';
+```
+
+### AtlLabel props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `inputId` | `string` | | `id` of the input; sets `for` on the label. Alias of `htmlFor`. |
+| `label` | `ReactNode` | | Label text, used when there are no `children`. |
+| `description` | `ReactNode` | | Text under the label. |
+| `descriptionId` | `string` | | `id` of the description, for the input's `aria-describedby`. |
+| `icon` | `string \| IconDefinition` | | Icon before the label text. |
+| `optional` | `boolean` | `false` | Adds the optional indicator. |
+| `optionalText` | `string` | `"(optional)"` | Text of the optional indicator. |
+| `visuallyHidden` | `boolean` | `false` | Hides the label on screen, keeps it for screen readers. |
+| `isLegend` | `boolean` | `false` | Renders a `<legend>`, for use inside a `<fieldset>`. |
+| `disabled` | `boolean` | `false` | Disabled style for the label. |
+
+## Keyboard navigation
+
+Label is not focusable. Clicking it moves the focus to the connected input.
