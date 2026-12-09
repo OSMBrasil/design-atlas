@@ -5,7 +5,7 @@ import { AtlAnchor, AtlAnchorItem } from "@atlas/Anchor";
 const meta = {
 	title: "Components/Anchor",
 	component: AtlAnchor,
-	tags: ["autodocs"],
+	tags: ["autodocs", "alpha"],
 } satisfies Meta<typeof AtlAnchor>;
 
 export default meta;

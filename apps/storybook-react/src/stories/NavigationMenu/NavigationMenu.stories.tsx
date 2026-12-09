@@ -13,7 +13,7 @@ import { AtlMenuItem, AtlMenuDivider } from "@atlas/Menu";
 const meta = {
 	title: "Components/NavigationMenu",
 	component: AtlNavigationMenu,
-	tags: ["autodocs"],
+	tags: ["autodocs", "alpha"],
 	args: {
 		orientation: "horizontal",
 	},
