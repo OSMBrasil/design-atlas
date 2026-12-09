@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AtlMenuButton, AtlMenuRadioGroup, AtlMenuRadioItem } from "@atlas/Menu";
 import {
 	AtlSelect,
 	AtlSelectGroup,
@@ -78,25 +77,24 @@ export const ControlledWithGroups: Story = {
 	},
 };
 
-export const WithMenuRadioGroup: Story = {
+export const MapStyle: Story = {
 	render: () => {
 		const [style, setStyle] = useState("streets");
 		return (
-			<AtlMenuButton
-				label={
-					<>
-						<span style={{ fontWeight: 600 }}>Map style:</span> {style}
-					</>
-				}
-				icon="map"
-			>
-				<AtlMenuRadioGroup value={style} onValueChange={setStyle}>
-					<AtlMenuRadioItem value="streets" label="Streets" />
-					<AtlMenuRadioItem value="satellite" label="Satellite" />
-					<AtlMenuRadioItem value="terrain" label="Terrain" />
-					<AtlMenuRadioItem value="transit" label="Transit" disabled />
-				</AtlMenuRadioGroup>
-			</AtlMenuButton>
+			<div style={{ width: "16rem" }}>
+				<AtlSelect
+					label="Map style"
+					icon="map"
+					value={style}
+					onValueChange={setStyle}
+					options={[
+						"streets",
+						"satellite",
+						"terrain",
+						{ value: "transit", label: "transit", disabled: true },
+					]}
+				/>
+			</div>
 		);
 	},
 };

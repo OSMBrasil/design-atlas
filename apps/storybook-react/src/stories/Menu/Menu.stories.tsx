@@ -4,6 +4,8 @@ import {
 	AtlMenu,
 	AtlMenuItem,
 	AtlMenuDivider,
+	AtlMenuRadioGroup,
+	AtlMenuRadioItem,
 	AtlMenuSub,
 	AtlMenuButton,
 } from "@atlas/Menu";
@@ -134,6 +136,30 @@ export const ComboButtonKinds: Story = {
 			</AtlMenuButton>
 		</div>
 	),
+};
+
+export const RadioItems: Story = {
+	render: () => {
+		const [style, setStyle] = useState("streets");
+
+		return (
+			<AtlMenuButton
+				label={
+					<>
+						<span style={{ fontWeight: 600 }}>Map style:</span> {style}
+					</>
+				}
+				icon="map"
+			>
+				<AtlMenuRadioGroup value={style} onValueChange={setStyle}>
+					<AtlMenuRadioItem value="streets" label="Streets" />
+					<AtlMenuRadioItem value="satellite" label="Satellite" />
+					<AtlMenuRadioItem value="terrain" label="Terrain" />
+					<AtlMenuRadioItem value="transit" label="Transit" disabled />
+				</AtlMenuRadioGroup>
+			</AtlMenuButton>
+		);
+	},
 };
 
 export const StandaloneMenu: Story = {

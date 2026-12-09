@@ -27,6 +27,12 @@ With `iconOnly`, the button shows only an icon and always uses a ghost neutral s
 
 <Canvas of={MenuStories.OverflowMenu} />
 
+### Radio items
+
+`AtlMenuRadioGroup` with `AtlMenuRadioItem` lets the user pick one option from the list. The picked item shows a check icon and the group reports its value in `onValueChange`. Control it with `value`. A disabled item is skipped. Use it for a setting, such as the map style, and put the current choice in the button label. `label` accepts rich content, so "Map style:" is set in semibold and the choice stays regular. For a choice inside a form, use [Select](?path=/docs/components-select--docs).
+
+<Canvas of={MenuStories.RadioItems} />
+
 ### Combo button
 
 With `onAction`, the button splits in two. The main part runs the action and the arrow opens the Menu with related options. The arrow is named by `menuToggleLabel` ("More actions" by default).

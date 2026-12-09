@@ -27,11 +27,11 @@ Pass `AtlSelectGroup`, `AtlSelectLabel`, `AtlSelectItem` and `AtlSelectSeparator
 
 <Canvas of={SelectStories.ControlledWithGroups} />
 
-### With AtlMenuRadioGroup
+### Map style
 
-When the choice is a setting and not a form field, `AtlMenuButton` with `AtlMenuRadioGroup` and `AtlMenuRadioItem` works like a Select: the picked item shows a check icon, the group reports it in `onValueChange`, and a disabled item is skipped. Put the current choice in the button label. `label` accepts rich content, so the example sets "Map style:" in semibold and leaves the choice regular. It does not submit with a form, so use `AtlSelect` for form fields.
+The same choice as the radio items in the Menu page, as a form field: a visible label, an icon, one picked value and a disabled option. Prefer `AtlSelect` when the choice is part of a form or needs a label. For a setting in a toolbar, see the radio items in [Menu](?path=/docs/components-menu--docs).
 
-<Canvas of={SelectStories.WithMenuRadioGroup} />
+<Canvas of={SelectStories.MapStyle} />
 
 ### Error
 
