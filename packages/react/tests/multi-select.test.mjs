@@ -38,7 +38,7 @@ test("AtlMultiSelect supports error, errorText, and disabled", () => {
 	);
 
 	assert.match(html, /aria-invalid="true"/);
-	assert.match(html, /role="alert">Pick one<\/p>/);
+	assert.match(html, /class="atl-message error color-error inline" role="alert">.*Pick one/);
 });
 
 test("AtlMultiSelect shows placeholder and All (n) summary", () => {

@@ -6,6 +6,7 @@ import { AtlCloseButton } from "../CloseButton";
 import { useAtlField } from "../Field";
 import { AtlIcon } from "../Icon";
 import { AtlLabel } from "../Label";
+import { AtlMessage } from "../Message";
 import { useAtlLocale } from "../LocaleProvider";
 import "./AtlMultiSelect.css";
 
@@ -356,9 +357,11 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 				</Popover.Root>
 
 				{hasErrorText && (
-					<p id={errorId} className="error" role="alert">
-						{errorText}
-					</p>
+					<div id={errorId} className="message">
+						<AtlMessage inline kind="error">
+							{errorText}
+						</AtlMessage>
+					</div>
 				)}
 			</div>
 		);

@@ -85,12 +85,6 @@
 		}
 	}
 
-	> .error {
-		margin: 0;
-		font-size: var(--font-size-12);
-		line-height: var(--line-height-label);
-		color: var(--border-color-error);
-	}
 }
 
 /* Portaled Radix Popover Content */
@@ -116,6 +110,11 @@
 		> .item {
 			min-height: var(--size-24);
 			justify-content: center;
+		}
+
+		> .select-all {
+			padding-block-end: var(--spacing-8);
+			border-block-end: var(--border-width-1) solid var(--border-color-subtle);
 		}
 	}
 }
