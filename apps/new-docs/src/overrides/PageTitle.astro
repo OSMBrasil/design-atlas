@@ -15,7 +15,7 @@ const { title, description, status = 'stable', frameworks = ['React'] } = entry.
 const allFrameworks = ['React', 'Svelte', 'WebComponents'];
 const isComponent = id.startsWith('components/demos/');
 /** The home page draws its own hero. */
-const isHome = id === '' || id === 'index' || id === '404' || id === '502';
+const isHome = id === '' || id === 'index' || id === '404' || id === '502' || id === '503';
 
 const statusChip = {
 	stable: { label: 'Stable', kind: 'info' },

@@ -539,7 +539,7 @@ h1#_top,
 	padding-top: 0;
 }
 
-/* Error pages (404, 502) fill the space under the header: drop the panel and footer spacing around it. */
+/* Error pages (404, 502, 503) fill the space under the header: drop the panel and footer spacing around it. */
 .main-pane main:has(.atl-error-page) {
 	padding-bottom: 0;
 
@@ -557,7 +557,7 @@ h1#_top,
 	}
 }
 
-/* Error pages (Figma: Error pages, nodes 4006:529 and 4006:494), on the surface background. */
+/* Error pages (Figma: Error pages, nodes 4006:529, 4006:494 and 4006:415), on the surface background. */
 .sl-markdown-content .atl-error-page {
 	margin: 0;
 	display: flex;
