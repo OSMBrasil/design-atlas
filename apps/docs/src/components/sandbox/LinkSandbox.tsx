@@ -5,7 +5,7 @@ import { AtlLink } from '@design-atlas/react';
 import { Sandbox, type SandboxControl } from './Sandbox';
 
 const props: SandboxControl[] = [
-	{ name: 'variant', label: 'Variant', type: 'select', options: ['underline', 'basic'] },
+	{ name: 'kind', label: 'Kind', type: 'select', options: ['underline', 'basic'] },
 	{ name: 'size', label: 'Size', type: 'select', options: ['md', 'sm'] },
 	{ name: 'external', label: 'External', type: 'boolean' },
 ];

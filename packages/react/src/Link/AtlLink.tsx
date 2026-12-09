@@ -3,7 +3,7 @@ import { openInNew, type IconDefinition } from "@design-atlas/ms-icons";
 import { AtlIcon } from "../Icon";
 import "./AtlLink.css";
 
-export type LinkVariant = "underline" | "basic";
+export type AtlLinkKind = "underline" | "basic";
 export type LinkSize = "md" | "sm";
 
 /**
@@ -23,12 +23,12 @@ export interface AtlLinkProps
 	 */
 	inline?: boolean;
 	/**
-	 * Visual underline variant.
+	 * Underline style: `"underline"` always shows it, `"basic"` only on hover and when active.
 	 * @default "underline"
 	 */
-	variant?: LinkVariant;
+	kind?: AtlLinkKind;
 	/**
-	 * Typography size variant.
+	 * Typography size.
 	 * @default "md"
 	 */
 	size?: LinkSize;
@@ -57,7 +57,7 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 			href,
 			external = false,
 			inline = false,
-			variant = "underline",
+			kind = "underline",
 			size = "md",
 			icon = null,
 			iconPosition = "end",
@@ -76,7 +76,7 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 
 		const classes = [
 			"atl-link",
-			variant === "underline" ? "atl-link--underline" : "atl-link--basic",
+			kind === "underline" ? "atl-link--underline" : "atl-link--basic",
 			size === "sm" ? "atl-link--sm" : "atl-link--md",
 			inline ? "atl-link--inline" : "",
 			className,

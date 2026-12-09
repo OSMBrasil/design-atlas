@@ -21,7 +21,7 @@ test("renders basic sm inline link", () => {
 	const html = renderToStaticMarkup(
 		h(
 			AtlLink,
-			{ href: "/about", variant: "basic", size: "sm", inline: true },
+			{ href: "/about", kind: "basic", size: "sm", inline: true },
 			"About",
 		),
 	);

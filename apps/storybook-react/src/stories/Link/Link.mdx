@@ -17,7 +17,7 @@ The Link (`AtlLink`) takes users to another page, a resource or a section of the
 
 ### Basic
 
-`variant="underline"` (default) always shows the underline. `variant="basic"` shows it only on hover and when active. Use `underline` for links inside text, so they do not depend on color alone.
+`kind="underline"` (default) always shows the underline. `kind="basic"` shows it only on hover and when active. Use `underline` for links inside text, so they do not depend on color alone.
 
 <Canvas of={LinkStories.Basic} />
 
@@ -46,7 +46,7 @@ The Link (`AtlLink`) takes users to another page, a resource or a section of the
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `href` | `string` | — | Link destination. |
-| `variant` | `"underline" \| "basic"` | `"underline"` | Always underlined, or only on hover and when active. |
+| `kind` | `"underline" \| "basic"` | `"underline"` | Always underlined, or only on hover and when active. |
 | `size` | `"md" \| "sm"` | `"md"` | Text size (16 px or 12 px). |
 | `inline` | `boolean` | `false` | Flows with the surrounding text. |
 | `external` | `boolean` | `false` | Opens in a new tab with the external icon and a hidden hint. |
@@ -78,7 +78,7 @@ The Link (`AtlLink`) takes users to another page, a resource or a section of the
 - The style guide says external links must show the external icon. Passing `icon` together with `external` replaces that icon, so the guide's rule is not enforced.
 - The hidden hint text defaults to English. Pass `externalText` in other languages.
 - Links are 16 px or 12 px tall text with no extra padding, below the 48 × 48 px touch target recommended in the Atlas style guide.
-- Contrast of the link, visited and active colors has not been measured, and the `basic` variant relies on color alone when not hovered.
+- Contrast of the link, visited and active colors has not been measured, and the `basic` kind relies on color alone when not hovered.
 - There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
 
 ### Testing status

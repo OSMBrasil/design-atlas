@@ -61,7 +61,7 @@ export type { AtlHeaderProps, HeaderSize } from "./Header";
 export { AtlIcon } from "./Icon";
 export type { AtlIconProps } from "./Icon";
 export { AtlLink } from "./Link";
-export type { AtlLinkProps, LinkSize, LinkVariant } from "./Link";
+export type { AtlLinkProps, LinkSize, AtlLinkKind } from "./Link";
 export { AtlTabs, AtlTabList, AtlTab, AtlTabContent } from "./Tabs";
 export type {
 	AtlTabsProps,

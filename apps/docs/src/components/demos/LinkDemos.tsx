@@ -14,8 +14,8 @@ function BasePreview() {
 function VariantsPreview() {
 	return (
 		<div style={row}>
-			<AtlLink href="#" variant="underline">Always underlined</AtlLink>
-			<AtlLink href="#" variant="basic">Underlined on hover</AtlLink>
+			<AtlLink href="#" kind="underline">Always underlined</AtlLink>
+			<AtlLink href="#" kind="basic">Underlined on hover</AtlLink>
 		</div>
 	);
 }
@@ -56,8 +56,8 @@ import { AtlLink } from '@design-atlas/react';
 export function VariantsDemo() {
 	return (
 		<DemoFrame code={`
-<AtlLink href="#" variant="underline">Always underlined</AtlLink>
-<AtlLink href="#" variant="basic">Underlined on hover</AtlLink>
+<AtlLink href="#" kind="underline">Always underlined</AtlLink>
+<AtlLink href="#" kind="basic">Underlined on hover</AtlLink>
 `}>
 			<VariantsPreview />
 		</DemoFrame>

@@ -8,7 +8,7 @@ const meta: Meta<typeof AtlLink> = {
 	args: {
 		href: "https://github.com/OSMBrasil/design-atlas",
 		children: "Design Atlas",
-		variant: "underline",
+		kind: "underline",
 		size: "md",
 		external: false,
 		inline: false,
@@ -16,7 +16,7 @@ const meta: Meta<typeof AtlLink> = {
 	},
 	argTypes: {
 		icon: { control: "select" },
-		variant: {
+		kind: {
 			control: "inline-radio",
 			options: ["underline", "basic"],
 			table: { category: "Appearance" },
@@ -49,7 +49,7 @@ export const Default: Story = {};
 
 export const Basic: Story = {
 	args: {
-		variant: "basic",
+		kind: "basic",
 	},
 };
 
