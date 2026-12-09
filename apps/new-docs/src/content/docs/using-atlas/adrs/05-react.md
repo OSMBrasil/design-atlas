@@ -48,7 +48,7 @@ Commit 9ea0744 laid the groundwork:
 
 React consumers get their own package and releases become repeatable. The team takes on parity between frameworks and a larger CI pipeline.
 
-- [ ] Confirm which components OSM for Cities needs first
-- [ ] Name who maintains the React package
-- [ ] Define how styling is shared; the first React README suggests Tailwind-like utility classes
-- [ ] Confirm how npm publishing authenticates: the commit message mentions trusted publishing, its Changesets notes mention a token
+- Confirm which components OSM for Cities needs first
+- Name who maintains the React package
+- Define how styling is shared; the first React README suggests Tailwind-like utility classes
+- Confirm how npm publishing authenticates: the commit message mentions trusted publishing, its Changesets notes mention a token

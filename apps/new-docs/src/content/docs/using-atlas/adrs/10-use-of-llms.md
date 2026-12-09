@@ -48,10 +48,10 @@ Before anything is accepted, a person must:
 
 Option B depends on having people to review, which we lack today. Until someone takes that role, LLM output should not be released. An MCP can improve generated interfaces, but it cannot guarantee accessibility.
 
-- [ ] Who will review and test, and how do we recruit maintainers?
-- [ ] What counts as good enough for release?
-- [ ] What should the first version of the MCP expose?
-- [ ] Who will maintain the MCP as components change?
+- Who will review and test, and how do we recruit maintainers?
+- What counts as good enough for release?
+- What should the first version of the MCP expose?
+- Who will maintain the MCP as components change?
 
 ## References
 

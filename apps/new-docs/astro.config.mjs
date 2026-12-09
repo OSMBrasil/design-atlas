@@ -89,7 +89,6 @@ export default defineConfig({
 								{ label: 'Typography', slug: 'style-guide/typography' },
 								{ label: 'Icons', slug: 'style-guide/icons' },
 								{ label: 'Images', slug: 'style-guide/images' },
-								{ label: 'Illustrations', slug: 'style-guide/illustrations' },
 							],
 						},
 						{

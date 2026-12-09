@@ -42,7 +42,7 @@ Tokens used in these examples:
 
 * `color-danger`: color defined for destructive actions.
 
-## **Consequences**
+## Consequences
 
 **Positive:**
 

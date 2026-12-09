@@ -58,18 +58,18 @@ Open question: how many active developers does each framework have today, and wh
 
 ## Action items
 
-- [ ] Confirm with OSM for Cities which components it needs, its React version and deadline
-- [ ] Add React build, tests and Storybook accessibility checks to CI
-- [ ] Write the missing MDX docs, and stories for Button and CloseButton
-- [ ] Check the React components against Figma
-- [ ] Merge react-components and publish migration notes
-- [ ] State the Svelte maintenance policy in the README
-- [ ] Count active contributors and ask them about the change
-- [ ] Write a follow-up ADR for Web Components
+- Confirm with OSM for Cities which components it needs, its React version and deadline
+- Add React build, tests and Storybook accessibility checks to CI
+- Write the missing MDX docs, and stories for Button and CloseButton
+- Check the React components against Figma
+- Merge react-components and publish migration notes
+- State the Svelte maintenance policy in the README
+- Count active contributors and ask them about the change
+- Write a follow-up ADR for Web Components
 
 ## Related records
 
-- [Multi-framework support and React](https://claude.ai/artifact/C4AYbkKWzUJU3Cff1nYpu6)
-- [Storybook per framework](https://claude.ai/artifact/CnXFFWxsvqmvps9DVVrYhf)
-- [Use of LLMs in Atlas](https://claude.ai/artifact/N4EAJvPCxdpukkDdvQdr5q)
-- [Internationalization and translation](https://claude.ai/artifact/CVxxHqdMNvx4VE4fHenZuh)
+- [Multi-framework support and React](/using-atlas/adrs/05-react/)
+- [Storybook per framework](/using-atlas/adrs/06-storybook-per-framework/)
+- [Use of LLMs in Atlas](/using-atlas/adrs/10-use-of-llms/)
+- [Internationalization and translation](/using-atlas/adrs/07-internationalization/)

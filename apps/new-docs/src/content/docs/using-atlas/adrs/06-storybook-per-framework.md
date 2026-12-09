@@ -35,11 +35,11 @@ ADR-04 had already anticipated that Svelte would need workarounds. It rejected S
 
 If accepted, demos and tests move closer to each framework. Dependencies, CI time and maintenance grow, and Storybook's navigation limits remain.
 
-- [ ] Does current Storybook support for Svelte resolve the concerns in ADR-04?
-- [ ] How will readers move between VitePress and each Storybook (links or embeds)?
-- [ ] Which visual testing and accessibility tools will run in CI?
-- [ ] Where will each Storybook be hosted?
-- [ ] When, and by what criteria, will we reassess VitePress?
+- Does current Storybook support for Svelte resolve the concerns in ADR-04?
+- How will readers move between VitePress and each Storybook (links or embeds)?
+- Which visual testing and accessibility tools will run in CI?
+- Where will each Storybook be hosted?
+- When, and by what criteria, will we reassess VitePress?
 
 ## References
 

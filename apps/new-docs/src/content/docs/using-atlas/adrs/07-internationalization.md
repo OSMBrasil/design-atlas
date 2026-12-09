@@ -35,8 +35,8 @@ Create a shared, framework-independent package, @design-atlas/i18n, used by ever
 
 If accepted, text and fallback behavior stay consistent across frameworks. Every new component string must be added to the catalog, and translations need upkeep.
 
-- [ ] Which languages should ship after English and Brazilian Portuguese, and who reviews them?
-- [ ] How will the community contribute translations, for example through translatewiki.net?
-- [ ] How do we handle complex plural rules in languages such as Arabic?
-- [ ] Should dates and numbers be formatted by Atlas or by the application?
-- [ ] How will we test right-to-left layouts and screen reader labels?
+- Which languages should ship after English and Brazilian Portuguese, and who reviews them?
+- How will the community contribute translations, for example through translatewiki.net?
+- How do we handle complex plural rules in languages such as Arabic?
+- Should dates and numbers be formatted by Atlas or by the application?
+- How will we test right-to-left layouts and screen reader labels?

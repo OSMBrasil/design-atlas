@@ -36,11 +36,11 @@ Design tokens will be credited as "Inspired by Codex". According to the team, no
 
 Relicensing existing contributions needs permission from their copyright holders. The README also says many guidelines and design tokens were adapted or reused from Codex, so that wording should be updated for tokens, and styles still need checking. This record is not legal advice.
 
-- [ ] Audit documentation, styles and code for Codex-derived material, and spot-check token values
-- [ ] Collect written authorization from current and past contributors
-- [ ] Rewrite the documentation and mark the remaining GPL sections
-- [ ] Add a root MIT license and a notice file listing the exceptions and credits
-- [ ] Update package metadata and the README
-- [ ] Get a legal review before announcing the change
+- Audit documentation, styles and code for Codex-derived material, and spot-check token values
+- Collect written authorization from current and past contributors
+- Rewrite the documentation and mark the remaining GPL sections
+- Add a root MIT license and a notice file listing the exceptions and credits
+- Update package metadata and the README
+- Get a legal review before announcing the change
 
 References: [issue #46](https://github.com/OSMBrasil/design-atlas/issues/46), [issue #50](https://github.com/OSMBrasil/design-atlas/issues/50), [Wikimedia Codex](https://doc.wikimedia.org/codex/latest/), [Codex relicensing task](https://phabricator.wikimedia.org/T383077).
