@@ -6,7 +6,7 @@ import { AtlMessage } from "@atlas/Message";
 const meta = {
 	title: "Components/Message",
 	component: AtlMessage,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		kind: "info",
 		inline: false,
