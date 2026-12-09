@@ -14,13 +14,12 @@ test("renders div with label and htmlFor", () => {
 	assert.match(html, /<label class="text" for="email">Email address<\/label>/);
 });
 
-test("renders optional text, icon, and description", () => {
+test("renders optional text and description", () => {
 	const html = renderToStaticMarkup(
 		h(
 			AtlLabel,
 			{
 				inputId: "bio",
-				icon: "info",
 				optional: true,
 				description: "Short bio about yourself.",
 				descriptionId: "bio-desc",
@@ -29,8 +28,6 @@ test("renders optional text, icon, and description", () => {
 		),
 	);
 	assert.match(html, /for="bio"/);
-	assert.match(html, /class="icon"/);
-	assert.match(html, /class="atl-icon"/);
 	assert.match(html, /class="optional">\(optional\)<\/span>/);
 	assert.match(
 		html,

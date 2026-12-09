@@ -7,7 +7,7 @@ import * as LabelStories from "./Label.stories";
 
 ## Overview
 
-The Label (`AtlLabel`) gives a form control or a group of controls a visible name. It can show an icon, an optional indicator and a short description. Inside a form, prefer `AtlField`, which already includes a Label and wires the ids for you; use `AtlLabel` alone when you build a control outside a Field.
+The Label (`AtlLabel`) gives a form control or a group of controls a visible name. It can show an optional indicator and a short description. It has no icon: a label is text only. Inside a form, prefer `AtlField`, which already includes a Label and wires the ids for you; use `AtlLabel` alone when you build a control outside a Field.
 
 <Canvas of={LabelStories.Default} />
 
@@ -20,12 +20,6 @@ The Label (`AtlLabel`) gives a form control or a group of controls a visible nam
 `optional` adds the text "(optional)" after the label. Atlas treats fields as required by default, so only mark the ones that are not. The text comes from the locale messages; set `optionalText` to change it.
 
 <Canvas of={LabelStories.Optional} />
-
-### With icon
-
-`icon` shows an icon before the text. It is decorative and hidden from assistive technology, so it must not carry meaning that the text does not.
-
-<Canvas of={LabelStories.WithIcon} />
 
 ### With description
 
@@ -57,7 +51,6 @@ With `isLegend`, the Label renders a `<legend>` instead of a `<label>`. Place it
 | `inputId` | `string` | — | Alias of `htmlFor`. |
 | `description` | `React.ReactNode` | — | Helper text below the label. |
 | `descriptionId` | `string` | — | `id` of the description, for the control's `aria-describedby`. |
-| `icon` | `IconDefinition \| string` | `null` | Icon before the label text. |
 | `optional` | `boolean` | `false` | Adds the optional indicator. |
 | `optionalText` | `string` | `"(optional)"` | Text of the optional indicator. |
 | `visuallyHidden` | `boolean` | `false` | Hides the label on screen but keeps it for screen readers. |
@@ -76,7 +69,6 @@ The Label is not focusable and has no keyboard interaction. Activating the label
 - With `isLegend` it renders a native `<legend>`, which names the surrounding `<fieldset>`. The description is placed inside the legend, so screen readers read it as part of the group name.
 - `visuallyHidden` uses a screen-reader-only style (`sr-only`). Use it only when the purpose of the control is clear from context, such as a search box, and never remove the label completely.
 - `description` is not tied to the control automatically. Link it with `descriptionId` and `aria-describedby`, or use `AtlField`.
-- The icon is `aria-hidden`.
 - The optional text is real text, so it is read and can be translated through the locale messages.
 
 ### Known limitations
@@ -91,8 +83,8 @@ The Label is not focusable and has no keyboard interaction. Activating the label
 
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
-| Rendering of `<label>` and `for`, optional, icon, description, legend, `disabled` and `visuallyHidden` classes | Automatic | Tested | `packages/react/tests/label.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Rendering of `<label>` and `for`, optional, description, legend, `disabled` and `visuallyHidden` classes | Automatic | Tested | `packages/react/tests/label.test.mjs`, `pnpm --filter @design-atlas/react test` |
 | Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
-| Default and advanced states (icon, description linked to a control, legend) | Manual | Not tested | |
+| Default and advanced states (description linked to a control, legend) | Manual | Not tested | |
 | Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
 | Zoom at 200% and forced-colors mode | Manual | Not tested | |

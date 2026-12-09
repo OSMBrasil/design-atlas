@@ -1,6 +1,4 @@
 import React, { forwardRef } from "react";
-import type { IconDefinition } from "@design-atlas/ms-icons";
-import { AtlIcon } from "../Icon";
 import { useAtlLocale } from "../LocaleProvider";
 import "./AtlLabel.css";
 
@@ -25,11 +23,6 @@ export interface AtlLabelProps
 	 * Visible label text (overridden by `children` when provided).
 	 */
 	label?: React.ReactNode;
-	/**
-	 * Optional leading icon definition or name from `@design-atlas/ms-icons`.
-	 * @default null
-	 */
-	icon?: IconDefinition | string | null;
 	/**
 	 * Appends an optional indicator next to the label text.
 	 * @default false
@@ -78,7 +71,6 @@ export const AtlLabel = forwardRef<
 		inputId,
 		descriptionId,
 		label,
-		icon = null,
 		optional = false,
 		optionalText,
 		visuallyHidden = false,
@@ -107,11 +99,6 @@ export const AtlLabel = forwardRef<
 
 	const labelContent = (
 		<>
-			{icon && (
-				<span className="icon" aria-hidden="true">
-					<AtlIcon icon={icon} size="1rem" />
-				</span>
-			)}
 			{children ?? label}
 			{optional && <span className="optional">{resolvedOptionalText}</span>}
 		</>

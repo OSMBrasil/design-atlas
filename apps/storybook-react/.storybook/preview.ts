@@ -82,7 +82,7 @@ const prefersDark =
 	typeof window !== "undefined" &&
 	window.matchMedia?.("(prefers-color-scheme: dark)").matches;
 
-// Every icon prop (`icon`, `startIcon`, `endIcon`, `labelIcon`, ...) gets a select with the
+// Every icon prop (`icon`, `startIcon`, `endIcon`, ...) gets a select with the
 // available @design-atlas/ms-icons names instead of a free text field.
 const iconNames = Object.keys(icons).sort();
 

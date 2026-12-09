@@ -169,7 +169,6 @@
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id` | `string` | `""` | Base ID for the field and its associated control; auto-generated via `$props.id()` when omitted. |
-| `labelIcon` | `unknown` | `""` | Optional leading icon passed to `<AtlLabel>`. |
 | `labelDescription` | `string` | `""` | Plain-text description below the label (overridden by `description`). |
 | `description` | `string \| Snippet` | `undefined` | Helper description string or snippet rendered below the label. |
 | `optional` | `boolean` | `false` | Displays the localized optional indicator next to the label. |
@@ -233,7 +232,6 @@
 | `inputId` | `string` | `""` | ID of the associated form control (`for` attribute on `<label>`). |
 | `descriptionId` | `string` | `""` | ID applied to the helper description element for `aria-describedby`. |
 | `label` | `string` | `""` | Visible label text (overridden by `children` snippet when provided). |
-| `icon` | `unknown` | `""` | Optional leading icon from `@design-atlas/ms-icons`. |
 | `optional` | `boolean` | `false` | Appends a localized optional indicator next to the label text. |
 | `optionalText` | `string` | `""` | Custom optional indicator text; defaults to `AtlLocaleProvider` (`label.optional`). |
 | `optionalLabel` | `string` | `""` | Custom optional indicator text. |

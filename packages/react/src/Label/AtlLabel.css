@@ -32,16 +32,6 @@
 		line-height: var(--line-height-label);
 		color: var(--color-emphasized);
 
-		>.icon {
-			display: inline-flex;
-			align-items: center;
-			padding-inline-end: var(--spacing-4);
-			justify-content: center;
-			width: var(--size-16);
-			height: var(--size-16);
-			flex-shrink: 0;
-		}
-
 		>.optional {
 			color: var(--color-base);
 			font-weight: var(--font-weight-light);
