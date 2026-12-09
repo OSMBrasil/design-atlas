@@ -81,31 +81,24 @@ Color tokens applied to borders on form items and buttons
 | Color                                                                                    | Token                     | Reference                       |
 | ---------------------------------------------------------------------------------------- | ------------------------- | ------------------------------- |
 | <div class="example border" style="border-color: var(--border-color-base);"></div>       | `border-color-base`        | Default for interactive elements, dialogs, menus |
-| <div class="example border" style="border-color: var(--border-color-base-hover);"></div> | `border-base-color-hover` | When interactive elements on hover |
+| <div class="example border" style="border-color: var(--border-color-base-hover);"></div> | `border-color-base-hover` | When interactive elements on hover |
 | <div class="example border" style="border-color: var(--border-color-subtle);"></div>     | `border-color-subtle`     | Dividers and thumbnail borders |
-| <div class="example border" style="border-color: var(--border-color-accent);"></div>     | `border-color-accent`     | Disabled form item borders |
+| <div class="example border" style="border-color: var(--border-color-accent);"></div>     | `border-color-accent`     | Selected and active elements |
 | <div class="example border" style="border-color: var(--border-color-focus);"></div>      | `border-color-focus`      |  |
 | <div class="example border" style="border-color: var(--border-color-info);"></div>       | `border-color-info`       | ``  |
 | <div class="example border" style="border-color: var(--border-color-success);"></div>    | `border-color-success`    | ``  |
 | <div class="example border" style="border-color: var(--border-color-warning);"></div>    | `border-color-warning`    | ``  |
 | <div class="example border" style="border-color: var(--border-color-error);"></div>      | `border-color-error`      | ``  |
 
-<style>
-        .example \{
-            width: 3rem;
-            height: 3rem;
-            border-radius: 0.25rem;
-            box-shadow: var(--shadow-sm);
-        \}
-
-        .border \{
-                border: var(--border-width-2) solid var(--border-color-base);
-                box-shadow: none;
-            \}
-
-</style>
-
 <style>{`
+	.sl-markdown-content tr:has(> td > .example) > td {
+		vertical-align: middle;
+	}
+
+	.sl-markdown-content tr:has(> td > .example) > td > code {
+		white-space: nowrap;
+	}
+
 	.sl-markdown-content td > .example {
 		width: 3rem;
 		height: 3rem;
