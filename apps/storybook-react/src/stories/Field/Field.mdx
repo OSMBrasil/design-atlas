@@ -1,0 +1,91 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as FieldStories from "./Field.stories";
+
+<Meta of={FieldStories} />
+
+# Field
+
+## Overview
+
+The Field (`AtlField`) wraps a form control with everything around it: the label, the description, the help text and the validation message. It links them to the control with `id` and `aria-describedby`, and passes `disabled`, `required` and the error state down through context. `AtlTextInput`, `AtlTextArea`, `AtlCheckbox`, `AtlRadio` and the other controls read that context, so most of the time you only put the control inside. With `isFieldset`, the Field becomes a `<fieldset>` with a `<legend>`, for a group of controls. For a control that does not read the context, pass a function as `children`: it gets `fieldId`, `describedBy`, `disabled` and `status`.
+
+<Canvas of={FieldStories.BasicUsage} />
+
+<Controls of={FieldStories.BasicUsage} />
+
+## Examples
+
+### Fieldset with checkbox group
+
+`isFieldset` renders a `<fieldset>` and uses the label as its `<legend>`, so screen readers read the question before each option. Use it for a group of checkboxes or radios. `description` explains the question and `helpText` adds guidance after the options.
+
+<Canvas of={FieldStories.FieldsetWithCheckboxGroup} />
+
+### Validation states
+
+`status` sets the state of the field: `"error"`, `"warning"` or `"success"`. `messages` holds the text for each state, shown below the control with an icon. Only `"error"` marks the control as invalid (`aria-invalid="true"`). A warning does not block the submit, and a success confirms a check, such as a free username.
+
+<Canvas of={FieldStories.ValidationStates} />
+
+### Nested fields
+
+A Field with `isFieldset` can hold other Fields, for related inputs that answer one question, such as latitude and longitude. The outer legend names the group and each inner label names its input.
+
+<Canvas of={FieldStories.NestedFields} />
+
+## Technical implementation
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `React.ReactNode` | — | Label, or legend with `isFieldset`. |
+| `description` | `React.ReactNode` | — | Text below the label, linked with `aria-describedby`. |
+| `labelDescription` | `React.ReactNode` | — | Plain-text description. `description` takes precedence. |
+| `helpText` | `React.ReactNode` | — | Guidance below the control. |
+| `optional` | `boolean` | `false` | Adds the optional indicator to the label. |
+| `optionalText` | `string` | from the locale | Text of the optional indicator. |
+| `required` | `boolean` | `false` | Marks the field as required and passes it to the control. |
+| `disabled` | `boolean` | `false` | Turns off the field and its control. |
+| `hideLabel` | `boolean` | `false` | Hides the label visually and keeps it for screen readers. |
+| `isFieldset` | `boolean` | `false` | Renders `<fieldset>` and `<legend>` instead of `<div>` and `<label>`. |
+| `status` | `"default" \| "error" \| "warning" \| "success"` | `"default"` | Validation state. |
+| `messages` | `{ error?, warning?, success? }` | — | Message for each state. |
+| `error` / `warning` / `success` | `React.ReactNode` | — | Custom content for that state. |
+| `id` | `string` | auto | Base `id` of the field and its control. |
+| `children` | `React.ReactNode \| (context) => React.ReactNode` | — | The control, or a function that gets `fieldId`, `describedBy`, `disabled` and `status`. |
+
+### Context
+
+`useAtlField()` returns the context of the nearest Field, or `null` outside one. Controls of the library use it; you can use it in your own controls.
+
+## Keyboard navigation
+
+The Field has no keyboard behavior of its own. Focus goes to the control inside. A click on the label also moves focus to the control.
+
+## Accessibility
+
+- The label is a `<label>` linked to the control by `id`, so it is the control's name. With `isFieldset`, the `<legend>` names the group.
+- The description, help text and message are linked to the control with `aria-describedby`, so they are read with it.
+- `status="error"` sets `aria-invalid="true"` on the control. When the browser validation fails, the control reports it to the Field, which shows the browser message.
+- Messages are shown with text and an icon (`AtlMessage` inline), not by color alone.
+- `required` sets the native `required` on the control and shows the indicator in the label.
+- `hideLabel` keeps the label for screen readers. The placeholder of the control is not a label.
+
+### Known limitations
+
+- A control outside the library must use the `children` function and pass `id` and `aria-describedby` by hand, or it is not linked.
+- Warning and success messages are linked with `aria-describedby` but are not announced when they appear.
+- `labelDescription` and `description` do the same thing; one may be removed later.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Label, description, help text and message; fieldset, disabled and nested fields | Automatic | Tested | `packages/react/tests/field.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Native validation messages through the Field | Automatic | Not verified | Interaction tests in the TextInput, TextArea and Radio stories; not run in this review |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (fieldset, statuses, nested) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |
