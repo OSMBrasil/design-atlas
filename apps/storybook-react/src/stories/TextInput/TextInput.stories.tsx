@@ -8,7 +8,7 @@ import { expect, userEvent, within } from "storybook/test";
 const meta = {
 	title: "Components/TextInput",
 	component: AtlTextInput,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		placeholder: "Enter text...",
 		type: "text",
@@ -60,7 +60,7 @@ export const Success: Story = {
 	args: {
 		defaultValue: "available_user",
 		status: "success",
-		endIcon: "checkCircleFill",
+		endIcon: "check_circle-fill",
 	},
 };
 
