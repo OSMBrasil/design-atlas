@@ -5,7 +5,7 @@ import { AtlBadge } from "@atlas/Badge";
 const meta = {
 	title: "Components/Badge",
 	component: AtlBadge,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		kind: "info",
 		count: 120,
