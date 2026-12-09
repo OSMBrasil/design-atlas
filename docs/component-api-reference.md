@@ -250,7 +250,7 @@
 | `href` | `string \| undefined` | `undefined` | — |
 | `external` | `boolean` | `false` | — |
 | `inline` | `boolean` | `false` | — |
-| `kind` | `"underline" | "basic"` | `"underline"` | — |
+| `kind` | `"underline" \| "basic"` | `"underline"` | — |
 | `size` | `string` | `"md"` | — |
 | `icon` | `import("@design-atlas/ms-icons").IconDefinition \| string \| null` | `null` | — |
 | `iconPosition` | `"start" \| "end"` | `"end"` | — |
