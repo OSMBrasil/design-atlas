@@ -7,6 +7,8 @@ import { Sandbox, type SandboxControl } from './Sandbox';
 const props: SandboxControl[] = [
 	{ name: 'kind', label: 'Kind', type: 'select', options: ['underline', 'basic'] },
 	{ name: 'size', label: 'Size', type: 'select', options: ['md', 'sm'] },
+	{ name: 'icon', label: 'Icon', type: 'select', options: ['', 'map', 'download', 'info', 'arrow_forward'] },
+	{ name: 'iconPosition', label: 'Icon position', type: 'select', options: ['end', 'start'] },
 	{ name: 'external', label: 'External', type: 'boolean' },
 ];
 
@@ -21,7 +23,7 @@ export default function LinkSandbox() {
 			tagName="AtlLink"
 			props={props}
 			slots={slots}
-			mapProps={(values) => ({ ...values, href: '#' })}
+			mapProps={({ icon, ...rest }) => ({ ...rest, ...(icon ? { icon } : {}), href: '#' })}
 		/>
 	);
 }

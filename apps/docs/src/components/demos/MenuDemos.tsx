@@ -2,8 +2,61 @@
  * Live Menu examples for the docs page. Each export is one demo in a DemoFrame;
  * keep the preview (`*Preview`) and its `code` string in sync.
  */
-import { AtlMenuButton, AtlMenuDivider, AtlMenuItem, AtlMenuSub } from '@design-atlas/react';
+import { useState } from 'react';
+import {
+	AtlMenuButton,
+	AtlMenuDivider,
+	AtlMenuItem,
+	AtlMenuRadioGroup,
+	AtlMenuRadioItem,
+	AtlMenuSub,
+} from '@design-atlas/react';
 import { DemoFrame } from '../sandbox/DemoFrame';
+
+function RadioItemsPreview() {
+	const [style, setStyle] = useState('streets');
+	return (
+		<AtlMenuButton
+			icon="map"
+			label={
+				<>
+					<span className="semibold">Map style:</span> {style}
+				</>
+			}
+		>
+			<AtlMenuRadioGroup value={style} onValueChange={setStyle}>
+				<AtlMenuRadioItem value="streets" label="Streets" />
+				<AtlMenuRadioItem value="satellite" label="Satellite" />
+				<AtlMenuRadioItem value="terrain" label="Terrain" />
+				<AtlMenuRadioItem value="transit" label="Transit" disabled />
+			</AtlMenuRadioGroup>
+		</AtlMenuButton>
+	);
+}
+
+export function RadioItemsDemo() {
+	return (
+		<DemoFrame code={`
+import { AtlMenuButton, AtlMenuRadioGroup, AtlMenuRadioItem } from '@design-atlas/react';
+
+const [style, setStyle] = useState('streets');
+
+<AtlMenuButton
+	icon="map"
+	label={<><span className="semibold">Map style:</span> {style}</>}
+>
+	<AtlMenuRadioGroup value={style} onValueChange={setStyle}>
+		<AtlMenuRadioItem value="streets" label="Streets" />
+		<AtlMenuRadioItem value="satellite" label="Satellite" />
+		<AtlMenuRadioItem value="terrain" label="Terrain" />
+		<AtlMenuRadioItem value="transit" label="Transit" disabled />
+	</AtlMenuRadioGroup>
+</AtlMenuButton>
+`}>
+			<RadioItemsPreview />
+		</DemoFrame>
+	);
+}
 
 function BasicPreview() {
 	return (

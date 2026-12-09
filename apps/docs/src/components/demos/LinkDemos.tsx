@@ -86,6 +86,26 @@ export function ExternalDemo() {
 	);
 }
 
+function IconPreview() {
+	return (
+		<div style={row}>
+			<AtlLink href="#" icon="map" iconPosition="start">Open the map</AtlLink>
+			<AtlLink href="#" icon="arrow_forward">Next step</AtlLink>
+		</div>
+	);
+}
+
+export function IconDemo() {
+	return (
+		<DemoFrame code={`
+<AtlLink href="/map" icon="map" iconPosition="start">Open the map</AtlLink>
+<AtlLink href="/next" icon="arrow_forward">Next step</AtlLink>
+`}>
+			<IconPreview />
+		</DemoFrame>
+	);
+}
+
 export function SizesDemo() {
 	return (
 		<DemoFrame code={`
