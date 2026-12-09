@@ -177,8 +177,6 @@ export default defineConfig({
 							collapsed: true,
 							items: [
 								{ label: 'Accordion', slug: 'components/demos/accordion' },
-								{ label: 'Container', slug: 'components/demos/container' },
-								{ label: 'HR', slug: 'components/demos/hr' },
 								{ label: 'Truncate', slug: 'components/demos/truncate' },
 							],
 						},
