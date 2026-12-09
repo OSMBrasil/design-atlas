@@ -539,15 +539,15 @@ h1#_top,
 	padding-top: 0;
 }
 
-/* The 404 page fills the space under the header: drop the panel and footer spacing around it. */
-.main-pane main:has(.atl-not-found) {
+/* Error pages (404, 502) fill the space under the header: drop the panel and footer spacing around it. */
+.main-pane main:has(.atl-error-page) {
 	padding-bottom: 0;
 
 	.content-panel {
 		padding: 0;
 	}
 
-	.content-panel:not(:has(.atl-not-found)),
+	.content-panel:not(:has(.atl-error-page)),
 	footer {
 		display: none;
 	}
@@ -557,8 +557,8 @@ h1#_top,
 	}
 }
 
-/* 404 page (Figma: Error pages, node 4006:529), on the surface background. */
-.sl-markdown-content .atl-not-found {
+/* Error pages (Figma: Error pages, nodes 4006:529 and 4006:494), on the surface background. */
+.sl-markdown-content .atl-error-page {
 	margin: 0;
 	display: flex;
 	align-items: center;

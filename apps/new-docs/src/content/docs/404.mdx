@@ -5,6 +5,6 @@ editUrl: false
 pagefind: false
 ---
 
-import NotFound from '~/components/error/NotFound';
+import ErrorPage from '~/components/error/ErrorPage';
 
-<NotFound client:load />
+<ErrorPage status={404} client:load />
