@@ -48,7 +48,7 @@ export const LongPagination: Story = {
 		await userEvent.keyboard("{Enter}");
 		const menu = await screen.findByRole("menu");
 		const items = await waitFor(() => {
-			const found = menu.querySelectorAll("button");
+			const found = menu.querySelectorAll('[role="menuitem"]');
 			expect(found.length).toBe(8);
 			return found;
 		});

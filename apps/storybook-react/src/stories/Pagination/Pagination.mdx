@@ -78,7 +78,7 @@ Pass `page` and update it in `onPageChange`. The component clamps `page` between
 - The root is a `<nav>` landmark named by `aria-label` (`"Pagination"` by default).
 - The current page has `aria-current="page"`; it is also shown by color and fill, not color alone.
 - Page buttons are named by `pageLabel` ("Page 3"), previous and next buttons by `previousLabel` and `nextLabel`.
-- The ellipsis is a `<button>` with `aria-haspopup="menu"` and `aria-expanded`, named by `hiddenPagesLabel`. The menu has `role="menu"` from Radix, with roving focus and type-ahead.
+- The ellipsis is a `<button>` with `aria-haspopup="menu"` and `aria-expanded`, named by `hiddenPagesLabel`. The menu uses `role="menu"` and `role="menuitem"`, with roving focus and type-ahead from Radix.
 - Previous and next buttons use the native `disabled` on the first and last page.
 - Icons use logical layout, but the chevrons are not mirrored in right-to-left pages.
 
@@ -87,7 +87,6 @@ Pass `page` and update it in `onPageChange`. The component clamps `page` between
 - Buttons are 28×36px, below the 48×48px touch target.
 - The previous and next chevrons point the same way in right-to-left pages.
 - The menu items show only the number; their label comes from `pageLabel`.
-- The menu items render as buttons without `role="menuitem"`: `AtlMenuItem` passes `role={undefined}` inside dropdowns, which overrides the role Radix sets. This comes from `AtlMenu`.
 - The menu portal renders into `document.body`; there is no prop to choose another container.
 - There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
 
