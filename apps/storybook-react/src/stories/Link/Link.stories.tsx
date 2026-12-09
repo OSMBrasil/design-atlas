@@ -4,6 +4,7 @@ import { AtlLink } from "@atlas/Link";
 const meta: Meta<typeof AtlLink> = {
 	title: "Components/Link",
 	component: AtlLink,
+	tags: ["!autodocs"],
 	args: {
 		href: "https://github.com/OSMBrasil/design-atlas",
 		children: "Design Atlas",
