@@ -1,0 +1,41 @@
+/* AtlTruncate */
+.atl-truncate {
+	min-width: 0;
+	max-width: 100%;
+
+	> .text {
+		display: block;
+		max-width: 100%;
+
+		&:focus-visible {
+			outline: var(--border-width-2) solid var(--border-color-focus);
+			outline-offset: var(--border-width-2);
+		}
+
+		&.clamp-end {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		&.clamp-front {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			direction: rtl;
+			text-align: left;
+		}
+
+		&.clamp-lines {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+
+	> .toggle {
+		display: block;
+		margin-block-start: var(--spacing-4);
+	}
+}

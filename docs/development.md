@@ -25,7 +25,7 @@ pnpm run smoke:all
 
 ```bash
 # Work on packages
-cd packages/react  # or svelte/tokens
+cd packages/react  # or css/tokens
 # Make changes...
 
 # Build and test
@@ -39,13 +39,22 @@ pnpm run smoke:all
 ## Package Structure
 
 - `packages/react` - React components
-- `packages/svelte` - Svelte components  
 - `packages/tokens` - Design tokens
 - `apps/docs` - Documentation site
-- `apps/svelte-demo` - Svelte demo app
+- `apps/storybook-react` - Storybook for the React components
 
 ## Scripts
 
 - `pnpm -r build` - build all packages
 - `pnpm run smoke:all` - run smoke tests
 - `pnpm changeset` - create changeset for release
+
+## Naming Convention
+
+All packages, components, styles, and documentation in Design Atlas follow a strict naming convention:
+
+1. **React Components:** PascalCase with the `Atl` prefix — e.g., `AtlButton`, `AtlAlert`, `AtlTextInput`, `AtlContainer`.
+   - Props/interfaces follow the same prefix — e.g., `AtlButtonProps`.
+2. **CSS Classes:** kebab-case with the `.atl-` prefix — e.g., `.atl-button`, `.atl-alert`, `.atl-field`.
+   - Inside a component, scope styles under the root `.atl-<component>` class with native CSS nesting and short child/modifier classes (`> .control`, `> .label-text`, `&.sm`, `&.disabled`). Do not repeat BEM prefixes (`.atl-*__*`, `.atl-*--*`).
+3. **Web Components (Custom Elements, future/target):** kebab-case tag names with the `atl-` prefix — e.g., `<atl-button>`, `<atl-alert>`.

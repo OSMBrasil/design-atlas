@@ -11,9 +11,13 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./index.css": "./dist/index.css",
+    "./package.json": "./package.json"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
     "dist",
     "README.md",
@@ -28,7 +32,8 @@
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts --sourcemap",
     "clean": "rimraf dist",
-    "prepack": "pnpm build"
+    "prepack": "pnpm build",
+    "test": "node --test tests/*.test.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -39,9 +44,9 @@
     "@types/react-dom": "^18.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "typescript": "^5.0.0",
+    "rimraf": "^5.0.0",
     "tsup": "^8.0.0",
-    "rimraf": "^5.0.0"
+    "typescript": "^5.0.0"
   },
   "keywords": [
     "react",
@@ -55,5 +60,14 @@
     "type": "git",
     "url": "git+https://github.com/OSMBrasil/design-atlas.git",
     "directory": "packages/react"
+  },
+  "homepage": "https://github.com/OSMBrasil/design-atlas/tree/main/packages/react#readme",
+  "bugs": {
+    "url": "https://github.com/OSMBrasil/design-atlas/issues"
+  },
+  "dependencies": {
+    "@design-atlas/i18n": "workspace:*",
+    "@design-atlas/ms-icons": "workspace:*",
+    "radix-ui": "^1.8.1"
   }
 }

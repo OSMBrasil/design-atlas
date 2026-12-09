@@ -1,0 +1,62 @@
+/* AtlTooltip */
+.atl-tooltip {
+	position: relative;
+	display: inline-block;
+
+	> .trigger {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: var(--cursor-pointer);
+		border-radius: var(--border-radius-4);
+
+		&:focus-visible {
+			outline: 2px solid var(--border-color-focus);
+			outline-offset: 2px;
+		}
+
+		&.definition {
+			padding: 0;
+			border: none;
+			border-block-end: 1px dotted var(--border-color-base);
+			border-radius: 0;
+			background: transparent;
+			color: inherit;
+			font: inherit;
+		}
+
+		&.icon {
+			padding: var(--spacing-4);
+			border: none;
+			background: transparent;
+			color: var(--color-base);
+
+			&:hover:not(:disabled) {
+				background-color: var(--bgn-surface-hover);
+			}
+
+			&:disabled {
+				opacity: var(--opacity-50);
+				cursor: var(--cursor-not-allowed);
+			}
+		}
+	}
+}
+
+/* Portaled Radix Tooltip Content */
+.atl-tooltip-content {
+	z-index: 1000;
+	width: max-content;
+	max-width: var(--dimension-240);
+	padding: var(--spacing-8) var(--spacing-4);
+	background-color: var(--color-base);
+	color: var(--color-inverse);
+	font-size: var(--font-size-12);
+	font-weight: var(--font-weight-regular);
+	line-height: var(--line-height-paragraph);
+	white-space: normal;
+	word-wrap: break-word;
+	border-radius: var(--border-radius-4);
+	opacity: var(--opacity-100);
+	pointer-events: auto;
+}

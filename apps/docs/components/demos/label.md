@@ -111,7 +111,6 @@ This component outputs a different HTML element depending on whether it is a lab
 | `visuallyHidden` | Visually hides the label text but keeps it accessible for screen readers.<br> The `description` is also hidden when this is `true`. | `boolean`        | `false`     |
 | `isLegend`       | Renders a `<legend>` element instead of a `<label>` when `true`. <br> Required when the label is inside a `<fieldset>`.              | `boolean`        | `false`     |
 | `disabled`       | Indicates that the associated input is disabled. Updates the label style accordingly.                                                 | `boolean`        | `false`     |
-| `required`       | Marks the input or field as required visually.                                                                                        | `boolean`        | `false`     |
 | `description`    | Short descriptive text that appears below the label.                                                                                  | `string`         | `''`        |
 | `inputId`        | The ID of the input/control this label is associated with. Sets the `for` attribute on `<label>`. Not used when `isLegend` is `true`. | `string`         | `''`        |
 | `descriptionId`  | The ID of the description text.<br>Used to link with `aria-describedby` for accessibility purposes on the input/control.              | `string`         | `''`        |

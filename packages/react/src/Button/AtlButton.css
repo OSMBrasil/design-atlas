@@ -1,0 +1,158 @@
+/* AtlButton */
+.atl-button {
+	/* Tone palette: filled background, its hover/active steps, and the ink
+	   used by outline and ghost variants. */
+	--_fill: var(--bgn-accent);
+	--_fill-hover: var(--bgn-accent-hover);
+	--_fill-active: var(--bgn-accent-active);
+	--_ink: var(--color-accent);
+	--_ink-hover: var(--color-accent-hover);
+	--_on-fill: var(--color-inverse);
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: fit-content;
+	min-height: var(--dimension-40);
+	flex-shrink: 0;
+	gap: var(--spacing-8);
+	padding-block: 0;
+	padding-inline: var(--spacing-20);
+	border: var(--border-width-1) solid transparent;
+	border-radius: var(--border-radius-4);
+	background-color: var(--_fill);
+	color: var(--_on-fill);
+	font-size: var(--font-size-16);
+	font-weight: var(--font-weight-regular);
+	line-height: 1;
+	text-decoration: var(--text-decoration-none);
+	cursor: var(--cursor-pointer);
+
+	>.label-text {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	&:focus-visible {
+		outline: var(--border-width-2) solid var(--border-color-focus);
+		outline-offset: var(--border-width-2);
+	}
+
+	/* Tones */
+	&.neutral {
+		--_fill: light-dark(var(--gray-500), var(--gray-300));
+		--_fill-hover: light-dark(var(--gray-600), var(--gray-200));
+		--_fill-active: light-dark(var(--gray-700), var(--gray-100));
+		--_ink: var(--color-base);
+		--_ink-hover: var(--color-base-hover);
+	}
+
+	&.danger {
+		--_fill: var(--bgn-danger);
+		--_fill-hover: var(--bgn-danger-hover);
+		--_fill-active: var(--bgn-danger-active);
+		--_ink: light-dark(var(--red-600), var(--red-400));
+		--_ink-hover: light-dark(var(--red-700), var(--red-300));
+	}
+
+	/* Variants */
+	&.solid {
+		&:hover {
+			background-color: var(--_fill-hover);
+		}
+
+		&:active,
+		&[aria-pressed="true"] {
+			background-color: var(--_fill-active);
+		}
+	}
+
+	&.outline {
+		background-color: transparent;
+		border-color: var(--_fill);
+		color: var(--_ink);
+
+		&.neutral {
+			border-color: var(--border-color-base);
+
+			&:hover,
+			&:active {
+				background-color: var(--bgn-foreground);
+				color: var(--color-base-hover);
+			}
+		}
+
+		&:hover,
+		&:active {
+			background-color: var(--_fill);
+			border-color: var(--_fill);
+			color: var(--_on-fill);
+		}
+	}
+
+	&.ghost {
+		background-color: transparent;
+		color: var(--_ink);
+		font-weight: var(--font-weight-semibold);
+
+		&:hover,
+		&:active {
+			background-color: var(--bgn-surface-hover);
+			color: var(--_ink-hover);
+		}
+	}
+
+	/* Sizes */
+	&.sm {
+		min-height: var(--dimension-32);
+		padding-inline: var(--spacing-12);
+		font-size: 0.875rem;
+		/* no 14px font-size token yet */
+	}
+
+	&.lg {
+		min-height: var(--dimension-48);
+		padding-inline: var(--spacing-32);
+	}
+
+	/* Icons */
+	&.icon-start {
+		padding-inline-start: calc(var(--spacing-20) - var(--spacing-4));
+	}
+
+	&.icon-end {
+		padding-inline-end: calc(var(--spacing-20) - var(--spacing-4));
+	}
+
+	&.icon-only {
+		width: var(--dimension-40);
+		padding-inline: 0;
+
+		&.sm {
+			width: var(--dimension-32);
+		}
+
+		&.lg {
+			width: var(--dimension-48);
+		}
+	}
+
+	/* Disabled */
+	&:disabled,
+	&.disabled {
+		background-color: var(--bgn-disable);
+		border-color: transparent;
+		color: var(--color-disable);
+		cursor: var(--cursor-not-allowed);
+		pointer-events: none;
+
+		&.outline {
+			background-color: transparent;
+			border-color: var(--border-color-disable);
+		}
+
+		&.ghost {
+			background-color: transparent;
+		}
+	}
+}

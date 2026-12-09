@@ -1,0 +1,11 @@
+.atl-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	vertical-align: middle;
+}
+
+[dir="rtl"] .atl-icon--mirror {
+	transform: scaleX(-1);
+}

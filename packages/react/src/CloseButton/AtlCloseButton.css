@@ -1,0 +1,36 @@
+/* AtlCloseButton */
+.atl-close-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--size-24, 24px);
+	height: var(--size-24, 24px);
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: var(--border-radius-32, 32px);
+	background-color: transparent;
+	color: var(--color-base);
+	cursor: var(--cursor-pointer, pointer);
+	flex-shrink: 0;
+	transition: background-color 0.15s ease;
+
+	&:hover {
+		background-color: light-dark(
+			rgba(0, 0, 0, 0.1),
+			rgba(255, 255, 255, 0.12)
+		);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--border-color-focus);
+		outline-offset: 2px;
+	}
+
+	&:disabled,
+	&.disabled {
+		opacity: var(--opacity-50, 0.5);
+		cursor: var(--cursor-not-allowed, not-allowed);
+		pointer-events: none;
+	}
+}

@@ -1,0 +1,96 @@
+import React, { useState } from "react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import {
+	AtlSelect,
+	AtlSelectGroup,
+	AtlSelectItem,
+	AtlSelectLabel,
+	AtlSelectSeparator,
+} from "@atlas/Select";
+
+const meta = {
+	title: "Components/Select",
+	component: AtlSelect,
+	tags: ["autodocs"],
+	args: {
+		label: "Country",
+		description: "Select your primary region.",
+		placeholder: "Select an option",
+		variant: "default",
+		disabled: false,
+		error: false,
+		errorText: "",
+		options: ["Brazil", "Portugal", "Spain", "United States"],
+	},
+	argTypes: {
+		variant: {
+			control: "inline-radio",
+			options: ["default", "active", "icon"],
+		},
+	},
+} satisfies Meta<typeof AtlSelect>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const BasicUsage: Story = {};
+
+export const WithIcon: Story = {
+	args: {
+		label: "Assignee",
+		description: "",
+		icon: "person",
+		placeholder: "Select a member",
+		options: ["Ada Lovelace", "Grace Hopper", "Alan Turing"],
+	},
+};
+
+export const ControlledWithGroups: Story = {
+	render: () => {
+		const [value, setValue] = useState("br");
+		return (
+			<div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+				<AtlSelect
+					label="Region"
+					value={value}
+					onValueChange={setValue}
+					placeholder="Choose a region"
+				>
+					<AtlSelectGroup>
+						<AtlSelectLabel>Americas</AtlSelectLabel>
+						<AtlSelectItem value="br">Brazil</AtlSelectItem>
+						<AtlSelectItem value="us">United States</AtlSelectItem>
+					</AtlSelectGroup>
+					<AtlSelectSeparator />
+					<AtlSelectGroup>
+						<AtlSelectLabel>Europe</AtlSelectLabel>
+						<AtlSelectItem value="pt">Portugal</AtlSelectItem>
+						<AtlSelectItem value="es">Spain</AtlSelectItem>
+					</AtlSelectGroup>
+				</AtlSelect>
+				<p style={{ margin: 0, fontSize: "0.875rem" }}>
+					Selected value: <strong>{value}</strong>
+				</p>
+			</div>
+		);
+	},
+};
+
+export const error: Story = {
+	args: {
+		label: "Role",
+		description: "",
+		error: true,
+		errorText: "Please select a role.",
+		options: ["Admin", "Editor", "Viewer"],
+	},
+};
+
+export const Disabled: Story = {
+	args: {
+		label: "Plan",
+		defaultValue: "Pro",
+		disabled: true,
+		options: ["Free", "Pro", "Enterprise"],
+	},
+};

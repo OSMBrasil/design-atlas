@@ -1,0 +1,112 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as CheckboxStories from "./Checkbox.stories";
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+## Overview
+
+The Checkbox (`AtlCheckbox`) lets users toggle an option on or off, or cycle through a tri-state value (`false | "indeterminate" | true`). Built on `radix-ui` `Checkbox` using Design Atlas tokens.
+
+<Canvas of={CheckboxStories.BasicUsage} />
+
+<Controls of={CheckboxStories.BasicUsage} />
+
+## Examples
+
+### Checked
+
+<Canvas of={CheckboxStories.Checked} />
+
+### Indeterminate
+
+Set `defaultChecked="indeterminate"` (or controlled `checked="indeterminate"`) to start the checkbox in a mixed state. Combined with `tristate`, the mixed state stays part of the click cycle: `unchecked → indeterminate → checked → unchecked`.
+
+<Canvas of={CheckboxStories.Indeterminate} />
+
+### Tristate
+
+<Canvas of={CheckboxStories.Tristate} />
+
+### With Description
+
+<Canvas of={CheckboxStories.WithDescription} />
+
+### Disabled
+
+<Canvas of={CheckboxStories.Disabled} />
+
+### Readonly
+
+Focusable read-only guard (`aria-readonly="true"`) that blocks pointer and keyboard toggles.
+
+<Canvas of={CheckboxStories.Readonly} />
+
+### Error
+
+<Canvas of={CheckboxStories.Error} />
+
+### Disabled + Error
+
+<Canvas of={CheckboxStories.DisabledAndError} />
+
+### Hidden Label
+
+<Canvas of={CheckboxStories.HiddenLabel} />
+
+### Checkbox Group
+
+Group related checkboxes with `AtlCheckboxGroup` and a semantic `<AtlLabel isLegend />` inside a `<fieldset>`.
+
+<Canvas of={CheckboxStories.CheckboxGroup} />
+
+## Technical implementation
+
+### Events
+
+| Component | Event (Callback Prop) | Payload | Description |
+| --- | --- | --- | --- |
+| `AtlCheckbox` | `onCheckedChange` | `(checked: CheckedState) => void` | Called whenever the checked state changes (`true \| false \| "indeterminate"`). |
+| `AtlCheckboxGroup` | `onSelectedChange` | `(selected: string[]) => void` | Called with the updated array of selected values when any option toggles. |
+
+### Props
+
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlCheckbox` | `checked` | `boolean \| "indeterminate"` | `undefined` | Controlled checked state. |
+| `AtlCheckbox` | `defaultChecked` | `boolean \| "indeterminate"` | `false` | Initial uncontrolled state. |
+| `AtlCheckbox` | `tristate` | `boolean` | `false` | Enables 3-state cycling on click: `false → "indeterminate" → true → false`. |
+| `AtlCheckbox` | `disabled` | `boolean` | `false` | Disables pointer and keyboard interaction. |
+| `AtlCheckbox` | `readonly` | `boolean` | `false` | Focusable read-only state (`aria-readonly="true"`). |
+| `AtlCheckbox` | `required` | `boolean` | `false` | Marks the checkbox as required. |
+| `AtlCheckbox` | `invalid` | `boolean` | `false` | Applies error styling and `aria-invalid="true"`. |
+| `AtlCheckbox` | `invalidText` | `string` | `""` | Inline validation message announced via `aria-live="polite"`. |
+| `AtlCheckbox` | `label` | `string` | `""` | Plain-text label fallback when `children` is not provided. |
+| `AtlCheckbox` | `children` | `React.ReactNode` | `undefined` | Custom label content inside `<label>`. |
+| `AtlCheckbox` | `description` | `React.ReactNode` | `undefined` | Helper description below the checkbox. |
+| `AtlCheckbox` | `hideLabel` | `boolean` | `false` | Visually hides the `<label>` with `.sr-only`. |
+| `AtlCheckbox` | `id` | `string` | auto-generated | Unique ID linking the checkbox control and `<label>`. |
+| `AtlCheckbox` | `name` | `string` | `undefined` | Native `name` attribute for form submission. |
+| `AtlCheckbox` | `value` | `string` | `"on"` | Native form value when checked. |
+| `AtlCheckboxGroup` | `selected` | `string[]` | `undefined` | Controlled array of selected option values. |
+| `AtlCheckboxGroup` | `defaultSelected` | `string[]` | `[]` | Initial selected option values when uncontrolled. |
+| `AtlCheckboxGroup` | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Layout direction of the checkbox options. |
+| `AtlCheckboxGroup` | `disabled` | `boolean` | `false` | Disables all checkboxes in the group. |
+| `AtlCheckboxGroup` | `readonly` | `boolean` | `false` | Makes all checkboxes in the group read-only. |
+| `AtlCheckboxGroup` | `invalid` | `boolean` | `false` | Propagates invalid state to all checkboxes in the group. |
+| `AtlCheckboxGroup` | `name` | `string` | `undefined` | Shared `name` attribute propagated to child checkboxes. |
+
+## Keyboard Navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the checkbox. |
+| `Space` | Toggles the checked state (blocked when `disabled` or `readonly`). |
+
+## Accessibility
+
+- Uses `radix-ui` `Checkbox.Root` with `role="checkbox"` and `aria-checked` (`true`, `false`, or `mixed`).
+- Sets `aria-invalid="true"` when `invalid` is active and links `description` and `invalidText` via `aria-describedby`.
+- Announces validation messages in a polite live region (`aria-live="polite"`).
+- Sets `aria-readonly="true"` when `readonly` is enabled while keeping the control focusable.

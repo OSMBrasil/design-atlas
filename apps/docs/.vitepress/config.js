@@ -178,6 +178,7 @@ export default {
             { text: 'TextInput', link: '/components/demos/textinput' },
             { text: 'ToggleSwitch', link: '/components/demos/toggleswitch' },
             { text: 'Tooltip', link: '/components/demos/tooltip' },
+            { text: 'Truncate', link: '/components/demos/truncate' },
           ]
         }
       ],

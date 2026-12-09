@@ -1,0 +1,99 @@
+import React from "react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import {
+	AtlMenu,
+	AtlMenuItem,
+	AtlMenuDivider,
+	AtlMenuSub,
+	AtlMenuButton,
+} from "@atlas/Menu";
+
+const meta = {
+	title: "Components/Menu",
+	component: AtlMenuButton,
+	tags: ["autodocs"],
+	args: {
+		label: "Actions",
+		iconOnly: false,
+		disabled: false,
+		align: "start",
+		direction: "bottom",
+	},
+	argTypes: {
+		align: {
+			control: "inline-radio",
+			options: ["start", "end"],
+		},
+		direction: {
+			control: "inline-radio",
+			options: ["bottom", "top"],
+		},
+	},
+} satisfies Meta<typeof AtlMenuButton>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const MenuButton: Story = {
+	render: (args) => (
+		<AtlMenuButton {...args}>
+			<AtlMenuItem icon="edit" shortcut="Ctrl+E" label="Edit" />
+			<AtlMenuItem icon="content_copy" shortcut="Ctrl+D" label="Duplicate" />
+			<AtlMenuItem icon="notifications" badgeNumber={12} label="Notifications" />
+			<AtlMenuSub icon="settings" label="Preferences">
+				<AtlMenuItem icon="map" label="Map style" />
+				<AtlMenuItem icon="layers" label="Default layers" />
+				<AtlMenuDivider />
+				<AtlMenuItem icon="language" label="Language" />
+			</AtlMenuSub>
+			<AtlMenuDivider />
+			<AtlMenuItem icon="delete" danger label="Delete" />
+		</AtlMenuButton>
+	),
+};
+
+export const OverflowMenu: Story = {
+	render: () => (
+		<AtlMenuButton iconOnly icon="more_vert" aria-label="More options">
+			<AtlMenuItem icon="share" label="Share" />
+			<AtlMenuItem icon="download" label="Export GeoJSON" />
+			<AtlMenuDivider />
+			<AtlMenuItem icon="delete" danger label="Remove layer" />
+		</AtlMenuButton>
+	),
+};
+
+export const ComboButton: Story = {
+	render: () => (
+		<AtlMenuButton
+			label="Save"
+			icon="save"
+			onAction={() => {
+				/* primary save action */
+			}}
+		>
+			<AtlMenuItem label="Save as draft" shortcut="Ctrl+Shift+S" />
+			<AtlMenuItem label="Save and publish" />
+			<AtlMenuDivider />
+			<AtlMenuItem label="Discard changes" danger />
+		</AtlMenuButton>
+	),
+};
+
+export const StandaloneMenu: Story = {
+	render: () => (
+		<AtlMenu>
+			<AtlMenuItem icon="map" label="Map view" />
+			<AtlMenuItem icon="layers" badgeNumber={120} label="Layers" />
+			<AtlMenuItem icon="history" disabled label="History (unavailable)" />
+			<AtlMenuDivider />
+			<AtlMenuItem
+				icon="open_in_new"
+				href="https://www.openstreetmap.org"
+				target="_blank"
+				rel="noopener noreferrer"
+				label="OpenStreetMap"
+			/>
+		</AtlMenu>
+	),
+};
