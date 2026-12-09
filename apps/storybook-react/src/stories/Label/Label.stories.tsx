@@ -4,6 +4,7 @@ import { AtlLabel } from "@atlas/Label";
 const meta: Meta<typeof AtlLabel> = {
 	title: "Components/Label",
 	component: AtlLabel,
+	tags: ["!autodocs"],
 	args: {
 		label: "Username",
 		htmlFor: "username-input",
