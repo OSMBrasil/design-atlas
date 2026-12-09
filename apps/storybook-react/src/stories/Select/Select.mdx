@@ -33,6 +33,12 @@ A Select and a Radio group can edit the same value. The Select saves space when 
 
 <Canvas of={SelectStories.WithRadio} />
 
+### With AtlMenuRadioGroup
+
+When the choice is a setting and not a form field, `AtlMenuButton` with `AtlMenuRadioGroup` and `AtlMenuRadioItem` works like a Select: the picked item shows a check icon, the group reports it in `onValueChange`, and a disabled item is skipped. Put the current choice in the button label. It does not submit with a form, so use `AtlSelect` for form fields.
+
+<Canvas of={SelectStories.WithMenuRadioGroup} />
+
 ### Error
 
 `error` marks the trigger as invalid (`aria-invalid="true"`) and `errorText` shows the message below it.
