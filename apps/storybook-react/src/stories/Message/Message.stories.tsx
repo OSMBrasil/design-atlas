@@ -17,6 +17,7 @@ const meta = {
 		fadeIn: false,
 	},
 	argTypes: {
+		icon: { control: "select" },
 		kind: {
 			control: "inline-radio",
 			options: ["neutral", "info", "success", "warning", "error"],

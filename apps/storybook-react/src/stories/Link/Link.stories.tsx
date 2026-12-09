@@ -14,6 +14,7 @@ const meta: Meta<typeof AtlLink> = {
 		leftIcon: false,
 	},
 	argTypes: {
+		icon: { control: "select" },
 		variant: {
 			control: "inline-radio",
 			options: ["underline", "basic"],

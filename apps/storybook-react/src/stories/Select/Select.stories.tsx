@@ -23,6 +23,7 @@ const meta = {
 		options: ["Brazil", "Portugal", "Spain", "United States"],
 	},
 	argTypes: {
+		icon: { control: "select" },
 		variant: {
 			control: "inline-radio",
 			options: ["default", "active", "icon"],

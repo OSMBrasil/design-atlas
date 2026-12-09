@@ -92,8 +92,14 @@ const preview: Preview = {
     (context) => {
       const result: Record<string, unknown> = {};
       for (const [name, argType] of Object.entries(context.argTypes)) {
-        if (name !== "icon" && !/Icon$/.test(name)) continue;
-        if ((argType as { table?: { disable?: boolean } }).table?.disable) continue;
+        if (!/^(icon|icon(Left|Right)|\w+Icon)$/.test(name)) continue;
+        const { table, control } = argType as {
+          table?: { disable?: boolean };
+          control?: { type?: string } | string | false;
+        };
+        if (table?.disable) continue;
+        // Props such as Link's boolean `leftIcon` keep their own control.
+        if ((typeof control === "string" ? control : control && control.type) === "boolean") continue;
         result[name] = {
           ...argType,
           control: { type: "select" },

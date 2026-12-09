@@ -19,6 +19,7 @@ const meta = {
 		status: "default",
 	},
 	argTypes: {
+		labelIcon: { control: "select" },
 		status: {
 			control: "inline-radio",
 			options: ["default", "error", "warning", "success"],

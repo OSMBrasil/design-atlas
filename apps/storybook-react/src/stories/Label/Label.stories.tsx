@@ -14,6 +14,7 @@ const meta: Meta<typeof AtlLabel> = {
 		description: "",
 	},
 	argTypes: {
+		icon: { control: "select" },
 		label: { control: "text", table: { category: "Content" } },
 		description: { control: "text", table: { category: "Content" } },
 		optional: { control: "boolean", table: { category: "Content" } },

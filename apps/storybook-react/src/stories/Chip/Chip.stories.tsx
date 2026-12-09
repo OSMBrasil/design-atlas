@@ -14,6 +14,8 @@ const meta = {
 		disabled: false,
 	},
 	argTypes: {
+		iconLeft: { control: "select" },
+		iconRight: { control: "select" },
 		kind: {
 			control: "inline-radio",
 			options: ["default", "selected", "info", "success", "warning", "error"],

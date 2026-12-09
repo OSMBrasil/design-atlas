@@ -15,6 +15,7 @@ const meta = {
 		children: "Hover or focus me",
 	},
 	argTypes: {
+		icon: { control: "select" },
 		direction: {
 			control: "select",
 			options: [
