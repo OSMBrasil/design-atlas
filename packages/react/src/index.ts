@@ -39,6 +39,8 @@ export { AtlChip } from "./Chip";
 export type { AtlChipProps, AtlChipKind } from "./Chip";
 export { AtlCloseButton } from "./CloseButton";
 export type { AtlCloseButtonProps } from "./CloseButton";
+export { AtlDialog } from "./Dialog";
+export type { AtlDialogProps, AtlDialogAction } from "./Dialog";
 export { AtlCheckbox, AtlCheckboxGroup, getNextTristate } from "./Checkbox";
 export type {
 	AtlCheckboxProps,
