@@ -597,3 +597,16 @@ h1#_top,
 		}
 	}
 }
+
+/* Sidebar status chip (alpha components), styled like AtlChip kind="error". */
+.sidebar-content .sl-badge.atl-sidebar-chip {
+	height: var(--size-20);
+	padding: 2px var(--spacing-4);
+	border: var(--border-width-1) solid var(--border-color-error);
+	border-radius: 100px;
+	background-color: var(--bgn-error);
+	color: var(--color-error);
+	font-size: var(--font-size-12);
+	font-weight: var(--font-weight-regular);
+	line-height: 1.2;
+}
