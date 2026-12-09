@@ -117,11 +117,6 @@ const preview: Preview = {
     },
   ],
   parameters: {
-    options: {
-      storySort: {
-        method: "alphabetical",
-      },
-    },
     docs: {
       theme: prefersDark ? themes.dark : themes.light,
       page: DocsPage,
