@@ -5,7 +5,7 @@ import { AtlChip } from "@atlas/Chip";
 const meta = {
 	title: "Components/Chip",
 	component: AtlChip,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		kind: "default",
 		label: "Tags",
@@ -14,6 +14,8 @@ const meta = {
 		disabled: false,
 	},
 	argTypes: {
+		startIcon: { control: "select" },
+		endIcon: { control: "select" },
 		kind: {
 			control: "inline-radio",
 			options: ["default", "selected", "info", "success", "warning", "error"],
@@ -44,10 +46,10 @@ export const AllKinds: Story = {
 export const WithIcons: Story = {
 	render: () => (
 		<div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-			<AtlChip iconLeft="map" label="Map" />
-			<AtlChip kind="selected" iconLeft="layers" removable label="Layers" />
-			<AtlChip kind="info" iconLeft="info" label="Info" />
-			<AtlChip kind="success" iconRight="check" label="Verified" />
+			<AtlChip startIcon="map" label="Map" />
+			<AtlChip kind="selected" startIcon="layers" removable label="Layers" />
+			<AtlChip kind="info" startIcon="info" label="Info" />
+			<AtlChip kind="success" endIcon="check" label="Verified" />
 		</div>
 	),
 };

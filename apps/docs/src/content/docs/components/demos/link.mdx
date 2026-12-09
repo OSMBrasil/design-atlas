@@ -56,6 +56,15 @@ Text that describes where the link goes, as clearly as possible.
 <DoDont kind="do">Use `external` for every link to another website.</DoDont>
 <DoDont kind="dont">Avoid replacing the external icon with another icon.</DoDont>
 
+### With icon
+
+Add an icon from `@design-atlas/ms-icons` with `icon`. It sits after the text by default; use `iconPosition="start"` to place it before. The icon is decorative, so the link text must still name the destination.
+
+<D.IconDemo client:visible />
+
+<DoDont kind="do">Use an icon that supports the link text, such as an arrow for the next step.</DoDont>
+<DoDont kind="dont">Avoid links with an icon and no text.</DoDont>
+
 ### Sizes
 
 <D.SizesDemo client:visible />
@@ -73,13 +82,13 @@ import { AtlLink } from '@design-atlas/react';
 | Prop | Type | Default | Description |
 | :---- | :---- | :---- | :---- |
 | `href` | `string` | | Link destination. |
-| `variant` | `"underline" \| "basic"` | `"underline"` | Always underlined, or only on hover and focus. |
+| `kind` | `"underline" \| "basic"` | `"underline"` | Always underlined, or only on hover and focus. |
 | `size` | `"md" \| "sm"` | `"md"` | Text size. |
 | `inline` | `boolean` | `false` | Flows with the surrounding text. |
 | `external` | `boolean` | `false` | Opens in a new tab with the external icon. |
 | `externalText` | `string` | `"(opens in a new tab)"` | Screen reader text for external links. |
-| `icon` | `string \| IconDefinition` | | Icon after the text (the external icon when `external`). |
-| `leftIcon` | `boolean` | `false` | Puts the icon before the text. |
+| `icon` | `string \| IconDefinition` | | Icon next to the text (the external icon when `external`). |
+| `iconPosition` | `"start" \| "end"` | `"end"` | Side of the icon. `"start"` follows the reading direction. |
 
 ## Keyboard navigation
 

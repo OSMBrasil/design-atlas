@@ -5,7 +5,7 @@ import { AtlTruncate } from "@atlas/Truncate";
 const meta = {
 	title: "Components/Truncate",
 	component: AtlTruncate,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		clamp: "end",
 		lines: 1,

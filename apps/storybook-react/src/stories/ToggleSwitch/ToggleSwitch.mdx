@@ -1,0 +1,127 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ToggleSwitchStories from "./ToggleSwitch.stories";
+
+<Meta of={ToggleSwitchStories} />
+
+# ToggleSwitch
+
+## Overview
+
+The ToggleSwitch (`AtlToggleSwitch`) turns a setting on or off, and the change applies at once, such as notifications or auto-save. It is built on the Radix UI Switch, which handles the `switch` role, the checked state and the keyboard. It includes its own label and description. For a choice that is only saved when a form is submitted, use `AtlCheckbox`. For an on/off button in a toolbar, use `AtlToggleButton`.
+
+<Canvas of={ToggleSwitchStories.BasicUsage} />
+
+<Controls of={ToggleSwitchStories.BasicUsage} />
+
+## Examples
+
+### Toggled on
+
+`defaultChecked` sets the first state when the switch is uncontrolled. The thumb moves to the end of the track and the track uses the accent color.
+
+<Canvas of={ToggleSwitchStories.ToggledOn} />
+
+### Controlled
+
+`checked` and `onCheckedChange` keep the state in your app, for example to save the setting as soon as it changes. With `name`, the switch also sends `"on"` or `"off"` with a form, through a hidden input.
+
+<Canvas of={ToggleSwitchStories.Controlled} />
+
+### Sizes
+
+`size` is `md` (default) or `sm`. Use `sm` in dense lists, such as a settings panel with many rows.
+
+<Canvas of={ToggleSwitchStories.Sizes} />
+
+### With state labels
+
+`labelA` is shown while the switch is off and `labelB` while it is on, next to the track. They are visual only (`aria-hidden="true"`): screen readers announce the state from the `switch` role. Keep them short, such as "Off" and "On".
+
+<Canvas of={ToggleSwitchStories.WithStateLabels} />
+
+### Disabled
+
+`disabled` turns off the switch. It cannot be focused or changed. Use the `description` to say why, as in this example.
+
+<Canvas of={ToggleSwitchStories.Disabled} />
+
+### Read only
+
+`readOnly` keeps the switch focusable and shows its state, but blocks the change. Use it for a setting the user can see but not edit, such as one locked by a policy.
+
+<Canvas of={ToggleSwitchStories.ReadOnly} />
+
+### Visually hidden label
+
+`hideLabel` (or its alias `visuallyHidden`) hides the label on screen and keeps it for screen readers. Use it only when the context makes the purpose clear, such as a column header in a table.
+
+<Canvas of={ToggleSwitchStories.VisuallyHiddenLabel} />
+
+### aria-label only
+
+Without `label`, pass `aria-label` to name the switch. No label element is rendered.
+
+<Canvas of={ToggleSwitchStories.AriaLabelOnly} />
+
+## Technical implementation
+
+### Events
+
+| Event | Type | Description |
+| --- | --- | --- |
+| `onCheckedChange` | `(checked: boolean) => void` | Called with the new state on each change. |
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | — | Controlled state. |
+| `defaultChecked` | `boolean` | `false` | Initial state when uncontrolled. |
+| `size` | `"md" \| "sm"` | `"md"` | Size of the track and thumb. |
+| `label` | `React.ReactNode` | — | Visible label. `children` takes precedence. |
+| `description` | `React.ReactNode` | — | Helper text, linked with `aria-describedby`. |
+| `labelA` | `React.ReactNode` | — | Visual text shown while off. |
+| `labelB` | `React.ReactNode` | — | Visual text shown while on. |
+| `hideLabel` | `boolean` | `false` | Hides the label visually and keeps it for screen readers. |
+| `visuallyHidden` | `boolean` | `false` | Alias of `hideLabel`. |
+| `disabled` | `boolean` | `false` | Turns off the switch. |
+| `readOnly` | `boolean` | `false` | Blocks changes but keeps focus (`aria-readonly="true"`). |
+| `name` | `string` | — | Form name. Sends `"on"` or `"off"` through a hidden input. |
+| `aria-label` | `string` | — | Name of the switch when there is no `label`. |
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the switch. |
+| `Space` | Switches the state. |
+| `Enter` | Switches the state. |
+
+## Accessibility
+
+- The switch is a `<button>` with `role="switch"` and `aria-checked`, so screen readers announce it as a switch that is on or off.
+- The label is linked to the switch, and a click on the label also switches it. Without a `label`, set `aria-label`.
+- `description` is linked with `aria-describedby`, so it is read with the switch.
+- `labelA` and `labelB` are hidden from assistive technology, so the state is not read twice.
+- The on state is shown by the position of the thumb and the track color, not by color alone.
+- `readOnly` sets `aria-readonly="true"` and blocks the change through script.
+- Focus is shown with an outline (`:focus-visible`) that uses the focus border color token.
+
+### Known limitations
+
+- `aria-readonly` is supported for the `switch` role, but some screen readers do not announce it. A read-only switch may sound editable.
+- The track is smaller than the 48 × 48 px touch target recommended in the Atlas style guide. The label extends the click area, but the hidden-label and `aria-label` versions have only the track.
+- The `Enter` key behavior comes from the native `<button>` and was not checked by hand.
+- Contrast of the off track, the disabled state and the state labels has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Switch role, label, description, checked, size, state labels, hidden input, disabled, read only, hidden label and `aria-label` | Automatic | Tested | `packages/react/tests/toggle-switch.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (controlled, sizes, state labels, read only) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, `Space`, `Enter`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |

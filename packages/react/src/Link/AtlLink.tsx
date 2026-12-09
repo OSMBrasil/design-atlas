@@ -3,7 +3,7 @@ import { openInNew, type IconDefinition } from "@design-atlas/ms-icons";
 import { AtlIcon } from "../Icon";
 import "./AtlLink.css";
 
-export type LinkVariant = "underline" | "basic";
+export type AtlLinkKind = "underline" | "basic";
 export type LinkSize = "md" | "sm";
 
 /**
@@ -23,12 +23,12 @@ export interface AtlLinkProps
 	 */
 	inline?: boolean;
 	/**
-	 * Visual underline variant.
+	 * Underline style: `"underline"` always shows it, `"basic"` only on hover and when active.
 	 * @default "underline"
 	 */
-	variant?: LinkVariant;
+	kind?: AtlLinkKind;
 	/**
-	 * Typography size variant.
+	 * Typography size.
 	 * @default "md"
 	 */
 	size?: LinkSize;
@@ -39,10 +39,11 @@ export interface AtlLinkProps
 	 */
 	icon?: IconDefinition | string | null;
 	/**
-	 * Places the icon before the link text instead of after.
-	 * @default false
+	 * Side of the icon relative to the link text. `"start"` follows the reading
+	 * direction, so it flips in RTL.
+	 * @default "end"
 	 */
-	leftIcon?: boolean;
+	iconPosition?: "start" | "end";
 	/**
 	 * Screen-reader suffix announced for external links.
 	 * @default "(opens in a new tab)"
@@ -56,10 +57,10 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 			href,
 			external = false,
 			inline = false,
-			variant = "underline",
+			kind = "underline",
 			size = "md",
 			icon = null,
-			leftIcon = false,
+			iconPosition = "end",
 			externalText = "(opens in a new tab)",
 			rel,
 			target,
@@ -75,7 +76,7 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 
 		const classes = [
 			"atl-link",
-			variant === "underline" ? "atl-link--underline" : "atl-link--basic",
+			kind === "underline" ? "atl-link--underline" : "atl-link--basic",
 			size === "sm" ? "atl-link--sm" : "atl-link--md",
 			inline ? "atl-link--inline" : "",
 			className,
@@ -92,7 +93,7 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 				target={resolvedTarget}
 				className={classes}
 			>
-				{resolvedIcon && leftIcon && (
+				{resolvedIcon && iconPosition === "start" && (
 					<span className="atl-link__icon" aria-hidden="true">
 						<AtlIcon icon={resolvedIcon} size="1em" />
 					</span>
@@ -104,7 +105,7 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 					<span className="atl-link__sr-only"> {externalText}</span>
 				)}
 
-				{resolvedIcon && !leftIcon && (
+				{resolvedIcon && iconPosition !== "start" && (
 					<span className="atl-link__icon" aria-hidden="true">
 						<AtlIcon icon={resolvedIcon} size="1em" />
 					</span>

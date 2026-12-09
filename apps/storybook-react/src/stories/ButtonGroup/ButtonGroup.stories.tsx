@@ -6,7 +6,7 @@ import { AtlButton } from "@atlas/Button";
 const meta = {
 	title: "Components/ButtonGroup",
 	component: AtlButtonGroup,
-	tags: ["!autodocs"],
+	tags: ["!autodocs", "alpha"],
 	args: { size: "md", attached: false, ariaLabel: "Form actions" },
 	argTypes: {
 		size: { control: "inline-radio", options: ["sm", "md", "lg"] },

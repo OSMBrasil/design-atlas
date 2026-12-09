@@ -7,7 +7,7 @@ import { AtlCheckbox, AtlCheckboxGroup } from "@atlas/Checkbox";
 const meta = {
 	title: "Components/Field",
 	component: AtlField,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		label: "Email address",
 		description: "We will only use this for account notifications.",

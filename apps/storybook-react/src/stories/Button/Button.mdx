@@ -17,33 +17,37 @@ The Button (`AtlButton`) triggers an action. Its look combines three independent
 
 ### Variants
 
-`solid` for the main action of a view, `outline` for secondary actions, `ghost` for low-emphasis actions.
+The `kind` prop sets the visual weight. Use `solid` for the main action of a view, `outline` for secondary actions and `ghost` for low-emphasis actions. Only one `solid` accent button per view keeps the main action clear.
 
 <Canvas of={ButtonStories.Variants} />
 
 ### Tones
 
-`accent` is the default. Use `neutral` for actions that should not draw attention, and `danger` for destructive actions.
+The `tone` prop sets the intent color and works with every `kind`. `accent` is the default. Use `neutral` for actions that should not draw attention, and `danger` for destructive actions. The last button in each row shows the `disabled` state.
 
 <Canvas of={ButtonStories.Tones} />
 
 ### Sizes
 
+The `size` prop sets the height: `sm` is 32 px, `md` is 40 px and `lg` is 48 px. Inside an `AtlButtonGroup`, buttons inherit the group size unless they set their own.
+
 <Canvas of={ButtonStories.Sizes} />
 
 ### With icon
+
+Set `icon` to show an icon next to the label. It sits before the label by default; use `iconPosition="end"` to place it after. The padding on the icon side is reduced so the button does not look unbalanced.
 
 <Canvas of={ButtonStories.WithIcon} />
 
 ### Icon only
 
-A button with `icon` and no children becomes square. Always set `aria-label`.
+A button with `icon` and no children becomes square. It has no visible text, so always set `aria-label`. The example wraps each button in an `AtlTooltip` so sighted users also see the name.
 
 <Canvas of={ButtonStories.IconOnly} />
 
 ### As link
 
-With `href`, the button renders an `<a>`.
+With `href`, the button renders an `<a>` with the same look. Use it for navigation; use a regular button for actions.
 
 <Canvas of={ButtonStories.AsLink} />
 
@@ -70,8 +74,37 @@ With `href`, the button renders an `<a>`.
 | `kind="danger"` | `tone="danger"` |
 | `selected` | `AtlToggleButton` |
 
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the button. A disabled button is skipped. |
+| `Enter` | Activates the button, or follows the link when `href` is set. |
+| `Space` | Activates the button. Links do not respond to `Space`. |
+
 ## Accessibility
 
-- Renders a native `<button type="button">`, or an `<a>` with `href`.
-- Icon-only buttons need an `aria-label`; pair them with `AtlTooltip` for sighted users.
-- A disabled link gets `aria-disabled` and leaves the tab order.
+- Renders a native `<button>` with `type="button"` by default, so it does not submit a form unless you set `type="submit"`. With `href` it renders an `<a>`.
+- The accessible name comes from the label. Icon-only buttons have no text, so `aria-label` is required; the icon itself is hidden from assistive technology (`aria-hidden`).
+- `disabled` sets the native `disabled` attribute, which removes the button from the tab order. A disabled link has no `href`, gets `aria-disabled="true"` and `tabindex="-1"`, and ignores clicks.
+- Focus is shown with a 2 px outline (`:focus-visible`) that uses the focus border color token.
+- State is never conveyed by color alone: `disabled` also changes the cursor and removes interaction, and `danger` still needs a clear label (for example "Delete layer").
+- Do not use a disabled button as form validation. Keep the button available and show what is missing.
+
+### Known limitations
+
+- The `sm` size is 32 px tall and `md` is 40 px, below the 48 × 48 px touch target recommended in the Atlas style guide. Use `lg` or add spacing on touch-first screens.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+- Contrast of the disabled and `ghost` states has not been measured.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of classes, attributes and `<a>` / `<button>` output | Automatic | Tested | `packages/react/tests/button.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default state, all kinds and tones | Manual | Not tested | |
+| Disabled button and disabled link | Manual | Not tested | |
+| Keyboard navigation (`Tab`, `Enter`, `Space`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |

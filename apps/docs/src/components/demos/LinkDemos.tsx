@@ -14,8 +14,8 @@ function BasePreview() {
 function VariantsPreview() {
 	return (
 		<div style={row}>
-			<AtlLink href="#" variant="underline">Always underlined</AtlLink>
-			<AtlLink href="#" variant="basic">Underlined on hover</AtlLink>
+			<AtlLink href="#" kind="underline">Always underlined</AtlLink>
+			<AtlLink href="#" kind="basic">Underlined on hover</AtlLink>
 		</div>
 	);
 }
@@ -56,8 +56,8 @@ import { AtlLink } from '@design-atlas/react';
 export function VariantsDemo() {
 	return (
 		<DemoFrame code={`
-<AtlLink href="#" variant="underline">Always underlined</AtlLink>
-<AtlLink href="#" variant="basic">Underlined on hover</AtlLink>
+<AtlLink href="#" kind="underline">Always underlined</AtlLink>
+<AtlLink href="#" kind="basic">Underlined on hover</AtlLink>
 `}>
 			<VariantsPreview />
 		</DemoFrame>
@@ -82,6 +82,26 @@ export function ExternalDemo() {
 <AtlLink href="https://www.openstreetmap.org" external>OpenStreetMap</AtlLink>
 `}>
 			<ExternalPreview />
+		</DemoFrame>
+	);
+}
+
+function IconPreview() {
+	return (
+		<div style={row}>
+			<AtlLink href="#" icon="map" iconPosition="start">Open the map</AtlLink>
+			<AtlLink href="#" icon="arrow_forward">Next step</AtlLink>
+		</div>
+	);
+}
+
+export function IconDemo() {
+	return (
+		<DemoFrame code={`
+<AtlLink href="/map" icon="map" iconPosition="start">Open the map</AtlLink>
+<AtlLink href="/next" icon="arrow_forward">Next step</AtlLink>
+`}>
+			<IconPreview />
 		</DemoFrame>
 	);
 }

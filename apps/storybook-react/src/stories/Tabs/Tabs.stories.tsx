@@ -1,9 +1,11 @@
+import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlTabs, AtlTabList, AtlTab, AtlTabContent } from "@atlas/Tabs";
 
 const meta: Meta<typeof AtlTabs> = {
 	title: "Components/Tabs",
 	component: AtlTabs,
+	tags: ["!autodocs"],
 	args: {
 		defaultValue: "overview",
 	},
@@ -88,4 +90,39 @@ export const FlushPanel: Story = {
 			</AtlTabContent>
 		</AtlTabs>
 	),
+};
+
+export const Controlled: Story = {
+	render: () => {
+		const [tab, setTab] = useState("map");
+		return (
+			<div style={{ display: "grid", gap: "12px" }}>
+				<AtlTabs value={tab} onValueChange={setTab}>
+					<AtlTabList ariaLabel="Project views">
+						<AtlTab value="map" icon="map">
+							Map
+						</AtlTab>
+						<AtlTab value="layers" icon="layers">
+							Layers
+						</AtlTab>
+						<AtlTab value="history" icon="history">
+							History
+						</AtlTab>
+					</AtlTabList>
+					<AtlTabContent value="map">
+						<p className="body-md">Map view.</p>
+					</AtlTabContent>
+					<AtlTabContent value="layers">
+						<p className="body-md">Layer list.</p>
+					</AtlTabContent>
+					<AtlTabContent value="history">
+						<p className="body-md">Edit history.</p>
+					</AtlTabContent>
+				</AtlTabs>
+				<p className="body-sm" style={{ margin: 0 }}>
+					Selected tab: <strong>{tab}</strong>
+				</p>
+			</div>
+		);
+	},
 };

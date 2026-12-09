@@ -46,12 +46,12 @@
 
 		&.error {
 			border-color: var(--border-color-error);
+			color: var(--color-error);
 		}
 
 		&:disabled {
 			cursor: var(--cursor-not-allowed);
-			opacity: var(--opacity-50);
-			background-color: var(--bgn-disable);
+			background-color: transparent;
 			border-color: var(--border-color-disable);
 			color: var(--color-disable);
 		}
@@ -79,14 +79,6 @@
 		}
 	}
 
-	> p.error {
-		margin: 0;
-		font-family: inherit;
-		font-size: var(--font-size-12);
-		font-weight: var(--font-weight-regular);
-		line-height: var(--line-height-label);
-		color: var(--border-color-error);
-	}
 }
 
 /* Portaled Radix Select Content */
@@ -124,8 +116,18 @@
 		}
 
 		&[data-state="checked"] {
-			background-color: var(--bgn-base);
+			background-color: var(--bgn-foreground);
+			color: var(--color-base-hover);
 			font-weight: var(--font-weight-medium, 500);
+		}
+
+
+		> .check {
+			margin-inline-start: auto;
+			padding-inline-start: var(--spacing-8);
+			display: inline-flex;
+			flex-shrink: 0;
+			color: var(--color-accent);
 		}
 
 		&[data-disabled] {
@@ -133,6 +135,14 @@
 			cursor: var(--cursor-not-allowed);
 			opacity: var(--opacity-50);
 		}
+	}
+
+	/* With showCheck, the picked option shows a check icon, like
+	   AtlMenuRadioItem, and is not highlighted. */
+	&.with-check .item[data-state="checked"] {
+		background-color: transparent;
+		color: var(--color-base);
+		font-weight: var(--font-weight-regular);
 	}
 
 	.group-label {

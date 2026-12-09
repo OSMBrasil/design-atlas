@@ -13,7 +13,7 @@ const meta = {
 	args: { children: "Follow location", icon: "my_location", size: "md", defaultPressed: false },
 	argTypes: {
 		size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-		icon: { control: "text" },
+		icon: { control: "select" },
 	},
 } satisfies Meta<typeof AtlToggleButton>;
 
@@ -48,6 +48,20 @@ export const GroupSizes: Story = {
 					<AtlToggleGroupItem value="satellite" icon="satellite_alt" aria-label="Satellite" />
 				</AtlToggleGroup>
 			))}
+		</div>
+	),
+};
+
+export const Disabled: Story = {
+	render: () => (
+		<div style={{ display: "grid", gap: "12px", justifyItems: "start" }}>
+			<AtlToggleButton icon="my_location" disabled>
+				Follow location
+			</AtlToggleButton>
+			<AtlToggleGroup defaultValue="map" disabled ariaLabel="Base layer (disabled)">
+				<AtlToggleGroupItem value="map">Map</AtlToggleGroupItem>
+				<AtlToggleGroupItem value="satellite">Satellite</AtlToggleGroupItem>
+			</AtlToggleGroup>
 		</div>
 	),
 };

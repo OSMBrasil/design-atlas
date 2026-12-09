@@ -8,7 +8,7 @@ import { expect, userEvent, within } from "storybook/test";
 const meta = {
 	title: "Components/Radio",
 	component: AtlRadio,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		label: "Standard delivery",
 		description: "Delivered in 3-5 business days.",

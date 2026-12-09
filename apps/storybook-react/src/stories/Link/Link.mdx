@@ -1,0 +1,93 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as LinkStories from "./Link.stories";
+
+<Meta of={LinkStories} />
+
+# Link
+
+## Overview
+
+The Link (`AtlLink`) takes users to another page, a resource or a section of the same page. It renders a native `<a>` and passes every other attribute (`href`, `download`, `target`...) to it. To run an action, such as saving or deleting, use `AtlButton` instead.
+
+<Canvas of={LinkStories.Default} />
+
+<Controls of={LinkStories.Default} />
+
+## Examples
+
+### Basic
+
+`kind="underline"` (default) always shows the underline. `kind="basic"` shows it only on hover and when active. Use `underline` for links inside text, so they do not depend on color alone.
+
+<Canvas of={LinkStories.Basic} />
+
+### External
+
+`external` opens the link in a new tab (`target="_blank"`, `rel="noopener noreferrer"`), shows the external icon and adds a hidden text, "(opens in a new tab)", for screen reader users. Set `externalText` to translate it.
+
+<Canvas of={LinkStories.External} />
+
+### Icon at start
+
+`icon` adds an icon next to the text and `iconPosition="start"` puts it before the text instead of after. The position follows the reading direction, so it flips in right-to-left layouts.
+
+<Canvas of={LinkStories.IconAtStart} />
+
+### Inline
+
+`inline` makes the link flow with the surrounding text (`display: inline`). Without it the link is an inline flex box, which is better for standalone links.
+
+<Canvas of={LinkStories.Inline} />
+
+## Technical implementation
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | — | Link destination. |
+| `kind` | `"underline" \| "basic"` | `"underline"` | Always underlined, or only on hover and when active. |
+| `size` | `"md" \| "sm"` | `"md"` | Text size (16 px or 12 px). |
+| `inline` | `boolean` | `false` | Flows with the surrounding text. |
+| `external` | `boolean` | `false` | Opens in a new tab with the external icon and a hidden hint. |
+| `externalText` | `string` | `"(opens in a new tab)"` | Hidden text for screen readers on external links. |
+| `icon` | `IconDefinition \| string` | `null` | Icon next to the text. Replaces the external icon when `external` is set. |
+| `iconPosition` | `"start" \| "end"` | `"end"` | Side of the icon relative to the text. |
+
+`AtlLink` also accepts the standard `<a>` attributes.
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the link. |
+| `Enter` | Follows the link. `Space` does not activate a link. |
+
+## Accessibility
+
+- Renders a native `<a>`, so it has the `link` role and is focusable when it has an `href`. Without `href` the anchor is not focusable and is not a link.
+- The text must say where the link goes. Avoid "click here" and "read more" without context. A link must not be only an icon; the style guide asks for text with it.
+- The icon is `aria-hidden`.
+- External links get `rel="noopener noreferrer"` and a visually hidden "(opens in a new tab)" after the text. The icon alone is not announced.
+- `underline` keeps links inside text visible without relying on color. With `basic` the underline only appears on hover and active, so the link is distinguished by color alone when not hovered. Do not use `basic` inside running text.
+- Visited links use a different color (`--color-link-visited`).
+- Focus is shown with a 2 px outline with a 2 px offset (`:focus-visible`) that uses the focus border color token.
+
+### Known limitations
+
+- The style guide says external links must show the external icon. Passing `icon` together with `external` replaces that icon, so the guide's rule is not enforced.
+- The hidden hint text defaults to English. Pass `externalText` in other languages.
+- Links are 16 px or 12 px tall text with no extra padding, below the 48 × 48 px touch target recommended in the Atlas style guide.
+- Contrast of the link, visited and active colors has not been measured, and the `basic` kind relies on color alone when not hovered.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of classes, `href`, external attributes, hidden hint, default icon and `iconPosition` | Automatic | Tested | `packages/react/tests/link.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (basic, inline, icon at start) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, `Enter`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |
