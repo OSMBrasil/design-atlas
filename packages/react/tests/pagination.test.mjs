@@ -48,13 +48,12 @@ test("getHiddenPages lists the pages between an ellipsis and its neighbours", ()
 	assert.deepEqual(getHiddenPages(items, 0), []);
 });
 
-test("AtlPagination renders a hidden-pages select on each ellipsis", () => {
+test("AtlPagination renders each ellipsis as a menu trigger button", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlPagination, { totalPages: 20, defaultPage: 10 }),
 	);
-	const selects = html.match(/<select[^>]*aria-label="Select page number"/g) ?? [];
-	assert.equal(selects.length, 2);
-	assert.match(html, /<option value="2">2<\/option>/);
-	assert.match(html, /<option value="19">19<\/option>/);
-	assert.doesNotMatch(html, /<option value="10">/);
+	const triggers =
+		html.match(/<button[^>]*class="item ellipsis"[^>]*aria-label="Show hidden pages"|<button[^>]*aria-label="Show hidden pages"[^>]*class="item ellipsis"/g) ?? [];
+	assert.equal(triggers.length, 2);
+	assert.match(html, /aria-haspopup="menu"/);
 });

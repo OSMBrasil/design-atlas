@@ -54,35 +54,6 @@
 			}
 		}
 
-		/* Ellipsis: icon with a transparent native select stretched over it. */
-		&.ellipsis {
-			position: relative;
-
-			&:hover:has(> .select:not(:disabled)) {
-				background-color: var(--bgn-surface-hover);
-				color: var(--color-base-hover);
-			}
-
-			&:has(> .select:focus-visible) {
-				outline: 2px solid var(--border-color-focus);
-				outline-offset: 2px;
-			}
-
-			> .select {
-				position: absolute;
-				inset: 0;
-				inline-size: 100%;
-				block-size: 100%;
-				opacity: 0;
-				cursor: var(--cursor-pointer);
-				font: inherit;
-
-				&:disabled {
-					cursor: var(--cursor-not-allowed);
-				}
-			}
-		}
-
 		&:disabled {
 			color: var(--color-disable);
 			cursor: var(--cursor-not-allowed);
@@ -92,4 +63,13 @@
 	&.disabled .ellipsis {
 		color: var(--color-disable);
 	}
+}
+
+/* Hidden-pages menu opened from an ellipsis. It is portaled out of the
+   nav, so it is styled at the root. Long lists scroll instead of
+   running off the screen. */
+.atl-pagination-menu {
+	min-inline-size: 72px;
+	max-block-size: min(240px, var(--radix-dropdown-menu-content-available-height));
+	overflow-y: auto;
 }

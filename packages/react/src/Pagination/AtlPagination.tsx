@@ -1,6 +1,8 @@
 import React, { forwardRef, useState } from "react";
 import { chevronLeft, chevronRight, moreHoriz } from "@design-atlas/ms-icons";
+import { DropdownMenu } from "radix-ui";
 import { AtlIcon } from "../Icon";
+import { AtlMenuContext, AtlMenuItem, defaultItemsCountLabel } from "../Menu/AtlMenu";
 import "./AtlPagination.css";
 
 export type PaginationRangeItem = number | "ellipsis-start" | "ellipsis-end";
@@ -105,9 +107,9 @@ export interface AtlPaginationProps
 	 */
 	pageLabel?: (page: number) => string;
 	/**
-	 * Accessible label for the select menu opened from a truncation
-	 * ellipsis, which lists the hidden pages.
-	 * @default "Select page number"
+	 * Accessible label of each truncation ellipsis button, which opens
+	 * a menu with the hidden pages.
+	 * @default "Show hidden pages"
 	 */
 	hiddenPagesLabel?: string;
 	/**
@@ -137,7 +139,7 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 			previousLabel = "Previous page",
 			nextLabel = "Next page",
 			pageLabel = defaultPageLabel,
-			hiddenPagesLabel = "Select page number",
+			hiddenPagesLabel = "Show hidden pages",
 			onPageChange,
 			className = "",
 			"aria-label": ariaLabel = "Pagination",
@@ -190,34 +192,50 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 
 					{items.map((entry, index) => {
 						if (entry === "ellipsis-start" || entry === "ellipsis-end") {
-							// The ellipsis is a native <select> listing the hidden pages.
-							// The select is transparent and stretched over the icon, so a
-							// click opens the browser's own menu; keyboard, screen reader
-							// and mobile pickers come for free.
+							// The ellipsis is a button the same size as the page buttons.
+							// It opens an AtlMenu (Radix DropdownMenu, so focus, arrow keys
+							// and Escape are handled) that lists the pages it hides.
 							const hiddenPages = getHiddenPages(items, index);
 							return (
 								<li key={entry}>
-									<span className="item ellipsis">
-										<AtlIcon icon={moreHoriz} size="20px" />
-										<select
-											className="select"
-											aria-label={hiddenPagesLabel}
-											disabled={disabled}
-											// Always reset to the empty option so picking a page
-											// fires onChange, and the menu never shows a selection.
-											value=""
-											onChange={(event) =>
-												goToPage(Number(event.target.value))
-											}
-										>
-											<option value="" hidden />
-											{hiddenPages.map((hiddenPage) => (
-												<option key={hiddenPage} value={hiddenPage}>
-													{hiddenPage}
-												</option>
-											))}
-										</select>
-									</span>
+									<DropdownMenu.Root modal={false}>
+										<DropdownMenu.Trigger asChild disabled={disabled}>
+											<button
+												type="button"
+												className="item ellipsis"
+												disabled={disabled}
+												aria-label={hiddenPagesLabel}
+											>
+												<AtlIcon icon={moreHoriz} size="20px" />
+											</button>
+										</DropdownMenu.Trigger>
+										<DropdownMenu.Portal>
+											<DropdownMenu.Content
+												className="atl-menu atl-pagination-menu"
+												side="bottom"
+												align="center"
+												sideOffset={4}
+											>
+												{/* inDropdown makes AtlMenuItem render Radix menu items. */}
+												<AtlMenuContext.Provider
+													value={{
+														inDropdown: true,
+														moreThan99ItemsText: "More than 99 items",
+														itemsCountLabel: defaultItemsCountLabel,
+													}}
+												>
+													{hiddenPages.map((hiddenPage) => (
+														<AtlMenuItem
+															key={hiddenPage}
+															label={String(hiddenPage)}
+															aria-label={pageLabel(hiddenPage)}
+															onClick={() => goToPage(hiddenPage)}
+														/>
+													))}
+												</AtlMenuContext.Provider>
+											</DropdownMenu.Content>
+										</DropdownMenu.Portal>
+									</DropdownMenu.Root>
 								</li>
 							);
 						}

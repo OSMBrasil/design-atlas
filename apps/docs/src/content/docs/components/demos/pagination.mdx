@@ -76,7 +76,7 @@ import { AtlPagination } from '@design-atlas/react';
 | `previousLabel` | `string` | `"Previous page"` | Accessible label of the previous button. |
 | `nextLabel` | `string` | `"Next page"` | Accessible label of the next button. |
 | `pageLabel` | `(page) => string` | | Accessible label of each page button. |
-| `hiddenPagesLabel` | `string` | `"Select page number"` | Accessible label of the menu each ellipsis opens with the hidden pages. |
+| `hiddenPagesLabel` | `string` | `"Show hidden pages"` | Accessible label of each ellipsis button, which opens a menu with the hidden pages. |
 | `aria-label` | `string` | `"Pagination"` | Accessible name of the `<nav>`. |
 
 ## Keyboard navigation
@@ -85,4 +85,4 @@ import { AtlPagination } from '@design-atlas/react';
 | :---- | :---- |
 | <kbd>Tab</kbd> | Moves the focus between the buttons. |
 | <kbd>Enter</kbd> / <kbd>Space</kbd> | Goes to the page of the focused button. |
-| <kbd>↑</kbd> / <kbd>↓</kbd> | On an ellipsis, chooses a hidden page from the menu. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> / <kbd>↓</kbd> | On an ellipsis, opens the menu of hidden pages. Arrow keys move through it, <kbd>Esc</kbd> closes it. |
