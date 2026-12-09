@@ -40,6 +40,11 @@
 
 		&.error {
 			border-color: var(--border-color-error);
+
+			> .value.placeholder,
+			> .arrow {
+				color: var(--color-error);
+			}
 		}
 
 		&:disabled {
