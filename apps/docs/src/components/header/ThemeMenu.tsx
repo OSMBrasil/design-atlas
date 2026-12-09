@@ -5,6 +5,8 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { AtlMenuButton, AtlMenuRadioGroup, AtlMenuRadioItem } from '@design-atlas/react';
+// Load the component styles here too: pages without component demos import nothing else that does.
+import '@design-atlas/react/index.css';
 
 type Theme = 'light' | 'dark' | 'auto';
 
