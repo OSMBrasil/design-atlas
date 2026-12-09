@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/react-vite";
 import { addons } from "storybook/preview-api";
 import { themes } from "storybook/theming";
+import { icons } from "@design-atlas/ms-icons";
 import "@design-atlas/css/atl-style.css";
 import "./preview.css";
 import { AtlasDocsContainer, DocsPage } from "./DocsPage";
@@ -81,8 +82,27 @@ const prefersDark =
 	typeof window !== "undefined" &&
 	window.matchMedia?.("(prefers-color-scheme: dark)").matches;
 
+// Every icon prop (`icon`, `leftIcon`, `rightIcon`, ...) gets a select with the
+// available @design-atlas/ms-icons names instead of a free text field.
+const iconNames = Object.keys(icons).sort();
+
 const preview: Preview = {
   tags: ["autodocs"],
+  argTypesEnhancers: [
+    (context) => {
+      const result: Record<string, unknown> = {};
+      for (const [name, argType] of Object.entries(context.argTypes)) {
+        if (name !== "icon" && !/Icon$/.test(name)) continue;
+        if ((argType as { table?: { disable?: boolean } }).table?.disable) continue;
+        result[name] = {
+          ...argType,
+          control: { type: "select" },
+          options: iconNames,
+        };
+      }
+      return result;
+    },
+  ],
   decorators: [
     (story, context) => {
       applyPreviewState(currentTheme, currentDirection, context.viewMode);
