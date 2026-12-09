@@ -33,7 +33,7 @@ const meta: Meta<typeof AtlCheckbox> = {
     },
     errorText: {
       control: "text",
-      description: "Validation error message displayed when invalid is true.",
+      description: "Validation error message displayed when error is true.",
       table: { category: "Content" },
     },
     checked: {
@@ -70,7 +70,7 @@ const meta: Meta<typeof AtlCheckbox> = {
     },
     error: {
       control: "boolean",
-      description: "Applies invalid styling and aria-invalid='true'.",
+      description: "Applies error styling and aria-invalid='true'.",
       table: { category: "State" },
     },
     hideLabel: {

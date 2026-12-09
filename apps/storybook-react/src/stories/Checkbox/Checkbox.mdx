@@ -17,6 +17,8 @@ The Checkbox (`AtlCheckbox`) lets users toggle an option on or off, or cycle thr
 
 ### Checked
 
+Use `checked` (controlled) or `defaultChecked` (uncontrolled) to set the initial state. Clicking the box or its label toggles it.
+
 <Canvas of={CheckboxStories.Checked} />
 
 ### Indeterminate
@@ -27,13 +29,19 @@ Set `defaultChecked="indeterminate"` (or controlled `checked="indeterminate"`) t
 
 ### Tristate
 
+With `tristate`, each click moves to the next state: unchecked, indeterminate, checked, then unchecked again. Use it when "not decided" is a valid answer. `onCheckedChange` receives the new `true | false | "indeterminate"` value.
+
 <Canvas of={CheckboxStories.Tristate} />
 
 ### With Description
 
+The `description` prop adds helper text below the label. It is linked to the checkbox with `aria-describedby`, so screen readers read it with the label.
+
 <Canvas of={CheckboxStories.WithDescription} />
 
 ### Disabled
+
+A disabled checkbox cannot be focused or toggled. Prefer explaining why in the surrounding text instead of leaving the reason unclear.
 
 <Canvas of={CheckboxStories.Disabled} />
 
@@ -45,19 +53,25 @@ Focusable read-only guard (`aria-readonly="true"`) that blocks pointer and keybo
 
 ### Error
 
+Set `error` to mark the checkbox as invalid (`aria-invalid="true"`) and `errorText` to show the message below it. The message is announced when it appears.
+
 <Canvas of={CheckboxStories.Error} />
 
 ### Disabled + Error
+
+Shows how the two states combine: the checkbox stays disabled and keeps its error message and `aria-invalid`.
 
 <Canvas of={CheckboxStories.DisabledAndError} />
 
 ### Hidden Label
 
+`hideLabel` hides the label visually but keeps it for screen readers. Use it only when the context already names the option, such as a checkbox in a table row. Keep a meaningful `label`.
+
 <Canvas of={CheckboxStories.HiddenLabel} />
 
 ### Checkbox Group
 
-Group related checkboxes with `AtlCheckboxGroup` and a semantic `<AtlLabel isLegend />` inside a `<fieldset>`.
+Group related checkboxes with `AtlCheckboxGroup` and a semantic `<AtlLabel isLegend />` inside a `<fieldset>`. The group shares `name`, `disabled`, `readonly` and `error` with its options and reports the selected values through `onSelectedChange`.
 
 <Canvas of={CheckboxStories.CheckboxGroup} />
 
@@ -80,8 +94,8 @@ Group related checkboxes with `AtlCheckboxGroup` and a semantic `<AtlLabel isLeg
 | `AtlCheckbox` | `disabled` | `boolean` | `false` | Disables pointer and keyboard interaction. |
 | `AtlCheckbox` | `readonly` | `boolean` | `false` | Focusable read-only state (`aria-readonly="true"`). |
 | `AtlCheckbox` | `required` | `boolean` | `false` | Marks the checkbox as required. |
-| `AtlCheckbox` | `invalid` | `boolean` | `false` | Applies error styling and `aria-invalid="true"`. |
-| `AtlCheckbox` | `invalidText` | `string` | `""` | Inline validation message announced via `aria-live="polite"`. |
+| `AtlCheckbox` | `error` | `boolean` | `false` | Applies error styling and `aria-invalid="true"`. |
+| `AtlCheckbox` | `errorText` | `string` | `""` | Inline validation message announced via `aria-live="polite"`. |
 | `AtlCheckbox` | `label` | `string` | `""` | Plain-text label fallback when `children` is not provided. |
 | `AtlCheckbox` | `children` | `React.ReactNode` | `undefined` | Custom label content inside `<label>`. |
 | `AtlCheckbox` | `description` | `React.ReactNode` | `undefined` | Helper description below the checkbox. |
@@ -94,19 +108,44 @@ Group related checkboxes with `AtlCheckboxGroup` and a semantic `<AtlLabel isLeg
 | `AtlCheckboxGroup` | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Layout direction of the checkbox options. |
 | `AtlCheckboxGroup` | `disabled` | `boolean` | `false` | Disables all checkboxes in the group. |
 | `AtlCheckboxGroup` | `readonly` | `boolean` | `false` | Makes all checkboxes in the group read-only. |
-| `AtlCheckboxGroup` | `invalid` | `boolean` | `false` | Propagates invalid state to all checkboxes in the group. |
+| `AtlCheckboxGroup` | `error` | `boolean` | `false` | Propagates the error state to all checkboxes in the group. Ignored while the group is `disabled` or `readonly`. |
 | `AtlCheckboxGroup` | `name` | `string` | `undefined` | Shared `name` attribute propagated to child checkboxes. |
 
-## Keyboard Navigation
+## Keyboard navigation
 
 | Key | Action |
 | --- | --- |
-| `Tab` / `Shift + Tab` | Moves focus to and from the checkbox. |
+| `Tab` / `Shift + Tab` | Moves focus to and from the checkbox. A disabled checkbox is skipped; a read-only one stays focusable. |
 | `Space` | Toggles the checked state (blocked when `disabled` or `readonly`). |
+
+`Enter` does not toggle a checkbox, which matches the native behavior.
 
 ## Accessibility
 
-- Uses `radix-ui` `Checkbox.Root` with `role="checkbox"` and `aria-checked` (`true`, `false`, or `mixed`).
-- Sets `aria-invalid="true"` when `invalid` is active and links `description` and `invalidText` via `aria-describedby`.
-- Announces validation messages in a polite live region (`aria-live="polite"`).
-- Sets `aria-readonly="true"` when `readonly` is enabled while keeping the control focusable.
+- Uses `radix-ui` `Checkbox.Root`, which renders a `<button role="checkbox">` with `aria-checked` (`true`, `false` or `mixed`). Inside a form it also renders a hidden native input so the value is submitted.
+- The accessible name comes from the `<label>` linked by `htmlFor` (from `label` or `children`). `hideLabel` keeps it for screen readers with `.sr-only`. Always provide a label.
+- `description` and `errorText` are linked through `aria-describedby`. The error message sits in a polite live region (`aria-live="polite"`) and is not a `role="alert"`.
+- `error` sets `aria-invalid="true"`. The message is text, so the error is not shown by color alone.
+- `readonly` sets `aria-readonly="true"` and blocks toggling, while the checkbox keeps focus. `disabled` uses the native disabled behavior.
+- The check and indeterminate icons are `aria-hidden`; the state is exposed through `aria-checked`.
+- Focus is shown with a 2 px outline (`:focus-visible`) that uses the focus border color token.
+- For related options, wrap `AtlCheckboxGroup` in a `<fieldset>` with a legend (`AtlLabel isLegend`) so the group has a name.
+
+### Known limitations
+
+- The box is 16 px and the label extends the click area, but the whole control is below the 48 × 48 px touch target recommended in the Atlas style guide.
+- With `tristate`, the cycle goes through "indeterminate", which assistive technology announces as "mixed". Tell users what that state means in the surrounding text.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+- Contrast of the disabled and error states has not been measured.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of states, tristate cycle, `readonly`, error and group markup | Automatic | Tested | `packages/react/tests/checkbox.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| `readonly` blocks toggling (`aria-readonly`, `aria-checked`) | Automatic | Not verified | Interaction test in the Readonly story; not run in this review |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (indeterminate, tristate, error) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, `Space`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |
