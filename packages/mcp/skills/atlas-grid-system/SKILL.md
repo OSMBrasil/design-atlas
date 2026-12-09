@@ -9,15 +9,15 @@ description: Responsive grid, spacing, container, and layout skill for Design At
 Build consistent, responsive layouts using Design Atlas spacing, sizing, and container primitives without hardcoded pixel widths or arbitrary layout utilities.
 
 ## Repository Documentation Links
-- [Spacing Tokens](../../apps/docs/design-tokens/spacing.md)
-- [Size Tokens](../../apps/docs/design-tokens/size.md)
-- [Breakpoint Tokens (WIP — currently empty)](../../apps/docs/design-tokens/breakpoint.md)
-- [Content Overflow Guide](../../apps/docs/style-guide/content-overflow.md)
-- [Container Component Demo](../../apps/docs/components/demos/container.md)
+- [Spacing Tokens](../../apps/docs/src/content/docs/design-tokens/spacing.md)
+- [Size Tokens](../../apps/docs/src/content/docs/design-tokens/size.md)
+- [Breakpoint Tokens](../../apps/docs/src/content/docs/design-tokens/breakpoint.md)
+- [Content Overflow Guide](../../apps/docs/src/content/docs/style-guide/content-overflow.mdx)
+- [Container Component Demo](../../apps/docs/src/content/docs/components/demos/container.mdx)
 - [CSS Variables Source](../../packages/tokens/src/variables.css)
 
 ## Responsive 12-Column Grid Specification
-Because `apps/docs/design-tokens/breakpoint.md` is currently empty and `packages/tokens/tokens.json` does not yet define breakpoint/grid tokens, use this standardized responsive contract until formal breakpoint tokens are added:
+Because `apps/docs/src/content/docs/design-tokens/breakpoint.md` is currently empty and `packages/tokens/tokens.json` does not yet define breakpoint/grid tokens, use this standardized responsive contract until formal breakpoint tokens are added:
 
 | Tier | Min Width | Columns | Gutter | Margin |
 | :--- | :--- | :--- | :--- | :--- |

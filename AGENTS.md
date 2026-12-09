@@ -4,7 +4,7 @@ This repository is the **Design Atlas** monorepo (`OSMBrasil/design-atlas`). The
 
 ## Official Naming Convention
 
-See [docs/development.md](docs/development.md#naming-convention) and [apps/docs/using-atlas/developing.md](apps/docs/using-atlas/developing.md#naming-convention) for the full specification:
+See [docs/development.md](docs/development.md#naming-convention) and [apps/docs/src/content/docs/contributing/development-basics.mdx](apps/docs/src/content/docs/contributing/development-basics.mdx) for the full specification:
 
 - **React Components:** PascalCase with `Atl` prefix (`AtlButton`, `AtlMessage`, `AtlTextInput`, `AtlField`).
 - **CSS Classes:** kebab-case with `.atl-` prefix (`.atl-button`, `.atl-message`, `.atl-field`).
@@ -23,6 +23,6 @@ All documentation, comments, skills, and code must be written in English.
   - **CSS Nesting & Short Internal Classes:** Scope all component styles inside the root `.atl-<component>` selector using native CSS nesting, with short child/modifier classes (e.g., `> .row`, `> .control`, `> .thumb`, `> .list`, `> .tab`, `&.sm`, `&.disabled`, `&.checked`, `&.readonly`) instead of repeating BEM prefixes (`.atl-*__*`, `.atl-*--*`).
   - **Tests & Verification:** Add Node unit tests in `packages/react/tests/<component>.test.mjs` importing from `../dist/index.js`, and verify with `pnpm --filter @design-atlas/react build` and `pnpm --filter @design-atlas/react test`.
 - **Storybook React (`apps/storybook-react/src/stories/<ComponentName>/`):** Each component folder holds `<ComponentName>.stories.tsx` (importing from `@atlas/<ComponentName>`) and an attached `<ComponentName>.mdx` page (`tags: ["!autodocs"]`) using GFM Markdown tables (`remark-gfm` is enabled; never write raw HTML `<table>` tags in MDX). Never import `@design-atlas/ms-icons` directly in stories (it is not a direct dependency); pass string icon names (e.g., `icon="info"`) instead.
-- **Docs Site:** `apps/docs` is the VitePress site. The Astro Starlight rewrite (`apps/new-docs`, live `@design-atlas/react` examples) lives on the `new-docs` branch.
+- **Docs Site:** `apps/docs` is the Astro Starlight site (`@design-atlas/docs`), with live `@design-atlas/react` examples. Pages are in `apps/docs/src/content/docs`.
 - **Rounded Container & `outline` Styling:** For bordered containers that support `outline={false}`, apply `overflow: hidden` on the outer container and scope first/last-item `border-*-radius` rules strictly to the outlined state so hover/focus states never bleed outside rounded corners and borderless states never inherit rounded corners.
 - **Prioritize `@design-atlas/css` Utility Classes & Reset (`packages/css/src/utilities.css`, `reset.css`):** Always check and apply existing utility classes from `packages/css/src/utilities.css` before writing custom CSS rules in components — including typography presets (`.label`, `.body-sm`, `.body-md`, `.body-lg`, `.header-1`–`.header-6`, `.display-1`–`.display-3`), font weights (`.regular`, `.semibold`, `.bold`, `.light`), text/background/border utilities (`.color-*`, `.bgn-*`, `.border-color-*`, `.border-style-*`), and `.display-none`. Do not redeclare `font-family` or `box-sizing: border-box` per component (already handled globally by `body` and `packages/css/src/reset.css`), and keep component stylesheets focused only on layout, sizing, and interactive state overrides.

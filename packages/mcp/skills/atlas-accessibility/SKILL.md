@@ -9,12 +9,12 @@ description: Accessibility engineering skill for Design Atlas (OpenStreetMap). E
 Ensure every UI component and layout built with Design Atlas meets **WCAG 2.0 / 2.1 Level AA** so OpenStreetMap remains accessible to users with visual, motor, or assistive-technology needs.
 
 ## Repository Documentation Links
-- [Accessibility Guide](../../apps/docs/style-guide/accessibility.md)
-- [Bidirectionality (RTL/LTR)](../../apps/docs/style-guide/bidirectionality.md)
-- [Constructing Forms](../../apps/docs/style-guide/constructing-forms.md)
-- [Using Links and Buttons](../../apps/docs/style-guide/using-links-and-buttons.md)
-- [Icons Guide](../../apps/docs/style-guide/icons.md)
-- [Color Tokens](../../apps/docs/design-tokens/colors.md)
+- [Accessibility Guide](../../apps/docs/src/content/docs/style-guide/accessibility.mdx)
+- [Bidirectionality (RTL/LTR)](../../apps/docs/src/content/docs/style-guide/bidirectionality.mdx)
+- [Constructing Forms](../../apps/docs/src/content/docs/style-guide/constructing-forms.mdx)
+- [Using Links and Buttons](../../apps/docs/src/content/docs/style-guide/using-links-and-buttons.mdx)
+- [Icons Guide](../../apps/docs/src/content/docs/style-guide/icons.mdx)
+- [Color Tokens](../../apps/docs/src/content/docs/design-tokens/colors.md)
 - [Token Contrast Metadata (`AA` / `AAA`)](../../packages/tokens/tokens.json)
 
 ## Mandatory Rules

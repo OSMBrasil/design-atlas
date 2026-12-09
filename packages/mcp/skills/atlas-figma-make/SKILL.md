@@ -12,7 +12,7 @@ Connect **Design Atlas** (`@design-atlas/mcp`) with **Figma Make** and **Figma M
 - [Dual MCP Client Config Example](../../.mcp.json.example)
 - [Design Atlas MCP Server README](../../packages/mcp/README.md)
 - [Atlas Figma Library & Overview](../../README.md)
-- [Designing with Atlas Guide](../../apps/docs/using-atlas/designing.md)
+- [Designing with Atlas Guide](../../apps/docs/src/content/docs/using-atlas/designing.mdx)
 - [Figma Make Integration Reference](../atlas-builder/references/figma-make-integration.md)
 
 ## Two-Way Workflow

@@ -17,7 +17,7 @@ Use this skill to document an Atlas component (`OSMBrasil/design-atlas` pnpm mon
 Inspect the current repository structure before taking action. Current monorepo layout:
 - **React components:** `packages/react/src/<ComponentName>/` (`@design-atlas/react`). Each folder holds `Atl<ComponentName>.tsx`, `Atl<ComponentName>.css`, and `index.ts`, re-exported from `packages/react/src/index.ts`. Interactive components are built on Radix UI primitives where one fits (Checkbox, Switch, Select, Accordion, Tabs, Tooltip, Navigation Menu).
 - **Storybook:** `apps/storybook-react` (Storybook with `@storybook/react-vite`, `@storybook/addon-docs` + `remark-gfm`, `@storybook/addon-a11y`, and Vitest via `pnpm --filter @design-atlas/storybook-react test`). Stories import components through the `@atlas/<ComponentName>` alias.
-- **Docs site:** `apps/docs` (VitePress, component pages under `apps/docs/components/demos`). The Astro Starlight rewrite lives in `apps/new-docs` on the `new-docs` branch and renders live `@design-atlas/react` components.
+- **Docs site:** `apps/docs` (Astro Starlight, `@design-atlas/docs`). Component pages are MDX files under `apps/docs/src/content/docs/components/demos`, with live `@design-atlas/react` examples.
 - **CSS & tokens:** `packages/css` and `packages/tokens`.
 - **Icons:** `packages/ms-icons` (`@design-atlas/ms-icons`, rendered via `AtlIcon`; pass string icon names such as `icon="info"` in stories).
 - The Svelte library is no longer on this branch; it is kept on the `svelte-components` branch.

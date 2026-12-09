@@ -19,9 +19,6 @@ node_modules
 **/dist
 
 # VitePress
-.vitepress/cache
-**/.vitepress/cache
-**/.vitepress/dist/
 
 # OS
 .DS_Store
