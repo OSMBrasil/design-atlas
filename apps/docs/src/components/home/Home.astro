@@ -3,6 +3,8 @@
  * New docs home page: hero with a live component preview, entry points by role,
  * what every Atlas feature includes, and credits.
  */
+import { AtlButton } from '@design-atlas/react';
+import '@design-atlas/react/index.css';
 import HomeShowcase from './HomeShowcase';
 
 const paths = [
@@ -50,8 +52,8 @@ const pillars = [
 				accessible and ready for every language.
 			</p>
 			<div class="cta">
-				<a class="btn primary" href="/using-atlas/accessing-atlas/">Get started</a>
-				<a class="btn secondary" href="/components/">Browse components</a>
+				<AtlButton href="/using-atlas/accessing-atlas/">Get started</AtlButton>
+				<AtlButton kind="outline" href="/components/">Browse components</AtlButton>
 			</div>
 		</div>
 		<div class="preview" aria-label="Live example built with Atlas components">
@@ -147,36 +149,6 @@ const pillars = [
 		flex-wrap: wrap;
 		gap: var(--spacing-12);
 		margin-top: var(--spacing-32);
-	}
-
-	.btn {
-		display: inline-flex;
-		align-items: center;
-		height: var(--size-40);
-		padding-inline: var(--spacing-16);
-		border: var(--border-width-1) solid var(--border-color-accent, var(--color-accent));
-		border-radius: var(--border-radius-4);
-		font-weight: var(--font-weight-semibold);
-		text-decoration: none;
-
-		&.primary {
-			background-color: var(--bgn-accent, var(--color-accent));
-			color: var(--color-inverse);
-		}
-
-		&.secondary {
-			background-color: transparent;
-			color: var(--color-accent);
-		}
-
-		&:hover {
-			filter: brightness(0.95);
-		}
-
-		&:focus-visible {
-			outline: var(--border-width-2) solid var(--border-color-focus);
-			outline-offset: 2px;
-		}
 	}
 
 	.preview {
