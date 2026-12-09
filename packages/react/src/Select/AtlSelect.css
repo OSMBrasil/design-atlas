@@ -115,10 +115,13 @@
 			background-color: var(--bgn-base);
 		}
 
-		&[data-state="checked"] {
-			background-color: var(--bgn-foreground);
-			color: var(--color-base-hover);
-			font-weight: var(--font-weight-medium, 500);
+		/* Checked state shows a check icon, like AtlMenuRadioItem. */
+		> .check {
+			margin-inline-start: auto;
+			padding-inline-start: var(--spacing-8);
+			display: inline-flex;
+			flex-shrink: 0;
+			color: var(--color-accent);
 		}
 
 		&[data-disabled] {

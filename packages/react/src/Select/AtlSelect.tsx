@@ -1,6 +1,7 @@
 import React, { forwardRef, useId } from "react";
 import { Select } from "radix-ui";
 import {
+	checkCircleFill,
 	keyboardArrowDown,
 	type IconDefinition,
 } from "@design-atlas/ms-icons";
@@ -265,6 +266,9 @@ export const AtlSelectItem = forwardRef<HTMLDivElement, AtlSelectItemProps>(
 				className={`item ${className}`.trim()}
 			>
 				<Select.ItemText>{children}</Select.ItemText>
+				<Select.ItemIndicator className="check">
+					<AtlIcon icon={checkCircleFill} size="20px" />
+				</Select.ItemIndicator>
 			</Select.Item>
 		);
 	},

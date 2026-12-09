@@ -7,7 +7,7 @@ import * as SelectStories from "./Select.stories";
 
 ## Overview
 
-The Select (`AtlSelect`) lets users choose one option from a short, predefined list that opens in a menu. It is built on the Radix UI Select, which handles focus, keyboard navigation and ARIA roles, and it includes its own label, description and error message. The selected option is highlighted in the list with a foreground background (`--bgn-foreground`) and the base hover text color (`--color-base-hover`).
+The Select (`AtlSelect`) lets users choose one option from a short, predefined list that opens in a menu. It is built on the Radix UI Select, which handles focus, keyboard navigation and ARIA roles, and it includes its own label, description and error message. The picked option shows a check icon at the end of its row, like the radio items in the Menu.
 
 <Canvas of={SelectStories.BasicUsage} />
 
@@ -86,13 +86,13 @@ The same choice as the radio items in the Menu page, as a form field: a visible 
 - The trigger is a button with `role="combobox"` and `aria-expanded`. The open list uses `role="listbox"` with `role="option"` items, and the picked item has `aria-selected`.
 - The label is linked to the trigger. Without a visible `label`, set `aria-label`. `description` and `errorText` are linked with `aria-describedby`.
 - `error` sets `aria-invalid="true"`. The message is text with an icon, so the error is not shown by color alone.
-- The picked option is also shown with a heavier font weight, not only by color.
+- The picked option is shown with a check icon, not only by color.
 - Focus returns to the trigger when the list closes.
 - Use `portalContainer` when the Select is inside a modal dialog, so the list is not hidden behind it.
 
 ### Known limitations
 
-- The picked option uses `--color-base-hover` on `--bgn-foreground`. Contrast of this pair has not been measured.
+- The check icon uses the accent color. Its contrast on the list background has not been measured.
 - The trigger is 40 px tall and the options are about 40 px, below the 48 × 48 px touch target recommended in the Atlas style guide.
 - The `variant` prop still has the name `variant`, while Button, Badge and Link use `kind`.
 - There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
@@ -102,7 +102,7 @@ The same choice as the radio items in the Menu page, as a form field: a visible 
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
 | Rendering of the trigger, label, description, placeholder, `error`, `icon`, `variant` and `disabled` | Automatic | Tested | `packages/react/tests/select.test.mjs`, `pnpm --filter @design-atlas/react test` |
-| Colors of the picked option | Manual | Partially tested | Computed styles read in the browser pane (dark theme) |
+| Check icon on the picked option | Manual | Partially tested | Looked at in the browser pane (dark theme) |
 | Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
 | Default and advanced states (groups, controlled, error) | Manual | Not tested | |
 | Keyboard navigation (`Tab`, arrows, `Home`, `End`, `Esc`) | Manual | Not tested | |
