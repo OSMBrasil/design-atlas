@@ -51,8 +51,7 @@
 
 		&:disabled {
 			cursor: var(--cursor-not-allowed);
-			opacity: var(--opacity-50);
-			background-color: var(--bgn-disable);
+			background-color: transparent;
 			border-color: var(--border-color-disable);
 			color: var(--color-disable);
 		}

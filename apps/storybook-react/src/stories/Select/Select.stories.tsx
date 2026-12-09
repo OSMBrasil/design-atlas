@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AtlRadio, AtlRadioGroup } from "@atlas/Radio";
 import { AtlMenuButton, AtlMenuRadioGroup, AtlMenuRadioItem } from "@atlas/Menu";
 import {
 	AtlSelect,
@@ -79,46 +78,11 @@ export const ControlledWithGroups: Story = {
 	},
 };
 
-const shippingOptions = [
-	{ value: "standard", label: "Standard" },
-	{ value: "express", label: "Express" },
-	{ value: "pickup", label: "Store pickup" },
-	{ value: "locker", label: "Parcel locker" },
-];
-
-export const WithRadio: Story = {
-	render: () => {
-		const [value, setValue] = useState("standard");
-		return (
-			<div style={{ display: "flex", flexWrap: "wrap", gap: "48px" }}>
-				<div style={{ width: "16rem" }}>
-					<AtlSelect
-						label="Shipping method"
-						value={value}
-						onValueChange={setValue}
-						options={shippingOptions}
-					/>
-				</div>
-				<AtlRadioGroup
-					name="shipping-radio"
-					value={value}
-					onValueChange={setValue}
-					aria-label="Shipping method"
-				>
-					{shippingOptions.map((option) => (
-						<AtlRadio key={option.value} value={option.value} label={option.label} />
-					))}
-				</AtlRadioGroup>
-			</div>
-		);
-	},
-};
-
 export const WithMenuRadioGroup: Story = {
 	render: () => {
 		const [style, setStyle] = useState("streets");
 		return (
-			<AtlMenuButton label={`Map style: ${style}`} icon="map">
+			<AtlMenuButton className="semibold" label={`Map style: ${style}`} icon="map">
 				<AtlMenuRadioGroup value={style} onValueChange={setStyle}>
 					<AtlMenuRadioItem value="streets" label="Streets" />
 					<AtlMenuRadioItem value="satellite" label="Satellite" />
