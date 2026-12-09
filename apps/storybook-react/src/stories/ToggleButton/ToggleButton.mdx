@@ -7,7 +7,7 @@ import * as ToggleButtonStories from "./ToggleButton.stories";
 
 ## Overview
 
-`AtlToggleButton` is a button that stays on or off. `AtlToggleGroup` with `AtlToggleGroupItem` is a segmented control where exactly one option is selected. Built on `radix-ui` `Toggle` and `ToggleGroup`.
+The ToggleButton (`AtlToggleButton`) is a button that stays on or off, such as "Follow location" on a map. Each press switches the state. `AtlToggleGroup` with `AtlToggleGroupItem` is a segmented control: a row of options where exactly one is selected, such as the base layer of a map. Both are built on the Radix UI `Toggle` and `ToggleGroup`, which handle the states, the roles and keyboard navigation. For a setting that applies at once, such as dark mode, use `AtlToggleSwitch`. For one choice in a form, use `AtlRadio`. The component is in alpha.
 
 <Canvas of={ToggleButtonStories.BasicUsage} />
 
@@ -17,44 +17,95 @@ import * as ToggleButtonStories from "./ToggleButton.stories";
 
 ### Icon only
 
+Without `children`, the toggle shows only the `icon` and becomes square. Set `aria-label`, because the icon is the only content and it has no name of its own. Use it in toolbars where the icon is widely known.
+
 <Canvas of={ToggleButtonStories.IconOnly} />
 
 ### Group
 
-Use `value` + `onValueChange` (or `defaultValue`). Clicking the selected item keeps it selected.
+`AtlToggleGroup` keeps one item selected. Use `value` and `onValueChange` to control it, or `defaultValue` to set only the first choice. A click on the selected item keeps it selected, so the group never ends up empty. Give the group a name with `ariaLabel`.
 
 <Canvas of={ToggleButtonStories.Group} />
 
 ### Group sizes
 
+`size` on the group sets the size of every item: `sm` (32 px), `md` (40 px) or `lg` (48 px). The items in this example are icon only, so each one has an `aria-label`. Use `lg` on touch screens: it is the only size that meets the 48 px touch target.
+
 <Canvas of={ToggleButtonStories.GroupSizes} />
 
-## Props
+### Disabled
 
-### AtlToggleButton
+`disabled` turns off the toggle. On the group, it turns off every item. A disabled toggle keeps its state on screen but cannot be focused or changed.
+
+<Canvas of={ToggleButtonStories.Disabled} />
+
+## Technical implementation
+
+### Events
+
+| Event | Component | Type | Description |
+| --- | --- | --- | --- |
+| `onPressedChange` | `AtlToggleButton` | `(pressed: boolean) => void` | Called with the new state on each press. |
+| `onValueChange` | `AtlToggleGroup` | `(value: string) => void` | Called with the value of the picked item. |
+
+### AtlToggleButton props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `pressed` | `boolean` | — | Controlled state. |
-| `defaultPressed` | `boolean` | `false` | Initial state. |
-| `onPressedChange` | `(pressed: boolean) => void` | — | Called on toggle. |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | 32, 40 or 48 px tall. |
-| `icon` | `IconDefinition \| string` | — | Icon; without children the toggle is icon-only. |
-| `disabled` | `boolean` | `false` | Disables interaction. |
+| `defaultPressed` | `boolean` | `false` | Initial state when uncontrolled. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Height of 32, 40 or 48 px. |
+| `icon` | `IconDefinition \| string` | `null` | Icon before the label. Without `children`, the toggle is icon only. |
+| `children` | `React.ReactNode` | — | Label. |
+| `disabled` | `boolean` | `false` | Turns off the toggle. |
+| `aria-label` | `string` | — | Name of an icon-only toggle (required then). |
 
-### AtlToggleGroup
+### AtlToggleGroup and AtlToggleGroupItem props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `string` | — | Selected item (controlled). |
-| `defaultValue` | `string` | — | Selected item (uncontrolled). |
-| `onValueChange` | `(value: string) => void` | — | Called with the new value. |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size of every item. |
-| `ariaLabel` | `string` | — | Accessible name of the group. |
-| `disabled` | `boolean` | `false` | Disables every item. |
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `AtlToggleGroup` | `value` | `string` | — | Controlled selected item. |
+| `AtlToggleGroup` | `defaultValue` | `string` | — | Selected item when uncontrolled. |
+| `AtlToggleGroup` | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size of every item. |
+| `AtlToggleGroup` | `ariaLabel` | `string` | — | Name of the group. |
+| `AtlToggleGroup` | `disabled` | `boolean` | `false` | Turns off every item. |
+| `AtlToggleGroupItem` | `value` | `string` | — | Value of the item (required). |
+| `AtlToggleGroupItem` | `icon` | `IconDefinition \| string` | `null` | Icon before the label. Without `children`, the item is icon only. |
+| `AtlToggleGroupItem` | `disabled` | `boolean` | `false` | Turns off this item. |
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to the toggle, or into the group to the selected item. The group is a single tab stop. |
+| `Enter` / `Space` | Switches the toggle, or selects the focused item of the group. |
+| `Arrow left` / `Arrow right` | Moves focus between the items of the group. The keys follow the reading direction in RTL. Disabled items are skipped. |
+| `Home` / `End` | Moves focus to the first or last item of the group. |
 
 ## Accessibility
 
-- `AtlToggleButton` exposes `aria-pressed`.
-- `AtlToggleGroup` renders `role="radiogroup"` with `role="radio"` items; it is one tab stop and arrow keys move between items.
-- Icon-only items need an `aria-label`.
+- `AtlToggleButton` is a native `<button>` with `aria-pressed`, so screen readers announce it as a toggle button that is pressed or not pressed.
+- Keep the label the same in both states. The state is announced by `aria-pressed`; changing the label too ("Follow" / "Stop following") would say it twice.
+- `AtlToggleGroup` has `role="radiogroup"` with `aria-label` from `ariaLabel`, and each item has `role="radio"` with `aria-checked`, so screen readers announce it as a single choice. The group is one tab stop with roving focus.
+- An icon-only toggle or item needs `aria-label`. Icons are decorative.
+- The on state is shown by the accent border and background, not only by the text color.
+- Focus is shown with a 2 px outline (`:focus-visible`) that uses the focus border color token.
+
+### Known limitations
+
+- Sizes `sm` and `md` are below the 48 × 48 px touch target recommended in the Atlas style guide.
+- An item can't be cleared: a group always keeps one item selected.
+- Contrast of the disabled state and of the on state has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Roles of the group (`radiogroup`, `radio`) | Manual | Tested | Accessibility tree read in the browser pane |
+| Pressed state of `AtlToggleButton`, single selection and sizes of `AtlToggleGroup` | Automatic | Tested | `packages/react/tests/toggle-button.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (icon only, group, sizes, disabled) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, `Enter`, `Space`, arrows) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |
