@@ -1,0 +1,61 @@
+---
+/**
+ * Do / Don't guideline item (Figma: Alexandria, node 6026:1624).
+ * A 20px status icon from @design-atlas/ms-icons next to the guideline text.
+ */
+interface Props {
+	/** `do` shows a green check, `dont` a red cancel icon. */
+	kind?: 'do' | 'dont';
+}
+
+const { kind = 'do' } = Astro.props;
+const label = kind === 'do' ? 'Do:' : "Don't:";
+---
+
+<div class:list={['atl-do-dont', kind, 'not-content']}>
+	<span class="icon" aria-hidden="true"></span>
+	<div class="text"><span class="sr-only">{label} </span><slot /></div>
+</div>
+
+<style>
+	.atl-do-dont {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--spacing-4);
+		margin-top: var(--spacing-8);
+		border-radius: var(--border-radius-4);
+		color: var(--color-base);
+		font-size: var(--font-size-16);
+		line-height: 1.25;
+
+		/* First Do/Don't right after a live example: more room below the demo. */
+		:global(astro-island) + & {
+			margin-top: var(--spacing-12);
+		}
+
+		> .icon {
+			flex-shrink: 0;
+			width: 20px;
+			height: 20px;
+			background-color: currentColor;
+			mask: url('../../../../packages/ms-icons/dist/svg/check_circle-fill.svg') center / contain no-repeat;
+		}
+
+		&.do > .icon {
+			color: var(--color-success);
+		}
+
+		&.dont > .icon {
+			color: var(--color-error);
+			mask-image: url('../../../../packages/ms-icons/dist/svg/cancel.svg');
+		}
+
+		> .text :global(p) {
+			margin: 0;
+		}
+
+		> .text :global(a) {
+			color: var(--color-link);
+		}
+	}
+</style>

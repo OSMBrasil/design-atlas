@@ -1,0 +1,120 @@
+---
+title: "Menu"
+description: "A Menu shows a temporary list of actions or options. It opens from a button and closes after the user picks an item."
+---
+
+import DoDont from '~/components/DoDont.astro';
+import MenuSandbox from '~/components/sandbox/MenuSandbox';
+import * as D from '~/components/demos/MenuDemos';
+
+<MenuSandbox client:load />
+
+### When to use Menu
+
+Use a Menu to group related actions behind one button, such as the actions for a map layer, to save space.
+
+Do not use a Menu for site navigation; use the header navigation or [Tabs](/components/demos/tabs/) instead. To choose a value in a form, use [Select](/components/demos/select/). For a single main action, use a [Button](/components/demos/button/).
+
+### About Menu
+
+#### Menu button
+The button that opens the Menu. It can show text, an icon or both.
+
+<DoDont kind="do">Give an icon-only menu button an `aria-label`, such as "More options".</DoDont>
+
+#### Menu item
+An action or link inside the Menu. It can have an icon, a keyboard shortcut and a [Badge](/components/demos/badge/) count.
+
+<DoDont kind="do">Keep item labels short and start them with a verb.</DoDont>
+<DoDont kind="do">Put destructive items, such as Delete, last and mark them with `danger`.</DoDont>
+<DoDont kind="dont">Avoid content that is not an action, such as long text, inside the Menu.</DoDont>
+
+#### Divider (optional)
+Separates groups of items.
+
+<DoDont kind="do">Use dividers to split long menus into groups.</DoDont>
+<DoDont kind="dont">Avoid a divider for every item.</DoDont>
+
+#### Submenu (optional)
+An item that opens a second list.
+
+<DoDont kind="dont">Avoid more than one level of submenus.</DoDont>
+
+## Examples
+
+### Basic usage
+
+A menu button with text opens the Menu.
+
+<D.BasicDemo client:visible />
+
+### Icon only
+
+<D.IconOnlyDemo client:visible />
+
+### Submenu and badge
+
+`AtlMenuSub` opens a nested list. `badgeNumber` shows a count on an item.
+
+<D.SubmenuDemo client:visible />
+
+### Combo button
+
+With `onAction`, the button splits in two: the main part runs the action, and the arrow opens the Menu with related options.
+
+<D.ComboDemo client:visible />
+
+## Technical implementation
+
+The Menu is built on the Radix UI Dropdown Menu, which handles focus, keyboard navigation and ARIA roles.
+
+```tsx
+import { AtlMenuButton, AtlMenuItem, AtlMenuDivider, AtlMenuSub } from '@design-atlas/react';
+```
+
+### AtlMenuButton props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `label` | `string` | | Button text. |
+| `icon` | `string \| IconDefinition` | | Button icon. |
+| `iconOnly` | `boolean` | `false` | Shows only the icon; needs `aria-label`. |
+| `kind` | `"outline" \| "solid"` | `"outline"` | Button style. |
+| `onAction` | `(event) => void` | | Main action; turns the button into a combo button. |
+| `align` | `"start" \| "end"` | `"start"` | Menu alignment to the button. |
+| `direction` | `"bottom" \| "top"` | `"bottom"` | Side the Menu opens to. |
+| `open` / `defaultOpen` | `boolean` | | Controlled or initial open state. |
+| `onOpenChange` | `(open) => void` | | Called when the Menu opens or closes. |
+| `disabled` | `boolean` | `false` | Turns off the button. |
+| `menuToggleLabel` | `string` | `"More actions"` | Accessible label of the arrow in a combo button. |
+
+### AtlMenuItem props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `label` | `string` | | Item text. |
+| `icon` | `string \| IconDefinition` | | Icon before the text. |
+| `href` | `string` | | Renders the item as a link. |
+| `shortcut` | `string` | | Keyboard shortcut hint. |
+| `badgeNumber` | `number` | | Count shown in a Badge. |
+| `danger` | `boolean` | `false` | Destructive style. |
+| `disabled` | `boolean` | `false` | Turns off the item. |
+| `onClick` | `(event) => void` | | Called when the item is picked. |
+
+### AtlMenuSub props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `label` | `string` | | Submenu text. |
+| `icon` | `string \| IconDefinition` | | Icon before the text. |
+| `disabled` | `boolean` | `false` | Turns off the submenu. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Opens the Menu when the button has focus; picks the focused item. |
+| <kbd>Arrow down</kbd> / <kbd>Arrow up</kbd> | Moves the focus between items. |
+| <kbd>Arrow right</kbd> / <kbd>Arrow left</kbd> | Opens or closes a submenu. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Moves the focus to the first or last item. |
+| <kbd>Esc</kbd> | Closes the Menu and returns the focus to the button. |

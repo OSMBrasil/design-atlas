@@ -1,0 +1,80 @@
+---
+/**
+ * Starlight Pagination override styled after the Atlas pagination card
+ * (Figma: Alexandria, node 6039:1482): no arrows, label in base color, page title in accent.
+ */
+const { dir, pagination } = Astro.locals.starlightRoute;
+const { prev, next } = pagination;
+---
+
+<nav class="atl-docs-pagination print:hidden" dir={dir} aria-label="Pagination">
+	{
+		prev && (
+			<a href={prev.href} rel="prev" class="card prev">
+				<span class="label">Previous page</span>
+				<span class="title">{prev.label}</span>
+			</a>
+		)
+	}
+	{
+		next && (
+			<a href={next.href} rel="next" class="card next">
+				<span class="label">Next page</span>
+				<span class="title">{next.label}</span>
+			</a>
+		)
+	}
+</nav>
+
+<style>
+	.atl-docs-pagination {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--spacing-16);
+
+		@media (min-width: 50rem) {
+			grid-template-columns: 1fr 1fr;
+
+			> .next {
+				grid-column: 2;
+			}
+		}
+
+		> .card {
+			display: flex;
+			flex-direction: column;
+			padding: var(--spacing-16);
+			background-color: var(--bgn-surface);
+			border: var(--border-width-1) solid var(--border-color-base);
+			border-radius: var(--border-radius-4);
+			font-family: var(--font-family-sans-serif);
+			font-size: var(--font-size-16);
+			line-height: var(--line-height-label);
+			text-decoration: none;
+			transition: border-color 0.2s ease;
+
+			&:hover {
+				border-color: var(--border-color-accent);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--border-color-focus);
+				outline-offset: 2px;
+			}
+
+			> .label {
+				color: var(--color-base);
+			}
+
+			> .title {
+				color: var(--color-accent);
+			}
+		}
+
+		/* Next page sits on the end side and is end-aligned, even when it is the only card. */
+		> .next {
+			align-items: flex-end;
+			text-align: end;
+		}
+	}
+</style>

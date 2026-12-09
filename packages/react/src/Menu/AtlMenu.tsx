@@ -4,8 +4,10 @@ import {
 	chevronRight,
 	keyboardArrowDown,
 	type IconDefinition,
+	checkCircleFill,
 } from "@design-atlas/ms-icons";
 import { AtlBadge } from "../Badge";
+import { AtlButton } from "../Button";
 import { AtlIcon } from "../Icon";
 import { useAtlLocale } from "../LocaleProvider";
 import "./AtlMenu.css";
@@ -34,9 +36,10 @@ interface AtlMenuContextValue {
 	itemsCountLabel: (count: number) => string;
 }
 
-const defaultItemsCountLabel = (count: number) => `${count} items`;
+export const defaultItemsCountLabel = (count: number) => `${count} items`;
 
-const AtlMenuContext = createContext<AtlMenuContextValue>({
+/** @internal Lets other dropdowns (e.g. AtlUserMenu) render AtlMenuItem. */
+export const AtlMenuContext = createContext<AtlMenuContextValue>({
 	inDropdown: false,
 	moreThan99ItemsText: "More than 99 items",
 	itemsCountLabel: defaultItemsCountLabel,
@@ -311,6 +314,92 @@ export function AtlMenuSub({
 }
 
 /**
+ * Props for AtlMenuRadioGroup.
+ */
+export interface AtlMenuRadioGroupProps {
+	/**
+	 * Value of the checked item.
+	 */
+	value?: string;
+	/**
+	 * Called with the value of the item the user picks.
+	 */
+	onValueChange?: (value: string) => void;
+	children?: React.ReactNode;
+}
+
+/**
+ * Single-choice set of `AtlMenuRadioItem`s inside a dropdown menu
+ * (`AtlMenuButton`, `AtlMenuSub`, `AtlUserMenu`).
+ */
+export function AtlMenuRadioGroup({
+	value,
+	onValueChange,
+	children,
+}: AtlMenuRadioGroupProps) {
+	return (
+		<DropdownMenu.RadioGroup
+			className="radio-group"
+			value={value}
+			onValueChange={onValueChange}
+		>
+			{children}
+		</DropdownMenu.RadioGroup>
+	);
+}
+
+/**
+ * Props for AtlMenuRadioItem.
+ */
+export interface AtlMenuRadioItemProps {
+	/**
+	 * Value reported to `AtlMenuRadioGroup` when picked.
+	 */
+	value: string;
+	/**
+	 * Item text.
+	 */
+	label?: string;
+	/**
+	 * Optional leading icon.
+	 */
+	icon?: IconDefinition | string | null;
+	disabled?: boolean;
+	children?: React.ReactNode;
+}
+
+/**
+ * One option of `AtlMenuRadioGroup`. The checked one shows a check icon.
+ */
+export function AtlMenuRadioItem({
+	value,
+	label = "",
+	icon = null,
+	disabled = false,
+	children,
+}: AtlMenuRadioItemProps) {
+	return (
+		<DropdownMenu.RadioItem
+			value={value}
+			disabled={disabled}
+			className={["item", "radio", disabled && "disabled"]
+				.filter(Boolean)
+				.join(" ")}
+		>
+			{icon && (
+				<span className="icon" aria-hidden="true">
+					<AtlIcon icon={icon} size="20px" />
+				</span>
+			)}
+			<span className="label">{children ?? label}</span>
+			<DropdownMenu.ItemIndicator className="check">
+				<AtlIcon icon={checkCircleFill} size="20px" />
+			</DropdownMenu.ItemIndicator>
+		</DropdownMenu.RadioItem>
+	);
+}
+
+/**
  * Props for AtlMenu.
  */
 export interface AtlMenuProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -440,6 +529,17 @@ export interface AtlMenuButtonProps
 	 */
 	onOpenChange?: (open: boolean) => void;
 	/**
+	 * When true, the page behind the open menu cannot scroll or be clicked.
+	 * Off by default, so opening the menu does not hide the scrollbar or shift the layout.
+	 * @default false
+	 */
+	modal?: boolean;
+	/**
+	 * Element the open menu is rendered into. Defaults to `document.body`; pass the
+	 * enclosing dialog or popover when the button lives in the browser top layer.
+	 */
+	portalContainer?: HTMLElement | null;
+	/**
 	 * Disables the menu button.
 	 * @default false
 	 */
@@ -454,6 +554,12 @@ export interface AtlMenuButtonProps
 	 * @default "bottom"
 	 */
 	direction?: MenuButtonDirection;
+	/**
+	 * Visual style of the text trigger (and split buttons). `"solid"` matches a solid accent `AtlButton`.
+	 * Ignored for `iconOnly`, which always renders a ghost neutral `AtlButton`.
+	 * @default "outline"
+	 */
+	kind?: "outline" | "solid";
 	/**
 	 * Accessible label for the dropdown toggle in ComboButton (split) mode.
 	 * @default "More actions"
@@ -493,10 +599,13 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 			open,
 			defaultOpen,
 			onOpenChange,
+			portalContainer,
+			modal = false,
 			disabled = false,
 			align = "start",
 			direction = "bottom",
 			menuToggleLabel = "More actions",
+			kind = "outline",
 			onAction,
 			moreThan99ItemsText = "More than 99 items",
 			itemsCountLabel = defaultItemsCountLabel,
@@ -508,13 +617,12 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 		ref,
 	) {
 		const isSplit = Boolean(onAction) && !iconOnly;
-		const rootClass = ["atl-menu-button", isSplit && "split", className]
+		const rootClass = ["atl-menu-button", isSplit && "split", !iconOnly && kind === "solid" && "solid", className]
 			.filter(Boolean)
 			.join(" ");
 
 		const triggerClass = [
 			"trigger",
-			iconOnly && "icon-only",
 			isSplit && "split",
 		]
 			.filter(Boolean)
@@ -535,11 +643,23 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 				)}
 
 				<DropdownMenu.Root
+					modal={modal}
 					open={open}
 					defaultOpen={defaultOpen}
 					onOpenChange={onOpenChange}
 				>
 					<DropdownMenu.Trigger asChild disabled={disabled}>
+						{iconOnly ? (
+							<AtlButton
+								ref={ref}
+								kind="ghost"
+								tone="neutral"
+								icon={icon}
+								iconOnly
+								disabled={disabled}
+								aria-label={ariaLabel || label || menuToggleLabel}
+							/>
+						) : (
 						<button
 							ref={ref}
 							type="button"
@@ -561,9 +681,10 @@ export const AtlMenuButton = forwardRef<HTMLButtonElement, AtlMenuButtonProps>(
 								</span>
 							)}
 						</button>
+						)}
 					</DropdownMenu.Trigger>
 
-					<DropdownMenu.Portal>
+					<DropdownMenu.Portal container={portalContainer ?? undefined}>
 						<DropdownMenu.Content
 							className="atl-menu"
 							side={direction}

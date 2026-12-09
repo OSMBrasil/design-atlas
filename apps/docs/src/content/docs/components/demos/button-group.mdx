@@ -1,0 +1,66 @@
+---
+title: "ButtonGroup"
+description: "A ButtonGroup places two or more related [Buttons](/components/demos/button/) together."
+status: alpha
+---
+
+import DoDont from '~/components/DoDont.astro';
+import * as D from '~/components/demos/ButtonDemos';
+
+<D.GroupDemo client:load />
+
+### When to use ButtonGroup
+
+Use a ButtonGroup for a few related actions of the same importance, such as export formats or zoom controls.
+
+To choose one option that stays selected, use a [ToggleButton](/components/demos/toggle-button/) group instead.
+
+### About ButtonGroup
+
+#### Buttons
+Each Button in the group keeps its own label, icon and action.
+
+<DoDont kind="do">Keep labels short and similar in length.</DoDont>
+<DoDont kind="do">Use the same kind and tone for every Button in the group.</DoDont>
+<DoDont kind="dont">Avoid more than about five Buttons in one group.</DoDont>
+
+## Examples
+
+### Basic usage
+
+The example at the top of this page: three separate Buttons with a small gap.
+
+### Attached
+
+`attached` joins the Buttons into one bar, without a gap.
+
+<D.AttachedDemo client:visible />
+
+### Size
+
+`size` on the group sets the size of every Button in it.
+
+<D.GroupSizeDemo client:visible />
+
+## Technical implementation
+
+`AtlButtonGroup` renders a `<div role="group">`. Give it an `ariaLabel` that names the group.
+
+```tsx
+import { AtlButtonGroup, AtlButton } from '@design-atlas/react';
+```
+
+### AtlButtonGroup props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `attached` | `boolean` | `false` | Joins the Buttons into one bar. |
+| `size` | `"sm" \| "md" \| "lg"` | | Size for every Button in the group. |
+| `ariaLabel` | `string` | | Accessible name of the group. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus from one Button to the next. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Runs the action of the focused Button. |

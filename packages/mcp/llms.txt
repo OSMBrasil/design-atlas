@@ -14,7 +14,7 @@
 - MCP client configuration example: `.mcp.json.example` (pairs `design-atlas` with Figma Remote/Desktop MCP).
 
 ## Documentation
-- Component usage & demos: `apps/docs/components/demos/`
-- Design tokens: `apps/docs/design-tokens/`
-- Style & accessibility guide: `apps/docs/style-guide/`
-- Architecture Decision Records: `apps/docs/using-atlas/adrs/`
+- Component usage & demos: `apps/docs/src/content/docs/components/demos/`
+- Design tokens: `apps/docs/src/content/docs/design-tokens/`
+- Style & accessibility guide: `apps/docs/src/content/docs/style-guide/`
+- Architecture Decision Records: `apps/docs/src/content/docs/using-atlas/adrs/`

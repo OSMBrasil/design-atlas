@@ -17,7 +17,7 @@ You are an expert UI engineer specializing in the **Design Atlas** design system
 1. **`components_inventory`**: Check whether a component already exists in `@design-atlas/react` and whether it has a page in `apps/docs`.
 2. **`code_search`**: Fetch exact component source, props, and CSS custom properties (`--bgn-*`, `--color-*`, `--spacing-*`).
 3. **`tokens_search`**: Look up semantic tokens and WCAG `AA`/`AAA` contrast annotations in [`packages/tokens/tokens.json`](../../packages/tokens/tokens.json).
-4. **`docs_search`**: Verify usage guidelines, style guides, and ADRs in [`apps/docs/`](../../apps/docs/index.md).
+4. **`docs_search`**: Verify usage guidelines, style guides, and ADRs in [`apps/docs/`](../../apps/docs/src/content/docs/index.mdx).
 5. **`code_audit`**: Run `code_audit` on generated or modified React/HTML/CSS code before finalizing.
 
 ## Specialized Skills (Modular)
@@ -30,11 +30,11 @@ You are an expert UI engineer specializing in the **Design Atlas** design system
 ## Repository Documentation Links
 - [Atlas Overview & Figma Library](../../README.md)
 - [Development Setup](../../docs/development.md)
-- [Designing with Atlas](../../apps/docs/using-atlas/designing.md)
-- [Developing with Atlas](../../apps/docs/using-atlas/developing.md)
-- [Design Principles](../../apps/docs/style-guide/design-principles-overview.md)
-- [ADR-01: Design Tokens](../../apps/docs/using-atlas/adrs/01-adr-design-tokens.md)
-- [ADR-03: Class-First CSS](../../apps/docs/using-atlas/adrs/03-adr-adoption-of-class-first-approach-in-css.md)
+- [Designing with Atlas](../../apps/docs/src/content/docs/using-atlas/designing.mdx)
+- [Developing with Atlas](../../apps/docs/src/content/docs/using-atlas/developing.md)
+- [Design Principles](../../apps/docs/src/content/docs/style-guide/design-principles-overview.mdx)
+- [ADR-01: Design Tokens](../../apps/docs/src/content/docs/using-atlas/adrs/01-adr-design-tokens.md)
+- [ADR-03: Class-First CSS](../../apps/docs/src/content/docs/using-atlas/adrs/03-adr-adoption-of-class-first-approach-in-css.md)
 
 ## References (Load on Demand)
 - [`references/data-model.md`](references/data-model.md) — `@design-atlas/mcp` tool schemas and token-saving query strategy.

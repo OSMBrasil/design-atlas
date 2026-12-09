@@ -7,7 +7,7 @@ import * as ButtonStories from "./Button.stories";
 
 ## Overview
 
-The Button (`AtlButton`) triggers an action. Its look combines three independent props: `variant` (shape), `tone` (intent) and `size`.
+The Button (`AtlButton`) triggers an action. Its look combines three independent props: `kind` (shape), `tone` (intent) and `size`.
 
 <Canvas of={ButtonStories.BasicUsage} />
 
@@ -51,7 +51,7 @@ With `href`, the button renders an `<a>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"solid" \| "outline" \| "ghost"` | `"solid"` | Visual shape. |
+| `kind` | `"solid" \| "outline" \| "ghost"` | `"solid"` | Visual shape. |
 | `tone` | `"accent" \| "neutral" \| "danger"` | `"accent"` | Intent color. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | 32, 40 or 48 px tall. Inherits from `AtlButtonGroup`. |
 | `icon` | `IconDefinition \| string` | — | Icon from `@design-atlas/ms-icons`. |
@@ -64,9 +64,9 @@ With `href`, the button renders an `<a>`.
 
 | Before | After |
 | --- | --- |
-| `kind="primary"` | `variant="solid"` (default) |
-| `kind="outline"` | `variant="outline"` |
-| `kind="ghost"` | `variant="ghost"` |
+| `kind="primary"` | `kind="solid"` (default) |
+| `kind="outline"` | `kind="outline"` (unchanged) |
+| `kind="ghost"` | `kind="ghost"` (unchanged) |
 | `kind="danger"` | `tone="danger"` |
 | `selected` | `AtlToggleButton` |
 

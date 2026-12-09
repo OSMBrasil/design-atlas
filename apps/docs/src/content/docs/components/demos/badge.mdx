@@ -1,0 +1,73 @@
+---
+title: "Badge"
+description: "A Badge is a small marker that shows a count, such as unread notifications, or a dot that signals something new."
+---
+
+import DoDont from '~/components/DoDont.astro';
+import BadgeSandbox from '~/components/sandbox/BadgeSandbox';
+import * as D from '~/components/demos/BadgeDemos';
+
+<BadgeSandbox client:load />
+
+### When to use Badge
+
+Use a Badge next to an icon, a button or a menu item to show how many new items there are, or to signal that something needs attention.
+
+Do not use a Badge for labels or statuses with text. Use a [Chip](/components/demos/chip/) instead. For system feedback, use a [Message](/components/demos/message/).
+
+### About Badge
+
+#### Count
+A number inside a red pill. Counts above `max` show as `99+` (or your `max` followed by `+`).
+
+<DoDont kind="do">Show only counts that matter to users, such as unread items.</DoDont>
+<DoDont kind="dont">Avoid showing zero. Remove the badge when there is nothing new.</DoDont>
+
+#### Dot
+A small red circle with no number. Use it when the exact count does not matter.
+
+## Examples
+
+### Count
+
+<D.CountDemo client:visible />
+
+### Max
+
+`max` sets the highest number shown. Bigger counts show as `max+`.
+
+<D.MaxDemo client:visible />
+
+### Dot
+
+`variant="dot"` shows a circle without a number. The dot has no text, so give it an `aria-label` when it carries meaning.
+
+<D.DotDemo client:visible />
+
+### With a button
+
+<D.WithButtonDemo client:visible />
+
+<DoDont kind="do">Keep the button label meaningful on its own; the badge only adds the count.</DoDont>
+
+## Technical implementation
+
+`AtlBadge` renders a `<span>`. With `count`, it gets an `aria-label` such as "5 items", unless you pass your own.
+
+```tsx
+import { AtlBadge } from '@design-atlas/react';
+```
+
+### AtlBadge props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `variant` | `"info" \| "dot"` | `"info"` | Number pill or dot. |
+| `count` | `number` | | Number to show (`info` only). |
+| `max` | `number` | `99` | Highest number shown; bigger counts show as `max+`. |
+| `children` | `ReactNode` | | Custom content, used instead of `count`. |
+| `aria-label` | `string` | auto | Accessible name; set from `count` when not given. |
+
+## Keyboard navigation
+
+Badge is not focusable and has no keyboard interaction.

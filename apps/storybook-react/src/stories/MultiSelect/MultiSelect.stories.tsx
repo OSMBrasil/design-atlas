@@ -13,7 +13,7 @@ const layerOptions = [
 const meta = {
 	title: "Components/MultiSelect",
 	component: AtlMultiSelect,
-	tags: ["autodocs"],
+	tags: ["autodocs", "alpha"],
 	args: {
 		label: "Map layers",
 		options: layerOptions,

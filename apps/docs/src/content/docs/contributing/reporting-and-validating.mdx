@@ -1,0 +1,32 @@
+---
+title: "Reporting and validating"
+---
+
+import Message from '~/components/Message.astro';
+
+## Open an issue
+
+Search the [project board](https://github.com/users/Gustavo22Soaresh/projects/8) first. If nobody has reported the need yet, open an issue with one of the templates:
+
+- [New component](https://github.com/OSMBrasil/design-atlas/issues/new?template=-componentname---add--componentname--component-to-atlas.md): for a component Atlas does not have.
+- [Update a component](https://github.com/OSMBrasil/design-atlas/issues/new?template=update--componentname--component-in-atlas.md): for changes to an existing component.
+
+Fill in every section of the template you can. Missing context is the most common reason an issue waits.
+
+## List the use cases
+
+Collect the places where the component would be used. Good sources are:
+
+- [Atlas components](/components/): check that nothing existing already does the job, or could with a small change.
+- OpenStreetMap community tools and products that would adopt the component.
+- Other design systems, to see how they name and shape a similar component.
+
+<Message kind="info" title="Add the list to the issue">
+
+Paste the use cases in the issue description. They are the main argument for building the component, and they help decide its priority.
+
+</Message>
+
+## Get the issue approved
+
+Wait for a maintainer to review the issue and confirm the need before you start designing or coding. Approval avoids work on something that will not be merged.

@@ -1,0 +1,162 @@
+---
+/**
+ * Starlight PageTitle override. Component pages get the Atlas component header
+ * (Figma: Alexandria, node 6054:6372): title and description, a divider, then
+ * status and framework chips on the left and framework / direction selects on
+ * the right. Every other page keeps a plain title.
+ */
+import { AtlChip } from '@design-atlas/react';
+import FrameworkChips from '~/components/header/FrameworkChips';
+import ComponentHeaderControls from '~/components/header/ComponentHeaderControls';
+
+const { entry, id } = Astro.locals.starlightRoute;
+const { title, description, status = 'beta', frameworks = ['React'] } = entry.data;
+/** Every framework Atlas targets; the ones a component does not ship in get an x. */
+const allFrameworks = ['React', 'Svelte', 'WebComponents'];
+const isComponent = id.startsWith('components/demos/');
+/** The home page draws its own hero. */
+const isHome = id === '' || id === 'index' || id === '403' || id === '404' || id === '500' || id === '502' || id === '503';
+
+const statusChip = {
+	stable: { label: 'Stable', kind: 'info' },
+	beta: { label: 'Beta', kind: 'warning' },
+	alpha: { label: 'Alpha', kind: 'error' },
+	deprecated: { label: 'Deprecated', kind: 'default' },
+} as const;
+const chip = statusChip[status as keyof typeof statusChip];
+---
+
+{
+	isHome ? null : isComponent ? (
+		<header class="atl-component-header">
+			<div class="intro">
+				<h1 id="_top">{title}</h1>
+				{description && <p class="description">{description}</p>}
+			</div>
+			<hr />
+			<div class="meta">
+				<div class="tags">
+					<AtlChip kind={chip.kind}>{chip.label}</AtlChip>
+					<FrameworkChips client:load all={allFrameworks} available={frameworks} />
+				</div>
+				<ComponentHeaderControls client:load frameworks={frameworks} />
+			</div>
+		</header>
+	) : (
+		<h1 id="_top">{title}</h1>
+	)
+}
+
+<style>
+	h1 {
+		margin-top: 1rem;
+		font-size: var(--sl-text-h1);
+		line-height: var(--sl-line-height-headings);
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+
+	.atl-component-header {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-12);
+		margin-top: 1rem;
+
+		> .intro {
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-4);
+			padding-block-end: var(--spacing-8);
+			color: var(--color-base);
+
+			> h1 {
+				margin: 0;
+				font-size: var(--font-size-48);
+				line-height: 1.25;
+				font-weight: var(--font-weight-semibold);
+				color: var(--color-base);
+			}
+
+			> .description {
+				margin: 0;
+				font-size: var(--font-size-16);
+				line-height: 1.4;
+			}
+		}
+
+		> hr {
+			width: 100%;
+			margin: 0;
+			border: 0;
+			border-top: var(--border-width-1) solid var(--border-color-subtle);
+		}
+
+		> .meta {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--spacing-8);
+
+			> .tags {
+				:global(.framework.available > .icon) { color: var(--color-success); }
+				:global(.framework.unavailable > .icon) { color: var(--color-error); }
+				:global(.atl-tooltip) { display: flex; }
+				:global(.atl-tooltip > .trigger) { display: flex; border-radius: 100px; }
+
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: var(--spacing-8);
+			}
+		}
+	}
+
+	/* Pickers look like the top-nav items: plain text, accent on hover and open. */
+	.atl-component-header :global(.selects) {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-16);
+
+		:global(.atl-menu-button.nav-select > .trigger) {
+			display: flex;
+			align-items: center;
+			gap: var(--spacing-4);
+			height: 24px;
+			min-height: 0;
+			padding: 0;
+			border: 0;
+			border-radius: var(--border-radius-4);
+			background: transparent;
+			box-shadow: none;
+			color: var(--color-base);
+			font-size: var(--font-size-16);
+			font-weight: var(--font-weight-regular);
+			line-height: 1.4;
+			cursor: pointer;
+		}
+
+		/* arrow_drop_down caret, like the Figma picker, instead of the menu chevron. */
+		:global(.atl-menu-button.nav-select > .trigger > .chevron) {
+			width: 24px;
+			height: 24px;
+			background-color: currentColor;
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M464-376 306-533q-2-2-3.5-4.76-1.5-2.77-1.5-5.92 0-6.32 4.13-10.82 4.12-4.5 10.87-4.5h328q6.75 0 10.88 4.64 4.12 4.63 4.12 10.81 0 1.55-5 10.55L496-376q-3 3-7.06 5t-8.94 2q-4.87 0-8.94-2-4.06-2-7.06-5Z'/%3E%3C/svg%3E") center / 24px no-repeat;
+		}
+
+		:global(.atl-menu-button.nav-select > .trigger > .chevron > svg) {
+			display: none;
+		}
+
+		:global(.atl-menu-button.nav-select > .trigger:hover),
+		:global(.atl-menu-button.nav-select > .trigger[data-state="open"]) {
+			background: transparent;
+			color: var(--color-accent);
+		}
+
+		:global(.atl-menu-button.nav-select > .trigger:focus-visible) {
+			outline: var(--border-width-2) solid var(--border-color-focus);
+			outline-offset: 2px;
+		}
+	}
+</style>

@@ -12,6 +12,8 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./styles.css": "./dist/index.css",
+    "./dist/index.css": "./dist/index.css",
     "./index.css": "./dist/index.css",
     "./package.json": "./package.json"
   },

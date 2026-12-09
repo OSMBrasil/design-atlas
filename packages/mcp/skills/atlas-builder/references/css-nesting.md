@@ -35,7 +35,7 @@ Design Atlas uses **standard CSS Nesting** inside component `.css` files (`@desi
 - **No unlayered `:global(...)` overrides**: Scope component styles to the component root class (`.atl-*`).
 
 ## 2. Combining ADR-03 Class-First Utilities with Component Styles
-Per `apps/docs/using-atlas/adrs/03-adr-adoption-of-class-first-approach-in-css.md`:
+Per `apps/docs/src/content/docs/using-atlas/adrs/03-adr-adoption-of-class-first-approach-in-css.md`:
 - Use `@design-atlas/css` utility classes (`.color-base`, `.color-error`, `.bgn-surface`, `.regular`, `.semibold`, `.border-style-base`) for layout composition and typography.
 - Never mix Tailwind color/spacing utilities (`bg-blue-600`, `text-gray-700`, `px-4`) with Atlas CSS variables.
 - When building React components (`@design-atlas/react`), share the exact same `.atl-*` CSS classes or CSS modules consuming `--bgn-*` / `--color-*` / `--spacing-*` custom properties.

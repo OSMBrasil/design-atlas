@@ -40,7 +40,7 @@ pnpm run smoke:all
 
 - `packages/react` - React components
 - `packages/tokens` - Design tokens
-- `apps/docs` - Documentation site
+- `apps/docs` - Documentation site (Astro Starlight)
 - `apps/storybook-react` - Storybook for the React components
 
 ## Scripts

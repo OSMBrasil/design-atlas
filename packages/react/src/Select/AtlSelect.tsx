@@ -29,6 +29,12 @@ export interface AtlSelectProps
 	 */
 	options?: SelectOption[];
 	/**
+	 * Element the option list is rendered into. Defaults to `document.body`.
+	 * Pass the open `<dialog>` when the select lives in a modal dialog, so the
+	 * list renders in the dialog's top layer instead of behind it.
+	 */
+	portalContainer?: HTMLElement | null;
+	/**
 	 * Placeholder text shown when no option is selected.
 	 * @default "Select an option"
 	 */
@@ -107,6 +113,7 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 	function AtlSelect(
 		{
 			options,
+			portalContainer,
 			placeholder = "Select an option",
 			variant = "default",
 			icon = null,
@@ -197,7 +204,7 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 						</Select.Icon>
 					</Select.Trigger>
 
-					<Select.Portal>
+					<Select.Portal container={portalContainer ?? undefined}>
 						<Select.Content
 							className="atl-select-content"
 							position="popper"

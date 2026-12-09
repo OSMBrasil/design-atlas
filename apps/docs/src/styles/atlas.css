@@ -1,0 +1,612 @@
+/*
+ * Atlas design tokens for the Starlight docs.
+ * Imported from the token sources only (not atl-style.css) so Atlas global
+ * element styles don't restyle Starlight's content yet.
+ */
+/* Self-hosted Inter, so the docs don't depend on a locally installed copy. */
+@import '@fontsource-variable/inter/wght.css';
+@import '../../../../packages/css/src/_variables.css';
+@import '../../../../packages/css/src/theme.css';
+/* Atlas utility classes used by the React components (layered so they never beat Starlight overrides). */
+@import '../../../../packages/css/src/utilities.css' layer(atlas.utilities);
+
+/* Use the self-hosted variable font first (Fontsource names it "Inter Variable"). */
+:root {
+	--font-family-sans-serif: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+		Lato, Helvetica, Arial, sans-serif;
+	/* All Starlight text (page content included) uses Inter. */
+	--sl-font: var(--font-family-sans-serif);
+}
+
+/* Atlas theme.css sets `color-scheme: light dark` on :root; keep Starlight's theme switch in charge. */
+/* Page and sidebar backgrounds use Atlas bgn-surface (light-dark() follows color-scheme). */
+:root {
+	color-scheme: dark;
+	--sl-color-bg: var(--bgn-surface);
+	--sl-color-bg-sidebar: var(--bgn-surface);
+}
+:root[data-theme='light'] {
+	color-scheme: light;
+	--sl-color-bg: var(--bgn-surface);
+	--sl-color-bg-sidebar: var(--bgn-surface);
+}
+
+/* Header bar: Atlas surface with shadow/sm instead of Starlight's hairline. */
+.page > .header {
+	background-color: var(--bgn-surface);
+	border-bottom: none;
+	box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 50rem) {
+	.page > .header {
+		padding-inline: 48px;
+	}
+}
+
+/* Compact desktop header: tighter padding so the nav, theme select and GitHub keep fitting. */
+@media (min-width: 50rem) and (max-width: 79.99rem) {
+	.page > .header {
+		padding-inline: var(--spacing-24);
+	}
+}
+
+/* Mobile header padding, following AtlHeader's mobile bar (8px / 24px). */
+@media (max-width: 49.99rem) {
+	.page > .header {
+		padding-inline-start: var(--spacing-24);
+	}
+}
+
+/*
+ * Starlight Select (theme / language) styled like the AtlSelect trigger.
+ * Unlayered, so it wins over Starlight's @layer starlight.* rules.
+ */
+starlight-theme-select label,
+starlight-lang-select label {
+	--sl-inline-padding: var(--spacing-12);
+	color: var(--color-base);
+
+	&:hover {
+		color: var(--color-base);
+	}
+
+	> select {
+		min-height: var(--size-40);
+		margin-inline: 0;
+		padding-block: var(--spacing-8);
+		border: var(--border-width-1) solid var(--border-color-base);
+		border-radius: var(--border-radius-4);
+		font-family: var(--font-family-sans-serif);
+		font-size: var(--font-size-16);
+		line-height: var(--line-height-label);
+		transition: border-color 0.2s ease;
+
+		&:hover {
+			border-color: var(--border-color-accent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--border-color-focus);
+			outline-offset: 2px;
+		}
+	}
+
+	> option,
+	option {
+		background-color: var(--bgn-surface);
+		color: var(--color-base);
+	}
+
+	> .label-icon {
+		inset-inline-start: var(--spacing-12);
+	}
+
+	> .caret {
+		inset-inline-end: var(--spacing-8);
+	}
+}
+
+/* The mobile "On this page" bar is removed (MobileTableOfContents override), so don't reserve its height. */
+:root {
+	--sl-mobile-toc-height: 0rem;
+	--sl-sidebar-width: 15rem; /* 240px */
+}
+
+/*
+ * "On this page" (right sidebar) styled after the Atlas anchor list
+ * (Figma: Copia-segura, node 5081:1012): one subtle vertical line along all items,
+ * 16px text, indent 8 / 24 / 40px per level.
+ */
+starlight-toc nav {
+	font-family: var(--font-family-sans-serif);
+
+	> h2 {
+		margin: 0;
+		padding: var(--spacing-4) var(--spacing-8);
+		border-inline-start: var(--border-width-04) solid var(--color-subtle);
+		color: var(--color-base);
+		font-size: 0.875rem; /* 14px; no --font-size-14 token yet */
+		font-weight: var(--font-weight-semibold);
+		line-height: 1.4;
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	a {
+		display: block;
+		padding-block: var(--spacing-4);
+		padding-inline: calc(var(--spacing-8) + var(--depth, 0) * var(--spacing-16)) var(--spacing-8);
+		border-inline-start: var(--border-width-04) solid var(--color-subtle);
+		border-radius: 0;
+		color: var(--color-base);
+		font-size: 0.875rem; /* 14px; no --font-size-14 token yet */
+		line-height: 1.4;
+		text-decoration: none;
+
+		&:hover,
+		&[aria-current='true'] {
+			color: var(--color-accent);
+		}
+
+		/* Current section: semibold with a 2px accent bar over the line (inset shadow, so text doesn't move). */
+		&[aria-current='true'] {
+			font-weight: var(--font-weight-semibold);
+			box-shadow: inset 2px 0 0 var(--color-accent);
+		}
+
+		> span {
+			padding: 0;
+		}
+	}
+}
+
+/*
+ * Left sidebar styled after the Atlas side navigation (Figma: Alexandria, node 6132:810):
+ * surface background with shadow/sm, full-width 36px items, semibold group labels with a
+ * chevron, no indentation for nested items, and the current page on bgn-foreground with a
+ * 2px accent bar.
+ */
+@media (min-width: 50rem) {
+	.sidebar-pane {
+		background-color: var(--bgn-surface);
+		border-inline-end: none;
+		box-shadow: var(--shadow-sm);
+		/* Starlight reserves a scrollbar gutter; drop it so items fill the full width. */
+		scrollbar-gutter: auto;
+	}
+}
+
+.sidebar-content {
+	padding: var(--spacing-16) 0 0;
+	font-family: var(--font-family-sans-serif);
+
+	ul,
+	ul ul li {
+		margin: 0;
+		padding: 0;
+		border: none;
+	}
+
+	.top-level > li + li {
+		margin-top: 0;
+	}
+
+	/* Items and group labels share the .item box from Figma. */
+	a,
+	summary {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-8);
+		min-height: 36px;
+		padding: var(--spacing-8) var(--spacing-24) var(--spacing-8) var(--spacing-16);
+		border-radius: 0;
+		color: var(--color-base);
+		font-size: 0.875rem; /* 14px; no --font-size-14 token yet */
+		line-height: 1.25;
+	}
+
+	a {
+		font-weight: var(--font-weight-regular);
+
+		.large {
+			font-size: inherit;
+			font-weight: inherit;
+			color: inherit;
+		}
+
+		&:hover,
+		&:focus-visible {
+			color: var(--color-base-hover);
+		}
+
+		/* Current page: 4px accent bar drawn as an inset shadow, identical in every state
+		   (hover, focus, active), so it never changes width or moves the text. */
+		&[aria-current='page'],
+		&[aria-current='page']:hover,
+		&[aria-current='page']:focus,
+		&[aria-current='page']:active {
+			border: none;
+			box-shadow: inset 4px 0 0 var(--border-color-accent);
+			background-color: var(--bgn-foreground);
+			color: var(--color-base);
+			font-weight: var(--font-weight-semibold);
+		}
+	}
+
+	summary {
+		justify-content: space-between;
+		height: 36px;
+
+		.group-label,
+		.large {
+			color: var(--color-base-hover);
+			font-size: 0.875rem; /* 14px */
+			font-weight: var(--font-weight-bold);
+			line-height: 1.4;
+		}
+
+		/* Chevron: down when closed, up when open. */
+		.caret {
+			width: 16px;
+			height: 16px;
+			transform: rotate(90deg);
+		}
+	}
+
+	[open] > summary .caret {
+		transform: rotate(-90deg);
+	}
+}
+
+/* Content heading hierarchy (Inter). The page title is h1#_top, outside the Markdown content. */
+h1#_top,
+.sl-markdown-content :is(h1, h2, h3, h4):not(:where(.not-content *)) {
+	font-family: var(--font-family-sans-serif);
+	color: var(--color-base);
+}
+
+/* Sizes follow VitePress' doc scale: compact titles, hierarchy from spacing; only h1 grows on desktop. */
+h1#_top,
+.sl-markdown-content :is(h1, h2, h3, h4):not(:where(.not-content *)) {
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: -0.02em;
+}
+
+h1#_top,
+.sl-markdown-content h1:not(:where(.not-content *)) {
+	font-size: 1.75rem; /* 28px */
+	line-height: 1.43; /* 40px */
+
+	@media (min-width: 48rem) {
+		font-size: var(--font-size-32);
+		line-height: 1.25;
+	}
+}
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+	font-size: var(--font-size-24);
+	line-height: 1.33; /* 32px */
+}
+
+/* h2 sections get a divider and generous space above, like VitePress. */
+.sl-markdown-content :is(.sl-heading-wrapper.level-h2, h2:not(.sl-heading-wrapper > h2)):not(:where(.not-content *)) {
+	margin-top: 3rem; /* 48px; no --spacing-48 token */
+	padding-top: var(--spacing-24);
+	border-top: var(--border-width-1) solid var(--border-color-subtle);
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+	font-size: var(--font-size-20);
+	line-height: 1.4; /* 28px */
+}
+
+.sl-markdown-content h4:not(:where(.not-content *)) {
+	font-size: 1.125rem; /* 18px */
+	line-height: 1.33; /* 24px */
+}
+
+/* Links in page content follow the AtlLink "underline" style. */
+.sl-markdown-content a:not(.sl-anchor-link, :where(.not-content *)),
+.atl-docs-message a {
+	color: var(--color-base);
+	text-decoration: var(--text-decoration-underline);
+	transition: color 0.2s;
+
+	&:visited {
+		color: var(--color-link-visited);
+	}
+
+	&:hover {
+		color: var(--color-link);
+	}
+
+	&:active {
+		color: var(--color-link-active);
+	}
+}
+
+/* Doc callouts render the React AtlMessage; keep Starlight's content flow spacing. */
+.sl-markdown-content .atl-docs-message {
+	margin-top: var(--spacing-16);
+}
+
+/* Heading anchors like VitePress: a subtle "#" before the heading, shown on hover/focus. */
+.sl-markdown-content .sl-heading-wrapper {
+	position: relative;
+
+	> .sl-anchor-link {
+		position: absolute;
+		/* Span the heading's line box and center the "#" in it. */
+		inset-block: 0;
+		inset-inline-start: -0.87em;
+		display: flex;
+		align-items: center;
+		line-height: 1;
+		margin: 0;
+		color: var(--color-subtle);
+		font-size: var(--sl-anchor-font-size, inherit);
+		font-weight: var(--font-weight-semibold);
+		text-decoration: none;
+
+		&::after {
+			content: none;
+		}
+
+		> .sl-anchor-icon {
+			width: auto;
+			height: auto;
+			line-height: 1;
+			opacity: 0;
+			transition: opacity 0.2s ease;
+
+			> svg {
+				display: none;
+			}
+
+			&::before {
+				content: '#';
+			}
+		}
+
+		&:hover,
+		&:focus-visible {
+			color: var(--color-base);
+		}
+
+		&:focus-visible > .sl-anchor-icon {
+			opacity: 1;
+		}
+	}
+
+	&:hover > .sl-anchor-link > .sl-anchor-icon {
+		opacity: 1;
+	}
+
+	/* The "#" uses the heading's font size. */
+	&.level-h2 { --sl-anchor-font-size: var(--font-size-24); }
+
+	/* h2 wrappers carry the divider padding; start the anchor below it. */
+	&.level-h2 > .sl-anchor-link {
+		inset-block-start: calc(var(--spacing-24) + var(--border-width-1));
+	}
+	&.level-h3 { --sl-anchor-font-size: var(--font-size-20); }
+	&.level-h4 { --sl-anchor-font-size: 1.125rem; }
+}
+
+/* Keyboard keys (ported from the VitePress docs theme). */
+.sl-markdown-content kbd {
+	padding: var(--spacing-4) var(--spacing-8);
+	border: var(--border-width-1) solid var(--color-disable);
+	border-radius: var(--border-radius-4);
+	background: var(--bgn-base);
+	font-family: inherit;
+	text-wrap: nowrap;
+}
+
+/* Line the "On this page" heading up with the page title (h1). */
+.right-sidebar-panel {
+	padding-block-start: 2.5rem;
+}
+
+/*
+ * Wide-screen layout, VitePress-like: everything (header content, left
+ * sidebar, article and "On this page") lives in a centered 1440px frame.
+ * --atl-frame-gutter is the empty space on each side of that frame; the
+ * sidebar background still runs to the left edge of the screen. Inside the
+ * frame, the article and the TOC form one centered block with a 4rem gutter.
+ */
+:root {
+	--atl-frame-max: 1440px;
+	--atl-frame-gutter: max(0px, (100vw - var(--atl-frame-max)) / 2);
+}
+
+@media (min-width: 50rem) {
+	.page > .header {
+		padding-inline: calc(48px + var(--atl-frame-gutter));
+	}
+
+	.sidebar-pane {
+		width: calc(var(--sl-sidebar-width) + var(--atl-frame-gutter));
+		padding-inline-start: var(--atl-frame-gutter);
+	}
+
+	.main-frame {
+		padding-inline-start: calc(var(--sl-sidebar-width) + var(--atl-frame-gutter));
+		padding-inline-end: var(--atl-frame-gutter);
+	}
+
+	/* Pages without a sidebar (the splash home) are centered in the frame. */
+	.page:not(:has(.sidebar-pane)) .main-frame {
+		padding-inline-start: var(--atl-frame-gutter);
+
+		.content-panel .sl-container {
+			margin-inline: auto;
+		}
+	}
+}
+
+@media (min-width: 72rem) {
+	:root {
+		--atl-toc-width: 16rem;
+		--atl-toc-gutter: 4rem;
+	}
+
+	.right-sidebar-container {
+		width: calc(
+			var(--atl-toc-width) + var(--atl-toc-gutter) +
+				(100% - var(--atl-toc-width) - var(--atl-toc-gutter) - var(--sl-content-width) - 3rem) / 2
+		);
+	}
+
+	.right-sidebar {
+		width: var(--atl-toc-width);
+		margin-inline-start: var(--atl-toc-gutter);
+		border-inline-start: 0;
+	}
+
+	.right-sidebar-panel {
+		padding-inline: 0;
+	}
+
+	.content-panel .sl-container {
+		margin-inline-end: 0;
+	}
+}
+
+/* No divider between the page title panel and the content panel. */
+.content-panel + .content-panel {
+	border-top: none;
+}
+
+/* Mobile menu toggle: flat icon button in Atlas colors, like the search button. */
+.sl-menu-button {
+	box-shadow: none !important;
+	background-color: transparent !important;
+	color: var(--color-base) !important;
+	border-radius: var(--border-radius-4) !important;
+
+	&:hover {
+		background-color: var(--bgn-base) !important;
+		color: var(--color-accent) !important;
+	}
+
+	&:focus-visible {
+		outline: var(--border-width-2) solid var(--border-color-focus);
+		outline-offset: 2px;
+	}
+}
+
+/* Style guide pages adapted from Codex: Do / Don't rule pairs and source footer. */
+.sg-rules {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: var(--spacing-16);
+	margin-block: var(--spacing-24);
+
+	> .sg-rule {
+		margin: 0;
+		border-top: 4px solid var(--border-color-success);
+		&.dont { border-top-color: var(--border-color-error); }
+		> .sg-media { margin: 0; img { width: 100%; height: auto; margin: 0; } }
+		> .sg-text { margin-top: var(--spacing-8); > .sg-label { font-weight: 600; margin: 0; } }
+	}
+}
+.sl-markdown-content .sg-attribution {
+	margin-top: var(--spacing-40);
+	padding-top: var(--spacing-16);
+	border-top: 1px solid var(--border-color-subtle);
+	color: var(--color-subtle);
+	font-size: 0.875rem; /* 14px; no --font-size-14 token yet */
+}
+.sl-markdown-content {
+	.cdx-docs-example { margin-block: var(--spacing-24); img { width: 100%; height: auto; } }
+	.cdx-docs-grid-columns-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-16); }
+	.cdx-docs-blockquote { border-inline-start: 4px solid var(--border-color-subtle); padding-inline-start: var(--spacing-12); }
+	.example.border { border: 1px solid var(--border-color-subtle); border-radius: var(--border-radius-4); padding: var(--spacing-12); }
+}
+
+/* Plain page titles: the content panel follows the title without a second 24px gap. */
+.content-panel:has(> .sl-container > h1#_top) + .content-panel {
+	padding-top: 0;
+}
+
+/* Error pages (403, 404, 500, 502, 503) fill the space under the header: drop the panel and footer spacing around it. */
+.main-pane main:has(.atl-error-page) {
+	padding-bottom: 0;
+
+	.content-panel {
+		padding: 0;
+	}
+
+	.content-panel:not(:has(.atl-error-page)),
+	footer {
+		display: none;
+	}
+
+	.sl-container {
+		max-width: none;
+	}
+}
+
+/* Error pages (Figma: Error pages, nodes 4006:529, 4006:494, 4006:415, 4006:453 and 4005:124), on the surface background. */
+.sl-markdown-content .atl-error-page {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	height: calc(100dvh - var(--sl-nav-height));
+	padding-inline-start: var(--screen-margin);
+	background-color: var(--bgn-surface);
+
+	> .content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		/* At least 364px; grows to keep a long title on one line, as in Figma. */
+		width: max-content;
+		min-width: min(22.75rem, 100%);
+		max-width: 100%;
+		color: var(--color-base);
+
+		> .title {
+			margin: 0;
+			font-size: var(--font-size-24);
+			font-weight: var(--font-weight-bold);
+			line-height: var(--line-height-header);
+			color: var(--color-emphasized);
+		}
+
+		> p {
+			margin: 0;
+		}
+
+		> .code {
+			text-decoration: var(--text-decoration-underline);
+		}
+
+		> .action {
+			margin-top: var(--spacing-16);
+		}
+	}
+}
+
+/* Sidebar status chip (alpha components), styled like AtlChip kind="error". */
+.sidebar-content .sl-badge.atl-sidebar-chip {
+	height: var(--size-20);
+	padding: 2px var(--spacing-4);
+	border: var(--border-width-1) solid var(--border-color-error);
+	border-radius: 100px;
+	background-color: var(--bgn-error);
+	color: var(--color-error);
+	font-size: var(--font-size-12);
+	font-weight: var(--font-weight-regular);
+	line-height: 1.2;
+}

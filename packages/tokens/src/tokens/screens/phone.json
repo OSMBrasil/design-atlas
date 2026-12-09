@@ -36,7 +36,7 @@
     "$value": "{spacing.16}"
   },
   "count": {
-    "$type": "dimension",
-    "$value": "0.125rem"
+    "$type": "number",
+    "$value": 2
   }
 }

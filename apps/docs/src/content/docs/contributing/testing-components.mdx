@@ -1,0 +1,90 @@
+---
+title: "Testing components"
+---
+
+import Message from '~/components/Message.astro';
+
+Every component ships with tests. Tests protect the public API, the rendered markup and the accessibility attributes that assistive technology depends on.
+
+## Unit tests
+
+Unit tests use the test runner built into Node.js (`node:test`), with no extra framework. They live in `packages/react/tests/` and import the **built** package, so they check what consumers actually install:
+
+```bash
+pnpm --filter @design-atlas/react build
+pnpm --filter @design-atlas/react test
+```
+
+<Message kind="info" title="Build first">
+
+Tests read `packages/react/dist`. If you change the source and forget to rebuild, the tests run against the old code.
+
+</Message>
+
+### File layout
+
+Create one file per component, named in kebab-case: `packages/react/tests/<component>.test.mjs`.
+
+```js
+import assert from "node:assert/strict";
+import test from "node:test";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { AtlChip } from "../dist/index.js";
+
+const h = React.createElement;
+
+test("AtlChip renders the default kind", () => {
+	const html = renderToStaticMarkup(h(AtlChip, null, "Draft"));
+	assert.match(html, /class="atl-chip default/);
+	assert.match(html, /Draft/);
+});
+```
+
+### Writing good test names
+
+Name each test after the component and the behavior it checks, as a sentence: `"AtlButton becomes icon-only without children"`. A failing test name should tell you what broke without reading the code.
+
+### What to cover
+
+- **Defaults.** The markup and classes when no props are passed.
+- **Each prop.** One test per prop or per group of related props, such as `kind`, `tone` and `size`.
+- **States.** Disabled, selected, invalid, read-only and any other state the component supports.
+- **Accessibility attributes.** Roles, `aria-*` attributes, accessible names of icon-only controls, and the link between a label and its control.
+- **Translatable strings.** Default English text, and text overridden through `AtlLocaleProvider` or a prop.
+- **Native props.** That `id`, `className` and other native attributes reach the right element.
+
+### Checking many cases at once
+
+When several inputs share the same assertion, loop over a table instead of copying the test:
+
+```js
+for (const [size, className] of [["sm", "sm"], ["md", "md"], ["lg", "lg"]]) {
+	test(`AtlButton applies the ${size} size`, () => {
+		const html = renderToStaticMarkup(h(AtlButton, { size }, "Save"));
+		assert.match(html, new RegExp(`atl-button[^"]* ${className}`));
+	});
+}
+```
+
+## Interaction tests
+
+Static rendering cannot press keys or move focus. Behavior such as keyboard navigation and opening menus is tested in Storybook, which runs its tests with [Vitest](https://vitest.dev/):
+
+```bash
+pnpm --filter @design-atlas/storybook-react test
+```
+
+Add a story with a `play` function for each keyboard pattern the component supports.
+
+## Smoke tests
+
+Smoke tests pack every package and install the tarballs in a clean project, like a consumer would. Run them before a release or after you change package exports:
+
+```bash
+pnpm smoke:all
+```
+
+## Continuous integration
+
+Every pull request builds all packages and runs the React unit tests on GitHub Actions. A pull request cannot be merged while CI fails.

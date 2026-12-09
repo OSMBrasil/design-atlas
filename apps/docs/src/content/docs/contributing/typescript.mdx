@@ -1,0 +1,100 @@
+---
+title: "Working with TypeScript"
+---
+
+import Message from '~/components/Message.astro';
+
+The React library is written in TypeScript. Types are part of the public API: consumers rely on them for autocompletion and to catch mistakes before they run the code. `tsup` builds the package and generates the `.d.ts` files.
+
+## Props interfaces
+
+Every component exports an interface for its props, named `Atl<Component>Props`. Extend the native attributes of the element the props are spread onto, so consumers can pass any standard attribute:
+
+```tsx
+export interface AtlBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+	/**
+	 * Numeric count displayed inside the badge.
+	 */
+	count?: number;
+}
+```
+
+When a component replaces a native attribute with its own meaning, remove the native one with `Omit` first:
+
+```tsx
+export interface AtlButtonProps
+	extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "type"> {
+	type?: "button" | "submit" | "reset";
+}
+```
+
+### Documenting props
+
+Write a JSDoc comment above every prop. Say what it does in one sentence and give the default with `@default`. Storybook and the props tables in this site read these comments, so they are the single source for prop documentation.
+
+## String union types
+
+Props that accept a fixed set of values use a union of string literals, exported under its own name:
+
+```ts
+export type AtlButtonKind = "solid" | "outline" | "ghost";
+export type AtlButtonTone = "accent" | "neutral" | "danger";
+export type AtlButtonSize = "sm" | "md" | "lg";
+```
+
+### Naming
+
+Name the type after the component and the prop: `AtlButtonKind`, `AtlChipKind`. Export it from the component's `index.ts` and from `packages/react/src/index.ts`, so consumers can type their own wrappers.
+
+### Reusing values at runtime
+
+When code needs the list of values too, such as a test or a lookup table, keep one source and derive the type from it:
+
+```ts
+const ICON_SIZES: Record<AtlButtonSize, string> = {
+	sm: "18px",
+	md: "20px",
+	lg: "22px",
+};
+```
+
+`Record` makes TypeScript report an error if a size is added to the type but missing from the table.
+
+## Refs
+
+Wrap components in `forwardRef` and type the ref with the element it points to:
+
+```tsx
+export const AtlChip = forwardRef<HTMLElement, AtlChipProps>(
+	function AtlChip({ kind = "default", className, ...rest }, ref) {
+		return <span ref={ref} className="atl-chip" {...rest} />;
+	},
+);
+```
+
+Use a named function inside `forwardRef`, so React DevTools and error messages show the component name.
+
+## Common errors and pitfalls
+
+### Spreading props onto the wrong element
+
+If the interface extends `HTMLAttributes<HTMLSpanElement>` but the rest props land on a wrapper `div`, consumers get types that do not match the DOM. Spread `...rest` onto the element that the interface describes, and forward the ref to the same element.
+
+### Optional props without defaults
+
+An optional prop is `undefined` until a default is set. Give defaults in the parameter destructuring, as in `kind = "default"`, and match them with the `@default` tag in the comment.
+
+### Event handler types
+
+Type custom callbacks with the value they pass, not with a generic event, when the component already knows the value:
+
+```ts
+/** Called with the new checked state. */
+onCheckedChange?: (checked: boolean) => void;
+```
+
+<Message kind="info" title="Check the build">
+
+Type errors stop `pnpm --filter @design-atlas/react build`. Run the build before you open a pull request.
+
+</Message>

@@ -1,0 +1,119 @@
+---
+title: "TextInput"
+description: "A TextInput is a form element that lets users input and edit a single-line text value."
+---
+
+import DoDont from '~/components/DoDont.astro';
+import TextInputSandbox from '~/components/sandbox/TextInputSandbox';
+import * as D from '~/components/demos/TextInputDemos';
+
+<TextInputSandbox client:load />
+
+### When to use TextInput
+
+Use the TextInput component in forms when the user’s answer to a prompt cannot easily be predicted, or when there is significant variability in potential inputs. For multi-line text, use [TextArea](/components/demos/text-area/) instead.
+
+#### Start icon (optional)
+A start icon can be included to visually enhance the input's purpose. For example, the "person" icon might be used in a username field.
+
+<DoDont kind="do">Use a simple icon that is easily understandable to users.</DoDont>
+
+#### Input
+Any of the [native input types](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types) can be used, such as text (default), search, number, email, password, tel, url, date and time.
+
+#### Placeholder text (optional)
+Placeholder text provides an example of what type of information is being requested in the input.
+
+<DoDont kind="do">Use placeholder text to further illustrate and support the TextInput's label.</DoDont>
+<DoDont kind="dont">Never use placeholder text to replace the label or as the input's only description.</DoDont>
+
+#### End icon (optional)
+A secondary end icon can be included if needed.
+
+#### Clear button (optional)
+A clear button can be included to remove the typed content within the input field.
+
+## Examples
+
+### Basic usage
+
+A TextInput needs an accessible name: a visible label from `AtlField` (see [Form field](#form-field)) or `aria-label` when the context already makes the purpose clear.
+
+<D.BasicDemo client:visible />
+
+### Input type
+
+Set `type` to any native input type. Some types result in a browser-provided interface, like a date picker for a date input.
+
+<D.TypesDemo client:visible />
+
+### With icons
+
+`startIcon` and `endIcon` take an icon name from `@design-atlas/ms-icons`.
+
+<D.IconsDemo client:visible />
+
+<DoDont kind="do">Use icons to clarify the purpose of the input, such as a person icon for a username.</DoDont>
+<DoDont kind="do">Use end icons to indicate status or actions, like a check mark for valid input.</DoDont>
+<DoDont kind="dont">Don’t rely only on icons without labels; it can confuse users.</DoDont>
+<DoDont kind="dont">Don’t use icons that are ambiguous or irrelevant to the input’s purpose.</DoDont>
+
+### Clearable and character count
+
+`clearable` shows a clear button when there is text in the input. `maxCount` limits the length and shows a live character counter.
+
+<D.ClearableDemo client:visible />
+
+### Form field
+
+Wrap a TextInput in `AtlField` to add a semantic label, description, help text and validation messages. Set `status` and `messages` on the field to show success or error. See the [Field](/components/demos/field/) page for more information.
+
+<D.FieldDemo client:visible />
+
+### Disabled and read only
+
+<D.StatesDemo client:visible />
+
+### Native validation
+
+Native HTML constraints (`required`, `type="email"`, `pattern`, `min`, `max`…) are checked by the browser. Inside an `AtlField`, the browser's message is shown after a failed submit or on blur, and the input is marked invalid until the value is fixed.
+
+<D.ValidationDemo client:visible />
+
+## Technical implementation
+
+`AtlTextInput` renders a native `<input>` and forwards its ref, so all native attributes and methods (`focus()`, `checkValidity()`, `setCustomValidity()`…) are available.
+
+```tsx
+import { AtlTextInput } from '@design-atlas/react';
+```
+
+### AtlTextInput props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `type` | `string` | `"text"` | Native input type. |
+| `value` | `string` | | Controlled value (with `onChange`). |
+| `defaultValue` | `string` | | Initial value when uncontrolled. |
+| `placeholder` | `string` | | Example of the expected input. |
+| `startIcon` | `string \| IconDefinition` | | Leading icon. |
+| `endIcon` | `string \| IconDefinition` | | Trailing icon. |
+| `clearable` | `boolean` | `false` | Shows a clear button when there is a value. |
+| `clearText` | `string` | `"Clear"` | Accessible label of the clear button. |
+| `onClear` | `() => void` | | Called when the clear button is clicked. |
+| `maxCount` | `number` | | Maximum length, with a live character counter. |
+| `error` | `boolean` | `false` | Invalid state (`aria-invalid`). |
+| `status` | `"default" \| "success" \| "error"` | `"default"` | Visual validation status. |
+| `disabled` | `boolean` | `false` | Disables the input. |
+| `readOnly` | `boolean` | `false` | Makes the input read only. |
+| `required` | `boolean` | `false` | Marks the input as required. |
+
+`AtlTextInput` also accepts all other native `input` attributes and events, such as `name`, `pattern`, `onBlur` and `onKeyDown`.
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to the input, then to the clear button when there is one. |
+| <kbd>←</kbd> / <kbd>→</kbd> | Moves the cursor through the text. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Moves the cursor to the start or end of the text. |

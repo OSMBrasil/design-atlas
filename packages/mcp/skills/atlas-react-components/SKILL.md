@@ -12,7 +12,7 @@ Build and refactor `@design-atlas/react` components (`Atl*`) that use Atlas toke
 - [React Architecture](../../packages/react/ARCHITECTURE.md)
 - [React Components Export Index](../../packages/react/src/index.ts)
 - [React Package Manifest](../../packages/react/package.json)
-- [Components Overview](../../apps/docs/components/overview.md)
+- [Components Overview](../../apps/docs/src/content/docs/components/index.md)
 
 ## Rules
 1. **Naming Convention**: Components use the `Atl*` PascalCase prefix (`AtlButton`, `AtlMessage`) with `Atl*Props` interfaces, `.atl-*` kebab-case CSS classes, and align with future `<atl-*>` Web Components.

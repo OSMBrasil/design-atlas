@@ -3,6 +3,8 @@ export {
 	AtlMenuItem,
 	AtlMenuDivider,
 	AtlMenuSub,
+	AtlMenuRadioGroup,
+	AtlMenuRadioItem,
 	AtlMenuButton,
 } from "./AtlMenu";
 export type {
@@ -10,6 +12,8 @@ export type {
 	AtlMenuItemProps,
 	AtlMenuDividerProps,
 	AtlMenuSubProps,
+	AtlMenuRadioGroupProps,
+	AtlMenuRadioItemProps,
 	AtlMenuButtonProps,
 	MenuItem,
 	MenuButtonAlign,

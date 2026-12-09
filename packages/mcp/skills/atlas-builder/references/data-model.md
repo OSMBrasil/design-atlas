@@ -4,7 +4,7 @@
 
 | Tool | Purpose | Key Parameters |
 | :--- | :--- | :--- |
-| `docs_search` | Search VitePress docs, ADRs, style guide, and component demos. | `query` (required), `category` (`all` \| `components` \| `design-tokens` \| `style-guide` \| `adrs` \| `general`), `limit` |
+| `docs_search` | Search the docs site, ADRs, style guide, and component demos. | `query` (required), `category` (`all` \| `components` \| `design-tokens` \| `style-guide` \| `adrs` \| `general`), `limit` |
 | `code_search` | Search React and CSS implementations + props. | `query` (required), `framework` (`all` \| `react` \| `css`), `includeSource` |
 | `tokens_search` | Search `tokens.json` and CSS variables (`--*`) + WCAG tags. | `query` (required), `type` (`color` \| `dimension` \| `fontFamily`), `limit` |
 | `code_audit` | Lint code against Atlas token, nesting, icon, and a11y rules. | `code` (required), `framework` (`auto` \| `react` \| `css` \| `html`) |

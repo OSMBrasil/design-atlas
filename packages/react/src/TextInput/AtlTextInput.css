@@ -82,9 +82,11 @@
 
 	&.disabled>.control {
 		background-color: var(--bgn-base);
+		border-color: var(--border-color-disable);
 		cursor: var(--cursor-not-allowed);
 
 		>.input {
+			color: var(--color-disable);
 			cursor: var(--cursor-not-allowed);
 		}
 

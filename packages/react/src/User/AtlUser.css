@@ -1,0 +1,76 @@
+/* AtlUser */
+.atl-user {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--spacing-8);
+	min-width: 0;
+
+	> .text {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		text-align: start;
+	}
+
+	> .text > .name {
+		color: var(--color-emphasized);
+		font-size: var(--font-size-16);
+		font-weight: var(--font-weight-regular);
+		line-height: var(--line-height-label);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	> .text > .caption {
+		color: var(--color-base);
+		font-size: var(--font-size-12);
+		line-height: var(--line-height-paragraph);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* sm: name only, 12px. */
+	&.sm {
+		gap: var(--spacing-4);
+
+		> .text > .name {
+			font-size: var(--font-size-12);
+			line-height: var(--line-height-paragraph);
+		}
+	}
+
+	/* lg: 24px name, caption and a row of stats. */
+	&.lg {
+		gap: var(--spacing-16);
+
+		/* Name and caption sit together; the stats get a little room. */
+		> .text > .stats {
+			margin-block-start: var(--spacing-4);
+		}
+
+		> .text > .name {
+			font-size: var(--font-size-24);
+		}
+	}
+
+	> .text > .stats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-8);
+		color: var(--color-base);
+		font-size: var(--font-size-12);
+		line-height: var(--line-height-paragraph);
+
+		> .stat {
+			display: inline-flex;
+			gap: var(--spacing-2);
+			white-space: nowrap;
+
+			> .count {
+				font-weight: var(--font-weight-bold);
+			}
+		}
+	}
+}

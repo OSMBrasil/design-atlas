@@ -1,0 +1,91 @@
+---
+title: "ToggleButton"
+description: "A ToggleButton switches between on and off. A ToggleGroup lets users pick one option from a set of ToggleButtons."
+status: alpha
+---
+
+import DoDont from '~/components/DoDont.astro';
+import * as D from '~/components/demos/ButtonDemos';
+
+<D.ToggleDemo client:load />
+
+### When to use ToggleButton
+
+Use a ToggleButton for a setting that stays on or off, such as showing a map layer. Use a ToggleGroup to choose one option from a few, such as the map style.
+
+For a one-time action, use a [Button](/components/demos/button/). For a setting in a form, use a [ToggleSwitch](/components/demos/toggleswitch/) or [Radio](/components/demos/radio/).
+
+### About ToggleButton
+
+#### Label
+Names the setting, and stays the same when the state changes.
+
+<DoDont kind="do">Keep the label the same for on and off; the pressed style shows the state.</DoDont>
+<DoDont kind="dont">Avoid labels that change, such as "Show" and "Hide", which make the state unclear.</DoDont>
+
+#### Icon (optional)
+An icon before the label, or alone with an `aria-label`.
+
+## Examples
+
+### ToggleButton
+
+The example at the top of this page: a single ToggleButton, controlled with `pressed` and `onPressedChange`.
+
+### ToggleGroup
+
+Only one item is selected at a time, and one item always stays selected.
+
+<D.ToggleGroupDemo client:visible />
+
+### Icon only
+
+<D.ToggleIconDemo client:visible />
+
+<DoDont kind="do">Give every icon-only item an `aria-label`.</DoDont>
+
+## Technical implementation
+
+`AtlToggleButton` is built on the Radix UI Toggle and sets `aria-pressed`. `AtlToggleGroup` is built on the Radix UI Toggle Group and renders a `radiogroup`.
+
+```tsx
+import { AtlToggleButton, AtlToggleGroup, AtlToggleGroupItem } from '@design-atlas/react';
+```
+
+### AtlToggleButton props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `pressed` | `boolean` | | Controlled state. |
+| `defaultPressed` | `boolean` | `false` | Initial state when not controlled. |
+| `onPressedChange` | `(pressed) => void` | | Called when the state changes. |
+| `icon` | `string \| IconDefinition` | | Icon before the label. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size. |
+| `disabled` | `boolean` | `false` | Turns off the button. |
+
+### AtlToggleGroup props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `value` | `string` | | Controlled selected item. |
+| `defaultValue` | `string` | | Initially selected item. |
+| `onValueChange` | `(value) => void` | | Called with the new selected item. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size of every item. |
+| `disabled` | `boolean` | `false` | Turns off every item. |
+| `ariaLabel` | `string` | | Accessible name of the group. |
+
+### AtlToggleGroupItem props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `value` | `string` | | Value of the item. Required. |
+| `icon` | `string \| IconDefinition` | | Icon before the label. |
+| `disabled` | `boolean` | `false` | Turns off the item. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to the ToggleButton, or into and out of a ToggleGroup. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Turns the focused ToggleButton on or off, or selects the focused item. |
+| <kbd>Arrow left</kbd> / <kbd>Arrow right</kbd> | Moves the focus between items in a ToggleGroup. |

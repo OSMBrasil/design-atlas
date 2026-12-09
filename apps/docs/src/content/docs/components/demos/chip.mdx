@@ -1,0 +1,99 @@
+---
+title: "Chip"
+description: "A Chip is a compact element that shows a short piece of information, such as a status, a tag or a filter. Chips can be static, selectable or removable."
+---
+
+import DoDont from '~/components/DoDont.astro';
+import ChipSandbox from '~/components/sandbox/ChipSandbox';
+import * as D from '~/components/demos/ChipDemos';
+
+<ChipSandbox client:load />
+
+### When to use Chip
+
+Use a Chip to label items with a status or category, to show filters that users can turn on and off, or to list values that users can remove, such as tags.
+
+Do not use a Chip as the main action of a page or form. Use a [Button](/components/demos/button/) instead. To show a count or a small status dot, use a [Badge](/components/demos/badge/). To give feedback about a system event, use a [Message](/components/demos/message/).
+
+### About Chip
+
+#### Label
+A short text, one to three words.
+
+<DoDont kind="do">Keep the label short so the chip fits on one line.</DoDont>
+<DoDont kind="dont">Avoid full sentences or punctuation in the label.</DoDont>
+
+#### Icon (optional)
+An icon before or after the label can help users scan a group of chips. Icons are decorative and are hidden from screen readers, so the label must make sense on its own.
+
+#### Remove button (optional)
+A small close button after the label removes the chip.
+
+<DoDont kind="do">Give the remove button a label that names the chip, such as "Remove wifi=yes".</DoDont>
+
+## Examples
+
+### Kinds
+
+`default` is for neutral labels. `info`, `success`, `warning` and `error` show a status.
+
+<D.KindsDemo client:visible />
+
+<DoDont kind="do">Pair the color with a label that states the status.</DoDont>
+<DoDont kind="dont">Avoid using color as the only way to tell chips apart.</DoDont>
+
+### Filter chips
+
+With `onClick`, the chip becomes a toggle button. `selected` shows the active state and sets `aria-pressed`.
+
+<D.FilterDemo client:visible />
+
+<DoDont kind="do">Add a check icon to selected chips so the state does not depend on color only.</DoDont>
+
+### Removable
+
+`onRemove` (or `removable`) adds the remove button. Remove the chip from your list in `onRemove`.
+
+<D.RemovableDemo client:visible />
+
+### With icon
+
+Use `iconLeft` or `iconRight` with an icon name from `@design-atlas/ms-icons`.
+
+<D.IconDemo client:visible />
+
+### Disabled
+
+`disabled` turns off clicks and the remove button.
+
+<D.DisabledDemo client:visible />
+
+## Technical implementation
+
+`AtlChip` renders a `<button type="button">` when it has `onClick` and is not removable. Otherwise it renders a `<span>`, and the remove button is its own `<button>`.
+
+```tsx
+import { AtlChip } from '@design-atlas/react';
+```
+
+### AtlChip props
+
+| Prop | Type | Default | Description |
+| :---- | :---- | :---- | :---- |
+| `kind` | `"default" \| "selected" \| "info" \| "success" \| "warning" \| "error"` | `"default"` | Visual style. |
+| `selected` | `boolean` | `false` | Selected style; sets `aria-pressed` on interactive chips. |
+| `label` | `ReactNode` | | Label text, used when there are no `children`. |
+| `iconLeft` | `string \| IconDefinition` | | Icon before the label. |
+| `iconRight` | `string \| IconDefinition` | | Icon after the label. |
+| `removable` | `boolean` | `false` | Shows the remove button. |
+| `removeText` | `string` | `"Close"` | Accessible label of the remove button. |
+| `disabled` | `boolean` | `false` | Turns off clicks and the remove button. |
+| `onClick` | `(event) => void` | | Makes the chip a toggle button. |
+| `onRemove` | `(event) => void` | | Called when the remove button is clicked; also shows it. |
+
+## Keyboard navigation
+
+| Key | Function |
+| :---- | :---- |
+| <kbd>Tab</kbd> | Moves the focus to an interactive chip or to a remove button. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggles the focused chip, or removes the chip when its remove button has focus. |

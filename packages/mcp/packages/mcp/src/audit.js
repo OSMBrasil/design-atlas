@@ -163,7 +163,7 @@ export function auditAtlasCode({
         sev: 'w',
         cat: 'components',
         msg: `External icon library "${iconPkgMatch[1]}" detected`,
-        fix: 'Design Atlas standardizes on Google Material Symbols (see apps/docs/style-guide/icons.md)',
+        fix: 'Design Atlas standardizes on Google Material Symbols (see apps/docs/src/content/docs/style-guide/icons.mdx)',
         line: lineNum,
         col: (iconPkgMatch.index || 0) + 1,
         ctx: snippet,
