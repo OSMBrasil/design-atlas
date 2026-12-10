@@ -56,11 +56,6 @@ export interface AtlDialogProps
 
 /**
  * Modal dialog (`AtlDialog`) built on the Radix UI Dialog primitive.
- *
- * Matches Figma node `3304:5277`: 480px surface, 8px radius, large shadow,
- * bold 24px title, 16px body text and end-aligned actions.
- * Radix handles focus trapping, focus return, Escape to close, scroll lock
- * and the `dialog` role with `aria-labelledby` / `aria-describedby`.
  */
 export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 	function AtlDialog(
@@ -121,6 +116,8 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 						ref={ref}
 						{...restProps}
 						className={["atl-dialog", className].filter(Boolean).join(" ")}
+						// Without a description, pass the key explicitly (even as
+						// undefined) so Radix does not warn about a missing one.
 						{...(description ? {} : { "aria-describedby": restProps["aria-describedby"] })}
 						onPointerDownOutside={(event) => {
 							if (!closeOnOverlayClick) event.preventDefault();
@@ -154,11 +151,9 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 							</div>
 						)}
 						{useCloseButton && (
-							<AtlCloseButton
-								className="close"
-								closeText={closeText}
-								onClick={() => setOpen(false)}
-							/>
+							<Dialog.Close asChild>
+								<AtlCloseButton className="close" closeText={closeText} />
+							</Dialog.Close>
 						)}
 					</Dialog.Content>
 				</Dialog.Portal>

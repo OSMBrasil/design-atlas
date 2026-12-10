@@ -1,4 +1,4 @@
-import React, { forwardRef, useId, useState } from "react";
+import React, { forwardRef, useId, useRef, useState } from "react";
 import { Popover } from "radix-ui";
 import { keyboardArrowDown, type IconDefinition } from "@design-atlas/ms-icons";
 import { AtlCheckbox, type CheckedState } from "../Checkbox";
@@ -179,7 +179,29 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 		const isControlled = value !== undefined;
 		const [internalValue, setInternalValue] = useState<string[]>(defaultValue);
 		const selectedValues = isControlled ? value : internalValue;
-		const [open, setOpen] = useState(false);
+		const [open, setOpenState] = useState(false);
+		const triggerRef = useRef<HTMLButtonElement | null>(null);
+		const setTriggerRef = (node: HTMLButtonElement | null) => {
+			triggerRef.current = node;
+			if (typeof ref === "function") ref(node);
+			else if (ref) ref.current = node;
+		};
+		// Name the popup after the field label, not the trigger text, which
+		// changes with the selection. Inside AtlField the label is rendered
+		// by the field, so read it from the DOM when the popup opens.
+		const [popupLabel, setPopupLabel] = useState<string | undefined>(
+			typeof label === "string" ? label : undefined,
+		);
+		const setOpen = (next: boolean) => {
+			if (next && triggerRef.current) {
+				const labelEl = triggerRef.current.ownerDocument.querySelector(
+					`label[for="${CSS.escape(resolvedId)}"]`,
+				);
+				const text = labelEl?.textContent?.trim();
+				if (text) setPopupLabel(text);
+			}
+			setOpenState(next);
+		};
 
 		const resolvedPlaceholder = placeholder ?? messages.multiSelect.placeholder;
 		const resolvedClearText = clearText ?? messages.multiSelect.clear;
@@ -227,6 +249,8 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 		function handleClear(event: React.MouseEvent<HTMLButtonElement>) {
 			event.stopPropagation();
 			updateSelection([]);
+			// The clear button unmounts, so keep focus on the trigger.
+			triggerRef.current?.focus();
 		}
 
 		const selectedOptions = selectedValues
@@ -246,7 +270,7 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 		const summary =
 			selectedOptions.length === 0
 				? null
-				: allEnabledSelected && selectedOptions.length === enabledOptions.length
+				: allEnabledSelected
 					? `${resolvedAllText} (${selectedOptions.length})`
 					: selectedOptions.map((opt) => opt.label).join(", ");
 
@@ -274,13 +298,13 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 				)}
 
 				{name &&
-					selectedValues.map((val) => (
+					selectedOptions.map((opt) => (
 						<input
-							key={val}
+							key={opt.value}
 							type="hidden"
 							name={name}
 							form={form}
-							value={val}
+							value={opt.value}
 						/>
 					))}
 
@@ -288,7 +312,7 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 					<div className="control">
 						<Popover.Trigger asChild disabled={isDisabled}>
 							<button
-								ref={ref}
+								ref={setTriggerRef}
 								id={resolvedId}
 								type="button"
 								aria-haspopup="dialog"
@@ -326,6 +350,21 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 								onClick={handleClear}
 							/>
 						)}
+						{isRequired && !isDisabled && selectedOptions.length === 0 && (
+							// Hidden inputs skip native validation, so an empty
+							// required text input blocks submit and sends focus
+							// back to the trigger.
+							<input
+								className="validation"
+								tabIndex={-1}
+								aria-hidden="true"
+								required
+								form={form}
+								value=""
+								onChange={() => {}}
+								onFocus={() => triggerRef.current?.focus()}
+							/>
+						)}
 					</div>
 
 					<Popover.Portal>
@@ -333,9 +372,9 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 							className="atl-multiselect-content"
 							sideOffset={4}
 							align="start"
-							aria-labelledby={resolvedId}
+							aria-label={popupLabel}
 						>
-							<div id={listId} role="group" className="list">
+							<div id={listId} role="group" aria-label={popupLabel} className="list">
 								{selectAll && enabledOptions.length > 0 && (
 									<AtlCheckbox
 										className="item select-all"

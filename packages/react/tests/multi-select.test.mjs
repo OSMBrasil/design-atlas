@@ -89,7 +89,7 @@ test("AtlMultiSelect uses allText, then the locale default, for the All (n) summ
 	assert.match(localized, />Todos \(2\)</);
 });
 
-test("AtlMultiSelect lists labels when a selected option is disabled", () => {
+test("AtlMultiSelect shows All (n) when a disabled option is also selected", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlMultiSelect, {
 			options: [
@@ -100,8 +100,7 @@ test("AtlMultiSelect lists labels when a selected option is disabled", () => {
 			defaultValue: ["a", "b", "c"],
 		}),
 	);
-	assert.match(html, /class="value" title="A, B, C">A, B, C</);
-	assert.doesNotMatch(html, /All \(/);
+	assert.match(html, /class="value" title="All \(3\)">All \(3\)</);
 });
 
 test("AtlMultiSelect exposes disabled and error styling hooks", () => {
@@ -115,4 +114,29 @@ test("AtlMultiSelect exposes disabled and error styling hooks", () => {
 		React.createElement(AtlMultiSelect, { options: ["A"], error: true }),
 	);
 	assert.match(error, /class="trigger error"/);
+});
+
+test("AtlMultiSelect ignores selected values that match no option", () => {
+	const html = renderToStaticMarkup(
+		React.createElement(AtlMultiSelect, {
+			name: "layers",
+			options: ["A", "B"],
+			defaultValue: ["A", "ghost"],
+		}),
+	);
+	assert.match(html, /value="A"/);
+	assert.doesNotMatch(html, /value="ghost"/);
+	assert.match(html, />A</);
+});
+
+test("AtlMultiSelect renders a required validation input only while empty", () => {
+	const empty = renderToStaticMarkup(
+		React.createElement(AtlMultiSelect, { options: ["A"], required: true }),
+	);
+	assert.match(empty, /<input class="validation"[^>]*required=""/);
+
+	const filled = renderToStaticMarkup(
+		React.createElement(AtlMultiSelect, { options: ["A"], required: true, defaultValue: ["A"] }),
+	);
+	assert.doesNotMatch(filled, /class="validation"/);
 });

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, screen } from "storybook/test";
+import { expect, screen, waitFor } from "storybook/test";
 import { AtlMultiSelect } from "@atlas/MultiSelect";
 
 const layerOptions = [
@@ -86,6 +86,9 @@ export const SelectAllStates: Story = {
 	play: async ({ canvas, userEvent }) => {
 		await userEvent.click(canvas.getByRole("button", { name: "Map layers" }));
 		const selectAll = await screen.findByRole("checkbox", { name: /select all/i });
+		// The popup and its group are named by the label, not the summary.
+		await expect(screen.getByRole("dialog", { name: "Map layers" })).toBeVisible();
+		await expect(screen.getByRole("group", { name: "Map layers" })).toBeVisible();
 		await expect(selectAll).toHaveAttribute("aria-checked", "mixed");
 		await userEvent.click(selectAll);
 		await expect(selectAll).toHaveAttribute("aria-checked", "true");
@@ -101,5 +104,14 @@ export const WithoutSelectAll: Story = {
 		await userEvent.click(canvas.getByRole("button", { name: "Map layers" }));
 		await screen.findByRole("checkbox", { name: "Roads" });
 		await expect(screen.queryByRole("checkbox", { name: /select all/i })).toBeNull();
+	},
+};
+
+export const ClearKeepsFocus: Story = {
+	args: { clearable: true },
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: /clear/i }));
+		const trigger = canvas.getByRole("button", { name: "Map layers" });
+		await waitFor(() => expect(trigger).toHaveFocus());
 	},
 };

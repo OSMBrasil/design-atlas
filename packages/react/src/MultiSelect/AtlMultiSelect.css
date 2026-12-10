@@ -17,6 +17,19 @@
 			inset-inline-end: calc(var(--spacing-12) + 24px + var(--spacing-8));
 			transform: translateY(-50%);
 		}
+
+		/* Invisible input that carries native required validation. */
+		> .validation {
+			position: absolute;
+			inset-block-end: 0;
+			inset-inline-start: var(--spacing-12);
+			inline-size: 1px;
+			block-size: 1px;
+			padding: 0;
+			border: 0;
+			opacity: 0;
+			pointer-events: none;
+		}
 	}
 
 	> .control > .trigger {

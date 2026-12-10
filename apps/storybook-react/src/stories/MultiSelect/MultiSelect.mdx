@@ -59,7 +59,7 @@ Use `value` and `onValueChange` when the selection lives in your app. `icon` sho
 | `hideLabel` | `boolean` | `false` | Hides the label visually and keeps it for screen readers. |
 | `error` / `errorText` | `boolean` / `React.ReactNode` | `false` / — | Invalid state and its inline message. |
 | `disabled` | `boolean` | `false` | Turns off the trigger. |
-| `required` | `boolean` | `false` | Sets `aria-required="true"` on the trigger. |
+| `required` | `boolean` | `false` | Sets `aria-required="true"` on the trigger and blocks form submit while nothing is selected. |
 | `name` / `form` | `string` | — | Renders one hidden input per selected value for form submission. |
 
 Inside an `AtlField`, the MultiSelect takes its id, description, `disabled`, `required` and error state from the field.

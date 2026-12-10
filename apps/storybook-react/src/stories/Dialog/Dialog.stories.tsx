@@ -63,6 +63,14 @@ export const WithBodyContent: Story = {
 };
 
 export const Controlled: Story = {
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "Open controlled dialog" }));
+		await screen.findByRole("dialog");
+		await expect(canvas.getByText("Open: true")).toBeVisible();
+		await userEvent.click(screen.getByRole("button", { name: "Run" }));
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+		await expect(canvas.getByText("Open: false")).toBeVisible();
+	},
 	render: (args) => {
 		const [open, setOpen] = useState(false);
 		return (
@@ -101,6 +109,19 @@ export const HiddenTitleNoCloseButton: Story = {
 		await expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
 		await expect(screen.queryByRole("button", { name: "Run" })).toBeNull();
 		await userEvent.keyboard("{Escape}");
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+	},
+};
+
+export const NoOverlayClose: Story = {
+	args: { closeOnOverlayClick: false },
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+		await screen.findByRole("dialog");
+		const overlay = document.querySelector(".atl-dialog-overlay") as HTMLElement;
+		await userEvent.click(overlay);
+		await expect(screen.getByRole("dialog")).toBeVisible();
+		await userEvent.click(screen.getByRole("button", { name: "Close" }));
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 	},
 };
