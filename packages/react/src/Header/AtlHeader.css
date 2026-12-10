@@ -87,12 +87,15 @@
 		border-block-start: var(--border-width-1) solid var(--border-color-subtle);
 		background-color: var(--bgn-surface);
 		box-shadow: var(--shadow-md);
-		/* Fills the rest of the screen under the 48px bar. */
+		/* Fills the rest of the screen under the 48px bar, padding included. */
+		box-sizing: border-box;
 		min-height: calc(100dvh - var(--dimension-48));
 
+		/* Buttons sit at the bottom of the panel. */
 		.actions {
 			flex-direction: column;
 			align-items: stretch;
+			margin-block-start: auto;
 
 			/* Full-width buttons, so their text lines up with the links. */
 			.atl-button {
