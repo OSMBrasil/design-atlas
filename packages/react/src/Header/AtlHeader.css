@@ -75,23 +75,47 @@
 		display: none;
 	}
 
+	/* Opens over the page content instead of pushing it down. */
 	.mobile-panel {
 		display: none;
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: 0;
 		flex-direction: column;
 		gap: var(--spacing-16);
-		padding: var(--spacing-16) var(--spacing-24) var(--spacing-24);
+		padding: var(--spacing-8) var(--spacing-24) var(--spacing-24);
 		border-block-start: var(--border-width-1) solid var(--border-color-subtle);
 		background-color: var(--bgn-surface);
+		box-shadow: var(--shadow-md);
 
 		.actions {
 			flex-direction: column;
 			align-items: stretch;
+
+			/* Full-width buttons, so their text lines up with the links. */
+			.atl-button {
+				width: 100%;
+			}
 		}
 
 		.atl-navigation-menu .list {
 			flex-direction: column;
 			align-items: stretch;
-			gap: var(--spacing-12);
+			gap: 0;
+		}
+
+		/* 48px touch targets across the full width. */
+		.atl-navigation-menu,
+		.atl-navigation-menu > div,
+		.atl-navigation-menu .list,
+		.atl-navigation-menu .item {
+			width: 100%;
+		}
+
+		.atl-navigation-menu .link {
+			width: 100%;
+			min-height: var(--dimension-48);
+			justify-content: flex-start;
 		}
 	}
 
@@ -118,7 +142,7 @@
 		@media (max-width: 768px) {
 			>.bar {
 				height: var(--dimension-48);
-			padding: 0 var(--spacing-24);
+				padding: 0 var(--spacing-24);
 			}
 
 			.nav-area {
