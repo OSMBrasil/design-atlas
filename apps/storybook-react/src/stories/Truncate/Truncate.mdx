@@ -1,0 +1,97 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TruncateStories from "./Truncate.stories";
+
+<Meta of={TruncateStories} />
+
+# Truncate
+
+## Overview
+
+Truncate (`AtlTruncate`) cuts text that does not fit its container and shows an ellipsis. It can cut the end or the start of a single line, or limit the text to a number of lines. Optionally, the full text can be shown in a tooltip or with a "Show more" button. The text is wrapped in `<bdi>`, so mixed-direction text (such as a name in Arabic inside an English sentence) keeps its order. Truncation only applies when the text overflows: the component checks the size and updates when the container is resized.
+
+<Canvas of={TruncateStories.BasicUsage} />
+
+<Controls of={TruncateStories.BasicUsage} />
+
+## Examples
+
+### Front clamp
+
+`clamp="front"` cuts the start of the text and keeps the end visible. Use it where the end is what tells items apart, such as a file path or a URL. It works on a single line only.
+
+<Canvas of={TruncateStories.FrontClamp} />
+
+### Multi line
+
+`lines` limits the text to a number of lines and adds the ellipsis at the end of the last one. Use it for a card description or a list preview.
+
+<Canvas of={TruncateStories.MultiLine} />
+
+### Reveal with tooltip
+
+`reveal="tooltip"` shows the full text in a tooltip on hover or focus, but only when the text is cut. `tooltipAlign` sets its position. The text receives focus so keyboard users can open the tooltip too. Do not use it on touch screens alone, where tooltips do not open.
+
+<Canvas of={TruncateStories.RevealWithTooltip} />
+
+### Reveal with expand
+
+`reveal="expand"` adds a button that shows the full text and then hides it again. The button only shows when the text is cut. `expandText` and `collapseText` set its labels, and `expanded`, `defaultExpanded` and `onExpandedChange` control the state.
+
+<Canvas of={TruncateStories.RevealWithExpand} />
+
+## Technical implementation
+
+### Events
+
+| Event | Type | Description |
+| --- | --- | --- |
+| `onExpandedChange` | `(expanded: boolean) => void` | Called when the expand button changes the state. |
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `clamp` | `"end" \| "front"` | `"end"` | Side that is cut. `"front"` works on a single line only. |
+| `lines` | `number` | `1` | Maximum number of visible lines. |
+| `reveal` | `"none" \| "tooltip" \| "expand"` | `"none"` | How the full text can be shown. |
+| `tooltipAlign` | `TooltipDirection` | `"top"` | Position of the tooltip with `reveal="tooltip"`. |
+| `expanded` / `defaultExpanded` | `boolean` | — / `false` | Controlled or initial state with `reveal="expand"`. |
+| `expandText` | `string` | `"Show more"` | Label of the expand button. |
+| `collapseText` | `string` | `"Show less"` | Label of the collapse button. |
+| `tag` | `keyof JSX.IntrinsicElements` | `"p"` | Element of the root. |
+| `children` | `React.ReactNode` | — | Text to cut. |
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` | With `reveal="tooltip"`, moves focus to the text and opens the tooltip. With `reveal="expand"`, moves focus to the button. |
+| `Esc` | Closes the tooltip. |
+| `Enter` / `Space` | Activates the expand or collapse button. |
+
+## Accessibility
+
+- The full text stays in the DOM, so screen readers read it whole even when it is cut on screen.
+- With `reveal="tooltip"`, the tooltip has `role="tooltip"` and is linked with `aria-describedby`. The cut text gets focus so the tooltip can be opened without a pointer.
+- With `reveal="expand"`, the toggle is an `AtlButton` with a text label that changes between "Show more" and "Show less".
+- `<bdi>` keeps the order of mixed-direction text.
+
+### Known limitations
+
+- With `reveal="tooltip"`, screen readers may read the full text twice: once as the content and once as the tooltip description.
+- With `reveal="tooltip"`, the cut text is a focus stop with no role, only while it is cut.
+- The expand button has no `aria-expanded` and is not linked to the text with `aria-controls`.
+- Tooltips do not open on touch screens. Use `reveal="expand"` when the full text is needed there.
+- `clamp="front"` ignores `lines` greater than 1.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of single-line end, front and multi-line clamp | Automatic | Tested | `packages/react/tests/truncate.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Reveal with tooltip and expand, resize of the container | Manual | Not tested | |
+| Keyboard navigation (`Tab`, `Esc`, `Enter`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |

@@ -1,0 +1,128 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as RadioStories from "./Radio.stories";
+
+<Meta of={RadioStories} />
+
+# Radio
+
+## Overview
+
+The Radio (`AtlRadio`) lets users pick one option from a list. Radios are used in a group of two or more inside `AtlRadioGroup`, which holds the selected value. Each Radio renders a native `<input type="radio">`, so arrow-key navigation, `name` sharing and form submission come from the browser. To allow more than one choice, use `AtlCheckbox`.
+
+<Canvas of={RadioStories.BasicUsage} />
+
+<Controls of={RadioStories.BasicUsage} />
+
+## Examples
+
+### Radio group
+
+`AtlRadioGroup` shares its `name` with the options and reports the choice through `onValueChange`. Use `value` to control it, or `defaultValue` to set only the first choice. Each option can have a `description`, and a `disabled` option cannot be picked. Give the group a name with `aria-label`, or wrap it in `AtlField` with `isFieldset`.
+
+<Canvas of={RadioStories.RadioGroup} />
+
+### Horizontal group
+
+`orientation="horizontal"` puts the options in a row. Use it only when there are few options with short labels.
+
+<Canvas of={RadioStories.HorizontalGroup} />
+
+### Error
+
+`error` marks the radio as invalid (`aria-invalid="true"`) and `errorText` shows the message below it. On a group, set `error` on `AtlRadioGroup` to mark every option, and put `errorText` on the last option so the message appears once. The story below uses a single Radio to show the layout of the message.
+
+<Canvas of={RadioStories.error} />
+
+### Read only
+
+`readOnly` keeps the Radio focusable and shows its state, but blocks clicks and the `Space` and arrow keys from changing it. Use it to show a value the user cannot edit.
+
+<Canvas of={RadioStories.ReadOnly} />
+
+### Disabled
+
+`disabled` turns off the Radio. It cannot be focused or changed, and is skipped by the keyboard.
+
+<Canvas of={RadioStories.Disabled} />
+
+### Native validation
+
+With `required` on the group, the browser treats the group as invalid until one option is picked. When a submit fails, every option gets `aria-invalid="true"` and the first one receives focus, and the state clears as soon as an option is picked. `AtlField` shows the browser message. This example has an interaction test that checks this flow.
+
+<Canvas of={RadioStories.NativeValidation} />
+
+## Technical implementation
+
+### AtlRadioGroup props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Controlled selected value. |
+| `defaultValue` | `string` | — | Initial value when uncontrolled. |
+| `onValueChange` | `(value: string) => void` | — | Called when the selection changes. |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Layout of the options. |
+| `name` | `string` | auto | Shared `name` of the options. |
+| `disabled` | `boolean` | `false` | Disables every option. |
+| `readOnly` | `boolean` | `false` | Makes every option read only. |
+| `required` | `boolean` | `false` | Requires one option to be picked. |
+| `error` | `boolean` | `false` | Invalid state for every option. Ignored while the group is `disabled` or `readOnly`. |
+
+### AtlRadio props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Value of this option. |
+| `label` | `React.ReactNode` | — | Label text. `children` takes precedence. |
+| `description` | `React.ReactNode` | — | Helper text below the label. |
+| `error` | `boolean` | `false` | Invalid state (`aria-invalid`). |
+| `errorText` | `React.ReactNode` | — | Message shown when `error` is `true`. |
+| `hideLabel` | `boolean` | `false` | Hides the label visually and keeps it for screen readers. |
+| `visuallyHidden` | `boolean` | `false` | Alias of `hideLabel`. |
+| `disabled` | `boolean` | `false` | Turns off the option. |
+| `readOnly` | `boolean` | `false` | Blocks changes but keeps focus. |
+| `required` | `boolean` | `false` | Requires a choice in the group. |
+
+`AtlRadio` also accepts the native `<input>` attributes, such as `id` and `name`.
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus into the group, to the selected option or to the first one if none is selected. A second `Tab` leaves the group. |
+| `Shift + Tab` | Moves focus to the previous element. |
+| `Arrow up` / `Arrow left` | Moves focus to the previous option and selects it. |
+| `Arrow down` / `Arrow right` | Moves focus to the next option and selects it. |
+| `Space` | Selects the focused option when it is not selected. |
+
+Arrow keys skip disabled options and cycle at the ends. They are blocked in a read-only group.
+
+## Accessibility
+
+- Each option is a native `<input type="radio">` with a `<label>` linked by `htmlFor`, so the role, the checked state and the grouping come from the browser.
+- The group has `role="radiogroup"` and `aria-orientation`. It has no name of its own: pass `aria-label`, or use `AtlField` with `isFieldset` to give it a legend.
+- `description` and `errorText` are linked with `aria-describedby`, so they are read with the option. The error also shows an icon, so it does not depend on color alone.
+- `error` sets `aria-invalid="true"`. When a required group fails browser validation, all options are marked and focus moves to the first one.
+- `readOnly` sets `aria-readonly="true"` and blocks the change through script. The browser has no native read-only radio.
+- `disabled` uses the native disabled attribute: the option is skipped by `Tab` and the arrow keys.
+- Focus is shown with a 2 px outline (`:focus-visible`) that uses the focus border color token.
+
+### Known limitations
+
+- `aria-readonly` is not a supported attribute for the `radio` role, so assistive technology may ignore it. A read-only Radio may be announced as an ordinary, editable one.
+- The radio circle is 16 px and the label extends the click area, but the control is below the 48 × 48 px touch target recommended in the Atlas style guide.
+- A group without `aria-label` or a `<fieldset>` legend has no accessible name.
+- The error story shows a single Radio. In a group, put `errorText` on the last option only, or the message repeats.
+- Contrast of the disabled and error states has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of the group, shared name, selected option, description, `errorText`, `disabled`, `readOnly` and `hideLabel` | Automatic | Tested | `packages/react/tests/radio.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Native validation flow (`aria-invalid`, focus on the first option, reset) | Automatic | Not verified | Interaction test in the NativeValidation story; not run in this review |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (group, horizontal, error, read only) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, arrow keys, `Space`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |

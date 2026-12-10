@@ -1,0 +1,166 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TextAreaStories from "./TextArea.stories";
+
+<Meta of={TextAreaStories} />
+
+# TextArea
+
+## Overview
+
+The TextArea (`AtlTextArea`) lets users type text that spans more than one line, such as a comment or a description. It renders a native `<textarea>` and, with `maxCount`, a character counter. It is only the box: the label, description, help text and validation messages come from `AtlField`. Inside `AtlField` it takes the field's `id`, description, `disabled`, `required` and error state. For a single line, use `AtlTextInput`.
+
+<Canvas of={TextAreaStories.BasicUsage} />
+
+<Controls of={TextAreaStories.BasicUsage} />
+
+## Examples
+
+### Standalone
+
+Without `AtlField`, the box has no label. Pass `aria-label` so it has a name. Use it only where the context makes the purpose clear.
+
+<Canvas of={TextAreaStories.Standalone} />
+
+### With counter
+
+`maxCount` shows a counter of the typed characters and sets the native `maxLength`, so typing stops at the limit. The counter is linked to the box with `aria-describedby`. Say the limit in the description too.
+
+<Canvas of={TextAreaStories.WithCounter} />
+
+### Autosize
+
+`autosize` makes the box grow with its content instead of showing a scroll bar. The manual resize handle is turned off while it is on.
+
+<Canvas of={TextAreaStories.Autosize} />
+
+### Error
+
+The error state comes from `AtlField` (`status="error"` and `messages.error`), which marks the box with `aria-invalid="true"` and shows the message below it. On the box alone, `error` sets the same state without a message.
+
+<Canvas of={TextAreaStories.error} />
+
+### Success
+
+`status="success"` shows the success border. Pair it with a message in `AtlField`, as in Field success, so the state is not shown by color alone.
+
+<Canvas of={TextAreaStories.Success} />
+
+### Disabled
+
+`disabled` turns off the box. It cannot be focused or edited, and its value is not sent with the form.
+
+<Canvas of={TextAreaStories.Disabled} />
+
+### Field required
+
+`required` on `AtlField` marks the label and sets `required` on the box, so the browser checks it on submit.
+
+<Canvas of={TextAreaStories.FieldRequired} />
+
+### Field optional
+
+`optional` on `AtlField` adds the optional indicator to the label. Mark the fewer of the two kinds in a form: required or optional.
+
+<Canvas of={TextAreaStories.FieldOptional} />
+
+### Field help text
+
+`helpText` on `AtlField` shows extra guidance below the box, for example about the format. It is linked with `aria-describedby`.
+
+<Canvas of={TextAreaStories.FieldHelpText} />
+
+### Field warning
+
+`status="warning"` on `AtlField` shows a warning message that does not block the submit. Use it for advice, such as a comment that is too short.
+
+<Canvas of={TextAreaStories.FieldWarning} />
+
+### Field success
+
+`status="success"` on `AtlField` shows a success message and border, for example after a check passes.
+
+<Canvas of={TextAreaStories.FieldSuccess} />
+
+### Field hidden label
+
+`hideLabel` on `AtlField` hides the label on screen and keeps it for screen readers. The placeholder is not a label.
+
+<Canvas of={TextAreaStories.FieldHiddenLabel} />
+
+### Field disabled
+
+`disabled` on `AtlField` turns off the label, the box and the messages together.
+
+<Canvas of={TextAreaStories.FieldDisabled} />
+
+### Native validation
+
+The browser checks `required` and `minLength`. After a failed submit or when focus leaves the box, it gets `aria-invalid="true"` and focus, and `AtlField` shows the browser message. The state clears as soon as the text is valid. This example has an interaction test that checks this flow.
+
+<Canvas of={TextAreaStories.NativeValidation} />
+
+## Technical implementation
+
+### Events
+
+| Event | Type | Description |
+| --- | --- | --- |
+| `onChange` | `(event: React.ChangeEvent<HTMLTextAreaElement>) => void` | Called on every change of the text. |
+| `onBlur` / `onInvalid` | native | Native events, also used for validation. |
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `string` | — | Controlled or initial text. |
+| `rows` | `number` | — | Initial height in lines, when `useRowsHeight` is `true`. |
+| `useRowsHeight` | `boolean` | `true` | Uses `rows` for the height. With `false`, uses `height`. |
+| `height` | `number` | `208` | Height in pixels when `useRowsHeight` is `false`. |
+| `width` | `number` | — | Maximum width in pixels. |
+| `autosize` | `boolean` | `false` | Grows with the content. |
+| `resizable` | `boolean` | `true` | Lets the user resize the box. |
+| `resize` | `"none" \| "vertical" \| "horizontal" \| "both"` | `"both"` | Resize direction. |
+| `maxCount` | `number` | — | Shows a counter and limits the length. |
+| `status` | `"default" \| "success" \| "error"` | `"default"` | Visual state. |
+| `error` | `boolean` | `false` | Invalid state (`aria-invalid`). |
+| `disabled` | `boolean` | `false` | Turns off the box. |
+| `readOnly` | `boolean` | `false` | Blocks editing but keeps focus. |
+| `placeholder` | `string` | — | Hint shown while the box is empty. |
+
+`AtlTextArea` also accepts the native `<textarea>` attributes, such as `name`, `required` and `minLength`.
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the box. `Tab` does not insert a tab character. |
+| `Enter` | Adds a new line. It does not submit the form. |
+
+## Accessibility
+
+- The box is a native `<textarea>`, so its role, value and states come from the browser.
+- The name comes from the `AtlField` label, linked by `id`. Without `AtlField`, set `aria-label`. The placeholder is not a label.
+- The description, help text, message and counter are linked with `aria-describedby`.
+- `error`, `status="error"` on `AtlField` and failed browser validation set `aria-invalid="true"`.
+- The error, warning and success messages come with text and an icon from `AtlField`, so they are not shown by color alone.
+- Focus is shown with a 2 px outline that uses the focus border color token.
+
+### Known limitations
+
+- The counter is announced as part of the description, which may be read again on every focus.
+- `status="success"` on the box alone only changes the border.
+- The resize handle can only be used with a pointer; keyboard users can't resize the box.
+- Contrast of the disabled state and of the counter has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of the box and counter, values taken from `AtlField`, error, autosize and disabled | Automatic | Tested | `packages/react/tests/text-area.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Native validation flow (`aria-invalid`, focus, message, reset) | Automatic | Not verified | Interaction test in the NativeValidation story; not run in this review |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (counter, autosize, field states) | Manual | Not tested | |
+| Keyboard navigation | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |

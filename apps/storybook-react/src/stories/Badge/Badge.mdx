@@ -1,0 +1,61 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as BadgeStories from "./Badge.stories";
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+## Overview
+
+The Badge (`AtlBadge`) shows a small notification indicator: a pill with a count, or a dot with no text. It has one prop for its look, `kind`, and always uses the danger color.
+
+<Canvas of={BadgeStories.BasicUsage} />
+
+<Controls of={BadgeStories.BasicUsage} />
+
+## Examples
+
+### Variants
+
+`kind="info"` (default) shows a pill with the number in `count`, or custom content in `children`. When `count` is higher than `max` (99 by default), the badge shows `99+`. `kind="dot"` shows a 16 px circle with no text, for "something new" without a number. The last badge in the example is a dot with an `aria-label`.
+
+<Canvas of={BadgeStories.Variants} />
+
+## Technical implementation
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `"info" \| "dot"` | `"info"` | Number pill or dot. |
+| `count` | `number` | — | Number shown when `kind="info"`. |
+| `max` | `number` | `99` | Highest number shown. Above it, the badge shows `<max>+`. |
+| `children` | `React.ReactNode` | — | Custom content for the pill. Takes precedence over `count`. |
+| `aria-label` | `string` | from `count` | Accessible name. Set it yourself for dots and for custom content. |
+
+`AtlBadge` also accepts the standard `<span>` attributes.
+
+## Accessibility
+
+- Renders a `<span>`. With an accessible name it gets `role="status"`, so screen readers announce changes to it politely.
+- With `count`, the name is built from the locale messages (for example "5 items", or "more than 99 items" above `max`). Pass `aria-label` to describe what the number counts, such as "5 unread messages".
+- A dot has no text. Without an `aria-label` it is hidden from assistive technology (`aria-hidden`), so give it a label whenever it carries meaning.
+- The badge does not take focus and has no keyboard interaction. Place it inside or next to the control it describes, such as a button or menu item.
+- Information is not conveyed by color alone as long as the count or label is present; a dot without a label is only a visual cue.
+
+### Known limitations
+
+- The default label uses the wording of the menu messages ("items"), which may not fit other uses. Always set `aria-label` outside menus.
+- When `children` is used without `count` and without `aria-label`, the badge has no accessible name and the content is read as plain text.
+- Contrast of the white text on the danger background has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of the info pill, count capping, `role="status"` and dot markup | Automatic | Tested | `packages/react/tests/badge.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (`max`, `children`, dot with and without label) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |

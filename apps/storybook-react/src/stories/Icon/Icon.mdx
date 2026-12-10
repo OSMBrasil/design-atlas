@@ -1,0 +1,67 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as IconStories from "./Icon.stories";
+
+<Meta of={IconStories} />
+
+# Icon
+
+## Overview
+
+The Icon (`AtlIcon`) draws an icon from `@design-atlas/ms-icons` as an inline SVG. Pass the icon by name (such as `"info"` or `"info-fill"`) or as an `IconDefinition` import. The icon takes the current text color, so it follows the theme and the state of its parent. By default it is decorative and hidden from assistive technology. Other components, such as Button, Menu and TextInput, use it for their `icon` props.
+
+<Canvas of={IconStories.Default} />
+
+<Controls of={IconStories.Default} />
+
+## Examples
+
+### With label
+
+`label` gives the icon a name: it gets `role="img"` and `aria-label`. Use it only when the icon carries meaning on its own, with no text next to it. When the icon sits next to text that says the same thing, leave `label` empty.
+
+<Canvas of={IconStories.WithLabel} />
+
+### Sizes
+
+`size` sets the width and height. It accepts any CSS size, such as `"1rem"`, `"24px"` or `"1em"`, or a number in pixels. Use `rem` or `em` so the icon grows with zoom and text size. The default is `"1.5rem"`.
+
+<Canvas of={IconStories.Sizes} />
+
+## Technical implementation
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `IconDefinition \| string` | `null` | Icon name or definition. An unknown name renders nothing. |
+| `size` | `string \| number` | `"1.5rem"` | Width and height. |
+| `label` | `string` | `""` | Accessible name. Empty means decorative. |
+
+`AtlIcon` also accepts the SVG attributes, such as `className` and `style`. Passing a raw SVG string to `icon` still works but is deprecated and logs a warning.
+
+## Keyboard navigation
+
+The Icon is not interactive and never takes focus. To make an icon clickable, use `AtlButton` with `iconOnly` and `aria-label`.
+
+## Accessibility
+
+- Without `label`, the SVG has `aria-hidden="true"` and `focusable="false"`, so screen readers skip it.
+- With `label`, it has `role="img"` and `aria-label`.
+- The icon uses `currentColor`, so its contrast is the same as the text around it.
+- Icons marked for mirroring in `@design-atlas/ms-icons` (such as arrows) flip in right-to-left layouts.
+
+### Known limitations
+
+- The mirroring class is `atl-icon--mirror`, a BEM name that does not follow the short-class convention of the library.
+- An unknown icon name renders nothing and gives no warning.
+- An icon with only color meaning (such as a red error icon without a label or text) is shown by color alone. Pair it with text or a `label`.
+- There is no dedicated styling for forced-colors (high contrast) mode. SVG with `currentColor` usually follows it, but it has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Decorative SVG from a name, label and size, mirroring, raw string and unknown names | Automatic | Tested | `packages/react/tests/icon.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |

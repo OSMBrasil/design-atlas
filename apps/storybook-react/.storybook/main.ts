@@ -22,6 +22,9 @@ const config: StorybookConfig = {
   ],
   // React components only. Stories live in this app and import
   // components from packages/react/src via the "@atlas" alias (HMR without build).
+  // Storybook 11 reads the sidebar order from main.ts, not from
+  // parameters.options.storySort in preview.ts.
+  storySorts: [{ method: "alphabetical" }],
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx|js|jsx)"],
   viteFinal: async (viteConfig) => {
     viteConfig.resolve ??= {};

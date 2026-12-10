@@ -40,7 +40,7 @@ A small red circle with no number. Use it when the exact count does not matter.
 
 ### Dot
 
-`variant="dot"` shows a circle without a number. The dot has no text, so give it an `aria-label` when it carries meaning.
+`kind="dot"` shows a circle without a number. The dot has no text, so give it an `aria-label` when it carries meaning.
 
 <D.DotDemo client:visible />
 
@@ -62,7 +62,7 @@ import { AtlBadge } from '@design-atlas/react';
 
 | Prop | Type | Default | Description |
 | :---- | :---- | :---- | :---- |
-| `variant` | `"info" \| "dot"` | `"info"` | Number pill or dot. |
+| `kind` | `"info" \| "dot"` | `"info"` | Number pill or dot. |
 | `count` | `number` | | Number to show (`info` only). |
 | `max` | `number` | `99` | Highest number shown; bigger counts show as `max+`. |
 | `children` | `ReactNode` | | Custom content, used instead of `count`. |

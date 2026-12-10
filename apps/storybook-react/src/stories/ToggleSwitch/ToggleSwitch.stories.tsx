@@ -5,7 +5,7 @@ import { AtlToggleSwitch } from "@atlas/ToggleSwitch";
 const meta = {
 	title: "Components/ToggleSwitch",
 	component: AtlToggleSwitch,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		defaultChecked: false,
 		size: "md",

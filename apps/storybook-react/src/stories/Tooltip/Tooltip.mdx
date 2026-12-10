@@ -1,0 +1,87 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TooltipStories from "./Tooltip.stories";
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+## Overview
+
+The Tooltip (`AtlTooltip`) shows a short text about an element when the user hovers over it or moves focus to it. It is built on the Radix UI Tooltip, which handles the timing, the placement, the `tooltip` role and the link to the trigger. Use it for extra help that the user does not need to finish the task. Do not put actions, links or required information in a tooltip: it is hidden most of the time and not reachable on touch screens.
+
+<Canvas of={TooltipStories.BasicUsage} />
+
+<Controls of={TooltipStories.BasicUsage} />
+
+## Examples
+
+### Definition
+
+`kind="definition"` shows a term with a dotted underline and its definition in the tooltip. The term is a button, so it can be reached with the keyboard. Use it for an abbreviation or a technical term the first time it appears.
+
+<Canvas of={TooltipStories.Definition} />
+
+### Icon trigger
+
+`kind="icon"` renders an icon-only button. The `text` is also its accessible name, unless you pass `aria-label`. Use it next to a field or a title, for a short explanation.
+
+<Canvas of={TooltipStories.IconTrigger} />
+
+## Technical implementation
+
+### Events
+
+| Event | Type | Description |
+| --- | --- | --- |
+| `onOpenChange` | `(open: boolean) => void` | Called when the tooltip opens or closes. |
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | `""` | Text of the tooltip. |
+| `content` | `React.ReactNode` | — | Rich content of the tooltip. Takes precedence over `text`. |
+| `kind` | `"default" \| "definition" \| "icon"` | `"default"` | Trigger pattern. |
+| `direction` | `"top" \| "bottom" \| "left" \| "right"`, with `-start` or `-end` | `"bottom"` | Side and alignment of the tooltip. It flips when there is no room. |
+| `icon` | `IconDefinition \| string` | `null` | Icon for `kind="icon"`. |
+| `iconSize` | `string` | `"20px"` | Size of the icon for `kind="icon"`. |
+| `open` / `defaultOpen` | `boolean` | — | Controlled or initial open state. |
+| `enterDelayMs` | `number` | `300` | Delay before the tooltip opens on hover. |
+| `disabled` | `boolean` | `false` | Turns off the tooltip. With `kind="definition"` or `"icon"`, also turns off the trigger button. |
+| `children` | `React.ReactNode` | — | Trigger content for `default` and `definition`. |
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the trigger and opens the tooltip. |
+| `Shift + Tab` | Moves focus away and closes the tooltip. |
+| `Esc` | Closes the tooltip while focus stays on the trigger. |
+
+## Accessibility
+
+- The popup has `role="tooltip"` and is linked to the trigger with `aria-describedby`, so screen readers read it after the name of the trigger.
+- It opens on hover and on keyboard focus, and closes with `Esc`, so it can be dismissed without moving the pointer or focus.
+- With `kind="default"`, the children are wrapped in a `<span>` with `tabIndex="0"`, so the trigger can get focus even when it is plain text.
+- With `kind="definition"` and `kind="icon"`, the trigger is a `<button>`. The icon button takes its name from `text` or `aria-label`.
+- Keep the text short and plain. Rich `content` is read as plain text, and links or buttons inside it cannot be reached.
+
+### Known limitations
+
+- Tooltips do not open on touch screens, so the text is not available there. Do not put required information in it.
+- With `kind="default"`, the `<span>` gets focus but has no role. If the children are already a button or link, there are two tab stops for one control.
+- The icon trigger is 20 px by default, below the 48 × 48 px touch target recommended in the Atlas style guide.
+- `AtlTooltip` adds its own `Tooltip.Provider`, so `enterDelayMs` is not shared between tooltips: moving from one trigger to the next waits the full delay again.
+- Contrast of the tooltip text and of the dotted underline has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of the default, definition and icon triggers, and the icon accessible name | Automatic | Tested | `packages/react/tests/tooltip.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Opening on hover and focus, placement and flipping | Manual | Not tested | |
+| Keyboard navigation (`Tab`, `Esc`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |

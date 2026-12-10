@@ -45,5 +45,7 @@ test("AtlSelect supports error, errorText, icon, variant, and disabled", () => {
 	assert.match(html, /class="icon"/);
 	assert.match(html, /aria-invalid="true"/);
 	assert.match(html, /disabled=""/);
-	assert.match(html, /role="alert">Role is required<\/p>/);
+	assert.match(html, /id="role-error"/);
+	assert.match(html, /role="alert"/);
+	assert.match(html, /Role is required/);
 });

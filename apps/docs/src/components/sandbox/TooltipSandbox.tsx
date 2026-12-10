@@ -11,7 +11,7 @@ const props: SandboxControl[] = [
 		type: 'select',
 		options: ['bottom', 'bottom-start', 'bottom-end', 'top', 'top-start', 'top-end', 'right', 'right-start', 'right-end', 'left', 'left-start', 'left-end'],
 	},
-	{ name: 'variant', label: 'Variant', type: 'select', options: ['default', 'definition', 'icon'] },
+	{ name: 'kind', label: 'Kind', type: 'select', options: ['default', 'definition', 'icon'] },
 	{ name: 'defaultOpen', label: 'Open', type: 'boolean' },
 	{ name: 'disabled', label: 'Disabled', type: 'boolean' },
 ];
@@ -28,9 +28,9 @@ export default function TooltipSandbox() {
 			tagName="AtlTooltip"
 			props={props}
 			slots={slots}
-			// The icon variant has no children; give it an icon instead.
+			// The icon kind has no children; give it an icon instead.
 			mapProps={({ children, ...rest }) =>
-				rest.variant === 'icon' ? { ...rest, icon: 'help' } : { ...rest, children }
+				rest.kind === 'icon' ? { ...rest, icon: 'help' } : { ...rest, children }
 			}
 		/>
 	);

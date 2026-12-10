@@ -5,7 +5,6 @@ import React, {
 	useId,
 	useState,
 } from "react";
-import type { IconDefinition } from "@design-atlas/ms-icons";
 import { AtlLabel } from "../Label";
 import { AtlMessage } from "../Message";
 import "./AtlField.css";
@@ -48,11 +47,6 @@ export interface AtlFieldProps
 	 * Visible label or legend text for the field.
 	 */
 	label?: React.ReactNode;
-	/**
-	 * Optional leading icon passed to `<AtlLabel>`.
-	 * @default null
-	 */
-	labelIcon?: IconDefinition | string | null;
 	/**
 	 * Plain-text description below the label (overridden by `description`).
 	 */
@@ -136,7 +130,6 @@ export const AtlField = forwardRef<
 	{
 		id,
 		label,
-		labelIcon = null,
 		labelDescription,
 		description,
 		optional = false,
@@ -232,7 +225,6 @@ export const AtlField = forwardRef<
 				<AtlLabel
 					inputId={resolvedId}
 					descriptionId={descriptionId}
-					icon={labelIcon}
 					optional={optional}
 					optionalText={optionalText}
 					isLegend={isFieldset}

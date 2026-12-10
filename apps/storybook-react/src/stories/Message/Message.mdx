@@ -1,0 +1,114 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as MessageStories from "./Message.stories";
+
+<Meta of={MessageStories} />
+
+# Message
+
+## Overview
+
+The Message (`AtlMessage`) gives feedback, status updates or guidance in context. It has five kinds (`neutral`, `info`, `success`, `warning`, `error`), a block layout with an optional title and an `inline` layout for short validation text.
+
+<Canvas of={MessageStories.BasicUsage} />
+
+<Controls of={MessageStories.BasicUsage} />
+
+## Examples
+
+### All kinds
+
+`kind` sets the color, the icon and the ARIA role. Use `neutral` for general guidance, `info` for helpful information, `success` after an action worked, `warning` for something to review, and `error` when something failed. Each kind has its own icon, so the meaning does not depend on color alone.
+
+<Canvas of={MessageStories.AllKinds} />
+
+### Inline
+
+`inline` removes the box, the title and the close button. Use it next to a field for a short message, such as a validation result. Only `success` and `error` change the text color; the other kinds use the base color.
+
+<Canvas of={MessageStories.Inline} />
+
+### Dismissible
+
+`allowUserDismiss` adds a close button. Without `open`, the message manages its own visibility. The label of the button comes from `dismissText` (default "Close"). Inline messages cannot be dismissed.
+
+<Canvas of={MessageStories.Dismissible} />
+
+### With custom icon
+
+`icon` replaces the default icon, but only for `info` and `neutral`. The other kinds always keep their own icon so their meaning stays clear.
+
+<Canvas of={MessageStories.WithCustomIcon} />
+
+### Fade in
+
+`fadeIn` adds a short fade when the message appears. This example controls visibility with `open` and `onClose`, and the animation is skipped when the user prefers reduced motion.
+
+<Canvas of={MessageStories.FadeIn} />
+
+### Auto dismiss
+
+`timeout` closes the message after 4 seconds (`true`) or after the number of milliseconds you set. The timer pauses while the pointer is over the message or focus is inside it. It does not apply to `error` or `inline` messages. `onClose` receives `timeout: true` when the timer closes it, and you can call `preventDefault()` to keep it open.
+
+<Canvas of={MessageStories.AutoDismiss} />
+
+## Technical implementation
+
+### Events
+
+| Event (callback prop) | Payload | Description |
+| --- | --- | --- |
+| `onClose` | `({ timeout, preventDefault }) => void` | Called before the message closes, from the close button or the timer. Call `preventDefault()` to keep it open. |
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `"neutral" \| "info" \| "success" \| "warning" \| "error"` | `"info"` | Severity, color and icon. |
+| `inline` | `boolean` | `false` | Compact layout without box, title or close button. |
+| `title` | `React.ReactNode` | — | Heading above the body. Not shown when `inline`. |
+| `hideTitle` | `boolean` | `false` | Hides the title even when `title` is set. |
+| `subtitle` | `React.ReactNode` | — | Body text, used when there are no `children`. |
+| `children` | `React.ReactNode` | — | Rich body content. Takes precedence over `subtitle`. |
+| `icon` | `IconDefinition \| string` | `null` | Custom icon for `info` and `neutral`. |
+| `open` | `boolean` | — | Controlled visibility. |
+| `defaultOpen` | `boolean` | `true` | Initial visibility when uncontrolled. |
+| `allowUserDismiss` | `boolean` | `false` | Shows a close button. |
+| `dismissText` | `string` | `"Close"` | Accessible label of the close button. |
+| `fadeIn` | `boolean` | `false` | Fade-in transition. |
+| `timeout` | `boolean \| number` | `false` | Auto-dismiss time in ms; `true` is 4000. |
+| `role` | `string \| null` | by kind | Overrides the ARIA role. |
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the close button, when there is one. The message itself is not focusable. |
+| `Enter` / `Space` | Closes the message when the close button is focused. |
+
+## Accessibility
+
+- The root has `role="alert"` for `error` and `warning`, and `role="status"` for the other kinds. `alert` interrupts the user, so keep it for messages that need attention. Use the `role` prop to change it, or pass `null` to remove it.
+- A live region only announces changes. A message that is already on the page when it loads is not announced, so render it after the user action that caused it.
+- The kind icon is decorative (`aria-hidden`). The kind is not stated in text, so put the meaning in the title or body, for example "Error: unable to save changes".
+- The close button is a native `<button>` named by `dismissText`. Translate it when the page is not in English.
+- The auto-dismiss timer pauses on hover and while focus is inside the message. Timed messages can disappear before everyone has read them, so do not use `timeout` for important information. `error` messages never time out.
+- `fadeIn` is disabled under `prefers-reduced-motion`.
+
+### Known limitations
+
+- The kind is not available as text for screen reader users; only the role differs.
+- There is no way to extend the time of an auto-dismissing message with the keyboard other than moving focus into it.
+- Contrast of the text and icons on each kind background has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of kinds, roles, dismiss button, inline mode and `open={false}` | Automatic | Tested | `packages/react/tests/message.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Auto-dismiss timer and pause on hover or focus | Automatic | Not tested | No test covers the timer |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (inline, custom icon, controlled `open`) | Manual | Not tested | |
+| Keyboard navigation to the close button | Manual | Not tested | |
+| Screen reader announcements (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |

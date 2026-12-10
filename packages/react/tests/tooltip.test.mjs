@@ -15,7 +15,7 @@ test("AtlTooltip renders default, definition, and icon triggers", () => {
 	const defHtml = renderToStaticMarkup(
 		React.createElement(
 			AtlTooltip,
-			{ variant: "definition", text: "Definition" },
+			{ kind: "definition", text: "Definition" },
 			"API",
 		),
 	);
@@ -24,7 +24,7 @@ test("AtlTooltip renders default, definition, and icon triggers", () => {
 
 	const iconHtml = renderToStaticMarkup(
 		React.createElement(AtlTooltip, {
-			variant: "icon",
+			kind: "icon",
 			icon: "info",
 			text: "More info",
 		}),

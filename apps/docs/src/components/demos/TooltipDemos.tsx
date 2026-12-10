@@ -19,7 +19,7 @@ function DefinitionPreview() {
 	return (
 		<p>
 			Every upload creates a{' '}
-			<AtlTooltip variant="definition" text="A group of edits uploaded together, with a comment.">
+			<AtlTooltip kind="definition" text="A group of edits uploaded together, with a comment.">
 				changeset
 			</AtlTooltip>
 			.
@@ -28,7 +28,7 @@ function DefinitionPreview() {
 }
 
 function IconPreview() {
-	return <AtlTooltip variant="icon" icon="help" text="Zoom in to level 16 to start editing." />;
+	return <AtlTooltip kind="icon" icon="help" text="Zoom in to level 16 to start editing." />;
 }
 
 function PlacementPreview() {
@@ -61,7 +61,7 @@ export function DefinitionDemo() {
 		<DemoFrame code={`
 <p>
 	Every upload creates a{' '}
-	<AtlTooltip variant="definition" text="A group of edits uploaded together, with a comment.">
+	<AtlTooltip kind="definition" text="A group of edits uploaded together, with a comment.">
 		changeset
 	</AtlTooltip>.
 </p>
@@ -74,7 +74,7 @@ export function DefinitionDemo() {
 export function IconDemo() {
 	return (
 		<DemoFrame code={`
-<AtlTooltip variant="icon" icon="help" text="Zoom in to level 16 to start editing." />
+<AtlTooltip kind="icon" icon="help" text="Zoom in to level 16 to start editing." />
 `}>
 			<IconPreview />
 		</DemoFrame>

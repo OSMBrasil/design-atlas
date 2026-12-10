@@ -23,6 +23,9 @@ const meta = {
 		disabled: false,
 		error: false,
 	},
+	argTypes: {
+		icon: { control: "select" },
+	},
 } satisfies Meta<typeof AtlMultiSelect>;
 
 export default meta;

@@ -1,0 +1,147 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as MenuStories from "./Menu.stories";
+
+<Meta of={MenuStories} />
+
+# Menu
+
+## Overview
+
+The Menu groups related actions or options in a temporary list. `AtlMenuButton` is the button that opens it, built on the Radix UI Dropdown Menu, which handles focus, keyboard navigation and ARIA roles. `AtlMenu` is the same list as a standalone surface. Inside them you compose `AtlMenuItem`, `AtlMenuDivider`, `AtlMenuSub` (submenus) and `AtlMenuRadioGroup` with `AtlMenuRadioItem` (single choice).
+
+<Canvas of={MenuStories.Default} />
+
+<Controls of={MenuStories.Default} />
+
+## Examples
+
+### Menu button
+
+A button with text opens the list. The example is shown open. Items can have an icon, a keyboard shortcut hint and a count in a Badge (`badgeNumber`). `AtlMenuSub` opens a second list, and `danger` marks a destructive item, which goes last, after a divider. The shortcut is only a hint: the Menu does not listen for it.
+
+<Canvas of={MenuStories.MenuButton} />
+
+### Overflow menu
+
+With `iconOnly`, the button shows only an icon and always uses a ghost neutral style. It has no visible text, so set `aria-label`, such as "More options".
+
+<Canvas of={MenuStories.OverflowMenu} />
+
+### Radio items
+
+`AtlMenuRadioGroup` with `AtlMenuRadioItem` lets the user pick one option from the list. The picked item shows a check icon and the group reports its value in `onValueChange`. Control it with `value`. A disabled item is skipped. Use it for a setting, such as the map style, and put the current choice in the button label. `label` accepts rich content, so "Map style:" is set in semibold and the choice stays regular. For a choice inside a form, use [Select](?path=/docs/components-select--docs).
+
+<Canvas of={MenuStories.RadioItems} />
+
+### Combo button
+
+With `onAction`, the button splits in two. The main part runs the action and the arrow opens the Menu with related options. The arrow is named by `menuToggleLabel` ("More actions" by default).
+
+<Canvas of={MenuStories.ComboButton} />
+
+### Combo button with a solid main action
+
+`kind="solid"` gives the combo button the same fill as a solid accent `AtlButton`, for the main action of a view. The main part and the arrow share the fill and are separated by a thin line in the inverse color, which stays visible in light and dark themes. Use only one solid combo button or solid button per view.
+
+<Canvas of={MenuStories.ComboButtonSolid} />
+
+### Combo button kinds
+
+The three states side by side: a `solid` combo button, an `outline` one (the default) and a `solid` one that is `disabled`. `disabled` turns off both parts.
+
+<Canvas of={MenuStories.ComboButtonKinds} />
+
+### Standalone menu
+
+`AtlMenu` renders the list without a button. Items can be disabled, and an item with `href` renders as a link (add `target` and `rel` for new tabs).
+
+<Canvas of={MenuStories.StandaloneMenu} />
+
+## Technical implementation
+
+### AtlMenuButton props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Button text. |
+| `icon` | `IconDefinition \| string` | `null` | Button icon. |
+| `iconOnly` | `boolean` | `false` | Shows only the icon; needs `aria-label`. |
+| `kind` | `"outline" \| "solid"` | `"outline"` | Button style. Ignored when `iconOnly`. |
+| `onAction` | `(event) => void` | — | Main action. Turns the button into a combo button. |
+| `menuToggleLabel` | `string` | `"More actions"` | Accessible name of the arrow in a combo button. |
+| `align` | `"start" \| "end"` | `"start"` | Menu alignment to the button. |
+| `direction` | `"bottom" \| "top"` | `"bottom"` | Side the Menu opens to. |
+| `open` / `defaultOpen` | `boolean` | — | Controlled or initial open state. |
+| `onOpenChange` | `(open) => void` | — | Called when the Menu opens or closes. |
+| `modal` | `boolean` | `false` | Blocks scroll and clicks on the page while open. |
+| `portalContainer` | `HTMLElement \| null` | `document.body` | Where the open Menu is rendered. |
+| `disabled` | `boolean` | `false` | Turns off the button. |
+| `items` | `MenuItem[]` | `[]` | Declarative items, instead of children. |
+
+### AtlMenuItem props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `""` | Item text. `children` takes precedence. |
+| `icon` | `IconDefinition \| string` | `null` | Icon before the text. |
+| `href` | `string` | — | Renders the item as a link (`target`, `rel`). |
+| `shortcut` | `string` | `""` | Keyboard shortcut hint. |
+| `badgeNumber` | `number` | — | Count shown in a Badge. |
+| `chevron` | `boolean` | `false` | Trailing chevron. |
+| `danger` | `boolean` | `false` | Destructive style. |
+| `disabled` | `boolean` | `false` | Turns off the item. |
+| `onClick` | `(event) => void` | — | Called when the item is picked. |
+
+### AtlMenuSub, AtlMenuRadioGroup and AtlMenuRadioItem
+
+| Component | Prop | Type | Description |
+| --- | --- | --- | --- |
+| `AtlMenuSub` | `label` | `ReactNode` | Submenu text (required). |
+| `AtlMenuSub` | `icon` | `IconDefinition \| string` | Icon before the text. |
+| `AtlMenuSub` | `disabled` | `boolean` | Turns off the submenu. |
+| `AtlMenuRadioGroup` | `value` | `string` | Value of the checked item. |
+| `AtlMenuRadioGroup` | `onValueChange` | `(value) => void` | Called with the value of the picked item. |
+| `AtlMenuRadioItem` | `value` | `string` | Value reported to the group (required). |
+| `AtlMenuRadioItem` | `label`, `icon`, `disabled` | — | Item text, icon and disabled state. The checked item shows a check icon. |
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Enter` / `Space` | Opens the Menu when the button has focus. Picks the focused item. |
+| `Arrow down` / `Arrow up` | Moves focus between items. |
+| `Arrow right` / `Arrow left` | Opens or closes a submenu. |
+| `Home` / `End` | Moves focus to the first or last item. |
+| `Esc` | Closes the Menu and returns focus to the button. |
+| `Tab` | In a combo button, moves focus from the main part to the arrow. |
+
+## Accessibility
+
+- The open list uses the Radix Dropdown Menu: `role="menu"`, `role="menuitem"` for items and `role="menuitemradio"` for radio items, with roving focus managed for you. The trigger exposes `aria-haspopup` and `aria-expanded`.
+- An icon-only trigger has no text, so it needs `aria-label`. If you omit it, the label falls back to `label` and then to `menuToggleLabel`.
+- In a combo button the main part is named by its label and the arrow by `menuToggleLabel`. The default is English, so translate it.
+- Badge counts get an accessible text from `itemsCountLabel`, and `moreThan99ItemsText` above 99. Both default to English.
+- A disabled item is skipped by arrow navigation. A disabled button is removed from the tab order.
+- Focus is shown with a 2 px outline (`:focus-visible`). Focus returns to the trigger when the Menu closes.
+- Keep items as actions. Content that is not an action does not belong in a Menu.
+
+### Known limitations
+
+- The `shortcut` prop is only a visual hint. It does not register the shortcut.
+- The trigger and the main action of a combo button are `AtlButton` instances: outline neutral by default and solid accent with `kind="solid"`. `iconOnly` always renders a ghost neutral button, so `kind` has no effect on it.
+- The trigger is 40 px tall, below the 48 × 48 px touch target recommended in the Atlas style guide.
+- Texts such as "More actions" and the badge labels default to English.
+- Contrast of the solid fill with its separator line and of the disabled state has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of the menu, items, badge, shortcut, divider, overflow, split and solid split modes | Automatic | Tested | `packages/react/tests/menu.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Radio item check mark | Automatic | Tested | `packages/react/tests/menu.test.mjs` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Visual check of the trigger and combo buttons in the dark theme | Manual | Partially tested | Looked at in the browser pane; the open state of the combo menus and the light theme were not checked |
+| Keyboard navigation (arrows, `Home`, `End`, `Esc`, submenus) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |

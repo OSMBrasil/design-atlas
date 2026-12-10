@@ -11,7 +11,7 @@ import {
 const meta = {
 	title: "Components/Select",
 	component: AtlSelect,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		label: "Country",
 		description: "Select your primary region.",
@@ -23,6 +23,7 @@ const meta = {
 		options: ["Brazil", "Portugal", "Spain", "United States"],
 	},
 	argTypes: {
+		icon: { control: "select" },
 		variant: {
 			control: "inline-radio",
 			options: ["default", "active", "icon"],
@@ -71,6 +72,29 @@ export const ControlledWithGroups: Story = {
 				<p style={{ margin: 0, fontSize: "0.875rem" }}>
 					Selected value: <strong>{value}</strong>
 				</p>
+			</div>
+		);
+	},
+};
+
+export const MapStyle: Story = {
+	render: () => {
+		const [style, setStyle] = useState("streets");
+		return (
+			<div style={{ width: "16rem" }}>
+				<AtlSelect
+					label="Map style"
+					icon="map"
+					showCheck
+					value={style}
+					onValueChange={setStyle}
+					options={[
+						"streets",
+						"satellite",
+						"terrain",
+						{ value: "transit", label: "transit", disabled: true },
+					]}
+				/>
 			</div>
 		);
 	},

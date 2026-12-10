@@ -9,7 +9,7 @@ import { expect, userEvent, within } from "storybook/test";
 const meta = {
 	title: "Components/TextArea",
 	component: AtlTextArea,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		placeholder: "Write your message...",
 		rows: 3,

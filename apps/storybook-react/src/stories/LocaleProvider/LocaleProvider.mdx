@@ -1,0 +1,74 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as LocaleProviderStories from "./LocaleProvider.stories";
+
+<Meta of={LocaleProviderStories} />
+
+# LocaleProvider
+
+## Overview
+
+The LocaleProvider (`AtlLocaleProvider`) sets the language and the text direction for the components inside it, and gives them their built-in text, such as "Close", "Clear" and "(optional)". It renders a `<div>` with `lang` and `dir`, and passes `dir` to the Radix UI components, so arrow keys and menus follow the reading direction. Messages you pass are merged with the English defaults, so you only translate what you need. Without a provider, components use English and left-to-right.
+
+<Canvas of={LocaleProviderStories.PortugueseBr} />
+
+<Controls of={LocaleProviderStories.PortugueseBr} />
+
+## Examples
+
+### Portuguese (Brazil)
+
+`locale="pt-BR"` with `exampleMessagesPtBr` translates the built-in text: the clear button of the TextInput, the optional label of the Field, the close tooltip of the Message and the count of the Menu badge. Hover or focus the close button to see the translated tooltip.
+
+<Canvas of={LocaleProviderStories.PortugueseBr} />
+
+### Right to left
+
+`dir="rtl"` with `locale="ar"` mirrors the layout: the label, the clear button and the close button change sides, and directional icons flip. Only the messages passed in `messages` are translated; the rest stays in English.
+
+<Canvas of={LocaleProviderStories.RightToLeft} />
+
+## Technical implementation
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `locale` | `string` | `"en"` | BCP 47 language tag, set as `lang`. |
+| `dir` | `"ltr" \| "rtl"` | `"ltr"` | Text direction, set as `dir` and passed to Radix UI. |
+| `messages` | `AtlMessagesOverrides` | — | Partial catalog, merged with the English defaults. |
+| `children` | `React.ReactNode` | — | Components that use the locale. |
+
+### Helpers
+
+| Export | Description |
+| --- | --- |
+| `useAtlLocale()` | Returns `locale`, `dir` and `messages` of the nearest provider, or the English defaults. |
+| `defaultMessagesEn` | Default English catalog. |
+| `exampleMessagesPtBr` | Example Portuguese (Brazil) catalog. |
+| `mergeMessages(base, overrides)` | Deep-merges a partial catalog into a full one. |
+
+## Keyboard navigation
+
+The provider has no keyboard behavior of its own. With `dir="rtl"`, the arrow keys of Tabs, Menu, Radio and Toggle group follow the reading direction.
+
+## Accessibility
+
+- `lang` lets screen readers pick the right voice and pronunciation for the content.
+- `dir` mirrors the layout and the reading order for right-to-left languages.
+- The built-in accessible names (close, clear, more actions) are translated with the rest, so they match the language of the page.
+
+### Known limitations
+
+- Only `exampleMessagesPtBr` ships as an example catalog; other languages must be written by the app.
+- The provider adds a `<div>` around its children, which can affect layout (for example in a flex or grid parent).
+- Missing keys fall back to English silently, so a page can mix languages without a warning.
+- The RTL example has not been checked by a reader of Arabic.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| `lang`, `dir` and translated defaults of the components | Automatic | Tested | `packages/react/tests/locale-provider.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| RTL layout and arrow keys in every component | Manual | Not tested | |
+| Screen reader language switch (NVDA, VoiceOver) | Manual | Not tested | |

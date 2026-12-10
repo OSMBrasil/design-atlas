@@ -12,7 +12,7 @@ import { AtlMenu, AtlMenuItem } from "@atlas/Menu";
 const meta = {
 	title: "Components/LocaleProvider",
 	component: AtlLocaleProvider,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		locale: "pt-BR",
 		dir: "ltr",

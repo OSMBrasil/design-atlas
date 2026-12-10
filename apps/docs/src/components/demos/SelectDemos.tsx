@@ -101,6 +101,41 @@ export function OptionsDemo() {
 	);
 }
 
+function MapStylePreview() {
+	const [style, setStyle] = useState('streets');
+	return (
+		<div style={{ width: '16rem' }}>
+			<AtlSelect
+				label="Map style"
+				icon="map"
+				showCheck
+				value={style}
+				onValueChange={setStyle}
+				options={['streets', 'satellite', 'terrain', { value: 'transit', label: 'transit', disabled: true }]}
+			/>
+		</div>
+	);
+}
+
+export function MapStyleDemo() {
+	return (
+		<DemoFrame code={`
+const [style, setStyle] = useState('streets');
+
+<AtlSelect
+	label="Map style"
+	icon="map"
+	showCheck
+	value={style}
+	onValueChange={setStyle}
+	options={['streets', 'satellite', 'terrain', { value: 'transit', label: 'transit', disabled: true }]}
+/>
+`}>
+			<MapStylePreview />
+		</DemoFrame>
+	);
+}
+
 export function IconDemo() {
 	return (
 		<DemoFrame code={`

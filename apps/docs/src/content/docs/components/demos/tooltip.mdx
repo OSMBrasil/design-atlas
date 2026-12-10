@@ -31,13 +31,13 @@ Wrap a component or element in `AtlTooltip` and pass the message in `text`.
 
 ### Definition
 
-`variant="definition"` underlines a term with a dotted line and shows its definition.
+`kind="definition"` underlines a term with a dotted line and shows its definition.
 
 <D.DefinitionDemo client:visible />
 
 ### Icon
 
-`variant="icon"` renders an icon-only button. The `text` is also used as its accessible name.
+`kind="icon"` renders an icon-only button. The `text` is also used as its accessible name.
 
 <D.IconDemo client:visible />
 
@@ -49,7 +49,7 @@ The default placement is `bottom`. Set `direction` to any of `top`, `right`, `bo
 
 ## Technical implementation
 
-`AtlTooltip` is built on the [Radix UI Tooltip](https://www.radix-ui.com/primitives/docs/components/tooltip) primitive. The popup has `role="tooltip"` and is linked to the trigger with `aria-describedby`. With the default variant, the children are wrapped in a focusable `span`.
+`AtlTooltip` is built on the [Radix UI Tooltip](https://www.radix-ui.com/primitives/docs/components/tooltip) primitive. The popup has `role="tooltip"` and is linked to the trigger with `aria-describedby`. With the default kind, the children are wrapped in a focusable `span`.
 
 ```tsx
 import { AtlTooltip } from '@design-atlas/react';
@@ -62,9 +62,9 @@ import { AtlTooltip } from '@design-atlas/react';
 | `text` | `string` | | Tooltip message. |
 | `content` | `ReactNode` | | Rich content (overrides `text`). |
 | `direction` | `"bottom" \| "top" \| "left" \| "right"` (`-start` / `-end`) | `"bottom"` | Placement of the popup. |
-| `variant` | `"default" \| "definition" \| "icon"` | `"default"` | Trigger pattern. |
-| `icon` | `string \| IconDefinition` | | Icon for the `icon` variant. |
-| `iconSize` | `string` | `"20px"` | Icon size for the `icon` variant. |
+| `kind` | `"default" \| "definition" \| "icon"` | `"default"` | Trigger pattern. |
+| `icon` | `string \| IconDefinition` | | Icon for `kind="icon"`. |
+| `iconSize` | `string` | `"20px"` | Icon size for `kind="icon"`. |
 | `open` | `boolean` | | Controlled open state. |
 | `defaultOpen` | `boolean` | | Initial open state when uncontrolled. |
 | `onOpenChange` | `(open: boolean) => void` | | Called when the tooltip opens or closes. |

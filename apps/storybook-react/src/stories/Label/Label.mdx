@@ -1,0 +1,90 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as LabelStories from "./Label.stories";
+
+<Meta of={LabelStories} />
+
+# Label
+
+## Overview
+
+The Label (`AtlLabel`) gives a form control or a group of controls a visible name. It can show an optional indicator and a short description. It has no icon: a label is text only. Inside a form, prefer `AtlField`, which already includes a Label and wires the ids for you; use `AtlLabel` alone when you build a control outside a Field.
+
+<Canvas of={LabelStories.Default} />
+
+<Controls of={LabelStories.Default} />
+
+## Examples
+
+### Optional
+
+`optional` adds the text "(optional)" after the label. Atlas treats fields as required by default, so only mark the ones that are not. The text comes from the locale messages; set `optionalText` to change it.
+
+<Canvas of={LabelStories.Optional} />
+
+### With description
+
+`description` adds helper text below the label. It is not linked to the control on its own: set `descriptionId` and point the control's `aria-describedby` at the same id so screen readers read it.
+
+<Canvas of={LabelStories.WithDescription} />
+
+### Legend
+
+With `isLegend`, the Label renders a `<legend>` instead of a `<label>`. Place it as the first child of a `<fieldset>` to name a group of controls, such as a set of checkboxes.
+
+<Canvas of={LabelStories.Legend} />
+
+### Disabled
+
+`disabled` changes the cursor to `not-allowed`. It does not change the color and does not disable the control; set `disabled` on the control as well.
+
+<Canvas of={LabelStories.Disabled} />
+
+## Technical implementation
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `React.ReactNode` | — | Visible text, used when there are no `children`. |
+| `children` | `React.ReactNode` | — | Rich label content. Takes precedence over `label`. |
+| `htmlFor` | `string` | — | `id` of the control. Sets `for` on the `<label>`. |
+| `inputId` | `string` | — | Alias of `htmlFor`. |
+| `description` | `React.ReactNode` | — | Helper text below the label. |
+| `descriptionId` | `string` | — | `id` of the description, for the control's `aria-describedby`. |
+| `optional` | `boolean` | `false` | Adds the optional indicator. |
+| `optionalText` | `string` | `"(optional)"` | Text of the optional indicator. |
+| `visuallyHidden` | `boolean` | `false` | Hides the label on screen but keeps it for screen readers. |
+| `isLegend` | `boolean` | `false` | Renders a `<legend>` for use inside a `<fieldset>`. |
+| `disabled` | `boolean` | `false` | Disabled cursor on the label. |
+
+`AtlLabel` also accepts the standard HTML attributes of the root element.
+
+## Keyboard navigation
+
+The Label is not focusable and has no keyboard interaction. Activating the label with the pointer moves focus to the connected control.
+
+## Accessibility
+
+- Renders `<div><label for="…">` by default. The `for` value comes from `htmlFor`, then `inputId`, then `id`. A label without a matching control name nothing.
+- With `isLegend` it renders a native `<legend>`, which names the surrounding `<fieldset>`. The description is placed inside the legend, so screen readers read it as part of the group name.
+- `visuallyHidden` uses a screen-reader-only style (`sr-only`). Use it only when the purpose of the control is clear from context, such as a search box, and never remove the label completely.
+- `description` is not tied to the control automatically. Link it with `descriptionId` and `aria-describedby`, or use `AtlField`.
+- The optional text is real text, so it is read and can be translated through the locale messages.
+
+### Known limitations
+
+- `id` is used as a fallback for `for` and is not set on the element, so it cannot be used to reference the label from `aria-labelledby`. Pass `htmlFor` instead.
+- `disabled` only changes the cursor. There is no color change, so a disabled label is not distinguishable by sight alone.
+- The Default story points `htmlFor` to an id that does not exist on the page, so it is not connected to a control.
+- Contrast of the label and description colors has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of `<label>` and `for`, optional, description, legend, `disabled` and `visuallyHidden` classes | Automatic | Tested | `packages/react/tests/label.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (description linked to a control, legend) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |

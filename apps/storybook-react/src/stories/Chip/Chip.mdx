@@ -1,0 +1,91 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ChipStories from "./Chip.stories";
+
+<Meta of={ChipStories} />
+
+# Chip
+
+## Overview
+
+The Chip (`AtlChip`) is a compact label for a tag, a filter or a status. It can be static, act as a toggle button, and show a remove button. Six kinds set its color: `default`, `selected`, `info`, `success`, `warning` and `error`.
+
+<Canvas of={ChipStories.BasicUsage} />
+
+<Controls of={ChipStories.BasicUsage} />
+
+## Examples
+
+### All kinds
+
+`kind` sets the color. Use `info`, `success`, `warning` and `error` for status, and `selected` for a chosen filter. Setting `selected` on a `default` chip has the same look as `kind="selected"`. The last two chips show `disabled`, which turns off pointer and keyboard interaction, including the remove button.
+
+<Canvas of={ChipStories.AllKinds} />
+
+### With icons
+
+`startIcon` shows an icon before the label and `endIcon` after it. The icons are decorative and hidden from assistive technology. A removable chip cannot have an `endIcon`: the remove button takes the end position, so `endIcon` is ignored and a warning is logged to the console. Use `startIcon` on removable chips.
+
+<Canvas of={ChipStories.WithIcons} />
+
+### Interactive filter
+
+With `onClick` the chip becomes a toggle button and reports its state with `aria-pressed`. Here a selected chip also shows the remove button through `removable`, and `onRemove` takes the chip out of the list. Removing is up to you: the chip only calls `onRemove`.
+
+<Canvas of={ChipStories.InteractiveFilter} />
+
+## Technical implementation
+
+### Events
+
+| Event (callback prop) | Payload | Description |
+| --- | --- | --- |
+| `onClick` | `(event) => void` | Makes the chip a toggle button. |
+| `onRemove` | `(event) => void` | Called when the remove button is clicked. Also shows the remove button. |
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `kind` | `"default" \| "selected" \| "info" \| "success" \| "warning" \| "error"` | `"default"` | Color and meaning. |
+| `selected` | `boolean` | `false` | Selected style. Sets `aria-pressed` on interactive chips. |
+| `label` | `React.ReactNode` | — | Label text, used when there are no `children`. |
+| `children` | `React.ReactNode` | — | Custom label. Takes precedence over `label`. |
+| `startIcon` | `IconDefinition \| string` | `null` | Icon before the label. |
+| `endIcon` | `IconDefinition \| string` | `null` | Icon after the label. Ignored when the chip is removable. |
+| `removable` | `boolean` | `false` | Shows the remove button. |
+| `removeText` | `string` | `"Close"` | Accessible label of the remove button. |
+| `disabled` | `boolean` | `false` | Turns off interaction. |
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to an interactive chip or to the remove button. Disabled chips are skipped. |
+| `Enter` / `Space` | Toggles the focused chip, or removes it when the remove button has focus. |
+
+## Accessibility
+
+- Without `onClick`, the chip renders a `<span>`. With `onClick` and no remove button it renders a `<button type="button">` with `aria-pressed`.
+- The remove button is a native `<button>` named by `removeText` (default "Close"). Set a specific name such as "Remove Roads", otherwise every remove button sounds the same.
+- Icons are `aria-hidden`. Status kinds (`info`, `success`, `warning`, `error`) use color, so put the meaning in the label as well.
+- Focus is shown with a 2 px outline (`:focus-visible`) on the chip and on the remove button.
+- `disabled` uses the native disabled attribute on buttons and also sets `pointer-events: none`.
+
+### Known limitations
+
+- When a chip is both clickable and removable, the root is a `<span>` with a click handler. It is not focusable and cannot be toggled with the keyboard; only the remove button can. The Interactive filter example has this limitation.
+- A chip is 20 px tall and the remove button is 16 px, far below the 48 × 48 px touch target recommended in the Atlas style guide.
+- The remove button uses the default locale text ("Close") when `removeText` is not set.
+- Contrast of the status kinds and of the disabled state has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of kinds, disabled, interactive button, remove button and `endIcon` rule | Automatic | Tested | `packages/react/tests/chip.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (icons, removable, selected) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, `Enter`, `Space`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |

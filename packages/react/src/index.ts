@@ -14,7 +14,7 @@ export type {
 	AtlAvatarGroupProps,
 } from "./Avatar";
 export { AtlBadge } from "./Badge";
-export type { AtlBadgeProps, AtlBadgeVariant } from "./Badge";
+export type { AtlBadgeProps, AtlBadgeKind } from "./Badge";
 export { AtlButton } from "./Button";
 export type {
 	AtlButtonProps,
@@ -61,7 +61,7 @@ export type { AtlHeaderProps, HeaderSize } from "./Header";
 export { AtlIcon } from "./Icon";
 export type { AtlIconProps } from "./Icon";
 export { AtlLink } from "./Link";
-export type { AtlLinkProps, LinkSize, LinkVariant } from "./Link";
+export type { AtlLinkProps, LinkSize, AtlLinkKind } from "./Link";
 export { AtlTabs, AtlTabList, AtlTab, AtlTabContent } from "./Tabs";
 export type {
 	AtlTabsProps,
@@ -177,7 +177,7 @@ export { AtlTooltip } from "./Tooltip";
 export type {
 	AtlTooltipProps,
 	TooltipDirection,
-	TooltipVariant,
+	AtlTooltipKind,
 } from "./Tooltip";
 export { AtlTruncate } from "./Truncate";
 export type {

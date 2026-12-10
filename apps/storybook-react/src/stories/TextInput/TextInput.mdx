@@ -1,0 +1,128 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TextInputStories from "./TextInput.stories";
+
+<Meta of={TextInputStories} />
+
+# TextInput
+
+## Overview
+
+The TextInput (`AtlTextInput`) lets users type a single line of text. It renders a native `<input>`, so typing, autofill, `type` (such as `email` or `password`) and form submission come from the browser. It has no label of its own: wrap it in `AtlField` to add the label, description and validation message, or pass `aria-label`. Inside `AtlField` it takes the field's `id`, description, `disabled`, `required` and error state. For more than one line, use `AtlTextArea`.
+
+<Canvas of={TextInputStories.BasicUsage} />
+
+<Controls of={TextInputStories.BasicUsage} />
+
+## Examples
+
+### With icons
+
+`startIcon` shows an icon before the text and `endIcon` after it. Both are decorative and hidden from assistive technology, so the label must say what the field is. The icons follow the reading direction: in RTL, `startIcon` is on the right.
+
+<Canvas of={TextInputStories.WithIcons} />
+
+### Clearable with counter
+
+`clearable` shows a clear button while the field has text. It empties the field, calls `onClear` and returns focus to the input. `maxCount` shows a character counter and sets the native `maxLength`, so typing stops at the limit. The counter changes color at the limit and is linked to the input with `aria-describedby`.
+
+<Canvas of={TextInputStories.ClearableWithCounter} />
+
+### Error
+
+`error` marks the field as invalid (`aria-invalid="true"`) and shows the error border. The message itself comes from `AtlField`, so the error is not shown by color alone.
+
+<Canvas of={TextInputStories.error} />
+
+### Success
+
+`status="success"` shows the success border, for example after a check that the username is free. Pair it with a message in `AtlField` or an icon, so the state is not shown by color alone. The story uses a check icon in `endIcon`.
+
+<Canvas of={TextInputStories.Success} />
+
+### Disabled
+
+`disabled` turns off the field. It cannot be focused or edited, and its value is not sent with the form.
+
+<Canvas of={TextInputStories.Disabled} />
+
+### Read only
+
+`readOnly` keeps the field focusable and its value selectable and sent with the form, but blocks editing. The clear button is hidden.
+
+<Canvas of={TextInputStories.ReadOnly} />
+
+### Native validation
+
+Inside `AtlField`, the browser checks `required` and `type="email"`. After a failed submit or on blur, the field gets `aria-invalid="true"` and focus, and `AtlField` shows the browser message. The state clears as soon as the text is valid. This example has an interaction test that checks this flow.
+
+<Canvas of={TextInputStories.NativeValidation} />
+
+## Technical implementation
+
+### Events
+
+| Event | Type | Description |
+| --- | --- | --- |
+| `onChange` | `(event: React.ChangeEvent<HTMLInputElement>) => void` | Called on every change of the text. |
+| `onClear` | `() => void` | Called when the clear button empties the field. |
+| `onBlur` / `onInvalid` | native | Native events, also used for validation. |
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `string` | — | Controlled or initial text. |
+| `type` | `string` | `"text"` | Native input type, such as `email`, `password`, `search` or `url`. |
+| `placeholder` | `string` | — | Hint shown while the field is empty. Not a replacement for a label. |
+| `startIcon` | `IconDefinition \| string` | `null` | Icon before the text. |
+| `endIcon` | `IconDefinition \| string` | `null` | Icon after the text. |
+| `clearable` | `boolean` | `false` | Shows a clear button while there is text. |
+| `clearText` | `string` | `"Clear"` (from the locale) | Accessible name of the clear button. |
+| `maxCount` | `number` | — | Shows a counter and limits the length. |
+| `status` | `"default" \| "success" \| "error"` | `"default"` | Visual state. |
+| `error` | `boolean` | `false` | Invalid state (`aria-invalid`). Same as `status="error"`. |
+| `disabled` | `boolean` | `false` | Turns off the field. |
+| `readOnly` | `boolean` | `false` | Blocks editing but keeps focus. |
+| `required` | `boolean` | `false` | Requires a value. Also taken from `AtlField`. |
+
+`AtlTextInput` also accepts the native `<input>` attributes, such as `name`, `autoComplete`, `inputMode` and `pattern`.
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus to the input, then to the clear button when it is shown. |
+| `Shift + Tab` | Moves focus back. |
+| `Enter` / `Space` | Activates the clear button when it has focus. |
+| `Enter` (in the input) | Submits the form, as in any native input. |
+
+## Accessibility
+
+- The field is a native `<input>`, so its role, its value and its states come from the browser.
+- The name comes from the `AtlField` label, linked by `id`. Without `AtlField`, set `aria-label`. The placeholder is not a label.
+- The `AtlField` description and message, and the counter, are linked with `aria-describedby`.
+- `error`, `status="error"` and failed browser validation set `aria-invalid="true"`.
+- The counter uses `aria-live="polite"`, so screen readers announce the count as the user types.
+- The clear button is a real button with an accessible name (`clearText`). Focus returns to the input after clearing.
+- Icons are decorative (`aria-hidden="true"`).
+- Focus is shown with a 2 px outline on the whole field (`:focus-within`) that uses the focus border color token.
+
+### Known limitations
+
+- The base story has no label, so the input has no accessible name there. Use `AtlField` or `aria-label` in real use.
+- The counter announces every change while typing, which may be noisy for screen reader users.
+- `status="success"` only changes the border. Without a message or an icon it is shown by color alone.
+- Contrast of the disabled and read-only states and of the counter has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of the input, icons, counter, clear button, error, success, disabled and read only | Automatic | Tested | `packages/react/tests/text-input.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Native validation flow (`aria-invalid`, focus, message, reset) | Automatic | Not verified | Interaction test in the NativeValidation story; not run in this review |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Default and advanced states (icons, clearable, counter, success) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, clear button) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |

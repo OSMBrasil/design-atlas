@@ -6,7 +6,7 @@ import { AtlMessage } from "@atlas/Message";
 const meta = {
 	title: "Components/Message",
 	component: AtlMessage,
-	tags: ["autodocs"],
+	tags: ["!autodocs"],
 	args: {
 		kind: "info",
 		inline: false,
@@ -17,6 +17,7 @@ const meta = {
 		fadeIn: false,
 	},
 	argTypes: {
+		icon: { control: "select" },
 		kind: {
 			control: "inline-radio",
 			options: ["neutral", "info", "success", "warning", "error"],

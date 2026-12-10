@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/react-vite";
 import { addons } from "storybook/preview-api";
 import { themes } from "storybook/theming";
+import { icons } from "@design-atlas/ms-icons";
 import "@design-atlas/css/atl-style.css";
 import "./preview.css";
 import { AtlasDocsContainer, DocsPage } from "./DocsPage";
@@ -81,8 +82,34 @@ const prefersDark =
 	typeof window !== "undefined" &&
 	window.matchMedia?.("(prefers-color-scheme: dark)").matches;
 
+// Every icon prop (`icon`, `startIcon`, `endIcon`, ...) gets a select with the
+// available @design-atlas/ms-icons names instead of a free text field.
+const iconNames = Object.keys(icons).sort();
+
 const preview: Preview = {
   tags: ["autodocs"],
+  argTypesEnhancers: [
+    (context) => {
+      // An enhancer returns the whole argTypes object, so keep every other entry.
+      const result: Record<string, unknown> = { ...context.argTypes };
+      for (const [name, argType] of Object.entries(context.argTypes)) {
+        if (!/^(icon|\w+Icon)$/.test(name)) continue;
+        const { table, control } = argType as {
+          table?: { disable?: boolean };
+          control?: { type?: string } | string | false;
+        };
+        if (table?.disable) continue;
+        // Boolean props that happen to end in `Icon` keep their own control.
+        if ((typeof control === "string" ? control : control && control.type) === "boolean") continue;
+        result[name] = {
+          ...argType,
+          control: { type: "select" },
+          options: iconNames,
+        };
+      }
+      return result;
+    },
+  ],
   decorators: [
     (story, context) => {
       applyPreviewState(currentTheme, currentDirection, context.viewMode);
@@ -90,11 +117,6 @@ const preview: Preview = {
     },
   ],
   parameters: {
-    options: {
-      storySort: {
-        method: "alphabetical",
-      },
-    },
     docs: {
       theme: prefersDark ? themes.dark : themes.light,
       page: DocsPage,

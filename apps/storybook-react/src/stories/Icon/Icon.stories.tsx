@@ -1,11 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtlIcon } from "@atlas/Icon";
 
-const iconNames = ["info", "settings", "home", "search", "check", "close", "open_in_new"];
-
 const meta: Meta<typeof AtlIcon> = {
 	title: "Components/Icon",
 	component: AtlIcon,
+	tags: ["!autodocs"],
 	args: {
 		icon: "info",
 		size: "1.5rem",
@@ -14,7 +13,6 @@ const meta: Meta<typeof AtlIcon> = {
 	argTypes: {
 		icon: {
 			control: "select",
-			options: iconNames,
 			description: "IconDefinition from `@design-atlas/ms-icons` or its string name.",
 			table: { category: "Content" },
 		},

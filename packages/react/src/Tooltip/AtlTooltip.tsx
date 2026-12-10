@@ -18,7 +18,7 @@ export type TooltipDirection =
 	| "right-start"
 	| "right-end";
 
-export type TooltipVariant = "default" | "definition" | "icon";
+export type AtlTooltipKind = "default" | "definition" | "icon";
 
 /**
  * Props for AtlTooltip.
@@ -42,14 +42,14 @@ export interface AtlTooltipProps
 	 * Visual trigger pattern: `"default"` (wraps children), `"definition"` (dotted underline term), or `"icon"` (icon-only button trigger).
 	 * @default "default"
 	 */
-	variant?: TooltipVariant;
+	kind?: AtlTooltipKind;
 	/**
-	 * Icon definition or name from `@design-atlas/ms-icons` (used when `variant="icon"`).
+	 * Icon definition or name from `@design-atlas/ms-icons` (used when `kind="icon"`).
 	 * @default null
 	 */
 	icon?: IconDefinition | string | null;
 	/**
-	 * Size of the icon when `variant="icon"`.
+	 * Size of the icon when `kind="icon"`.
 	 * @default "20px"
 	 */
 	iconSize?: string;
@@ -76,7 +76,7 @@ export interface AtlTooltipProps
 	 */
 	enterDelayMs?: number;
 	/**
-	 * Trigger content (`default` and `definition` variants).
+	 * Trigger content (`default` and `definition` kinds).
 	 */
 	children?: React.ReactNode;
 }
@@ -104,7 +104,7 @@ export const AtlTooltip = forwardRef<HTMLElement, AtlTooltipProps>(
 			text = "",
 			content,
 			direction = "bottom",
-			variant = "default",
+			kind = "default",
 			icon = null,
 			iconSize = "20px",
 			open,
@@ -126,25 +126,25 @@ export const AtlTooltip = forwardRef<HTMLElement, AtlTooltipProps>(
 
 		const triggerClass = [
 			"trigger",
-			variant === "definition" && "definition",
-			variant === "icon" && "icon",
+			kind === "definition" && "definition",
+			kind === "icon" && "icon",
 		]
 			.filter(Boolean)
 			.join(" ");
 
 		const triggerNode =
-			variant === "definition" || variant === "icon" ? (
+			kind === "definition" || kind === "icon" ? (
 				<button
 					ref={ref as React.Ref<HTMLButtonElement>}
 					type="button"
 					className={triggerClass}
 					disabled={disabled}
 					aria-label={
-						variant === "icon" && !ariaLabel ? text || undefined : ariaLabel
+						kind === "icon" && !ariaLabel ? text || undefined : ariaLabel
 					}
 					{...(restProps as React.ButtonHTMLAttributes<HTMLButtonElement>)}
 				>
-					{variant === "icon" && icon ? (
+					{kind === "icon" && icon ? (
 						<AtlIcon icon={icon} size={iconSize} />
 					) : (
 						children

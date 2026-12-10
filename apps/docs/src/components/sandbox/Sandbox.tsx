@@ -7,6 +7,8 @@
  */
 import React, { useId, useMemo, useState } from "react";
 import {
+  AtlRadio,
+  AtlRadioGroup,
   AtlSelect,
   AtlTextInput,
   AtlToggleSwitch,
@@ -17,6 +19,9 @@ import { DemoFrame } from "./DemoFrame";
 import { usePageDir } from "../header/pageDir";
 
 type Value = string | boolean;
+
+/** Select controls with fewer options than this render as a radio group. */
+const RADIO_MAX = 5;
 
 interface BaseControl {
   /** Prop name on the component; use `children` for the default slot. */
@@ -133,6 +138,21 @@ export function Sandbox({
           />
         );
       case "select":
+        // Few options read faster as a radio group than behind a dropdown.
+        if (control.options.length < RADIO_MAX)
+          return (
+            <AtlRadioGroup
+              id={id}
+              aria-label={control.label}
+              orientation="horizontal"
+              value={String(value)}
+              onValueChange={(next) => set(control.name, next)}
+            >
+              {control.options.map((option) => (
+                <AtlRadio key={option} value={option} label={option || "none"} />
+              ))}
+            </AtlRadioGroup>
+          );
         return (
           <AtlSelect
             id={id}

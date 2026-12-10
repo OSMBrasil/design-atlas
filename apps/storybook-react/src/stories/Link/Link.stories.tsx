@@ -4,17 +4,19 @@ import { AtlLink } from "@atlas/Link";
 const meta: Meta<typeof AtlLink> = {
 	title: "Components/Link",
 	component: AtlLink,
+	tags: ["!autodocs"],
 	args: {
 		href: "https://github.com/OSMBrasil/design-atlas",
 		children: "Design Atlas",
-		variant: "underline",
+		kind: "underline",
 		size: "md",
 		external: false,
 		inline: false,
-		leftIcon: false,
+		iconPosition: "end",
 	},
 	argTypes: {
-		variant: {
+		icon: { control: "select" },
+		kind: {
 			control: "inline-radio",
 			options: ["underline", "basic"],
 			table: { category: "Appearance" },
@@ -32,8 +34,9 @@ const meta: Meta<typeof AtlLink> = {
 			control: "boolean",
 			table: { category: "Layout" },
 		},
-		leftIcon: {
-			control: "boolean",
+		iconPosition: {
+			control: "inline-radio",
+			options: ["start", "end"],
 			table: { category: "Content" },
 		},
 	},
@@ -46,7 +49,7 @@ export const Default: Story = {};
 
 export const Basic: Story = {
 	args: {
-		variant: "basic",
+		kind: "basic",
 	},
 };
 
@@ -57,10 +60,10 @@ export const External: Story = {
 	},
 };
 
-export const WithLeftIcon: Story = {
+export const IconAtStart: Story = {
 	args: {
 		icon: "info",
-		leftIcon: true,
+		iconPosition: "start",
 		children: "More information",
 	},
 };

@@ -1,0 +1,40 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: anthropics/claude-code-action@ec1c53dd7d807f616c51b3a896319ec433396a0b # v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # One review comment per PR, edited in place on each push.
+          track_progress: true
+          use_sticky_comment: true
+          prompt: |
+            Review this pull request against AGENTS.md. Focus on correctness,
+            accessibility, naming conventions and missing tests. Report findings
+            only, most severe first, each with file and line. No summary of the
+            PR and no praise. If nothing is wrong, say so in one line.
+
+            Post the review by calling
+            `mcp__github_comment__update_claude_comment` exactly once, with
+            the full review as the body. Your final message alone is not
+            shown to anyone.
+          # The action only shows what update_claude_comment writes, and its
+          # own prompt loads that tool through ToolSearch.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --allowedTools "Bash(gh pr diff:*),Bash(gh pr view:*),Read,Glob,Grep,ToolSearch"
