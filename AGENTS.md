@@ -43,6 +43,7 @@ Applies to issues, pull requests, ADRs and commit messages.
 - ADRs: follow [docs/adr-template.md](docs/adr-template.md). The decision comes first; one screen is enough.
 - Add a checklist, risk list or options table only when someone has to act on it.
 - Plain English, short sentences, bullets over paragraphs.
+- Issues, pull requests and comments are in English too: Atlas serves the wider OSM community.
 
 ## Code comments
 
