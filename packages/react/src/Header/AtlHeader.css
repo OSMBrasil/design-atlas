@@ -6,13 +6,17 @@
 	box-shadow: var(--shadow-sm);
 	z-index: 100;
 
-	> .bar {
+	>.bar {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-24);
 		min-height: var(--size-40);
 		max-height: var(--dimension-72);
+		/* 1596px includes the side padding, also where reset.css is not loaded. */
+		box-sizing: border-box;
+		max-width: 1596px;
+		margin-inline: auto;
 		padding: var(--spacing-8) var(--spacing-48, 3rem);
 	}
 
@@ -20,7 +24,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--spacing-8);
-		color: var(--color-emphasized);
+		color: var(--color-base);
 		text-decoration: var(--text-decoration-none);
 		flex-shrink: 0;
 
@@ -37,14 +41,14 @@
 			border-radius: var(--border-radius-4);
 		}
 
-		> .logo {
+		>.logo {
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
 			flex-shrink: 0;
 		}
 
-		> .title {
+		>.title {
 			font-size: var(--font-size-20);
 			font-weight: var(--font-weight-bold);
 			line-height: 1.25;
@@ -87,7 +91,7 @@
 	}
 
 	&.mobile {
-		> .bar {
+		>.bar {
 			padding: var(--spacing-8) var(--spacing-24);
 		}
 
@@ -106,7 +110,7 @@
 
 	&:not(.desktop) {
 		@media (max-width: 768px) {
-			> .bar {
+			>.bar {
 				padding: var(--spacing-8) var(--spacing-24);
 			}
 
