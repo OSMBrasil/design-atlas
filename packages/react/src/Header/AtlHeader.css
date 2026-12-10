@@ -11,7 +11,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-24);
-		height: var(--size-64);
+		height: var(--dimension-56);
 		/* 1596px includes the side padding, also where reset.css is not loaded. */
 		box-sizing: border-box;
 		max-width: 1596px;
