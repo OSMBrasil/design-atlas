@@ -1,8 +1,8 @@
-import React, { forwardRef, useState } from "react";
+import React, { forwardRef, useContext, useState } from "react";
 import { chevronLeft, chevronRight, moreHoriz } from "@design-atlas/ms-icons";
 import { DropdownMenu } from "radix-ui";
 import { AtlIcon } from "../Icon";
-import { AtlMenuContext, AtlMenuItem, defaultItemsCountLabel } from "../Menu/AtlMenu";
+import { AtlMenuContext, AtlMenuItem } from "../Menu/AtlMenu";
 import "./AtlPagination.css";
 
 export type PaginationRangeItem = number | "ellipsis-start" | "ellipsis-end";
@@ -152,6 +152,7 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 
 		const isControlled = page !== undefined;
 		const [internalPage, setInternalPage] = useState(() => clamp(defaultPage));
+		const menuContext = useContext(AtlMenuContext);
 		const currentPage = clamp(isControlled ? page : internalPage);
 
 		const items = getPaginationRange(currentPage, safeTotal, siblingCount);
@@ -218,11 +219,7 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 											>
 												{/* inDropdown makes AtlMenuItem render Radix menu items. */}
 												<AtlMenuContext.Provider
-													value={{
-														inDropdown: true,
-														moreThan99ItemsText: "More than 99 items",
-														itemsCountLabel: defaultItemsCountLabel,
-													}}
+													value={{ ...menuContext, inDropdown: true }}
 												>
 													{hiddenPages.map((hiddenPage) => (
 														<AtlMenuItem

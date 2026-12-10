@@ -57,3 +57,27 @@ test("AtlPagination renders each ellipsis as a menu trigger button", () => {
 	assert.equal(triggers.length, 2);
 	assert.match(html, /aria-haspopup="menu"/);
 });
+
+test("getHiddenPages handles wider siblings, a single ellipsis and bad indexes", () => {
+	const wide = getPaginationRange(10, 20, 2);
+	assert.deepEqual(getHiddenPages(wide, 1), [2, 3, 4, 5, 6, 7]);
+	assert.deepEqual(getHiddenPages(wide, 7), [13, 14, 15, 16, 17, 18, 19]);
+
+	const nearStart = getPaginationRange(2, 20);
+	assert.deepEqual(getHiddenPages(nearStart, 5), [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
+
+	const nearEnd = getPaginationRange(19, 20);
+	assert.deepEqual(getHiddenPages(nearEnd, 1), [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+
+	assert.deepEqual(getHiddenPages(wide, -1), []);
+	assert.deepEqual(getHiddenPages(wide, 99), []);
+});
+
+test("AtlPagination disables both ellipsis triggers when disabled", () => {
+	const html = renderToStaticMarkup(
+		React.createElement(AtlPagination, { totalPages: 20, defaultPage: 10, disabled: true }),
+	);
+	const triggers = html.match(/<button[^>]*class="item ellipsis"[^>]*>/g) ?? [];
+	assert.equal(triggers.length, 2);
+	for (const trigger of triggers) assert.match(trigger, /disabled=""/);
+});

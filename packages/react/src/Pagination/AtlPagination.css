@@ -29,7 +29,7 @@
 		cursor: var(--cursor-pointer);
 		transition: background-color 0.15s ease, color 0.15s ease;
 
-		&:hover:not(:disabled):not(.ellipsis) {
+		&:hover:not(:disabled) {
 			background-color: var(--bgn-surface-hover);
 			color: var(--color-base-hover);
 		}
@@ -70,6 +70,7 @@
    running off the screen. */
 .atl-pagination-menu {
 	min-inline-size: 72px;
+	max-block-size: 240px;
 	max-block-size: min(240px, var(--radix-dropdown-menu-content-available-height));
 	overflow-y: auto;
 }
