@@ -11,7 +11,8 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-24);
-		min-height: 52px;
+		min-height: var(--size-40);
+		max-height: var(--dimension-72);
 		padding: var(--spacing-8) var(--spacing-48, 3rem);
 	}
 
