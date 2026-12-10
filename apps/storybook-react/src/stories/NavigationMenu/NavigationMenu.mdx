@@ -1,0 +1,109 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as NavigationMenuStories from "./NavigationMenu.stories";
+
+<Meta of={NavigationMenuStories} />
+
+# NavigationMenu
+
+## Overview
+
+The NavigationMenu (`AtlNavigationMenu`) is the main navigation of a site or app: a row (or column) of links and of triggers that open a dropdown with more links. It is built on the Radix UI Navigation Menu, which handles the `nav` landmark, keyboard navigation and the open state. Each dropdown uses the [Menu](?path=/docs/components-menu--docs) (`AtlMenu`) for its options. The [Header](?path=/docs/components-header--docs) uses it for its desktop navigation.
+
+The component is in alpha.
+
+It is made of:
+
+- `AtlNavigationMenu`: the root `nav`. Give it an `aria-label`.
+- `AtlNavigationMenuList`: the list of items.
+- `AtlNavigationMenuItem`: one entry, holding a link or a trigger with its content.
+- `AtlNavigationMenuLink`: a direct link. `active` marks the current page.
+- `AtlNavigationMenuTrigger`: a button that opens the dropdown, with a chevron.
+- `AtlNavigationMenuContent`: the dropdown. Pass `AtlMenuItem` and `AtlMenuDivider` as children, or an `items` array.
+
+<Canvas of={NavigationMenuStories.Default} />
+
+<Controls of={NavigationMenuStories.Default} />
+
+## Examples
+
+### End aligned dropdown
+
+`align="end"` lines up the dropdown with the end of its trigger instead of the start. Use it for a trigger near the end of the bar, such as an account menu, so the dropdown stays on screen.
+
+<Canvas of={NavigationMenuStories.EndAlignedDropdown} />
+
+### Vertical
+
+`orientation="vertical"` stacks the items in a column, for a sidebar. Triggers and links take the full width, and the dropdown opens next to the item instead of below it.
+
+<Canvas of={NavigationMenuStories.Vertical} />
+
+## Technical implementation
+
+### AtlNavigationMenu props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Lays out the items in a row or a column. |
+| `aria-label` | `string` | — | Name of the navigation landmark. |
+| `value` / `defaultValue` / `onValueChange` | `string` | — | Which item is open, from the Radix Navigation Menu. |
+
+### AtlNavigationMenuTrigger and AtlNavigationMenuLink props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `IconDefinition \| string` | `null` | Decorative icon before the text. |
+| `active` | `boolean` | `false` | Link only. Marks the current page (`aria-current="page"`). |
+| `href` | `string` | — | Link only. Destination of the link. |
+
+### AtlNavigationMenuContent props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `MenuItem[]` | — | Options passed to `AtlMenu`. Leave it out when you pass `AtlMenuItem` children. |
+| `align` | `"start" \| "end"` | `"start"` | Lines up the dropdown with the start or the end of its trigger. |
+| `moreThan99ItemsText` | `string` | — | Accessible text for badge counts over 99, passed to `AtlMenu`. |
+| `itemsCountLabel` | `(count: number) => string` | — | Accessible label for badge counts, passed to `AtlMenu`. |
+
+The other parts take the props of the matching Radix UI Navigation Menu parts.
+
+### Docs canvas
+
+The dropdown is positioned with CSS inside the menu, not rendered at the end of the page, because the Radix Navigation Menu has no portal. On this page, the horizontal examples have a taller canvas so an open dropdown fits without a scrollbar. Inside a container with `overflow: hidden`, the dropdown is cut off.
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to the next or previous link or trigger. |
+| `Arrow left` / `Arrow right` | Moves focus between the items of a horizontal menu. |
+| `Arrow up` / `Arrow down` | Moves focus between the items of a vertical menu. |
+| `Enter` / `Space` | Opens or closes the dropdown of the focused trigger, or follows the focused link. |
+| `Arrow down` | On an open dropdown, moves focus into it. |
+| `Esc` | Closes the dropdown and returns focus to its trigger. |
+
+## Accessibility
+
+- The root is a `nav` landmark. Name it with `aria-label`, such as "Main navigation", so it can be told apart from other `nav` landmarks.
+- Triggers are buttons with `aria-expanded` and `aria-controls` that point to their dropdown.
+- `active` sets `aria-current="page"` on the link, so the current page is not shown by color alone.
+- Icons are decorative (`aria-hidden`). The text of the trigger or link is its accessible name.
+- The dropdown opens on hover and on click. On touch screens it opens on tap.
+
+### Known limitations
+
+- The dropdown has no portal, so a parent with `overflow: hidden` cuts it off.
+- There is no mobile layout. The [Header](?path=/docs/components-header--docs) hides the NavigationMenu on small screens and shows its own panel.
+- Contrast of the active and hover states has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of the `nav` landmark, triggers, active link, open content and vertical orientation | Automatic | Tested | `packages/react/tests/navigation-menu.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Dropdown fits in the docs canvas | Manual | Partially tested | Looked at in the browser pane (Header docs page) |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Results have not been reviewed |
+| Keyboard navigation | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |

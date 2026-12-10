@@ -13,11 +13,7 @@ import { AtlMenuItem, AtlMenuDivider } from "@atlas/Menu";
 const meta = {
 	title: "Components/NavigationMenu",
 	component: AtlNavigationMenu,
-	tags: ["autodocs", "alpha"],
-	parameters: {
-		// Tall enough canvas on the docs page so an open dropdown does not add a scrollbar.
-		docs: { story: { inline: true, height: "320px" } },
-	},
+	tags: ["!autodocs", "alpha"],
 	args: {
 		orientation: "horizontal",
 	},
@@ -33,6 +29,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+	// Tall enough canvas on the docs page so an open dropdown does not add a scrollbar.
+	parameters: { docs: { story: { inline: true, height: "320px" } } },
 	render: (args) => (
 		<AtlNavigationMenu {...args} aria-label="Main navigation">
 			<AtlNavigationMenuList>
@@ -69,6 +67,8 @@ export const Default: Story = {
 };
 
 export const EndAlignedDropdown: Story = {
+	// Tall enough canvas on the docs page so an open dropdown does not add a scrollbar.
+	parameters: { docs: { story: { inline: true, height: "320px" } } },
 	render: () => (
 		<div style={{ display: "flex", justifyContent: "flex-end" }}>
 			<AtlNavigationMenu aria-label="Account navigation">
