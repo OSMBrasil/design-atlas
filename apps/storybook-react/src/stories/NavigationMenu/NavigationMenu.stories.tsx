@@ -14,15 +14,6 @@ const meta = {
 	title: "Components/NavigationMenu",
 	component: AtlNavigationMenu,
 	tags: ["!autodocs", "alpha"],
-	args: {
-		orientation: "horizontal",
-	},
-	argTypes: {
-		orientation: {
-			control: "inline-radio",
-			options: ["horizontal", "vertical"],
-		},
-	},
 } satisfies Meta<typeof AtlNavigationMenu>;
 
 export default meta;
@@ -83,35 +74,6 @@ export const EndAlignedDropdown: Story = {
 							<AtlMenuDivider />
 							<AtlMenuItem icon="logout" danger label="Sign out" />
 						</AtlNavigationMenuContent>
-					</AtlNavigationMenuItem>
-				</AtlNavigationMenuList>
-			</AtlNavigationMenu>
-		</div>
-	),
-};
-
-export const Vertical: Story = {
-	render: () => (
-		<div style={{ width: "220px" }}>
-			<AtlNavigationMenu orientation="vertical" aria-label="Sidebar navigation">
-				<AtlNavigationMenuList>
-					<AtlNavigationMenuItem>
-						<AtlNavigationMenuLink href="#overview" icon="home" active>
-							Overview
-						</AtlNavigationMenuLink>
-					</AtlNavigationMenuItem>
-					<AtlNavigationMenuItem>
-						<AtlNavigationMenuTrigger icon="layers">Layers</AtlNavigationMenuTrigger>
-						<AtlNavigationMenuContent>
-							<AtlMenuItem icon="map" label="Base map" href="#base" />
-							<AtlMenuItem icon="place" label="Points of interest" href="#poi" />
-							<AtlMenuItem icon="route" label="Routes" href="#routes" />
-						</AtlNavigationMenuContent>
-					</AtlNavigationMenuItem>
-					<AtlNavigationMenuItem>
-						<AtlNavigationMenuLink href="#settings" icon="settings">
-							Settings
-						</AtlNavigationMenuLink>
 					</AtlNavigationMenuItem>
 				</AtlNavigationMenuList>
 			</AtlNavigationMenu>

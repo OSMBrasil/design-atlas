@@ -7,7 +7,7 @@ import * as NavigationMenuStories from "./NavigationMenu.stories";
 
 ## Overview
 
-The NavigationMenu (`AtlNavigationMenu`) is the main navigation of a site or app: a row (or column) of links and of triggers that open a dropdown with more links. It is built on the Radix UI Navigation Menu, which handles the `nav` landmark, keyboard navigation and the open state. Each dropdown uses the [Menu](?path=/docs/components-menu--docs) (`AtlMenu`) for its options. The [Header](?path=/docs/components-header--docs) uses it for its desktop navigation.
+The NavigationMenu (`AtlNavigationMenu`) is the main navigation of a site or app: a row of links and of triggers that open a dropdown with more links. It is built on the Radix UI Navigation Menu, which handles the `nav` landmark, keyboard navigation and the open state. Each dropdown uses the [Menu](?path=/docs/components-menu--docs) (`AtlMenu`) for its options. The [Header](?path=/docs/components-header--docs) uses it for its desktop navigation.
 
 The component is in alpha.
 
@@ -32,19 +32,12 @@ It is made of:
 
 <Canvas of={NavigationMenuStories.EndAlignedDropdown} />
 
-### Vertical
-
-`orientation="vertical"` stacks the items in a column, for a sidebar. Triggers and links take the full width, and the dropdown opens next to the item instead of below it.
-
-<Canvas of={NavigationMenuStories.Vertical} />
-
 ## Technical implementation
 
 ### AtlNavigationMenu props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Lays out the items in a row or a column. |
 | `aria-label` | `string` | — | Name of the navigation landmark. |
 | `value` / `defaultValue` / `onValueChange` | `string` | — | Which item is open, from the Radix Navigation Menu. |
 
@@ -69,15 +62,14 @@ The other parts take the props of the matching Radix UI Navigation Menu parts.
 
 ### Docs canvas
 
-The dropdown is positioned with CSS inside the menu, not rendered at the end of the page, because the Radix Navigation Menu has no portal. On this page, the horizontal examples have a taller canvas so an open dropdown fits without a scrollbar. Inside a container with `overflow: hidden`, the dropdown is cut off.
+The dropdown is positioned with CSS inside the menu, not rendered at the end of the page, because the Radix Navigation Menu has no portal. On this page, the examples have a taller canvas so an open dropdown fits without a scrollbar. Inside a container with `overflow: hidden`, the dropdown is cut off.
 
 ## Keyboard navigation
 
 | Key | Action |
 | --- | --- |
 | `Tab` / `Shift + Tab` | Moves focus to the next or previous link or trigger. |
-| `Arrow left` / `Arrow right` | Moves focus between the items of a horizontal menu. |
-| `Arrow up` / `Arrow down` | Moves focus between the items of a vertical menu. |
+| `Arrow left` / `Arrow right` | Moves focus between the items. |
 | `Enter` / `Space` | Opens or closes the dropdown of the focused trigger, or follows the focused link. |
 | `Arrow down` | On an open dropdown, moves focus into it. |
 | `Esc` | Closes the dropdown and returns focus to its trigger. |
@@ -93,7 +85,7 @@ The dropdown is positioned with CSS inside the menu, not rendered at the end of 
 ### Known limitations
 
 - The dropdown has no portal, so a parent with `overflow: hidden` cuts it off.
-- There is no mobile layout. The [Header](?path=/docs/components-header--docs) hides the NavigationMenu on small screens and shows its own panel.
+- There is only a horizontal layout. In its mobile panel, the [Header](?path=/docs/components-header--docs) stacks the links in a column with its own CSS.
 - Contrast of the active and hover states has not been measured.
 - There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
 
@@ -101,7 +93,7 @@ The dropdown is positioned with CSS inside the menu, not rendered at the end of 
 
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
-| Rendering of the `nav` landmark, triggers, active link, open content and vertical orientation | Automatic | Tested | `packages/react/tests/navigation-menu.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Rendering of the `nav` landmark, triggers, active link, and open content | Automatic | Tested | `packages/react/tests/navigation-menu.test.mjs`, `pnpm --filter @design-atlas/react test` |
 | Dropdown fits in the docs canvas | Manual | Partially tested | Looked at in the browser pane (Header docs page) |
 | Storybook accessibility addon (axe) | Automatic | Not tested | Results have not been reviewed |
 | Keyboard navigation | Manual | Not tested | |

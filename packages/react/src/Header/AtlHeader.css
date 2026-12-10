@@ -87,6 +87,12 @@
 			flex-direction: column;
 			align-items: stretch;
 		}
+
+		.atl-navigation-menu .list {
+			flex-direction: column;
+			align-items: stretch;
+			gap: var(--spacing-12);
+		}
 	}
 
 	&.mobile {

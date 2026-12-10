@@ -114,7 +114,7 @@ export const Mobile: Story = {
 				{...args}
 				logo={brandLogo}
 				navigation={
-					<AtlNavigationMenu orientation="vertical" aria-label="Mobile navigation">
+					<AtlNavigationMenu aria-label="Mobile navigation">
 						<AtlNavigationMenuList>
 							<AtlNavigationMenuItem>
 								<AtlNavigationMenuLink href="#home" active>

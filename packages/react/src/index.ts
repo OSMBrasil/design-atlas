@@ -166,7 +166,6 @@ export type {
 	AtlNavigationMenuTriggerProps,
 	AtlNavigationMenuLinkProps,
 	AtlNavigationMenuContentProps,
-	NavigationMenuOrientation,
 	NavigationMenuContentAlign,
 } from "./NavigationMenu";
 export { AtlMessage } from "./Message";

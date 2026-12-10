@@ -118,25 +118,4 @@
 		}
 	}
 
-	&.vertical {
-		flex-direction: column;
-		align-items: stretch;
-
-		.list {
-			flex-direction: column;
-			align-items: stretch;
-			gap: var(--spacing-12);
-		}
-
-		.trigger,
-		.link {
-			width: 100%;
-			justify-content: space-between;
-		}
-
-		.content {
-			top: 0;
-			inset-inline-start: calc(100% + var(--spacing-8));
-		}
-	}
 }
