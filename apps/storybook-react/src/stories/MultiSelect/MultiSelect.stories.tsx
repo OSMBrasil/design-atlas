@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, screen } from "storybook/test";
 import { AtlMultiSelect } from "@atlas/MultiSelect";
 
 const layerOptions = [
@@ -79,4 +80,26 @@ export const InvalidAndDisabled: Story = {
 			/>
 		</div>
 	),
+};
+
+export const SelectAllStates: Story = {
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "Map layers" }));
+		const selectAll = await screen.findByRole("checkbox", { name: /select all/i });
+		await expect(selectAll).toHaveAttribute("aria-checked", "mixed");
+		await userEvent.click(selectAll);
+		await expect(selectAll).toHaveAttribute("aria-checked", "true");
+		await expect(canvas.getByText("All (4)")).toBeVisible();
+		await userEvent.click(selectAll);
+		await expect(selectAll).toHaveAttribute("aria-checked", "false");
+	},
+};
+
+export const WithoutSelectAll: Story = {
+	args: { selectAll: false },
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "Map layers" }));
+		await screen.findByRole("checkbox", { name: "Roads" });
+		await expect(screen.queryByRole("checkbox", { name: /select all/i })).toBeNull();
+	},
 };

@@ -20,3 +20,7 @@ test("AtlDialog exports a forwardRef component", () => {
 	assert.equal(typeof AtlDialog, "object");
 	assert.equal(typeof AtlDialog.render, "function");
 });
+
+// The open dialog is portaled, which server rendering skips. The open state,
+// title and description linkage, actions, preventDefault and the close button
+// are covered by the play functions in apps/storybook-react Dialog stories.

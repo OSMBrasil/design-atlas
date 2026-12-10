@@ -250,6 +250,7 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 					? `${resolvedAllText} (${selectedOptions.length})`
 					: selectedOptions.map((opt) => opt.label).join(", ");
 
+		const showClear = clearable && selectedOptions.length > 0 && !isDisabled;
 		const listId = `${resolvedId}-list`;
 
 		return (
@@ -284,44 +285,48 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 					))}
 
 				<Popover.Root open={isDisabled ? false : open} onOpenChange={setOpen}>
-					<Popover.Trigger asChild disabled={isDisabled}>
-						<button
-							ref={ref}
-							id={resolvedId}
-							type="button"
-							aria-haspopup="dialog"
-							aria-expanded={open}
-							aria-required={isRequired || undefined}
-							aria-invalid={isError || undefined}
-							aria-describedby={describedBy}
-							disabled={isDisabled}
-							className={["trigger", isError && "error"]
-								.filter(Boolean)
-								.join(" ")}
-						>
-							{icon && (
-								<span className="icon" aria-hidden="true">
-									<AtlIcon icon={icon} size="20px" />
+					<div className="control">
+						<Popover.Trigger asChild disabled={isDisabled}>
+							<button
+								ref={ref}
+								id={resolvedId}
+								type="button"
+								aria-haspopup="dialog"
+								aria-expanded={open}
+								aria-required={isRequired || undefined}
+								aria-invalid={isError || undefined}
+								aria-describedby={describedBy}
+								disabled={isDisabled}
+								className={["trigger", isError && "error", showClear && "clearable"]
+									.filter(Boolean)
+									.join(" ")}
+							>
+								{icon && (
+									<span className="icon" aria-hidden="true">
+										<AtlIcon icon={icon} size="20px" />
+									</span>
+								)}
+
+								<span
+									className={summary ? "value" : "value placeholder"}
+									title={summary ?? undefined}
+								>
+									{summary ?? resolvedPlaceholder}
 								</span>
-							)}
 
-							<span className={summary ? "value" : "value placeholder"}>
-								{summary ?? resolvedPlaceholder}
-							</span>
-
-							{clearable && selectedOptions.length > 0 && !isDisabled && (
-								<AtlCloseButton
-									className="clear"
-									closeText={resolvedClearText}
-									onClick={handleClear}
-								/>
-							)}
-
-							<span className="arrow" aria-hidden="true">
-								<AtlIcon icon={keyboardArrowDown} size="24px" />
-							</span>
-						</button>
-					</Popover.Trigger>
+								<span className="arrow" aria-hidden="true">
+									<AtlIcon icon={keyboardArrowDown} size="24px" />
+								</span>
+							</button>
+						</Popover.Trigger>
+						{showClear && (
+							<AtlCloseButton
+								className="clear"
+								closeText={resolvedClearText}
+								onClick={handleClear}
+							/>
+						)}
+					</div>
 
 					<Popover.Portal>
 						<Popover.Content

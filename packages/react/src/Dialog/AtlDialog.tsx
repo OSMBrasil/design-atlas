@@ -96,16 +96,17 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			action: AtlDialogAction,
 			kind: "solid" | "ghost",
 		) => (
-			<Dialog.Close asChild>
-				<AtlButton
-					kind={kind}
-					tone={action.tone ?? (kind === "solid" ? "accent" : "neutral")}
-					disabled={action.disabled}
-					onClick={action.onClick}
-				>
-					{action.label}
-				</AtlButton>
-			</Dialog.Close>
+			<AtlButton
+				kind={kind}
+				tone={action.tone ?? (kind === "solid" ? "accent" : "neutral")}
+				disabled={action.disabled}
+				onClick={(event) => {
+					action.onClick?.(event);
+					if (!event.defaultPrevented) setOpen(false);
+				}}
+			>
+				{action.label}
+			</AtlButton>
 		);
 
 		return (

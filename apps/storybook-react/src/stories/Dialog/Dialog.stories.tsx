@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, screen, waitFor } from "storybook/test";
 import { AtlDialog } from "@atlas/Dialog";
 import { AtlButton } from "@atlas/Button";
 
@@ -27,7 +28,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const BasicUsage: Story = {};
+export const BasicUsage: Story = {
+	play: async ({ canvas, userEvent }) => {
+		const trigger = canvas.getByRole("button", { name: "Open dialog" });
+		await userEvent.click(trigger);
+		const dialog = await screen.findByRole("dialog", { name: "Dialog title" });
+		await expect(dialog).toHaveAccessibleDescription(/A dialog is a type of modal window/);
+		await expect(screen.getByRole("button", { name: "Close" })).toBeVisible();
+		await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+		await expect(trigger).toHaveFocus();
+	},
+};
 
 export const Destructive: Story = {
 	args: {
@@ -60,5 +72,35 @@ export const Controlled: Story = {
 				<AtlDialog {...args} trigger={undefined} open={open} onOpenChange={setOpen} />
 			</>
 		);
+	},
+};
+
+export const KeepOpenOnPreventDefault: Story = {
+	args: {
+		primaryAction: { label: "Run", onClick: (event) => event.preventDefault() },
+		"aria-describedby": "dialog-extra-help",
+		children: <p id="dialog-extra-help" style={{ margin: 0 }}>Extra help.</p>,
+	},
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+		const dialog = await screen.findByRole("dialog");
+		await expect(dialog.getAttribute("aria-describedby")).toMatch(/^dialog-extra-help radix-/);
+		await expect(dialog).toHaveAccessibleDescription(/^Extra help\. A dialog is a type/);
+		await userEvent.click(screen.getByRole("button", { name: "Run" }));
+		await expect(screen.getByRole("dialog")).toBeVisible();
+		await userEvent.click(screen.getByRole("button", { name: "Close" }));
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+	},
+};
+
+export const HiddenTitleNoCloseButton: Story = {
+	args: { hideTitle: true, useCloseButton: false, primaryAction: undefined, defaultAction: undefined },
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+		await screen.findByRole("dialog", { name: "Dialog title" });
+		await expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+		await expect(screen.queryByRole("button", { name: "Run" })).toBeNull();
+		await userEvent.keyboard("{Escape}");
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 	},
 };

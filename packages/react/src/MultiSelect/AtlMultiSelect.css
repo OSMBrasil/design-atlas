@@ -6,7 +6,20 @@
 	width: 100%;
 	max-width: var(--size-416);
 
-	> .trigger {
+	> .control {
+		position: relative;
+
+		/* The clear button sits beside the trigger, not inside it, so no
+		   interactive element is nested in the trigger button. */
+		> :has(.clear) {
+			position: absolute;
+			inset-block-start: 50%;
+			inset-inline-end: calc(var(--spacing-12) + 24px + var(--spacing-8));
+			transform: translateY(-50%);
+		}
+	}
+
+	> .control > .trigger {
 		display: flex;
 		align-items: center;
 		gap: var(--spacing-8);
@@ -36,6 +49,10 @@
 
 		&[data-state="open"] {
 			border-color: var(--border-color-accent);
+		}
+
+		&.clearable {
+			padding-inline-end: calc(var(--spacing-12) + 24px + var(--spacing-8) + 24px + var(--spacing-8));
 		}
 
 		&.error {
@@ -72,7 +89,7 @@
 			color: var(--color-base-hover);
 
 			&.placeholder {
-				color: var(--color-disable);
+				color: var(--color-subtle);
 			}
 		}
 
@@ -89,7 +106,6 @@
 			transform: rotate(180deg);
 		}
 	}
-
 }
 
 /* Portaled Radix Popover Content */
@@ -119,7 +135,6 @@
 
 		> .select-all {
 			align-self: stretch;
-			width: auto;
 			margin-inline: calc(-1 * var(--spacing-12));
 			padding-inline: var(--spacing-12);
 			padding-block-end: var(--spacing-12);
