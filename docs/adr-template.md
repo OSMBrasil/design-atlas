@@ -1,23 +1,18 @@
-# ADR NNNN) Title
+# ADR NN: Title
 
-Date: DD-MM-YYYY
+Status: proposed | accepted | superseded by ADR NN
+Date: YYYY-MM-DD
 
-## Status
+One paragraph: what Atlas does, and why.
 
-options: proposed, accepted, rejected, deprecated, superseded, ...
+## What this means
 
-## Context
+What changes for contributors and for people using Atlas.
 
-...
+## Considered
 
-## Considered actions
+Each option turned down, one line with the reason.
 
-...
+## Revisit when
 
-## Decision
-
-...
-
-## Consequences
-
-...
+The condition that would reopen this decision.
