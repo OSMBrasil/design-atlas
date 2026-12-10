@@ -40,12 +40,16 @@ pnpm run smoke:all
 
 - `packages/react` - React components
 - `packages/tokens` - Design tokens
+- `packages/css` - Reset, base styles and utility classes
+- `packages/i18n` - UI strings for the components
+- `packages/ms-icons` - Material Symbols icons
 - `apps/docs` - Documentation site (Astro Starlight)
 - `apps/storybook-react` - Storybook for the React components
 
 ## Scripts
 
 - `pnpm -r build` - build all packages
+- `pnpm --filter @design-atlas/react test` - run the React tests
 - `pnpm run smoke:all` - run smoke tests
 - `pnpm changeset` - create changeset for release
 
