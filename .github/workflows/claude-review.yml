@@ -25,7 +25,9 @@ jobs:
           use_sticky_comment: true
           prompt: |
             Review this pull request against AGENTS.md. Focus on correctness,
-            accessibility, naming conventions and missing tests. Be concise.
+            accessibility, naming conventions and missing tests. Report findings
+            only, most severe first, each with file and line. No summary of the
+            PR and no praise. If nothing is wrong, say so in one line.
 
             Post the review by calling
             `mcp__github_comment__update_claude_comment` exactly once, with
