@@ -1,7 +1,9 @@
-# ADR NN: Title
+---
+title: "ADR-NN: Title"
+---
 
-Status: proposed | accepted | superseded by ADR NN
-Date: YYYY-MM-DD
+- Status: proposed | accepted | superseded by ADR-NN
+- Date: YYYY-MM-DD
 
 One paragraph: what Atlas does, and why.
 
