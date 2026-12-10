@@ -2,7 +2,7 @@
 
 import { execSync } from "child_process";
 import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "fs";
-import { join } from "path";
+import { basename, dirname, join } from "path";
 import { tmpdir } from "os";
 
 const packageName = "@design-atlas/i18n";
@@ -19,6 +19,14 @@ const tempDir = mkdtempSync(join(tmpdir(), "smoke-i18n-"));
 
 try {
   console.log(`🧪 Testing ${packageName}...`);
+  // Relative name: GNU tar reads "C:..." as a remote host on Windows.
+  const entries = execSync(`tar -tzf ${basename(tarballPath)}`, {
+    cwd: dirname(tarballPath),
+    encoding: "utf8",
+  }).split(/\r?\n/);
+  for (const file of ["package/README.md", "package/LICENSE"]) {
+    if (!entries.includes(file)) throw new Error(`${file} missing from tarball`);
+  }
   process.chdir(tempDir);
   writeFileSync(
     "package.json",
