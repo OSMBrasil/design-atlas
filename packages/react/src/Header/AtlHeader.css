@@ -11,7 +11,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-24);
-		height: var(--dimension-56);
+		height: var(--size-64);
 		/* 1596px includes the side padding, also where reset.css is not loaded. */
 		box-sizing: border-box;
 		max-width: 1596px;
@@ -91,7 +91,7 @@
 
 	&.mobile {
 		>.bar {
-			height: var(--size-40);
+			height: var(--dimension-48);
 			padding: 0 var(--spacing-24);
 		}
 
@@ -111,7 +111,7 @@
 	&:not(.desktop) {
 		@media (max-width: 768px) {
 			>.bar {
-				height: var(--size-40);
+				height: var(--dimension-48);
 			padding: 0 var(--spacing-24);
 			}
 
