@@ -22,6 +22,8 @@ const meta = {
 	tags: ["autodocs", "alpha"],
 	parameters: {
 		layout: "fullscreen",
+		// Tall enough canvas on the docs page so an open dropdown does not add a scrollbar.
+		docs: { story: { inline: true, height: "360px" } },
 	},
 	args: {
 		title: "OpenHistoricMap",

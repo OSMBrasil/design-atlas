@@ -14,6 +14,10 @@ const meta = {
 	title: "Components/NavigationMenu",
 	component: AtlNavigationMenu,
 	tags: ["autodocs", "alpha"],
+	parameters: {
+		// Tall enough canvas on the docs page so an open dropdown does not add a scrollbar.
+		docs: { story: { inline: true, height: "320px" } },
+	},
 	args: {
 		orientation: "horizontal",
 	},
