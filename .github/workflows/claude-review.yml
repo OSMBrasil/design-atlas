@@ -26,7 +26,20 @@ jobs:
 
       - uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # One review comment per PR, edited in place on each push.
+          track_progress: ${{ github.event_name == 'pull_request' }}
+          use_sticky_comment: true
           prompt: |
             Review this pull request against AGENTS.md. Focus on correctness,
             accessibility, naming conventions and missing tests. Be concise.
+
+            Post the review by calling
+            `mcp__github_comment__update_claude_comment` exactly once, with
+            the full review as the body. Your final message alone is not
+            shown to anyone.
+          # The action only shows what update_claude_comment writes, and its
+          # own prompt loads that tool through ToolSearch.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --allowedTools "Bash(gh pr diff:*),Bash(gh pr view:*),Read,Glob,Grep,ToolSearch"
