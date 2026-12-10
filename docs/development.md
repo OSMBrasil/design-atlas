@@ -43,6 +43,7 @@ pnpm run smoke:all
 - `packages/css` - Reset, base styles and utility classes
 - `packages/i18n` - UI strings for the components
 - `packages/ms-icons` - Material Symbols icons
+- `packages/mcp` - MCP server and AI agent skills
 - `apps/docs` - Documentation site (Astro Starlight)
 - `apps/storybook-react` - Storybook for the React components
 
