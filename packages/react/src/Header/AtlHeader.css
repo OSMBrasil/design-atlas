@@ -11,8 +11,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-24);
-		min-height: var(--size-40);
-		max-height: var(--dimension-72);
+		height: var(--size-64);
 		/* 1596px includes the side padding, also where reset.css is not loaded. */
 		box-sizing: border-box;
 		max-width: 1596px;
@@ -92,7 +91,8 @@
 
 	&.mobile {
 		>.bar {
-			padding: var(--spacing-8) var(--spacing-24);
+			height: var(--size-40);
+			padding: 0 var(--spacing-24);
 		}
 
 		.nav-area {
@@ -111,7 +111,8 @@
 	&:not(.desktop) {
 		@media (max-width: 768px) {
 			>.bar {
-				padding: var(--spacing-8) var(--spacing-24);
+				height: var(--size-40);
+			padding: 0 var(--spacing-24);
 			}
 
 			.nav-area {
