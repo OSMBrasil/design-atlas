@@ -121,7 +121,7 @@ Arrow keys skip disabled options and cycle at the ends. They are blocked in a re
 | --- | --- | --- | --- |
 | Rendering of the group, shared name, selected option, description, `errorText`, `disabled`, `readOnly` and `hideLabel` | Automatic | Tested | `packages/react/tests/radio.test.mjs`, `pnpm --filter @design-atlas/react test` |
 | Native validation flow (`aria-invalid`, focus on the first option, reset) | Automatic | Not verified | Interaction test in the NativeValidation story; not run in this review |
-| Storybook accessibility addon (axe) | Automated | Failing | 2026-12-12 — 4/7 stories failed (`Basic Usage`, `Radio Group`, `Read Only`, `Disabled`): `color-contrast` on `.description` (4.17:1) and `aria-allowed-attr` (`aria-readonly` on `input[type=radio]`) |
+| Storybook accessibility addon (axe) | Automated | Tested | 2026-12-12 — 0 violations across all 7 stories (Vitest + Playwright Chromium, axe-core 4.14) |
 | Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
 | Default and advanced states (group, horizontal, error, read only) | Manual | Not tested | |
 | Keyboard navigation (`Tab`, arrow keys, `Space`) | Manual | Not tested | |

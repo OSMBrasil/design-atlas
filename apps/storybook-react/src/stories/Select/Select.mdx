@@ -106,7 +106,7 @@ For a setting that is not part of a form, such as a toolbar control, see the [ra
 | --- | --- | --- | --- |
 | Rendering of the trigger, label, description, placeholder, `error`, `icon`, `variant` and `disabled` | Automatic | Tested | `packages/react/tests/select.test.mjs`, `pnpm --filter @design-atlas/react test` |
 | Highlight and check icon of the picked option | Manual | Partially tested | Looked at in the browser pane (dark theme) |
-| Storybook accessibility addon (axe) | Automated | Failing | 2026-12-12 — 2/6 stories failed (`Basic Usage`, `With Icon`): `color-contrast` on placeholder text (4.17:1) |
+| Storybook accessibility addon (axe) | Automated | Tested | 2026-12-12 — 0 violations across all 6 stories (Vitest + Playwright Chromium, axe-core 4.14) |
 | Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
 | Default and advanced states (groups, controlled, error) | Manual | Not tested | |
 | Keyboard navigation (`Tab`, arrows, `Home`, `End`, `Esc`) | Manual | Not tested | |

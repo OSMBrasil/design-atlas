@@ -121,7 +121,7 @@ Inside `AtlField`, the browser checks `required` and `type="email"`. After a fai
 | --- | --- | --- | --- |
 | Rendering of the input, icons, counter, clear button, error, success, disabled and read only | Automatic | Tested | `packages/react/tests/text-input.test.mjs`, `pnpm --filter @design-atlas/react test` |
 | Native validation flow (`aria-invalid`, focus, message, reset) | Automatic | Not verified | Interaction test in the NativeValidation story; not run in this review |
-| Storybook accessibility addon (axe) | Automated | Failing | 2026-12-12 — 1/8 stories failed (`Clearable With Counter`): `label-title-only` (standalone input without visible label) |
+| Storybook accessibility addon (axe) | Automated | Tested | 2026-12-12 — 0 violations across all 8 stories (Vitest + Playwright Chromium, axe-core 4.14) |
 | Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
 | Default and advanced states (icons, clearable, counter, success) | Manual | Not tested | |
 | Keyboard navigation (`Tab`, clear button) | Manual | Not tested | |

@@ -20,11 +20,11 @@ Allow LLMs to assist with code, documentation and tests, with a human in the loo
 
 Before anything is accepted, a person must:
 
-- [ ] Read and understand the change
-- [ ] Test it, including keyboard use and screen reader behavior
-- [ ] Run automated accessibility checks, knowing they do not catch everything
-- [ ] Compare it with the design in Figma
-- [ ] Confirm the quality is good enough and take responsibility for it
+- Read and understand the change
+- Test it, including keyboard use and screen reader behavior
+- Run automated accessibility checks, knowing they do not catch everything
+- Compare it with the design in Figma
+- Confirm the quality is good enough and take responsibility for it
 
 ## Ethical considerations
 

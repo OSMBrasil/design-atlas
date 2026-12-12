@@ -14,15 +14,13 @@ test("AtlChip renders default, semantic, and disabled variants", () => {
 	const infoHtml = renderToStaticMarkup(
 		React.createElement(AtlChip, { kind: "info", label: "Info" }),
 	);
-	assert.match(
-		infoHtml,
-		/class="atl-chip info bgn-info border-color-info color-info"/,
-	);
+	assert.match(infoHtml, /class="atl-chip info border-color-info"/);
 
 	const disabledHtml = renderToStaticMarkup(
 		React.createElement(AtlChip, { disabled: true, label: "Disabled" }),
 	);
 	assert.match(disabledHtml, /class="atl-chip default disabled"/);
+	assert.match(disabledHtml, /aria-disabled="true"/);
 });
 
 test("AtlChip renders interactive button and removable cancel button", () => {

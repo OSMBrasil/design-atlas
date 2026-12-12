@@ -139,6 +139,7 @@ export const AtlRadioGroup = forwardRef<HTMLDivElement, AtlRadioGroupProps>(
 					ref={ref}
 					role="radiogroup"
 					aria-orientation={orientation}
+					aria-readonly={readOnly ? "true" : undefined}
 					{...restProps}
 					className={rootClass}
 				>
@@ -337,7 +338,6 @@ export const AtlRadio = forwardRef<HTMLInputElement, AtlRadioProps>(
 							checked={isChecked}
 							disabled={isDisabled}
 							required={isRequired || undefined}
-							aria-readonly={isReadOnly ? "true" : undefined}
 							aria-invalid={isError ? "true" : undefined}
 							aria-describedby={resolvedDescribedBy}
 							onClick={handleClick}
