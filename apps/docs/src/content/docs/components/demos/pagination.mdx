@@ -1,7 +1,7 @@
 ---
 title: "Pagination"
 description: "Pagination splits long content into pages and lets users move between them."
-status: alpha
+status: beta
 ---
 
 import DoDont from '~/components/DoDont.astro';
@@ -12,52 +12,62 @@ import * as D from '~/components/demos/PaginationDemos';
 
 ### When to use Pagination
 
-Use Pagination for long lists, search results and tables that are split into pages.
+Use Pagination for long lists, search results and tables that load one page at a time, such as a list of changesets or notes.
 
-Do not use it when the content fits on one screen, or when continuous scrolling is what users expect, such as a feed.
+Do not use it when the content fits on one screen. When people browse rather than look for a place, such as a feed, load more items as they scroll instead.
 
 ### About Pagination
-
-#### Page buttons
-One button per page. The current page is highlighted.
-
-<DoDont kind="do">Make the current page clearly different from the others.</DoDont>
 
 #### Previous and next buttons
 Move one page back or forward. They turn off on the first and last page.
 
-<DoDont kind="dont">Avoid removing the previous and next buttons, even when there are few pages.</DoDont>
+<DoDont kind="do">Keep the previous and next buttons, even when there are few pages.</DoDont>
+
+#### Page buttons
+One button per page. The current page is filled with the accent color.
+
+<DoDont kind="do">Keep the first and last pages visible so people know how many pages there are.</DoDont>
 
 #### Ellipsis
-With many pages, an ellipsis (…) replaces the pages in between. The first and last pages, and the pages next to the current one, stay visible.
+With many pages, an ellipsis (…) replaces the pages in between. Select it to open a menu with those pages and go straight to one.
 
-<DoDont kind="do">Keep the first and last pages visible so users know how many pages there are.</DoDont>
+<DoDont kind="dont">Avoid hiding the current page or its neighbors with a large `siblingCount`; one or two pages on each side are enough.</DoDont>
 
 ## Examples
 
-### Simple pagination
+### Basic usage
+
+A few pages, all visible.
 
 <D.SimpleDemo client:visible />
 
 ### Long pagination
 
-With many pages, the ellipsis keeps the control short. `siblingCount` sets how many pages show on each side of the current one.
+With many pages, the bar stays short. Each ellipsis opens a menu with the pages it hides. `siblingCount` sets how many pages show on each side of the current one.
 
 <D.LongDemo client:visible />
 
+<DoDont kind="do">Use the ellipsis menu to reach a distant page in one step.</DoDont>
+
 ### Controlled
 
-Use `page` and `onPageChange` to show the right part of your content. Give the Pagination an `aria-label` that says what it pages through when there is more than one on the page.
+Use `page` and `onPageChange` to show the right part of your content. When a page has more than one Pagination, give each one an `aria-label` that says what it pages through.
 
 <D.ControlledDemo client:visible />
 
+<DoDont kind="do">Place the Pagination after the content it controls.</DoDont>
+
 ### Disabled
+
+Turns off every button while the content loads.
 
 <D.DisabledDemo client:visible />
 
+<DoDont kind="dont">Avoid leaving the Pagination off once the content is ready.</DoDont>
+
 ## Technical implementation
 
-`AtlPagination` renders a `<nav>` with buttons. The current page has `aria-current="page"`, and each button has an accessible label such as "Page 3".
+`AtlPagination` renders a `<nav>` with buttons. Each ellipsis is a button that opens a [Menu](/components/demos/menu/) with the hidden pages.
 
 ```tsx
 import { AtlPagination } from '@design-atlas/react';
@@ -65,22 +75,25 @@ import { AtlPagination } from '@design-atlas/react';
 
 ### AtlPagination props
 
-| Prop | Type | Default | Description |
+| Prop | Description | Type | Default |
 | :---- | :---- | :---- | :---- |
-| `totalPages` | `number` | | Number of pages. Required. |
-| `page` | `number` | | Controlled current page, starting at 1. |
-| `defaultPage` | `number` | `1` | Initial page when not controlled. |
-| `onPageChange` | `(page) => void` | | Called with the new page. |
-| `siblingCount` | `number` | `1` | Pages shown on each side of the current page. |
-| `disabled` | `boolean` | `false` | Turns off all buttons. |
-| `previousLabel` | `string` | `"Previous page"` | Accessible label of the previous button. |
-| `nextLabel` | `string` | `"Next page"` | Accessible label of the next button. |
-| `pageLabel` | `(page) => string` | | Accessible label of each page button. |
-| `aria-label` | `string` | `"Pagination"` | Accessible name of the `<nav>`. |
+| `totalPages` | Number of pages. Required. | `number` | |
+| `page` | Controlled current page, starting at 1. | `number` | |
+| `defaultPage` | Initial page when not controlled. | `number` | `1` |
+| `onPageChange` | Called with the new page. | `(page) => void` | |
+| `siblingCount` | Pages shown on each side of the current page. | `number` | `1` |
+| `disabled` | Turns off all buttons and menus. | `boolean` | `false` |
+| `previousLabel` | Accessible label of the previous button. | `string` | `"Previous page"` |
+| `nextLabel` | Accessible label of the next button. | `string` | `"Next page"` |
+| `pageLabel` | Accessible label of each page. | `(page) => string` | `"Page {n}"` |
+| `hiddenPagesLabel` | Accessible label of each ellipsis button. | `string` | `"Show hidden pages"` |
+| `aria-label` | Accessible name of the `<nav>`. | `string` | `"Pagination"` |
 
 ## Keyboard navigation
 
 | Key | Function |
 | :---- | :---- |
 | <kbd>Tab</kbd> | Moves the focus between the buttons. |
-| <kbd>Enter</kbd> / <kbd>Space</kbd> | Goes to the page of the focused button. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Goes to the page of the focused button, or opens the ellipsis menu. |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | Moves between the pages in an open menu. |
+| <kbd>Esc</kbd> | Closes the menu and returns the focus to the ellipsis. |

@@ -1,6 +1,8 @@
-import React, { forwardRef, useState } from "react";
+import React, { forwardRef, useContext, useState } from "react";
 import { chevronLeft, chevronRight, moreHoriz } from "@design-atlas/ms-icons";
+import { DropdownMenu } from "radix-ui";
 import { AtlIcon } from "../Icon";
+import { AtlMenuContext, AtlMenuItem } from "../Menu/AtlMenu";
 import "./AtlPagination.css";
 
 export type PaginationRangeItem = number | "ellipsis-start" | "ellipsis-end";
@@ -46,6 +48,23 @@ export function getPaginationRange(
 }
 
 /**
+ * Returns the page numbers hidden behind an ellipsis marker.
+ *
+ * An ellipsis always sits between two visible page numbers, so the hidden
+ * pages are every number strictly between its neighbours in the range.
+ * Returns an empty array when the index does not point at an ellipsis.
+ */
+export function getHiddenPages(
+	items: PaginationRangeItem[],
+	index: number,
+): number[] {
+	const previous = items[index - 1];
+	const next = items[index + 1];
+	if (typeof previous !== "number" || typeof next !== "number") return [];
+	return Array.from({ length: next - previous - 1 }, (_, i) => previous + 1 + i);
+}
+
+/**
  * Props for AtlPagination.
  */
 export interface AtlPaginationProps
@@ -88,6 +107,12 @@ export interface AtlPaginationProps
 	 */
 	pageLabel?: (page: number) => string;
 	/**
+	 * Accessible label of each truncation ellipsis button, which opens
+	 * a menu with the hidden pages.
+	 * @default "Show hidden pages"
+	 */
+	hiddenPagesLabel?: string;
+	/**
 	 * Callback invoked when the active page changes.
 	 */
 	onPageChange?: (page: number) => void;
@@ -99,6 +124,9 @@ const defaultPageLabel = (page: number) => `Page ${page}`;
  * Accessible pagination bar (`AtlPagination`).
  *
  * Matches Figma component `atl-pagination` (`833:4823`).
+ *
+ * When pages are truncated, each ellipsis opens a menu with the hidden
+ * pages, so any page can be reached in one step.
  */
 export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 	function AtlPagination(
@@ -111,6 +139,7 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 			previousLabel = "Previous page",
 			nextLabel = "Next page",
 			pageLabel = defaultPageLabel,
+			hiddenPagesLabel = "Show hidden pages",
 			onPageChange,
 			className = "",
 			"aria-label": ariaLabel = "Pagination",
@@ -123,6 +152,7 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 
 		const isControlled = page !== undefined;
 		const [internalPage, setInternalPage] = useState(() => clamp(defaultPage));
+		const menuContext = useContext(AtlMenuContext);
 		const currentPage = clamp(isControlled ? page : internalPage);
 
 		const items = getPaginationRange(currentPage, safeTotal, siblingCount);
@@ -161,13 +191,48 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 						</button>
 					</li>
 
-					{items.map((entry) => {
+					{items.map((entry, index) => {
 						if (entry === "ellipsis-start" || entry === "ellipsis-end") {
+							// The ellipsis is a button the same size as the page buttons.
+							// It opens an AtlMenu (Radix DropdownMenu, so focus, arrow keys
+							// and Escape are handled) that lists the pages it hides.
+							const hiddenPages = getHiddenPages(items, index);
 							return (
 								<li key={entry}>
-									<span className="item ellipsis" aria-hidden="true">
-										<AtlIcon icon={moreHoriz} size="20px" />
-									</span>
+									<DropdownMenu.Root modal={false}>
+										<DropdownMenu.Trigger asChild disabled={disabled}>
+											<button
+												type="button"
+												className="item ellipsis"
+												disabled={disabled}
+												aria-label={hiddenPagesLabel}
+											>
+												<AtlIcon icon={moreHoriz} size="20px" />
+											</button>
+										</DropdownMenu.Trigger>
+										<DropdownMenu.Portal>
+											<DropdownMenu.Content
+												className="atl-menu atl-pagination-menu"
+												side="bottom"
+												align="center"
+												sideOffset={4}
+											>
+												{/* inDropdown makes AtlMenuItem render Radix menu items. */}
+												<AtlMenuContext.Provider
+													value={{ ...menuContext, inDropdown: true }}
+												>
+													{hiddenPages.map((hiddenPage) => (
+														<AtlMenuItem
+															key={hiddenPage}
+															label={String(hiddenPage)}
+															aria-label={pageLabel(hiddenPage)}
+															onClick={() => goToPage(hiddenPage)}
+														/>
+													))}
+												</AtlMenuContext.Provider>
+											</DropdownMenu.Content>
+										</DropdownMenu.Portal>
+									</DropdownMenu.Root>
 								</li>
 							);
 						}
