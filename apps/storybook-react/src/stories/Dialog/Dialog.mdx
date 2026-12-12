@@ -1,0 +1,68 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as DialogStories from "./Dialog.stories";
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+## Overview
+
+The Dialog (`AtlDialog`) is a modal window shown in front of the page. Use it to ask the user to confirm a decision or to give information that needs attention before they go on. It is built on the Radix UI Dialog, which traps focus inside the dialog, returns focus to the trigger on close, closes on <kbd>Esc</kbd>, locks page scroll and links the title and description to the `dialog` role. The component is in alpha.
+
+<Canvas of={DialogStories.BasicUsage} />
+
+<Controls of={DialogStories.BasicUsage} />
+
+## Examples
+
+### Destructive action
+
+Set `tone: "danger"` on `primaryAction` when the action deletes or cannot be undone. Say what will happen in the title.
+
+<Canvas of={DialogStories.Destructive} />
+
+### Body content
+
+`children` render below the title. Long content scrolls inside the dialog.
+
+<Canvas of={DialogStories.WithBodyContent} />
+
+### Controlled
+
+Pass `open` and `onOpenChange` to control the dialog from state.
+
+<Canvas of={DialogStories.Controlled} />
+
+## Technical implementation
+
+### Events
+
+| Event | Type | Description |
+| --- | --- | --- |
+| `onOpenChange` | `(open: boolean) => void` | Called when the dialog opens or closes. |
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Title and accessible name. |
+| `hideTitle` | `boolean` | `false` | Hides the title visually only. |
+| `description` | `ReactNode` | — | Text under the title, the accessible description. |
+| `trigger` | `ReactElement` | — | Element that opens the dialog. |
+| `open` | `boolean` | — | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled. |
+| `primaryAction` | `AtlDialogAction` | — | Main action, solid button. Closes the dialog. |
+| `defaultAction` | `AtlDialogAction` | — | Secondary action, ghost button. Closes the dialog. |
+| `footer` | `ReactNode` | — | Custom footer, replaces both actions. |
+| `useCloseButton` | `boolean` | `true` | Shows the close button. |
+| `closeText` | `string` | locale "Close" | Close button label. |
+| `closeOnOverlayClick` | `boolean` | `true` | Closes on a click outside. |
+| `container` | `HTMLElement` | `document.body` | Portal target. |
+
+`AtlDialogAction` is `{ label, onClick?, tone?, disabled? }`.
+
+## Accessibility
+
+- Always give a `title`; use `hideTitle` when a visible title does not fit.
+- Focus moves into the dialog on open and back to the trigger on close.
+- <kbd>Tab</kbd> cycles inside the dialog; <kbd>Esc</kbd> closes it.

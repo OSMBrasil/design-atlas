@@ -13,6 +13,5 @@ export type {
 	AtlNavigationMenuTriggerProps,
 	AtlNavigationMenuLinkProps,
 	AtlNavigationMenuContentProps,
-	NavigationMenuOrientation,
 	NavigationMenuContentAlign,
 } from "./AtlNavigationMenu";

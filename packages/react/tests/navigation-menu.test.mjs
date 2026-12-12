@@ -71,11 +71,11 @@ test("AtlNavigationMenu renders nav landmark, trigger, active link, and open Atl
 	assert.match(html, /Documentation/);
 });
 
-test("AtlNavigationMenu supports vertical orientation and declarative AtlMenu items", () => {
+test("AtlNavigationMenu supports end-aligned content and declarative AtlMenu items", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(
 			AtlNavigationMenu,
-			{ orientation: "vertical", defaultValue: "community" },
+			{ defaultValue: "community" },
 			React.createElement(
 				AtlNavigationMenuList,
 				null,
@@ -95,7 +95,8 @@ test("AtlNavigationMenu supports vertical orientation and declarative AtlMenu it
 		),
 	);
 
-	assert.match(html, /class="atl-navigation-menu vertical"/);
+	assert.match(html, /class="atl-navigation-menu"/);
+	assert.match(html, /aria-orientation="horizontal"|data-orientation="horizontal"/);
 	assert.match(html, /class="content end"/);
 	assert.match(html, /Forum/);
 	assert.match(html, /Wiki/);

@@ -6,12 +6,16 @@
 	box-shadow: var(--shadow-sm);
 	z-index: 100;
 
-	> .bar {
+	>.bar {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-24);
-		min-height: 52px;
+		height: var(--size-64);
+		/* 1596px includes the side padding, also where reset.css is not loaded. */
+		box-sizing: border-box;
+		max-width: 1596px;
+		margin-inline: auto;
 		padding: var(--spacing-8) var(--spacing-48, 3rem);
 	}
 
@@ -19,7 +23,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--spacing-8);
-		color: var(--color-emphasized);
+		color: var(--color-base);
 		text-decoration: var(--text-decoration-none);
 		flex-shrink: 0;
 
@@ -36,14 +40,14 @@
 			border-radius: var(--border-radius-4);
 		}
 
-		> .logo {
+		>.logo {
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
 			flex-shrink: 0;
 		}
 
-		> .title {
+		>.title {
 			font-size: var(--font-size-20);
 			font-weight: var(--font-weight-bold);
 			line-height: 1.25;
@@ -71,23 +75,59 @@
 		display: none;
 	}
 
+	/* Opens over the page content instead of pushing it down. */
 	.mobile-panel {
 		display: none;
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: 0;
 		flex-direction: column;
 		gap: var(--spacing-16);
-		padding: var(--spacing-16) var(--spacing-24) var(--spacing-24);
+		padding: var(--spacing-8) var(--spacing-24) var(--spacing-24);
 		border-block-start: var(--border-width-1) solid var(--border-color-subtle);
 		background-color: var(--bgn-surface);
+		box-shadow: var(--shadow-md);
+		/* Fills the rest of the screen under the 48px bar, padding included. */
+		box-sizing: border-box;
+		min-height: calc(100dvh - var(--dimension-48));
 
+		/* Buttons sit at the bottom of the panel. */
 		.actions {
 			flex-direction: column;
 			align-items: stretch;
+			margin-block-start: auto;
+
+			/* Full-width buttons, so their text lines up with the links. */
+			.atl-button {
+				width: 100%;
+			}
+		}
+
+		.atl-navigation-menu .list {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+		}
+
+		/* 40px rows across the full width. */
+		.atl-navigation-menu,
+		.atl-navigation-menu > div,
+		.atl-navigation-menu .list,
+		.atl-navigation-menu .item {
+			width: 100%;
+		}
+
+		.atl-navigation-menu .link {
+			width: 100%;
+			min-height: var(--dimension-40);
+			justify-content: flex-start;
 		}
 	}
 
 	&.mobile {
-		> .bar {
-			padding: var(--spacing-8) var(--spacing-24);
+		>.bar {
+			height: var(--dimension-48);
+			padding: 0 var(--spacing-24);
 		}
 
 		.nav-area {
@@ -105,8 +145,9 @@
 
 	&:not(.desktop) {
 		@media (max-width: 768px) {
-			> .bar {
-				padding: var(--spacing-8) var(--spacing-24);
+			>.bar {
+				height: var(--dimension-48);
+				padding: 0 var(--spacing-24);
 			}
 
 			.nav-area {

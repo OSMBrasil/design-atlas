@@ -1,0 +1,101 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as MultiSelectStories from "./MultiSelect.stories";
+
+<Meta of={MultiSelectStories} />
+
+# MultiSelect
+
+## Overview
+
+The MultiSelect (`AtlMultiSelect`) lets users choose any number of options from a list that opens in a menu. The trigger shows the selection as one line of text: the placeholder when nothing is selected, the option labels separated by commas when some are selected, and `All (n)` when every enabled option is selected. Long text ends with an ellipsis.
+
+The menu is a Radix UI Popover with one [Checkbox](?path=/docs/components-checkbox--docs) (`AtlCheckbox`) per option. A "Select all" checkbox comes first, separated from the options by a divider. It is checked when all enabled options are selected, shows the indeterminate mark when only some are, and selects or clears every enabled option at once. The menu stays open while the user checks options.
+
+<Canvas of={MultiSelectStories.BasicUsage} />
+
+<Controls of={MultiSelectStories.BasicUsage} />
+
+## Examples
+
+### Controlled
+
+Use `value` and `onValueChange` when the selection lives in your app. `icon` shows a decorative icon at the start of the trigger.
+
+<Canvas of={MultiSelectStories.Controlled} />
+
+### Clearable
+
+`clearable` adds a close button to the trigger that clears the selection. It is off by default. This example starts with every option selected, so the trigger reads `All (4)`.
+
+<Canvas of={MultiSelectStories.Clearable} />
+
+### Invalid and disabled
+
+`error` marks the trigger as invalid (`aria-invalid="true"`) and turns its border, placeholder and arrow to the error color. `errorText` shows an inline [Message](?path=/docs/components-message--docs) (`AtlMessage`) below the trigger. Inside an `AtlField`, the field shows the message instead.
+
+`disabled` turns off the trigger. It cannot be focused or opened.
+
+<Canvas of={MultiSelectStories.InvalidAndDisabled} />
+
+## Technical implementation
+
+### AtlMultiSelect props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `(string \| { value, label, disabled? })[]` | `[]` | Options. Each string is both value and label. |
+| `value` / `defaultValue` | `string[]` | — / `[]` | Controlled or initial selected values. |
+| `onValueChange` | `(value: string[]) => void` | — | Called when the selection changes. |
+| `placeholder` | `string` | `"Select options"` | Text shown when nothing is selected. From `AtlLocaleProvider`. |
+| `selectAll` | `boolean` | `true` | Shows the "Select all" checkbox. |
+| `selectAllText` | `string` | `"Select all"` | Label of the "Select all" checkbox. From `AtlLocaleProvider`. |
+| `allText` | `string` | `"All"` | Word in the `All (n)` summary. From `AtlLocaleProvider`. |
+| `clearable` | `boolean` | `false` | Shows a button that clears the selection. |
+| `clearText` | `string` | `"Clear selection"` | Accessible name of the clear button. From `AtlLocaleProvider`. |
+| `icon` | `IconDefinition \| string` | `null` | Icon at the start of the trigger. |
+| `label` | `React.ReactNode` | — | Visible label. Ignored inside `AtlField`. |
+| `description` | `React.ReactNode` | — | Helper text below the label. |
+| `optional` / `optionalText` | `boolean` / `string` | `false` / — | Adds the optional indicator to the label. |
+| `hideLabel` | `boolean` | `false` | Hides the label visually and keeps it for screen readers. |
+| `error` / `errorText` | `boolean` / `React.ReactNode` | `false` / — | Invalid state and its inline message. |
+| `disabled` | `boolean` | `false` | Turns off the trigger. |
+| `required` | `boolean` | `false` | Sets `aria-required="true"` on the trigger and blocks form submit while nothing is selected. |
+| `name` / `form` | `string` | — | Renders one hidden input per selected value for form submission. |
+
+Inside an `AtlField`, the MultiSelect takes its id, description, `disabled`, `required` and error state from the field.
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the trigger. When the menu is open, moves focus between the checkboxes. |
+| `Enter` / `Space` | Opens or closes the menu when the trigger has focus. |
+| `Space` | Checks or unchecks the focused checkbox. |
+| `Esc` | Closes the menu and returns focus to the trigger. |
+
+## Accessibility
+
+- The trigger is a `button` with `aria-haspopup="dialog"` and `aria-expanded`. The open menu is a Radix Popover (`role="dialog"`) named by the trigger, with a `role="group"` of checkboxes.
+- Each option is an `AtlCheckbox` (`role="checkbox"`, `aria-checked`), with its label linked to the control. "Select all" uses `aria-checked="mixed"` when only some options are selected.
+- The label is linked to the trigger. The trigger's accessible name comes from the label, and the summary text is read as its content.
+- `error` sets `aria-invalid="true"`. The message is linked with `aria-describedby` and has an icon and text, so the error is not shown by color alone.
+- Focus moves into the menu when it opens and returns to the trigger when it closes.
+
+### Known limitations
+
+- The options do not support the arrow keys, `Home`, `End` or typeahead. Users move between them with `Tab`, which is slow in long lists.
+- The trigger summary can be cut off with an ellipsis. The full list is only available by opening the menu.
+- The trigger is 40 px tall and the options are 24 px, below the 48 × 48 px touch target recommended in the Atlas style guide.
+- The placeholder uses `--color-disable`. Its contrast has not been measured.
+- There is no dedicated styling for forced-colors (high contrast) mode. It has not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of the trigger, summary (`placeholder`, labels, `All (n)`), hidden inputs, clear button and `error` | Automatic | Tested | `packages/react/tests/multi-select.test.mjs`, `pnpm --filter @design-atlas/react test` |
+| Menu, "Select all" and divider | Manual | Partially tested | Looked at in the browser pane, light theme |
+| Storybook accessibility addon (axe) | Automatic | Not tested | Results have not been reviewed |
+| Keyboard navigation | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200% and forced-colors mode | Manual | Not tested | |
