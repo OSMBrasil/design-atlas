@@ -56,7 +56,7 @@
 		width: auto;
 		max-width: none;
 		padding: 0;
-		border-color: transparent;
+		border: none;
 		background: none;
 		align-items: center;
 

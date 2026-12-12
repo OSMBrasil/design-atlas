@@ -104,7 +104,8 @@ Without `children`, the toggle shows only the `icon` and becomes square. Set `ar
 | --- | --- | --- | --- |
 | Roles of the group (`radiogroup`, `radio`) | Manual | Tested | Accessibility tree read in the browser pane |
 | Pressed state of `AtlToggleButton`, single selection and sizes of `AtlToggleGroup` | Automatic | Tested | `packages/react/tests/toggle-button.test.mjs`, `pnpm --filter @design-atlas/react test` |
-| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Storybook accessibility addon (axe) | Automated | Tested | 2026-12-12 — 0 violations across all 5 stories (Vitest + Playwright Chromium, axe-core 4.14) |
+| Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
 | Default and advanced states (icon only, group, sizes, disabled) | Manual | Not tested | |
 | Keyboard navigation (`Tab`, `Enter`, `Space`, arrows) | Manual | Not tested | |
 | Screen reader (NVDA, VoiceOver) | Manual | Not tested | |

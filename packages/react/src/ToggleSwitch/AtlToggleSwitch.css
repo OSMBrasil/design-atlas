@@ -152,4 +152,34 @@
 			transition: none;
 		}
 	}
+
+	@media (forced-colors: active) {
+		> .row > .control {
+			forced-color-adjust: none;
+			background-color: Canvas;
+			border-color: ButtonText;
+
+			> .thumb {
+				background-color: ButtonText;
+			}
+
+			&[data-state="checked"] {
+				background-color: Highlight;
+				border-color: Highlight;
+
+				> .thumb {
+					background-color: HighlightText;
+				}
+			}
+
+			&:disabled {
+				background-color: Canvas;
+				border-color: GrayText;
+
+				> .thumb {
+					background-color: GrayText;
+				}
+			}
+		}
+	}
 }

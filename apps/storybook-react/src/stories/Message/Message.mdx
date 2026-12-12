@@ -107,8 +107,10 @@ The Message (`AtlMessage`) gives feedback, status updates or guidance in context
 | --- | --- | --- | --- |
 | Rendering of kinds, roles, dismiss button, inline mode and `open={false}` | Automatic | Tested | `packages/react/tests/message.test.mjs`, `pnpm --filter @design-atlas/react test` |
 | Auto-dismiss timer and pause on hover or focus | Automatic | Not tested | No test covers the timer |
-| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Storybook accessibility addon (axe) | Automated | Tested | 2026-12-12 — 0 violations across all 7 stories (Vitest + Playwright Chromium, axe-core 4.14) |
+| Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
 | Default and advanced states (inline, custom icon, controlled `open`) | Manual | Not tested | |
 | Keyboard navigation to the close button | Manual | Not tested | |
 | Screen reader announcements (NVDA, VoiceOver) | Manual | Not tested | |
-| Zoom at 200% and forced-colors mode | Manual | Not tested | |
+| Windows High Contrast (`forced-colors`) | Manual | Tested | 2026-12-12 — verified in Windows High Contrast Mode |
+| Zoom at 200% | Manual | Not tested | |

@@ -94,3 +94,11 @@ html[data-atl-dir="ltr"] #storybook-root {
 .sbdocs table:not(.docblock-argstable) td {
   background-color: transparent !important;
 }
+
+/* Storybook Canvas wrapper uses a 10px transparent border that renders solid in High Contrast */
+@media (forced-colors: active) {
+  .docs-story .innerZoomElementWrapper > * {
+    border: none !important;
+    padding: 10px;
+  }
+}

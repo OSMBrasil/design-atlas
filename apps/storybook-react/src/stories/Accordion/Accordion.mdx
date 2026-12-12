@@ -81,3 +81,15 @@ With `type="single"`, opening an item closes the previously open one. The open i
 - Each heading is a `<button>` inside an `<h3>` with `aria-expanded` and `aria-controls`.
 - Open panels use `role="region"` labelled by their heading button.
 - Disabled items are removed from keyboard navigation and use the native `disabled` attribute.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Storybook accessibility addon (axe) | Automated | Tested | 2026-12-12 — 0 violations across all 7 stories (Vitest + Playwright Chromium, axe-core 4.14) |
+| Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
+| Default and advanced states (single, multiple, disabled, flush) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, `Enter`, `Space`, arrows, `Home`, `End`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Windows High Contrast (`forced-colors`) | Manual | Tested | 2026-12-12 — verified in Windows High Contrast Mode |
+| Zoom at 200% and RTL | Manual | Not tested | |

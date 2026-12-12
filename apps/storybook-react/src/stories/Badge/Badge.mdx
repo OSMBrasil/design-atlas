@@ -55,7 +55,9 @@ The Badge (`AtlBadge`) shows a small notification indicator: a pill with a count
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
 | Rendering of the info pill, count capping, `role="status"` and dot markup | Automatic | Tested | `packages/react/tests/badge.test.mjs`, `pnpm --filter @design-atlas/react test` |
-| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Storybook accessibility addon (axe) | Automated | Tested | 2026-12-12 — 0 violations across all 2 stories (Vitest + Playwright Chromium, axe-core 4.14) |
+| Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
 | Default and advanced states (`max`, `children`, dot with and without label) | Manual | Not tested | |
 | Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
-| Zoom at 200% and forced-colors mode | Manual | Not tested | |
+| Windows High Contrast (`forced-colors`) | Manual | Tested | 2026-12-12 — verified in Windows High Contrast Mode |
+| Zoom at 200% | Manual | Not tested | |

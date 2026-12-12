@@ -158,6 +158,31 @@
 		margin-block: var(--spacing-4);
 		background-color: var(--border-color-subtle);
 	}
+
+	@media (forced-colors: active) {
+		&:not(.with-check) .item[data-state="checked"] {
+			forced-color-adjust: none;
+			background-color: SelectedItem;
+			color: SelectedItemText;
+			font-weight: var(--font-weight-semibold);
+		}
+
+		.item[data-highlighted],
+		&.with-check .item[data-highlighted] {
+			forced-color-adjust: none;
+			background-color: Highlight;
+			color: HighlightText;
+
+			> .check {
+				color: HighlightText;
+			}
+		}
+
+		.item[data-disabled] {
+			color: GrayText;
+			opacity: 1;
+		}
+	}
 }
 
 @media (max-width: 768px) {

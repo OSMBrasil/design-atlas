@@ -166,4 +166,19 @@
 			}
 		}
 	}
+
+	@media (forced-colors: active) {
+		> .listbox > .option {
+			&:hover:not(:disabled):not(.disabled) {
+				forced-color-adjust: none;
+				background-color: Highlight;
+				color: HighlightText;
+			}
+
+			&:disabled,
+			&.disabled {
+				color: GrayText;
+			}
+		}
+	}
 }

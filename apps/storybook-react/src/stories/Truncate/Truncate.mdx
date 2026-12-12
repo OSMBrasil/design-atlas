@@ -90,8 +90,10 @@ Truncate (`AtlTruncate`) cuts text that does not fit its container and shows an 
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
 | Rendering of single-line end, front and multi-line clamp | Automatic | Tested | `packages/react/tests/truncate.test.mjs`, `pnpm --filter @design-atlas/react test` |
-| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Storybook accessibility addon (axe) | Automated | Tested | 2026-12-12 — 0 violations across all 5 stories (Vitest + Playwright Chromium, axe-core 4.14) |
+| Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
 | Reveal with tooltip and expand, resize of the container | Manual | Not tested | |
 | Keyboard navigation (`Tab`, `Esc`, `Enter`) | Manual | Not tested | |
 | Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
-| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |
+| Windows High Contrast (`forced-colors`) | Manual | Tested | 2026-12-12 — verified in Windows High Contrast Mode |
+| Zoom at 200% and RTL | Manual | Not tested | |

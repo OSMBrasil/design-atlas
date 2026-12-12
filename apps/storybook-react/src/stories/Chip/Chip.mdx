@@ -84,8 +84,10 @@ With `onClick` the chip becomes a toggle button and reports its state with `aria
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
 | Rendering of kinds, disabled, interactive button, remove button and `endIcon` rule | Automatic | Tested | `packages/react/tests/chip.test.mjs`, `pnpm --filter @design-atlas/react test` |
-| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Storybook accessibility addon (axe) | Automated | Failing | 2026-12-12 — 2/4 stories failed (`All Kinds`, `With Icons`): `color-contrast` on `.success` (4.16:1), `.error` (3.36:1), and `.disabled` (1.85:1) labels |
+| Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
 | Default and advanced states (icons, removable, selected) | Manual | Not tested | |
 | Keyboard navigation (`Tab`, `Enter`, `Space`) | Manual | Not tested | |
 | Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
-| Zoom at 200% and forced-colors mode | Manual | Not tested | |
+| Windows High Contrast (`forced-colors`) | Manual | Tested | 2026-12-12 — verified in Windows High Contrast Mode |
+| Zoom at 200% | Manual | Not tested | |

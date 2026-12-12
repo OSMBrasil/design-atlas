@@ -80,8 +80,10 @@ The Tooltip (`AtlTooltip`) shows a short text about an element when the user hov
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
 | Rendering of the default, definition and icon triggers, and the icon accessible name | Automatic | Tested | `packages/react/tests/tooltip.test.mjs`, `pnpm --filter @design-atlas/react test` |
-| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Storybook accessibility addon (axe) | Automated | Tested | 2026-12-12 — 0 violations across all 3 stories (Vitest + Playwright Chromium, axe-core 4.14) |
+| Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
 | Opening on hover and focus, placement and flipping | Manual | Not tested | |
 | Keyboard navigation (`Tab`, `Esc`) | Manual | Not tested | |
 | Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
-| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |
+| Windows High Contrast (`forced-colors`) | Manual | Tested | 2026-12-12 — verified in Windows High Contrast Mode |
+| Zoom at 200% and RTL | Manual | Not tested | |

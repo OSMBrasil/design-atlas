@@ -140,8 +140,10 @@ The three states side by side: a `solid` combo button, an `outline` one (the def
 | --- | --- | --- | --- |
 | Rendering of the menu, items, badge, shortcut, divider, overflow, split and solid split modes | Automatic | Tested | `packages/react/tests/menu.test.mjs`, `pnpm --filter @design-atlas/react test` |
 | Radio item check mark | Automatic | Tested | `packages/react/tests/menu.test.mjs` |
-| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Storybook accessibility addon (axe) | Automated | Failing | 2026-12-12 — 1/8 stories failed (`Menu Button`): `aria-required-children` (`<button>` inside `role="menu"`) and `color-contrast` on `.shortcut` (4.17:1) |
+| Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
 | Visual check of the trigger and combo buttons in the dark theme | Manual | Partially tested | Looked at in the browser pane; the open state of the combo menus and the light theme were not checked |
 | Keyboard navigation (arrows, `Home`, `End`, `Esc`, submenus) | Manual | Not tested | |
 | Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
-| Zoom at 200% and forced-colors mode | Manual | Not tested | |
+| Windows High Contrast (`forced-colors`) | Manual | Tested | 2026-12-12 — verified in Windows High Contrast Mode |
+| Zoom at 200% | Manual | Not tested | |
