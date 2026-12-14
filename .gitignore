@@ -53,3 +53,6 @@ packages/ms-icons/preview.html
 
 # Chromium writes this on Windows
 debug.log
+
+# Local Claude Code settings
+.claude/launch.json
