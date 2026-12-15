@@ -8,7 +8,7 @@ Dec 3, 2026
 
 ## Status and context
 
-**Status:** Accepted, in transition. Supersedes [ADR-04: Demo tool](/using-atlas/adrs/04-demo-tool/).
+**Status:** Accepted. Supersedes [ADR-04: Demo tool](/using-atlas/adrs/04-demo-tool/).
 
 ADR-04 adopted VitePress for documentation and component demos, following the approach of [Wikimedia's Codex](https://doc.wikimedia.org/codex/latest/). In practice it is not serving us well:
 
@@ -27,23 +27,23 @@ ADR-04 had already anticipated that Svelte would need workarounds. It rejected S
 | Option | Main benefit | Main cost |
 | --- | --- | --- |
 | A. Keep VitePress for everything (ADR-04) | One site, lightweight | Svelte and React demos remain unsolved |
-| B. Storybook per framework, VitePress for docs (proposed) | Native demos, visual and accessibility testing | Several builds to maintain; navigation across sites |
+| B. Storybook for React, Starlight for docs (chosen) | Native demos, visual and accessibility testing | Two builds to maintain; no links between them |
 | C. Storybook only | One kind of tool | Navigation is poor and complicated in places; weaker for long-form docs |
 | D. Another documentation tool | May solve demos and navigation | Needs evaluation and migration |
 
-## Consequences and open questions
+## Consequences
 
-If accepted, demos and tests move closer to each framework. Dependencies, CI time and maintenance grow, and Storybook's navigation limits remain.
+Demos and tests live next to the components. Dependencies, CI time and maintenance grow.
 
-- Does current Storybook support for Svelte resolve the concerns in ADR-04?
-- How will readers move between VitePress and each Storybook (links or embeds)?
-- Which visual testing and accessibility tools will run in CI?
-- Where will each Storybook be hosted?
-- When, and by what criteria, will we reassess VitePress?
+- Svelte: out of scope here. It moved to the `svelte-components` branch.
+- Navigation: Storybook is not linked to the Astro site. Starlight renders the React components directly.
+- Testing: Storybook uses `addon-a11y` and Vitest. No separate visual testing tool.
+- Hosting: Vercel, one project for the docs and one for Storybook. Storybook is deployed from `develop` as a beta test.
+- VitePress: replaced by Starlight and removed.
 
 ## References
 
 - [ADR-04: Demo tool](/using-atlas/adrs/04-demo-tool/)
 - [Wikimedia Codex](https://doc.wikimedia.org/codex/latest/)
-- [VitePress](https://vitepress.dev/)
+- [Astro Starlight](https://starlight.astro.build/)
 - [Storybook](https://storybook.js.org/)
