@@ -49,6 +49,6 @@ Commit 9ea0744 laid the groundwork:
 React consumers get their own package and releases become repeatable. The team takes on parity between frameworks and a larger CI pipeline.
 
 - First components to ship: tracked in [issue #99](https://github.com/OSMBrasil/design-atlas/issues/99).
-- Styling: shared through `@design-atlas/css` and the Atlas tokens, with `.atl-*` classes. The Tailwind-like idea in the first README was not adopted.
+- Styling: shared through `@design-atlas/css` and the Atlas tokens, with `.atl-*` classes (see [ADR-01](/using-atlas/adrs/01-adr-design-tokens/) and [ADR-03](/using-atlas/adrs/03-adr-adoption-of-class-first-approach-in-css/)). The Tailwind-like idea in the first README was not adopted.
 - npm publishing: tracked in [issue #91](https://github.com/OSMBrasil/design-atlas/issues/91).
-- Maintainers of the React package: still open. [ADR-09](/using-atlas/adrs/09-react-first/) covers React-first and the maintainer question.
+- Maintainers of the React package: still open. See the risks in [ADR-09](/using-atlas/adrs/09-react-first/).
