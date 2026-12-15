@@ -24,7 +24,7 @@ try {
     cwd: dirname(tarballPath),
     encoding: "utf8",
   }).split(/\r?\n/);
-  for (const file of ["package/README.md", "package/LICENSE"]) {
+  for (const file of ["package/README.md", "package/LICENSE", "package/src/index.d.ts"]) {
     if (!entries.includes(file)) throw new Error(`${file} missing from tarball`);
   }
   process.chdir(tempDir);
@@ -39,8 +39,9 @@ try {
 if (!defaultMessagesEn || typeof mergeMessages !== "function" || typeof ATL_LOCALE_CONTEXT_KEY !== "symbol") {
   throw new Error("i18n exports missing");
 }
-const merged = mergeMessages({});
-if (Object.keys(merged).length === 0) throw new Error("mergeMessages returned empty catalog");
+const merged = mergeMessages({ common: { close: "Fechar" } });
+if (merged.common.close !== "Fechar") throw new Error("mergeMessages override did not win");
+if (merged.alert.dismiss !== defaultMessagesEn.alert.dismiss) throw new Error("mergeMessages dropped a default");
 `
   );
   execSync("node check.mjs", { stdio: "inherit" });

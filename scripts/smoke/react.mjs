@@ -6,15 +6,16 @@ import { join } from "path";
 import { tmpdir } from "os";
 
 const packageName = "@design-atlas/react";
+const root = process.cwd();
 const tempDir = mkdtempSync(join(tmpdir(), "smoke-react-"));
 
 // Read actual package version from package.json
-const packageJsonPath = join(process.cwd(), "packages/react/package.json");
+const packageJsonPath = join(root, "packages/react/package.json");
 const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf8"));
 const packageVersion = packageJson.version;
 
 const tarballPath = join(
-  process.cwd(),
+  root,
   "dist-tarballs",
   `${packageName.replace("@", "").replace("/", "-")}-${packageVersion}.tgz`
 );
@@ -23,10 +24,10 @@ const tarballPath = join(
 // local tarballs instead of the registry.
 const localTarball = (name, dir) => {
   const { version } = JSON.parse(
-    readFileSync(join(process.cwd(), "packages", dir, "package.json"), "utf8")
+    readFileSync(join(root, "packages", dir, "package.json"), "utf8")
   );
   return `file:${join(
-    process.cwd(),
+    root,
     "dist-tarballs",
     `${name.replace("@", "").replace("/", "-")}-${version}.tgz`
   )}`;
