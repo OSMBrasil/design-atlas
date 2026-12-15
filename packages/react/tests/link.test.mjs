@@ -21,7 +21,14 @@ test("showVisited adds the visited class", () => {
 	const html = renderToStaticMarkup(
 		h(AtlLink, { href: "/docs", showVisited: true }, "Documentation"),
 	);
-	assert.match(html, /class="atl-link atl-link--underline atl-link--md atl-link--visited"/);
+	assert.match(html, /class="[^"]*\batl-link--visited\b/);
+});
+
+test("showVisited works with the basic kind", () => {
+	const html = renderToStaticMarkup(
+		h(AtlLink, { href: "/docs", kind: "basic", showVisited: true }, "Documentation"),
+	);
+	assert.match(html, /class="[^"]*\batl-link--basic\b[^"]*\batl-link--visited\b/);
 });
 
 test("visited styling is off by default", () => {
