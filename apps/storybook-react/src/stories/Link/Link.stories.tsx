@@ -12,6 +12,7 @@ const meta: Meta<typeof AtlLink> = {
 		size: "md",
 		external: false,
 		inline: false,
+		showVisited: true,
 		iconPosition: "end",
 	},
 	argTypes: {
@@ -33,6 +34,10 @@ const meta: Meta<typeof AtlLink> = {
 		inline: {
 			control: "boolean",
 			table: { category: "Layout" },
+		},
+		showVisited: {
+			control: "boolean",
+			table: { category: "Appearance" },
 		},
 		iconPosition: {
 			control: "inline-radio",

@@ -17,6 +17,18 @@ test("renders default underline md link", () => {
 	assert.doesNotMatch(html, /target="_blank"/);
 });
 
+test("showVisited false adds the no-visited class", () => {
+	const html = renderToStaticMarkup(
+		h(AtlLink, { href: "/docs", showVisited: false }, "Documentation"),
+	);
+	assert.match(html, /class="atl-link atl-link--underline atl-link--md atl-link--no-visited"/);
+});
+
+test("visited styling is on by default", () => {
+	const html = renderToStaticMarkup(h(AtlLink, { href: "/docs" }, "Documentation"));
+	assert.doesNotMatch(html, /no-visited/);
+});
+
 test("renders basic sm inline link", () => {
 	const html = renderToStaticMarkup(
 		h(

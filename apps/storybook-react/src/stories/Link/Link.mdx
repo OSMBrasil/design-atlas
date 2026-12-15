@@ -49,6 +49,7 @@ The Link (`AtlLink`) takes users to another page, a resource or a section of the
 | `kind` | `"underline" \| "basic"` | `"underline"` | Always underlined, or only on hover and when active. |
 | `size` | `"md" \| "sm"` | `"md"` | Text size (16 px or 12 px). |
 | `inline` | `boolean` | `false` | Flows with the surrounding text. |
+| `showVisited` | `boolean` | `true` | Shows a different color for visited links. Set to `false` to keep the normal color. |
 | `external` | `boolean` | `false` | Opens in a new tab with the external icon and a hidden hint. |
 | `externalText` | `string` | `"(opens in a new tab)"` | Hidden text for screen readers on external links. |
 | `icon` | `IconDefinition \| string` | `null` | Icon next to the text. Replaces the external icon when `external` is set. |
@@ -70,7 +71,7 @@ The Link (`AtlLink`) takes users to another page, a resource or a section of the
 - The icon is `aria-hidden`.
 - External links get `rel="noopener noreferrer"` and a visually hidden "(opens in a new tab)" after the text. The icon alone is not announced.
 - `underline` keeps links inside text visible without relying on color. With `basic` the underline only appears on hover and active, so the link is distinguished by color alone when not hovered. Do not use `basic` inside running text.
-- Visited links use a different color (`--color-link-visited`).
+- Visited links use a different color (`--color-link-visited`). Set `showVisited={false}` to turn it off, for example for links to pages that change often.
 - Focus is shown with a 2 px outline with a 2 px offset (`:focus-visible`) that uses the focus border color token.
 
 ### Known limitations
