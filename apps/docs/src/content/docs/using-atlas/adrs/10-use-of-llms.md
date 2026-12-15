@@ -28,7 +28,7 @@ Before anything is accepted, a person must:
 
 ## Ethical considerations
 
-| Concern | Proposed rule |
+| Concern | Rule |
 | --- | --- |
 | Transparency | Disclose significant LLM assistance in pull requests |
 | Accountability | The person who submits the change answers for it |
@@ -43,12 +43,10 @@ Before anything is accepted, a person must:
 | Option | Main benefit | Main cost |
 | --- | --- | --- |
 | A. Do not use LLMs | Avoids their risks | Work likely stalls without developers |
-| B. LLMs with human review (proposed) | More progress; better output in community projects | Needs reviewers |
+| B. LLMs with human review (accepted) | More progress; better output in community projects | Needs reviewers |
 | C. LLMs without mandatory review | Fastest | High risk of accessibility, design and licensing problems |
 
-Option B depends on people who review. Until a person has reviewed a change, LLM output is not released. The automated review on pull requests helps, but it does not replace that person.
-
-The MCP server is discussed in [issue #119](https://github.com/OSMBrasil/design-atlas/issues/119).
+Option B depends on people who review. Until a person has reviewed a change, LLM output is not released. The automated review on pull requests (`claude-review.yml`) helps, but it does not replace that person.
 
 ## References
 
