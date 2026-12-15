@@ -60,5 +60,5 @@ Our Design System is guided by the following core principles:
 4. **Transparency**: Maintain an open and transparent process for contributions and feedback.
 
 ## Inspirations
-This project was inspired by [Wikimedia's Codex](https://doc.wikimedia.org/codex/latest/), an open-source design system developed by the Wikimedia Foundation. 
-Many of the guidelines and Design Tokens in this Design System were adapted or reused from Codex.
+This project was inspired by [Wikimedia's Codex](https://doc.wikimedia.org/codex/latest/), an open-source design system developed by the Wikimedia Foundation.
+Some style guide pages were adapted from Codex and are marked as such on each page, under GPL-2.0-or-later. Design tokens are original to Atlas and only follow Codex in a few semantic names, such as `error` and `warning`.
