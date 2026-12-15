@@ -31,7 +31,7 @@
 		text-decoration: var(--text-decoration-underline);
 		color: var(--color-base);
 
-		&:visited:not(.atl-link--no-visited) {
+		&.atl-link--visited:visited {
 			text-decoration: var(--text-decoration-underline);
 			color: var(--color-link-visited);
 		}
@@ -49,7 +49,7 @@
 		text-decoration: var(--text-decoration-none);
 		color: var(--color-link);
 
-		&:visited:not(.atl-link--no-visited) {
+		&.atl-link--visited:visited {
 			color: var(--color-link-visited);
 		}
 

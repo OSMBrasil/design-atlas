@@ -12,7 +12,7 @@ const meta: Meta<typeof AtlLink> = {
 		size: "md",
 		external: false,
 		inline: false,
-		showVisited: true,
+		showVisited: false,
 		iconPosition: "end",
 	},
 	argTypes: {

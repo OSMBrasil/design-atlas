@@ -34,8 +34,7 @@ export interface AtlLinkProps
 	size?: LinkSize;
 	/**
 	 * Shows a different color for links the user has already visited.
-	 * Set to `false` to keep the normal link color after a visit.
-	 * @default true
+	 * @default false
 	 */
 	showVisited?: boolean;
 	/**
@@ -65,7 +64,7 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 			inline = false,
 			kind = "underline",
 			size = "md",
-			showVisited = true,
+			showVisited = false,
 			icon = null,
 			iconPosition = "end",
 			externalText = "(opens in a new tab)",
@@ -86,7 +85,7 @@ export const AtlLink = forwardRef<HTMLAnchorElement, AtlLinkProps>(
 			kind === "underline" ? "atl-link--underline" : "atl-link--basic",
 			size === "sm" ? "atl-link--sm" : "atl-link--md",
 			inline ? "atl-link--inline" : "",
-			showVisited ? "" : "atl-link--no-visited",
+			showVisited ? "atl-link--visited" : "",
 			className,
 		]
 			.filter(Boolean)

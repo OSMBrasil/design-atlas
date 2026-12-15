@@ -2,4 +2,4 @@
 "@design-atlas/react": minor
 ---
 
-`AtlLink` has a new `showVisited` prop, `true` by default. Set it to `false` to keep the normal link color after a visit.
+`AtlLink` no longer changes color after a visit. Set the new `showVisited` prop to bring it back.
