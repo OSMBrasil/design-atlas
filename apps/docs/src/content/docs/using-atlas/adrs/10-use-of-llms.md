@@ -8,15 +8,15 @@ Dec 3, 2026
 
 ## Status and context
 
-**Status:** Proposed, to be discussed.
+**Status:** Accepted. The MCP server is discussed in [issue #119](https://github.com/OSMBrasil/design-atlas/issues/119).
 
-Atlas currently has no developers or maintainers. LLMs could help move the work forward, but they do not replace people who answer for the result.
+LLMs could help move the work forward, but they do not replace people who answer for the result.
 
 Across the community, many projects are being vibe coded, and they often end up with accessibility and design problems. Atlas can help by giving people and their AI tools a reliable source of components, tokens and accessibility guidance.
 
-## Proposed decision
+## Decision
 
-Allow LLMs to assist with code, documentation and tests, with a human in the loop for every change. We also propose creating an Atlas MCP server so AI tools can consult components, tokens, usage rules and accessibility requirements.
+Allow LLMs to assist with code, documentation and tests, with a human in the loop for every change. An Atlas MCP server is discussed in [issue #119](https://github.com/OSMBrasil/design-atlas/issues/119).
 
 Before anything is accepted, a person must:
 
@@ -38,20 +38,17 @@ Before anything is accepted, a person must:
 | Privacy and security | Never send secrets or personal data to a model |
 | Community and cost | Keep contribution possible without paid tools; use models only where useful, given their environmental cost |
 
-## Options, consequences and open questions
+## Options and consequences
 
 | Option | Main benefit | Main cost |
 | --- | --- | --- |
 | A. Do not use LLMs | Avoids their risks | Work likely stalls without developers |
-| B. LLMs with human review and an Atlas MCP (proposed) | More progress; better output in community projects | Needs reviewers and MCP upkeep |
+| B. LLMs with human review (proposed) | More progress; better output in community projects | Needs reviewers |
 | C. LLMs without mandatory review | Fastest | High risk of accessibility, design and licensing problems |
 
-Option B depends on having people to review, which we lack today. Until someone takes that role, LLM output should not be released. An MCP can improve generated interfaces, but it cannot guarantee accessibility.
+Option B depends on people who review. Until a person has reviewed a change, LLM output is not released. The automated review on pull requests helps, but it does not replace that person.
 
-- Who will review and test, and how do we recruit maintainers?
-- What counts as good enough for release?
-- What should the first version of the MCP expose?
-- Who will maintain the MCP as components change?
+The MCP server is discussed in [issue #119](https://github.com/OSMBrasil/design-atlas/issues/119).
 
 ## References
 
