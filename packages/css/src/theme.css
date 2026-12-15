@@ -67,7 +67,7 @@
   /* Use it for disabled text/icons in interactive elements (e.g. input, form items). */
   --color-disable: light-dark(var(--gray-300), var(--gray-500));
   /* Subtle text/icons that shouldn't be distracting (e.g. subtitles, descriptions) */
-  --color-subtle: var(--gray-400);
+  --color-subtle: light-dark(#666666, var(--gray-300));
 
   /* border-color */
   /* Border color of accent elements */

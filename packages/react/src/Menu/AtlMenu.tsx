@@ -193,7 +193,7 @@ export const AtlMenuItem = forwardRef<
 			href={disabled ? undefined : href}
 			target={disabled ? undefined : target}
 			rel={disabled ? undefined : rel}
-			role={ctx.inDropdown ? undefined : "menuitem"}
+			role="menuitem"
 			aria-disabled={disabled || undefined}
 			tabIndex={ctx.inDropdown ? undefined : disabled ? -1 : 0}
 			className={itemClass}
@@ -207,7 +207,7 @@ export const AtlMenuItem = forwardRef<
 			{...(restProps as React.ButtonHTMLAttributes<HTMLButtonElement>)}
 			type="button"
 			disabled={disabled}
-			role={ctx.inDropdown ? undefined : "menuitem"}
+			role="menuitem"
 			aria-disabled={disabled || undefined}
 			tabIndex={ctx.inDropdown ? undefined : disabled ? -1 : 0}
 			className={itemClass}

@@ -35,3 +35,14 @@ import * as ButtonGroupStories from "./ButtonGroup.stories";
 
 - Renders `role="group"`; give it an `ariaLabel` when the purpose is not obvious.
 - For a choice between options, use `AtlToggleGroup` instead.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Storybook accessibility addon (axe) | Automated | Tested | 2026-12-12 — 0 violations across all 3 stories (Vitest + Playwright Chromium, axe-core 4.14) |
+| Unit and Storybook interaction tests | Automated | Tested | 2026-12-12 — `@design-atlas/react` unit tests and Storybook Vitest suite passed |
+| Default and advanced states (attached, sizes, icon-only) | Manual | Not tested | |
+| Keyboard navigation (`Tab`, `Enter`, `Space`) | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |

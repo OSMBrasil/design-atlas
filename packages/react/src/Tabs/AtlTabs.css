@@ -74,4 +74,26 @@
 			padding: 0;
 		}
 	}
+
+	@media (forced-colors: active) {
+		>.list>.tab {
+			&[data-state="active"],
+			&[data-state="active"]:hover:not(:disabled):not([data-disabled]) {
+				forced-color-adjust: none;
+				background-color: Highlight;
+				color: HighlightText;
+				border-bottom-color: Highlight;
+			}
+
+			&:hover:not(:disabled):not([data-disabled]):not([data-state="active"]) {
+				border-bottom-color: Highlight;
+			}
+
+			&:disabled,
+			&[data-disabled] {
+				color: GrayText;
+				border-bottom-color: GrayText;
+			}
+		}
+	}
 }

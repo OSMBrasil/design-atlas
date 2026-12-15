@@ -604,8 +604,8 @@ h1#_top,
 	padding: 2px var(--spacing-4);
 	border: var(--border-width-1) solid var(--border-color-error);
 	border-radius: 100px;
-	background-color: var(--bgn-error);
-	color: var(--color-error);
+	background-color: transparent;
+	color: var(--border-color-error);
 	font-size: var(--font-size-12);
 	font-weight: var(--font-weight-regular);
 	line-height: 1.2;
