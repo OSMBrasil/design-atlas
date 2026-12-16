@@ -1,4 +1,4 @@
-import React, { forwardRef, useContext, useState } from "react";
+import React, { forwardRef, useContext, useEffect, useRef, useState } from "react";
 import { chevronLeft, chevronRight, moreHoriz } from "@design-atlas/ms-icons";
 import { DropdownMenu } from "radix-ui";
 import { AtlIcon } from "../Icon";
@@ -154,10 +154,26 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 		const [internalPage, setInternalPage] = useState(() => clamp(defaultPage));
 		const menuContext = useContext(AtlMenuContext);
 		const currentPage = clamp(isControlled ? page : internalPage);
+		const listRef = useRef<HTMLUListElement>(null);
+		const openedEllipsis = useRef<PaginationRangeItem | null>(null);
 
 		const items = getPaginationRange(currentPage, safeTotal, siblingCount);
 		const isPrevDisabled = disabled || currentPage <= 1;
 		const isNextDisabled = disabled || currentPage >= safeTotal;
+
+		useEffect(() => {
+			const ellipsis = openedEllipsis.current;
+			if (ellipsis === null) return;
+			openedEllipsis.current = null;
+			const range = getPaginationRange(currentPage, safeTotal, siblingCount);
+			if (range.includes(ellipsis)) return;
+			// Deferred so it runs after Radix's own focus restore on menu close.
+			setTimeout(() => {
+				listRef.current
+					?.querySelector<HTMLElement>('[aria-current="page"]')
+					?.focus();
+			});
+		}, [currentPage, safeTotal, siblingCount]);
 
 		function goToPage(nextPage: number) {
 			if (disabled) return;
@@ -178,7 +194,7 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 					.filter(Boolean)
 					.join(" ")}
 			>
-				<ul className="list">
+				<ul ref={listRef} className="list">
 					<li>
 						<button
 							type="button"
@@ -226,7 +242,10 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 															key={hiddenPage}
 															label={String(hiddenPage)}
 															aria-label={pageLabel(hiddenPage)}
-															onClick={() => goToPage(hiddenPage)}
+															onClick={() => {
+																openedEllipsis.current = entry;
+																goToPage(hiddenPage);
+															}}
 														/>
 													))}
 												</AtlMenuContext.Provider>

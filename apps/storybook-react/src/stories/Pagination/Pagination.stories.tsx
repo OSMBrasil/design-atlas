@@ -64,6 +64,19 @@ export const LongPagination: Story = {
 	},
 };
 
+/** When picking a page removes its ellipsis, focus moves to the new current page. */
+export const FocusAfterPick: Story = {
+	args: { totalPages: 20, defaultPage: 10 },
+	play: async ({ canvas, userEvent }) => {
+		canvas.getAllByRole("button", { name: "Show hidden pages" })[0].focus();
+		await userEvent.keyboard("{Enter}");
+		await userEvent.click(await screen.findByRole("menuitem", { name: "Page 2" }));
+		await waitFor(() =>
+			expect(canvas.getByRole("button", { name: "Page 2" })).toHaveFocus(),
+		);
+	},
+};
+
 /** `page` and `onPageChange` keep the current page in your own state. */
 export const Controlled: Story = {
 	render: (args) => {
