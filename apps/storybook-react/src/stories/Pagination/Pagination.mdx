@@ -17,7 +17,7 @@ The Pagination (`AtlPagination`) is a `<nav>` with a previous button, one button
 
 ### Long pagination
 
-With 20 pages and page 10 current, the bar shows `1 … 9 10 11 … 20`. The first ellipsis lists pages 2 to 8, the second lists 12 to 19. Picking a page in the menu calls `onPageChange`, closes the menu and returns focus to the trigger. The menu scrolls when the list is taller than 240px or the space left on screen.
+With 20 pages and page 10 current, the bar shows `1 … 9 10 11 … 20`. The first ellipsis lists pages 2 to 8, the second lists 12 to 19. Picking a page in the menu calls `onPageChange`, closes the menu and moves focus to the new current page. The menu scrolls when the list is taller than 240px or the space left on screen.
 
 <Canvas of={PaginationStories.LongPagination} />
 
@@ -95,8 +95,9 @@ Pass `page` and update it in `onPageChange`. The component clamps `page` between
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
 | Range, hidden pages, nav landmark, current page, boundary buttons, ellipsis triggers | Automatic | Tested | `packages/react/tests/pagination.test.mjs`, `pnpm --filter @design-atlas/react test` |
-| Ellipsis menu by keyboard and page pick | Automatic | Tested | `LongPagination` play function, `pnpm vitest run src/stories/Pagination` in `apps/storybook-react` |
-| Storybook accessibility addon (axe) | Automatic | Not tested | Addon is set to informative mode (`todo`); results have not been reviewed |
+| Ellipsis menu by keyboard, page pick and focus after it | Automatic | Tested | `LongPagination` and `FocusAfterPick` play functions, `pnpm vitest run Pagination` in `apps/storybook-react` |
+| axe-core, all Pagination stories and an open menu | Automatic | Tested | No violations with axe-core 4.14 in Chromium (`a11y.test: "error"` for the run); the shared setting stays `todo` |
+| Keyboard navigation and focus | Manual | Tested | Checked in Storybook during review |
 | Default and advanced states | Manual | Not tested | |
 | Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
 | Zoom at 200%, RTL and forced-colors mode | Manual | Not tested | |
