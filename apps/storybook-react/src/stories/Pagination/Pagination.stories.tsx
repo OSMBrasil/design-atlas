@@ -57,14 +57,13 @@ export const LongPagination: Story = {
 		await userEvent.click(items[3]);
 		await expect(args.onPageChange).toHaveBeenCalledWith(15);
 		await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
-		await expect(canvas.getByRole("button", { name: "Page 15" })).toHaveAttribute(
-			"aria-current",
-			"page",
-		);
+		const current = canvas.getByRole("button", { name: "Page 15" });
+		await expect(current).toHaveAttribute("aria-current", "page");
+		await waitFor(() => expect(current).toHaveFocus());
 	},
 };
 
-/** When picking a page removes its ellipsis, focus moves to the new current page. */
+/** Focus moves to the new current page even when its ellipsis is removed. */
 export const FocusAfterPick: Story = {
 	args: { totalPages: 20, defaultPage: 10 },
 	play: async ({ canvas, userEvent }) => {

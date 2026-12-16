@@ -155,25 +155,23 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 		const menuContext = useContext(AtlMenuContext);
 		const currentPage = clamp(isControlled ? page : internalPage);
 		const listRef = useRef<HTMLUListElement>(null);
-		const openedEllipsis = useRef<PaginationRangeItem | null>(null);
+		const focusCurrentPage = useRef(false);
+		const skipFocusRestore = useRef(false);
 
 		const items = getPaginationRange(currentPage, safeTotal, siblingCount);
 		const isPrevDisabled = disabled || currentPage <= 1;
 		const isNextDisabled = disabled || currentPage >= safeTotal;
 
 		useEffect(() => {
-			const ellipsis = openedEllipsis.current;
-			if (ellipsis === null) return;
-			openedEllipsis.current = null;
-			const range = getPaginationRange(currentPage, safeTotal, siblingCount);
-			if (range.includes(ellipsis)) return;
-			// Deferred so it runs after Radix's own focus restore on menu close.
+			if (!focusCurrentPage.current) return;
+			focusCurrentPage.current = false;
+			// Deferred so it runs after the menu releases its focus trap.
 			setTimeout(() => {
 				listRef.current
 					?.querySelector<HTMLElement>('[aria-current="page"]')
 					?.focus();
 			});
-		}, [currentPage, safeTotal, siblingCount]);
+		}, [currentPage]);
 
 		function goToPage(nextPage: number) {
 			if (disabled) return;
@@ -215,7 +213,12 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 							const hiddenPages = getHiddenPages(items, index);
 							return (
 								<li key={entry}>
-									<DropdownMenu.Root modal={false}>
+									<DropdownMenu.Root
+										modal={false}
+										onOpenChange={(open) => {
+											if (open) skipFocusRestore.current = false;
+										}}
+									>
 										<DropdownMenu.Trigger asChild disabled={disabled}>
 											<button
 												type="button"
@@ -232,6 +235,9 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 												side="bottom"
 												align="center"
 												sideOffset={4}
+												onCloseAutoFocus={(event) => {
+													if (skipFocusRestore.current) event.preventDefault();
+												}}
 											>
 												{/* inDropdown makes AtlMenuItem render Radix menu items. */}
 												<AtlMenuContext.Provider
@@ -243,7 +249,8 @@ export const AtlPagination = forwardRef<HTMLElement, AtlPaginationProps>(
 															label={String(hiddenPage)}
 															aria-label={pageLabel(hiddenPage)}
 															onClick={() => {
-																openedEllipsis.current = entry;
+																focusCurrentPage.current = true;
+																skipFocusRestore.current = true;
 																goToPage(hiddenPage);
 															}}
 														/>
