@@ -78,7 +78,7 @@ export type {
 	AtlMultiSelectProps,
 	MultiSelectOption,
 } from "./MultiSelect";
-export { AtlPagination, getPaginationRange } from "./Pagination";
+export { AtlPagination, getHiddenPages, getPaginationRange } from "./Pagination";
 export type {
 	AtlPaginationProps,
 	PaginationRangeItem,

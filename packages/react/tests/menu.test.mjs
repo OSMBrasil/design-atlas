@@ -100,3 +100,21 @@ test("AtlMenuRadioItem shows a check on the selected option", async () => {
 	// this checks the radio components render inside a dropdown without errors.
 	assert.match(html, /class="atl-menu-button"/);
 });
+
+test("AtlMenuItem in a standalone menu sets role=menuitem and its own tabIndex", () => {
+	const html = renderToStaticMarkup(
+		React.createElement(
+			AtlMenu,
+			null,
+			React.createElement(AtlMenuItem, { label: "Enabled" }),
+			React.createElement(AtlMenuItem, { label: "Disabled", disabled: true }),
+			React.createElement(AtlMenuItem, { label: "Link", href: "/x" }),
+		),
+	);
+	const items = html.match(/<(button|a)[^>]*role="menuitem"[^>]*>/g) ?? [];
+	assert.equal(items.length, 3);
+	assert.match(items[0], /tabindex="0"/);
+	assert.match(items[1], /tabindex="-1"/);
+	assert.match(items[1], /aria-disabled="true"/);
+	assert.match(items[2], /<a[^>]*tabindex="0"/);
+});
