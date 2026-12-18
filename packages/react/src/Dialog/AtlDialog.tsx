@@ -127,7 +127,6 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			(size ?? (stepped ? "lg" : "md")) === "lg" && "lg",
 			(fixedHeight ?? stepped) && "fixed-height",
 			stepped && "stepped",
-			header && "framed",
 			className,
 		]
 			.filter(Boolean)
@@ -168,7 +167,7 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 							if (!closeOnOverlayClick) event.preventDefault();
 						}}
 					>
-						<div className={header ? "header custom" : "header"}>
+						<div className="header">
 							<Dialog.Title
 								className={["title header-5 bold", (hideTitle || header) && "sr-only"]
 									.filter(Boolean)
