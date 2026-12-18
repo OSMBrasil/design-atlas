@@ -16,8 +16,9 @@
 	gap: var(--spacing-24);
 	inline-size: min(480px, calc(100vw - 2 * var(--spacing-16)));
 	max-block-size: calc(100vh - 2 * var(--spacing-16));
-	--dialog-padding: var(--spacing-32);
-	padding: var(--spacing-24) var(--dialog-padding) var(--spacing-24);
+	--dialog-padding: var(--spacing-24);
+	--dialog-top: var(--spacing-16);
+	padding: var(--dialog-top) var(--dialog-padding) var(--spacing-24);
 	color: var(--color-base);
 	background: var(--bgn-surface);
 	border-radius: var(--border-radius-8);
@@ -84,11 +85,13 @@
 	/* Wraps the close button, centred on the title line. */
 	> .close {
 		position: absolute;
-		inset-block-start: calc(var(--spacing-24) - 7.5px);
+		inset-block-start: calc(var(--dialog-top) - 7.5px);
 		inset-inline-end: calc(var(--dialog-padding) - var(--spacing-8));
 	}
 
 	&.lg {
+		--dialog-padding: var(--spacing-32);
+		--dialog-top: var(--spacing-24);
 		inline-size: min(720px, calc(100vw - 2 * var(--spacing-16)));
 	}
 
@@ -166,7 +169,8 @@
 }
 
 @media (max-width: 720px) {
-	.atl-dialog {
+	.atl-dialog,
+	.atl-dialog.lg {
 		--dialog-padding: var(--spacing-16);
 	}
 }
