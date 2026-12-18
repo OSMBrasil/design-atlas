@@ -2,7 +2,8 @@ import React, { forwardRef, useState } from "react";
 import { Dialog } from "radix-ui";
 import { AtlButton } from "../Button";
 import type { AtlButtonTone } from "../Button";
-import { AtlCloseButton } from "../CloseButton";
+import { useAtlLocale } from "../LocaleProvider";
+import { AtlTooltip } from "../Tooltip";
 import "./AtlDialog.css";
 
 /**
@@ -42,7 +43,23 @@ export interface AtlDialogProps
 	primaryAction?: AtlDialogAction;
 	/** Secondary action (usually "Cancel"), shown as a ghost button. */
 	defaultAction?: AtlDialogAction;
-	/** Custom footer content; replaces `primaryAction` and `defaultAction`. */
+	/** Back button at the start of the footer. It never closes the dialog by itself. */
+	backAction?: AtlDialogAction;
+	/** Text above the footer actions, such as terms to read before confirming. */
+	footerText?: React.ReactNode;
+	/** Stacks the actions, main action on top. Narrow screens always stack. @default false */
+	stackedActions?: boolean;
+	/** Names of the steps of a multi-step dialog, shown as a counter and progress bars. */
+	steps?: string[];
+	/** Index of the current step, from 0. @default 0 */
+	step?: number;
+	/** Text of the step counter. @default "Step 1 of 4: Name" */
+	stepText?: (current: number, total: number, name: string) => string;
+	/** Width of the dialog. @default "lg" with `steps`, otherwise "md" */
+	size?: "md" | "lg";
+	/** Keeps the same height whatever the content. @default true with `steps` */
+	fixedHeight?: boolean;
+	/** Custom footer content; replaces the action buttons. */
 	footer?: React.ReactNode;
 	/** Shows the close button in the top end corner. @default true */
 	useCloseButton?: boolean;
@@ -53,6 +70,9 @@ export interface AtlDialogProps
 	/** Element the dialog is portaled into. @default document.body */
 	container?: HTMLElement | null;
 }
+
+const defaultStepText = (current: number, total: number, name: string) =>
+	`Step ${current} of ${total}: ${name}`;
 
 /**
  * Modal dialog (`AtlDialog`) built on the Radix UI Dialog primitive.
@@ -70,6 +90,14 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			primaryAction,
 			defaultAction,
 			footer,
+			backAction,
+			footerText,
+			stackedActions = false,
+			steps,
+			step = 0,
+			stepText = defaultStepText,
+			size,
+			fixedHeight,
 			useCloseButton = true,
 			closeText,
 			closeOnOverlayClick = true,
@@ -86,7 +114,20 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			if (open === undefined) setInnerOpen(next);
 			onOpenChange?.(next);
 		};
-		const hasActions = footer !== undefined || primaryAction || defaultAction;
+		const { messages } = useAtlLocale();
+		const closeLabel = closeText || messages.common.close;
+		const stepped = Boolean(steps?.length);
+		const hasActions =
+			footer !== undefined || primaryAction || defaultAction || backAction;
+		const classes = [
+			"atl-dialog",
+			(size ?? (stepped ? "lg" : "md")) === "lg" && "lg",
+			(fixedHeight ?? stepped) && "fixed-height",
+			stepped && "stepped",
+			className,
+		]
+			.filter(Boolean)
+			.join(" ");
 		const renderAction = (
 			action: AtlDialogAction,
 			kind: "solid" | "ghost",
@@ -115,10 +156,10 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 					<Dialog.Content
 						ref={ref}
 						{...restProps}
-						className={["atl-dialog", className].filter(Boolean).join(" ")}
+						className={classes}
 						// Without a description, pass the key explicitly (even as
 						// undefined) so Radix does not warn about a missing one.
-						{...(description ? {} : { "aria-describedby": restProps["aria-describedby"] })}
+						{...(description || stepped ? {} : { "aria-describedby": restProps["aria-describedby"] })}
 						onPointerDownOutside={(event) => {
 							if (!closeOnOverlayClick) event.preventDefault();
 						}}
@@ -131,29 +172,62 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 							>
 								{title}
 							</Dialog.Title>
-							{description && (
+							{(description || steps?.length) && (
 								<Dialog.Description className="description body-md">
 									{description}
+									{steps?.length ? (
+										<>
+											{description && " · "}
+											{stepText(step + 1, steps.length, steps[step] ?? "")}
+											<span className="steps" aria-hidden="true">
+												{steps.map((name, i) => (
+													<span key={name} className={i <= step ? "on" : undefined} />
+												))}
+											</span>
+										</>
+									) : null}
 								</Dialog.Description>
 							)}
 						</div>
 						{children && <div className="body body-md">{children}</div>}
-						{hasActions && (
-							<div className="footer">
+						{(hasActions || footerText) && (
+							<div className={stackedActions ? "footer stacked" : "footer"}>
+								{footerText && <div className="footer-text body-sm">{footerText}</div>}
 								{footer !== undefined ? (
 									footer
 								) : (
-									<>
+									<div className="actions">
+										{backAction && (
+											<AtlButton
+												className="back"
+												tone={backAction.tone}
+												disabled={backAction.disabled}
+												onClick={backAction.onClick}
+											>
+												{backAction.label}
+											</AtlButton>
+										)}
 										{defaultAction && renderAction(defaultAction, "ghost")}
 										{primaryAction && renderAction(primaryAction, "solid")}
-									</>
+									</div>
 								)}
 							</div>
 						)}
 						{useCloseButton && (
-							<Dialog.Close asChild>
-								<AtlCloseButton className="close" closeText={closeText} />
-							</Dialog.Close>
+							<AtlTooltip
+								className="close"
+								text={closeLabel}
+								direction="bottom"
+								enterDelayMs={300}
+							>
+								<AtlButton
+									kind="ghost"
+									tone="neutral"
+									icon="close"
+									aria-label={closeLabel}
+									onClick={() => setOpen(false)}
+								/>
+							</AtlTooltip>
 						)}
 					</Dialog.Content>
 				</Dialog.Portal>

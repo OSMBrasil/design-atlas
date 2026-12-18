@@ -33,6 +33,18 @@ Pass `open` and `onOpenChange` to control the dialog from state.
 
 <Canvas of={DialogStories.Controlled} />
 
+### Multi-step
+
+Pass `steps` and `step` for a task split in steps: the header shows a counter and progress bars, the dialog gets wider and keeps its height. Use `backAction` to go back, and call `event.preventDefault()` in `primaryAction.onClick` to move on without closing. The content and validation of each step belong to the caller.
+
+<Canvas of={DialogStories.MultiStep} />
+
+### Footer text and stacked actions
+
+`footerText` shows above the actions. `stackedActions` puts them in a column with the main action on top; narrow screens always do.
+
+<Canvas of={DialogStories.FooterTextAndStackedActions} />
+
 ## Technical implementation
 
 ### Events
@@ -53,7 +65,15 @@ Pass `open` and `onOpenChange` to control the dialog from state.
 | `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled. |
 | `primaryAction` | `AtlDialogAction` | — | Main action, solid button. Closes the dialog. |
 | `defaultAction` | `AtlDialogAction` | — | Secondary action, ghost button. Closes the dialog. |
-| `footer` | `ReactNode` | — | Custom footer, replaces both actions. |
+| `footer` | `ReactNode` | — | Custom footer, replaces the actions. |
+| `backAction` | `AtlDialogAction` | — | Back button at the start. Does not close. |
+| `footerText` | `ReactNode` | — | Text above the actions. |
+| `stackedActions` | `boolean` | `false` | Actions in a column. |
+| `steps` | `string[]` | — | Step names of a multi-step dialog. |
+| `step` | `number` | `0` | Current step. |
+| `stepText` | `(current, total, name) => string` | "Step 1 of 4: Name" | Step counter text. |
+| `size` | `"md" \| "lg"` | `"md"`, `"lg"` with `steps` | Width. |
+| `fixedHeight` | `boolean` | `true` with `steps` | Same height for any content. |
 | `useCloseButton` | `boolean` | `true` | Shows the close button. |
 | `closeText` | `string` | locale "Close" | Close button label. |
 | `closeOnOverlayClick` | `boolean` | `true` | Closes on a click outside. |

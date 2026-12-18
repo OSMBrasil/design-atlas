@@ -16,7 +16,9 @@
 	gap: var(--spacing-24);
 	inline-size: min(480px, calc(100vw - 2 * var(--spacing-16)));
 	max-block-size: calc(100vh - 2 * var(--spacing-16));
-	padding: var(--spacing-32) var(--spacing-32) var(--spacing-24);
+	--dialog-padding: var(--spacing-32);
+	padding: var(--spacing-24) var(--dialog-padding) var(--spacing-24);
+	color: var(--color-base);
 	background: var(--bgn-surface);
 	border-radius: var(--border-radius-8);
 	box-shadow: var(--shadow-lg);
@@ -36,6 +38,8 @@
 
 	> .header > .title {
 		margin: 0;
+		font-size: var(--font-size-20);
+		line-height: 1.25;
 		color: var(--color-emphasized);
 	}
 
@@ -52,17 +56,92 @@
 
 	> .footer {
 		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-12);
+	}
+
+	> .footer > .actions {
+		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: flex-end;
-		gap: var(--spacing-8);
+		gap: var(--spacing-12);
 	}
 
-	/* AtlCloseButton is wrapped in its tooltip spans. */
-	> :has(.close) {
+	> .footer > .actions > .back {
+		margin-inline-end: auto;
+	}
+
+	> .footer.stacked > .actions {
+		flex-direction: column-reverse;
+		align-items: stretch;
+	}
+
+	> .footer.stacked > .actions > .atl-button {
+		width: 100%;
+	}
+
+	/* Wraps the close button, centred on the title line. */
+	> .close {
 		position: absolute;
-		inset-block-start: var(--spacing-20);
-		inset-inline-end: var(--spacing-20);
+		inset-block-start: calc(var(--spacing-24) - 7.5px);
+		inset-inline-end: calc(var(--dialog-padding) - var(--spacing-8));
+	}
+
+	&.lg {
+		inline-size: min(720px, calc(100vw - 2 * var(--spacing-16)));
+	}
+
+	&.fixed-height {
+		block-size: min(617px, calc(100vh - 3 * var(--spacing-16)));
+
+		> .body {
+			flex: 1;
+		}
+
+		> .footer {
+			margin-block-start: auto;
+		}
+	}
+
+	&.stepped {
+		gap: 0;
+
+		> .header {
+			gap: var(--spacing-4);
+			padding: 0 var(--spacing-32) 22px var(--spacing-12);
+			border-block-end: var(--border-width-1) solid var(--border-color-subtle);
+		}
+
+		> .header > .description {
+			line-height: 1.25;
+		}
+
+		> .header .steps {
+			display: flex;
+			gap: var(--spacing-8);
+			margin-block-start: 10px;
+
+			> span {
+				inline-size: 32px;
+				block-size: 8px;
+				border-radius: 32px;
+				background: var(--bgn-foreground, #cce4c6);
+			}
+
+			> .on {
+				background: var(--bgn-accent);
+			}
+		}
+
+		> .body {
+			padding: var(--spacing-12);
+		}
+
+		> .footer {
+			padding-block-start: 17px;
+			border-block-start: var(--border-width-1) solid var(--border-color-subtle);
+		}
 	}
 
 	& .sr-only {
@@ -73,4 +152,26 @@
 		clip-path: inset(50%);
 		white-space: nowrap;
 	}
+}
+
+@media (max-width: 480px) {
+	.atl-dialog > .footer > .actions {
+		flex-direction: column-reverse;
+		align-items: stretch;
+	}
+
+	.atl-dialog > .footer > .actions > .atl-button {
+		width: 100%;
+	}
+}
+
+@media (max-width: 720px) {
+	.atl-dialog {
+		--dialog-padding: var(--spacing-16);
+	}
+}
+
+/* The tooltip is portaled with z-index 1000, under the dialog's 1001. */
+[data-radix-popper-content-wrapper]:has(> .atl-tooltip-content) {
+	z-index: 1100 !important;
 }

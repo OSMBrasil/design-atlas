@@ -125,3 +125,57 @@ export const NoOverlayClose: Story = {
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 	},
 };
+
+const STEPS = ["Area", "License", "Summary"];
+
+export const MultiStep: Story = {
+	render: () => {
+		const [open, setOpen] = useState(false);
+		const [step, setStep] = useState(0);
+		const last = step === STEPS.length - 1;
+		return (
+			<>
+				<AtlButton onClick={() => { setStep(0); setOpen(true); }}>New project</AtlButton>
+				<AtlDialog
+					open={open}
+					onOpenChange={setOpen}
+					closeOnOverlayClick={false}
+					title="New project"
+					steps={STEPS}
+					step={step}
+					backAction={step > 0 ? { label: "Back", onClick: () => setStep(step - 1) } : undefined}
+					defaultAction={{ label: "Cancel" }}
+					primaryAction={{
+						label: last ? "Finish" : "Next",
+						onClick: (event) => {
+							if (last) return;
+							event.preventDefault();
+							setStep(step + 1);
+						},
+					}}
+				>
+					<p style={{ margin: 0 }}>Content of the step “{STEPS[step]}”.</p>
+				</AtlDialog>
+			</>
+		);
+	},
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "New project" }));
+		const dialog = await screen.findByRole("dialog", { name: "New project" });
+		await expect(dialog).toHaveAccessibleDescription(/Step 1 of 3: Area/);
+		await expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
+		await userEvent.click(screen.getByRole("button", { name: "Next" }));
+		await expect(dialog).toHaveAccessibleDescription(/Step 2 of 3: License/);
+		await userEvent.click(screen.getByRole("button", { name: "Next" }));
+		await userEvent.click(screen.getByRole("button", { name: "Finish" }));
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+	},
+};
+
+export const FooterTextAndStackedActions: Story = {
+	args: {
+		footerText: "Publishing makes the layer visible to everyone.",
+		stackedActions: true,
+		primaryAction: { label: "Publish layer" },
+	},
+};
