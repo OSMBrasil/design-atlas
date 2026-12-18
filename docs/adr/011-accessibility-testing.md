@@ -3,6 +3,7 @@ status: proposed
 date: 2026-12-18
 decision-makers:
   - Gustavo Soares
+  - Vitor George
 ---
 
 # ADR-011: Accessibility testing
