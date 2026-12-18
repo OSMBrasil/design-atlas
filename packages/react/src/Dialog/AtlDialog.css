@@ -74,7 +74,6 @@
 	> .footer {
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-12);
 	}
 
 	> .footer > .actions {
@@ -87,15 +86,6 @@
 
 	> .footer > .actions > .back {
 		margin-inline-end: auto;
-	}
-
-	> .footer.stacked > .actions {
-		flex-direction: column-reverse;
-		align-items: stretch;
-	}
-
-	> .footer.stacked > .actions > .atl-button {
-		width: 100%;
 	}
 
 	/* Wraps the close button. */

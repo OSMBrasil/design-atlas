@@ -47,10 +47,6 @@ export interface AtlDialogProps
 	defaultAction?: AtlDialogAction;
 	/** Back button at the start of the footer. It never closes the dialog by itself. */
 	backAction?: AtlDialogAction;
-	/** Text above the footer actions, such as terms to read before confirming. */
-	footerText?: React.ReactNode;
-	/** Stacks the actions, main action on top. Narrow screens always stack. @default false */
-	stackedActions?: boolean;
 	/** Names of the steps of a multi-step dialog, shown as a counter and progress bars. */
 	steps?: string[];
 	/** Index of the current step, from 0. @default 0 */
@@ -97,8 +93,6 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			footer,
 			header,
 			backAction,
-			footerText,
-			stackedActions = false,
 			steps,
 			step = 0,
 			stepText = defaultStepText,
@@ -210,9 +204,8 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 							)}
 						</div>
 						{children && <div className="body body-md">{children}</div>}
-						{(hasActions || footerText) && (
-							<div className={stackedActions ? "footer stacked" : "footer"}>
-								{footerText && <div className="footer-text body-sm">{footerText}</div>}
+						{hasActions && (
+							<div className="footer">
 								{footer !== undefined ? (
 									<div className="actions">{footer}</div>
 								) : (
