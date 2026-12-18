@@ -53,9 +53,8 @@ Open actions:
 - Define the 0.2.0 scope from what the MVPs need ([#99](https://github.com/OSMBrasil/design-atlas/issues/99)).
 - Run Storybook accessibility checks in CI.
 - Finish the missing docs, including a CloseButton story and page.
-- Check the React components against Figma.
-- Bring Svelte back and state its maintenance policy in the README.
-- Count active contributors and ask them about the change.
-- Write an ADR for Web Components.
+- Check the React components against Figma ([#126](https://github.com/OSMBrasil/design-atlas/issues/126)).
+- Bring Svelte back to `develop` and state its maintenance policy in the README ([#127](https://github.com/OSMBrasil/design-atlas/issues/127)).
+- Write an ADR for Web Components ([#128](https://github.com/OSMBrasil/design-atlas/issues/128)).
 
 Related: [ADR-005](005-react.md), [ADR-006](006-storybook-per-framework.md), [ADR-007](007-internationalization.md), [ADR-010](010-use-of-llms.md). Original discussion: [#82](https://github.com/OSMBrasil/design-atlas/issues/82).
