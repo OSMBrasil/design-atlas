@@ -46,6 +46,8 @@ Risks:
 | Breaking changes for React users | Medium | Migration notes in releases |
 | Svelte and React differ | Medium | Document the React API and known gaps |
 
+Not yet accepted: who accepts this decision is open.
+
 Open actions:
 
 - Define the 0.2.0 scope from what the MVPs need ([#99](https://github.com/OSMBrasil/design-atlas/issues/99)).
