@@ -41,6 +41,8 @@ export { AtlCloseButton } from "./CloseButton";
 export type { AtlCloseButtonProps } from "./CloseButton";
 export { AtlDialog } from "./Dialog";
 export type { AtlDialogProps, AtlDialogAction } from "./Dialog";
+export { AtlWizardDialog } from "./WizardDialog";
+export type { AtlWizardDialogProps } from "./WizardDialog";
 export { AtlCheckbox, AtlCheckboxGroup, getNextTristate } from "./Checkbox";
 export type {
 	AtlCheckboxProps,
