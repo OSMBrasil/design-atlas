@@ -182,7 +182,17 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 							{(subtitle || description || steps?.length) && (
 								<Dialog.Description className="description body-md">
 									{subtitle && (
-										<span className={hideTitle ? "subtitle sr-only" : "subtitle"}>{subtitle}</span>
+										<span
+											className={[
+												"subtitle",
+												(description || stepped) && "spaced",
+												hideTitle && "sr-only",
+											]
+												.filter(Boolean)
+												.join(" ")}
+										>
+											{subtitle}
+										</span>
 									)}
 									{description}
 									{steps?.length ? (

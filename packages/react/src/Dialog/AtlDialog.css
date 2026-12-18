@@ -58,9 +58,17 @@
 		min-block-size: 0;
 	}
 
+	> .header:has(.subtitle) {
+		gap: var(--spacing-4);
+	}
+
 	> .header > .description > .subtitle:not(.sr-only) {
 		display: block;
 		color: var(--color-subtle);
+
+		&.spaced {
+			margin-block-end: var(--spacing-12);
+		}
 	}
 
 	> .footer {
