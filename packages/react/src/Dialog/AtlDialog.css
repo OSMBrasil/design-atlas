@@ -85,9 +85,14 @@
 		width: 100%;
 	}
 
-	/* Wraps the close button, centred on the title line. */
+	/* Wraps the close button. */
 	> .close {
 		position: absolute;
+		inset-block-start: var(--spacing-8);
+		inset-inline-end: var(--spacing-8);
+	}
+
+	&.lg > .close {
 		inset-block-start: calc(var(--dialog-top) - 7.5px);
 		inset-inline-end: calc(var(--dialog-end) - var(--spacing-8));
 	}
