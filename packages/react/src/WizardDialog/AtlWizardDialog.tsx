@@ -1,6 +1,8 @@
 import React, { forwardRef } from "react";
 import { AtlButton } from "../Button";
 import { AtlDialog, type AtlDialogProps } from "../Dialog";
+import { useAtlLocale } from "../LocaleProvider";
+import { AtlTooltip } from "../Tooltip";
 import "./AtlWizardDialog.css";
 
 /**
@@ -16,7 +18,7 @@ export interface AtlWizardDialogProps
 	onBack?: () => void;
 	/** Called by the main button on every step, including the last one. */
 	onNext: () => void;
-	/** Called by the cancel button. The dialog also reports it through `onOpenChange`. */
+	/** Called by the cancel and close buttons. The dialog also reports it through `onOpenChange`. */
 	onCancel?: () => void;
 	/** Disables the main button. */
 	nextDisabled?: boolean;
@@ -60,6 +62,8 @@ export const AtlWizardDialog = forwardRef<HTMLDivElement, AtlWizardDialogProps>(
 			cancelText = "Cancel",
 			stepText = defaultStepText,
 			footer,
+			useCloseButton = true,
+			closeText,
 			closeOnOverlayClick = false,
 			className = "",
 			children,
@@ -67,7 +71,13 @@ export const AtlWizardDialog = forwardRef<HTMLDivElement, AtlWizardDialogProps>(
 		},
 		ref,
 	) {
+		const { messages } = useAtlLocale();
 		const last = step >= steps.length - 1;
+		const closeLabel = closeText || messages.common.close;
+		const cancel = () => {
+			onCancel?.();
+			onOpenChange?.(false);
+		};
 
 		return (
 			<AtlDialog
@@ -76,6 +86,7 @@ export const AtlWizardDialog = forwardRef<HTMLDivElement, AtlWizardDialogProps>(
 				className={["atl-wizard-dialog", className].filter(Boolean).join(" ")}
 				onOpenChange={onOpenChange}
 				closeOnOverlayClick={closeOnOverlayClick}
+				useCloseButton={false}
 				description={
 					<>
 						{context && <>{context} · </>}
@@ -88,25 +99,36 @@ export const AtlWizardDialog = forwardRef<HTMLDivElement, AtlWizardDialogProps>(
 					</>
 				}
 				footer={
-					footer ?? (
+					<>
+						{footer ?? (
 						<>
 							{step > 0 && onBack && <AtlButton onClick={onBack}>{backText}</AtlButton>}
 							<span className="spacer" />
-							<AtlButton
-								kind="ghost"
-								tone="neutral"
-								onClick={() => {
-									onCancel?.();
-									onOpenChange?.(false);
-								}}
-							>
+							<AtlButton kind="ghost" tone="neutral" onClick={cancel}>
 								{cancelText}
 							</AtlButton>
-							<AtlButton disabled={nextDisabled} onClick={onNext}>
+							<AtlButton className="next" disabled={nextDisabled} onClick={onNext}>
 								{last ? finishText : nextText}
 							</AtlButton>
 						</>
-					)
+					)}
+						{useCloseButton && (
+							<AtlTooltip
+								className="close-wizard"
+								text={closeLabel}
+								direction="bottom"
+								enterDelayMs={300}
+							>
+								<AtlButton
+									kind="ghost"
+									tone="neutral"
+									icon="close"
+									aria-label={closeLabel}
+									onClick={cancel}
+								/>
+							</AtlTooltip>
+						)}
+					</>
 				}
 			>
 				{children}
