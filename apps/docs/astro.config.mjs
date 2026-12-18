@@ -30,12 +30,6 @@ export default defineConfig({
 						{ label: 'Designing with Atlas', slug: 'using-atlas/designing' },
 						{ label: 'Developing with Atlas', slug: 'using-atlas/developing' },
 						{ label: 'Guiding principles', slug: 'using-atlas/guiding-principles' },
-						{
-							label: 'Architecture decisions',
-							items: [
-								{ autogenerate: { directory: 'using-atlas/adrs' } },
-							],
-						},
 						{ label: 'Contact', slug: 'using-atlas/contact' },
 					],
 				},

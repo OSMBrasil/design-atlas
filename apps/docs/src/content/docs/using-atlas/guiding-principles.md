@@ -25,7 +25,7 @@ Building an interface with Atlas should be quick and pleasant, for beginners and
 
 ### In the open
 
-Planning, decisions and discussion happen in public on [GitHub](https://github.com/OSMBrasil/design-atlas). Important technical decisions are recorded as [architecture decisions](/using-atlas/adrs/).
+Planning, decisions and discussion happen in public on [GitHub](https://github.com/OSMBrasil/design-atlas). Important technical decisions are recorded as [architecture decisions](https://github.com/OSMBrasil/design-atlas/tree/develop/docs/adr).
 
 ### Enable rather than enforce
 

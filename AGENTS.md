@@ -40,7 +40,9 @@ Applies to issues, pull requests, ADRs and commit messages.
 - Lead with the point. Leave out background the reader already has.
 - Issues: the problem, the proposal, and when it is done. Aim for under 15 lines.
 - Pull requests: what changed and why, then how it was verified. Do not list every file.
-- ADRs: copy [docs/adr-template.md](docs/adr-template.md) to `apps/docs/src/content/docs/using-atlas/adrs/NN-slug.md` and list it in that folder's `index.md`. The decision comes first; one screen is enough.
+- ADRs: copy [docs/adr/templates/template.md](docs/adr/templates/template.md) (MADR) to `docs/adr/NNN-slug.md`. The decision comes first; one screen is enough.
+- The ADR file is the only source. Every new ADR or edit is a pull request, and a new ADR is merged once its status is `accepted`.
+- An issue can track the need for an ADR, but holds no draft text. The pull request closes it.
 - Add a checklist, risk list or options table only when someone has to act on it.
 - Plain English, short sentences, bullets over paragraphs.
 - Issues, pull requests and comments are in English too: Atlas serves the wider OSM community.
