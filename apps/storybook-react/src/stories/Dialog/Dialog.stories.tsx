@@ -177,14 +177,6 @@ export const MultiStep: Story = {
 	},
 };
 
-export const FooterTextAndStackedActions: Story = {
-	args: {
-		footerText: "Publishing makes the layer visible to everyone.",
-		stackedActions: true,
-		primaryAction: { label: "Publish layer" },
-	},
-};
-
 export const CustomHeaderAndFooter: Story = {
 	render: () => {
 		const [open, setOpen] = useState(false);
