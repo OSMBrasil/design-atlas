@@ -2,12 +2,13 @@
 	inline-size: min(720px, calc(100vw - 2 * var(--spacing-16)));
 	block-size: min(617px, calc(100vh - 3 * var(--spacing-16)));
 	gap: 0;
-	padding: var(--spacing-32);
+	--wizard-padding: var(--spacing-32);
+	padding: var(--wizard-padding);
 	color: var(--color-base);
 
 	> .header {
 		gap: var(--spacing-4);
-		padding: var(--spacing-12) var(--spacing-12) 22px;
+		padding: 0 var(--spacing-32) 22px var(--spacing-12);
 		border-block-end: var(--border-width-1) solid var(--border-color-subtle);
 	}
 
@@ -61,14 +62,15 @@
 
 	& .close-wizard {
 		position: absolute;
-		inset-block-start: var(--spacing-8);
-		inset-inline-end: var(--spacing-8);
+		/* Centres the button on the title line. */
+		inset-block-start: calc(var(--wizard-padding) - 7.5px);
+		inset-inline-end: calc(var(--wizard-padding) - var(--spacing-8));
 	}
 }
 
 @media (max-width: 720px) {
 	.atl-dialog.atl-wizard-dialog {
-		padding: var(--spacing-16);
+		--wizard-padding: var(--spacing-16);
 	}
 }
 
