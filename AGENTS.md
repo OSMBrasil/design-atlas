@@ -32,3 +32,25 @@ All documentation, comments, skills, and code must be written in English.
 - **Docs Site:** `apps/docs` is the Astro Starlight site (`@design-atlas/docs`), with live `@design-atlas/react` examples. Pages are in `apps/docs/src/content/docs`.
 - **Rounded Container & `outline` Styling:** For bordered containers that support `outline={false}`, apply `overflow: hidden` on the outer container and scope first/last-item `border-*-radius` rules strictly to the outlined state so hover/focus states never bleed outside rounded corners and borderless states never inherit rounded corners.
 - **Prioritize `@design-atlas/css` Utility Classes & Reset (`packages/css/src/utilities.css`, `reset.css`):** Always check and apply existing utility classes from `packages/css/src/utilities.css` before writing custom CSS rules in components — including typography presets (`.label`, `.body-sm`, `.body-md`, `.body-lg`, `.header-1`–`.header-6`, `.display-1`–`.display-3`), font weights (`.regular`, `.semibold`, `.bold`, `.light`), text/background/border utilities (`.color-*`, `.bgn-*`, `.border-color-*`, `.border-style-*`), and `.display-none`. Do not redeclare `font-family` or `box-sizing: border-box` per component (already handled globally by `body` and `packages/css/src/reset.css`), and keep component stylesheets focused only on layout, sizing, and interactive state overrides.
+
+## Writing
+
+Applies to issues, pull requests, ADRs and commit messages.
+
+- Lead with the point. Leave out background the reader already has.
+- Issues: the problem, the proposal, and when it is done. Aim for under 15 lines.
+- Pull requests: what changed and why, then how it was verified. Do not list every file.
+- ADRs: copy [docs/adr-template.md](docs/adr-template.md) to `apps/docs/src/content/docs/using-atlas/adrs/NN-slug.md` and list it in that folder's `index.md`. The decision comes first; one screen is enough.
+- Add a checklist, risk list or options table only when someone has to act on it.
+- Plain English, short sentences, bullets over paragraphs.
+- Issues, pull requests and comments are in English too: Atlas serves the wider OSM community.
+
+## Code comments
+
+Default is no comment. Names, types and tests carry the meaning.
+
+- Do not restate what the code does. Rename until the code says it.
+- No TODO or "temporary" notes. Fix it, or open an issue.
+- A decision that spans files goes in an ADR, not a comment.
+- Allowed, one line: an outside constraint the code cannot express (browser quirk, upstream bug), with a link when there is one.
+- Never commit commented-out code.

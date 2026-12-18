@@ -70,10 +70,10 @@ export interface AtlChipProps
 }
 
 const semanticUtilityClasses: Partial<Record<AtlChipKind, string>> = {
-	info: "bgn-info border-color-info color-info",
-	success: "bgn-success border-color-success color-success",
-	warning: "bgn-warning border-color-warning color-warning",
-	error: "bgn-error border-color-error color-error",
+	info: "border-color-info",
+	success: "border-color-success",
+	warning: "border-color-warning",
+	error: "border-color-error",
 };
 
 /**
@@ -166,6 +166,7 @@ export const AtlChip = forwardRef<HTMLElement, AtlChipProps>(function AtlChip(
 	return (
 		<span
 			ref={ref as React.Ref<HTMLSpanElement>}
+			aria-disabled={disabled || undefined}
 			{...(restProps as React.HTMLAttributes<HTMLSpanElement>)}
 			className={rootClass}
 			onClick={disabled ? undefined : onClick}

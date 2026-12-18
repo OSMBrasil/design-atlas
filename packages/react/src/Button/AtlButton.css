@@ -162,4 +162,64 @@
 			background-color: transparent;
 		}
 	}
+
+	@media (forced-colors: active) {
+		&.solid {
+			forced-color-adjust: none;
+			background-color: Highlight;
+			border-color: Highlight;
+			color: HighlightText;
+
+			&:hover,
+			&:active,
+			&[aria-pressed="true"] {
+				background-color: ButtonFace;
+				border-color: Highlight;
+				color: ButtonText;
+			}
+		}
+
+		&.outline {
+			forced-color-adjust: none;
+			background-color: ButtonFace;
+			border-color: ButtonText;
+			color: ButtonText;
+
+			&:hover,
+			&:active,
+			&.neutral:hover,
+			&.neutral:active {
+				background-color: Highlight;
+				border-color: Highlight;
+				color: HighlightText;
+			}
+		}
+
+		&.ghost {
+			forced-color-adjust: none;
+			background-color: Canvas;
+			border-color: transparent;
+			color: ButtonText;
+
+			&:hover,
+			&:active {
+				background-color: Canvas;
+				border-color: ButtonText;
+				color: ButtonText;
+			}
+		}
+
+		&:disabled,
+		&.disabled {
+			forced-color-adjust: none;
+			background-color: ButtonFace;
+			border-color: GrayText;
+			color: GrayText;
+
+			&.ghost {
+				background-color: Canvas;
+				border-color: transparent;
+			}
+		}
+	}
 }

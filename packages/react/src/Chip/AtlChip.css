@@ -48,27 +48,27 @@
 
 	/* Semantic kinds: declared here so they win over the base rule above. */
 	&.info {
-		background-color: var(--bgn-info);
+		background-color: transparent;
 		border-color: var(--border-color-info);
-		color: var(--color-info);
+		color: var(--border-color-info);
 	}
 
 	&.success {
-		background-color: var(--bgn-success);
+		background-color: transparent;
 		border-color: var(--border-color-success);
-		color: var(--color-success);
+		color: var(--border-color-success);
 	}
 
 	&.warning {
-		background-color: var(--bgn-warning);
+		background-color: transparent;
 		border-color: var(--border-color-warning);
-		color: var(--color-warning);
+		color: var(--border-color-warning);
 	}
 
 	&.error {
-		background-color: var(--bgn-error);
+		background-color: transparent;
 		border-color: var(--border-color-error);
-		color: var(--color-error);
+		color: var(--border-color-error);
 	}
 
 	&.disabled {

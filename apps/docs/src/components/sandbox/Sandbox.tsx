@@ -177,7 +177,7 @@ export function Sandbox({
   const section = (title: string, list: SandboxControl[]) =>
     list.length > 0 && (
       <>
-        <div className="cell section" role="rowheader">
+        <div className="cell section">
           {title}
         </div>
         {list.map((control) => (

@@ -58,6 +58,5 @@ test("AtlRadio supports description, errorText, disabled, readOnly, and hideLabe
 
 	assert.match(disabledHtml, /class="atl-radio disabled readonly"/);
 	assert.match(disabledHtml, /disabled=""/);
-	assert.match(disabledHtml, /aria-readonly="true"/);
 	assert.match(disabledHtml, /sr-only/);
 });

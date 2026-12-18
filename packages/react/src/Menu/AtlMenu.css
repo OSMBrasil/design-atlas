@@ -97,6 +97,39 @@
 		border-block-start: var(--border-width-1) solid var(--border-color-subtle);
 		margin: var(--spacing-4) 0;
 	}
+
+	@media (forced-colors: active) {
+
+		>.item,
+		>.radio-group>.item {
+
+			&:hover:not(.disabled):not([data-disabled]),
+			&[data-highlighted]:not(.disabled):not([data-disabled]) {
+				forced-color-adjust: none;
+				background-color: Highlight;
+				color: HighlightText;
+
+				>.shortcut,
+				>.check,
+				>.icon,
+				>.chevron {
+					color: HighlightText;
+				}
+
+				>.badge,
+				>.badge .atl-badge {
+					background-color: Highlight;
+					border-color: HighlightText;
+					color: HighlightText;
+				}
+			}
+
+			&.disabled,
+			&[data-disabled] {
+				color: GrayText;
+			}
+		}
+	}
 }
 
 /* AtlMenuButton: the trigger and the main action are AtlButton instances

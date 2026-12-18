@@ -43,6 +43,7 @@ export const WithIcons: Story = {
 
 export const ClearableWithCounter: Story = {
 	args: {
+		"aria-label": "Project name",
 		defaultValue: "Design Atlas",
 		clearable: true,
 		maxCount: 24,

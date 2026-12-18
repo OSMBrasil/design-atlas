@@ -4,9 +4,7 @@ title: "Architecture Decision Records"
 
 An architecture decision record (ADR) documents an important software design decision by explaining the context and consequences of the decision.
 
-The ADRs in this repo follow [this template](https://github.com/OSMBrasil/design-atlas/blob/develop/docs/adr-template.md).
-
-For convenience a [template file](https://github.com/OSMBrasil/design-atlas/blob/develop/docs/adr-template.md) is provided in this folder. When writing a new ADR copy the template and start from there.
+New ADRs follow [this template](https://github.com/OSMBrasil/design-atlas/blob/develop/docs/adr-template.md): copy it to `apps/docs/src/content/docs/using-atlas/adrs/NN-slug.md` and add it to the list below. ADRs 1 to 10 predate the template and keep their original layout.
 
 To read more about ADRs, visit https://adr.github.io/
 
