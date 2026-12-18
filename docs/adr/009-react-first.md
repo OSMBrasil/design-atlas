@@ -1,6 +1,6 @@
 ---
-status: proposed
-date: 2026-12-15
+status: accepted
+date: 2026-12-18
 decision-makers:
   - Gustavo Soares
   - Vitor George
@@ -10,7 +10,7 @@ decision-makers:
 
 ## Decision Outcome
 
-Proposed: Atlas moves to React-first, with Radix primitives for complex interaction and Atlas CSS and tokens for styling. Simple components stay plain React.
+Atlas moves to React-first, with Radix primitives for complex interaction and Atlas CSS and tokens for styling. Simple components stay plain React.
 
 - New components and fixes land in React first, and React defines the component API.
 - Svelte is paused on the `svelte-components` branch and comes back later.
@@ -30,7 +30,7 @@ Atlas needs a component library that its own projects can ship with. Two MVPs pl
 ## Considered Options
 
 - Return to Svelte-first: low effort; does not serve the MVPs.
-- React-first with Radix (proposed): medium effort; builds on existing code.
+- React-first with Radix (chosen): medium effort; builds on existing code.
 - React and Svelte in parallel: high effort; splits capacity and APIs drift.
 - Web Components first: high effort and late; redoes React work.
 
@@ -45,8 +45,6 @@ Risks:
 | Regressions or accessibility gaps | High | Tests and accessibility checks in CI |
 | Breaking changes for React users | Medium | Migration notes in releases |
 | Svelte and React differ | Medium | Document the React API and known gaps |
-
-Not yet accepted: Gustavo Soares and Vitor George decide.
 
 Open actions:
 

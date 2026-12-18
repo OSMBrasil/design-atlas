@@ -11,7 +11,7 @@ decision-makers:
 
 Svelte is the project's primary frontend framework.
 
-[ADR-009](009-react-first.md) proposes making React the main framework. The current library is `@design-atlas/react`; the Svelte library is on the `svelte-components` branch.
+[ADR-009](009-react-first.md) made React the main framework. The current library is `@design-atlas/react`; the Svelte library is on the `svelte-components` branch.
 
 ### Consequences
 
