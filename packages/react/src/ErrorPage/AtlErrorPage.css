@@ -1,0 +1,39 @@
+/* Error pages (Figma: Error pages, nodes 4006:529, 4006:494, 4006:415, 4006:453 and 4005:124). */
+.atl-error-page {
+  display: flex;
+  align-items: center;
+  min-height: 100%;
+  padding-inline-start: var(--screen-margin);
+  background-color: var(--bgn-surface);
+
+  > .content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* At least 364px; grows to keep a long title on one line, as in Figma. */
+    width: max-content;
+    min-width: min(22.75rem, 100%);
+    max-width: 100%;
+    color: var(--color-base);
+
+    > .title {
+      margin: 0;
+      font-size: var(--font-size-24);
+      font-weight: var(--font-weight-bold);
+      line-height: var(--line-height-header);
+      color: var(--color-emphasized);
+    }
+
+    > p {
+      margin: 0;
+    }
+
+    > .code {
+      text-decoration: var(--text-decoration-underline);
+    }
+
+    > .action {
+      margin-top: var(--spacing-16);
+    }
+  }
+}

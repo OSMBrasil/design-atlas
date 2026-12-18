@@ -168,6 +168,8 @@ export type {
 	AtlNavigationMenuContentProps,
 	NavigationMenuContentAlign,
 } from "./NavigationMenu";
+export { AtlErrorPage } from "./ErrorPage";
+export type { AtlErrorPageProps, AtlErrorPageStatus } from "./ErrorPage";
 export { AtlMessage } from "./Message";
 export type {
 	AtlMessageProps,
