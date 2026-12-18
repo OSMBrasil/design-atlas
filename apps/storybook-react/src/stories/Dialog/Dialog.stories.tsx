@@ -194,8 +194,17 @@ export const CustomHeaderAndFooter: Story = {
 					title="My custom dialog"
 					useCloseButton={false}
 					header={
-						<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-							<span className="header-5 bold" aria-hidden="true">My custom dialog</span>
+						<div
+							style={{
+								display: "flex",
+								justifyContent: "space-between",
+								alignItems: "flex-start",
+								minBlockSize: 200,
+								padding: "var(--spacing-24) var(--spacing-16) 0 var(--spacing-32)",
+								background: "color-mix(in srgb, var(--bgn-accent) 18%, var(--bgn-surface))",
+							}}
+						>
+							<span className="header-5 bold" aria-hidden="true" style={{ lineHeight: "40px" }}>My custom dialog</span>
 							<AtlButton kind="ghost" tone="neutral" onClick={() => setOpen(false)}>Close</AtlButton>
 						</div>
 					}

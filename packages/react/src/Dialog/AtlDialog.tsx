@@ -127,6 +127,7 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			(size ?? (stepped ? "lg" : "md")) === "lg" && "lg",
 			(fixedHeight ?? stepped) && "fixed-height",
 			stepped && "stepped",
+			header && "framed",
 			className,
 		]
 			.filter(Boolean)
