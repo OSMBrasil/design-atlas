@@ -1,9 +1,12 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, screen, waitFor } from "storybook/test";
+import { expect, fireEvent, screen, waitFor } from "storybook/test";
 import { AtlDialog } from "@atlas/Dialog";
 import { AtlButton } from "@atlas/Button";
 import { AtlCheckbox } from "@atlas/Checkbox";
+import { AtlField } from "@atlas/Field";
+import { AtlTextInput } from "@atlas/TextInput";
+import { AtlTextArea } from "@atlas/TextArea";
 
 const meta = {
 	title: "Components/Dialog",
@@ -227,5 +230,43 @@ export const WithSubtitle: Story = {
 		await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
 		const dialog = await screen.findByRole("dialog", { name: "Dialog title" });
 		await expect(dialog).toHaveAccessibleDescription(/^Map layer settings/);
+	},
+};
+
+export const WithFormInputs: Story = {
+	render: () => {
+		const [open, setOpen] = useState(false);
+		const [name, setName] = useState("");
+		return (
+			<>
+				<AtlButton onClick={() => { setName(""); setOpen(true); }}>Edit layer</AtlButton>
+				<AtlDialog
+					open={open}
+					onOpenChange={setOpen}
+					title="Edit layer"
+					subtitle="Shown to everyone who opens the map"
+					defaultAction={{ label: "Cancel" }}
+					primaryAction={{ label: "Save", disabled: !name.trim() }}
+				>
+					<div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-16)", padding: "var(--spacing-4)" }}>
+						<AtlField label="Name" required>
+							<AtlTextInput value={name} onChange={(event) => setName(event.target.value)} />
+						</AtlField>
+						<AtlField label="Description" optional>
+							<AtlTextArea rows={3} />
+						</AtlField>
+					</div>
+				</AtlDialog>
+			</>
+		);
+	},
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "Edit layer" }));
+		await screen.findByRole("dialog", { name: "Edit layer" });
+		await expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+		// The dialog focuses the field before userEvent can track it.
+		await fireEvent.change(screen.getByRole("textbox", { name: /Name/ }), { target: { value: "Bus stops" } });
+		await userEvent.click(screen.getByRole("button", { name: "Save" }));
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 	},
 };

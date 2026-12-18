@@ -33,6 +33,12 @@ Set `tone: "danger"` on `primaryAction` when the action deletes or cannot be und
 
 <Canvas of={DialogStories.WithSubtitle} />
 
+### Form inputs
+
+Put form controls in the body, each inside an `AtlField`. Disable `primaryAction` until the required fields are filled. For long forms, use steps or a separate page.
+
+<Canvas of={DialogStories.WithFormInputs} />
+
 ### Controlled
 
 Pass `open` and `onOpenChange` to control the dialog from state.
