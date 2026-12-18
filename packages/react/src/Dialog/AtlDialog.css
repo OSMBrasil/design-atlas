@@ -16,10 +16,10 @@
 	gap: var(--spacing-24);
 	inline-size: min(480px, calc(100vw - 2 * var(--spacing-16)));
 	max-block-size: calc(100vh - 2 * var(--spacing-16));
-	--dialog-start: var(--spacing-16);
-	--dialog-end: var(--spacing-16);
-	--dialog-top: var(--spacing-16);
-	--dialog-bottom: var(--spacing-16);
+	--dialog-start: var(--spacing-32);
+	--dialog-end: var(--spacing-32);
+	--dialog-top: var(--spacing-24);
+	--dialog-bottom: var(--spacing-24);
 	padding-block: var(--dialog-top) var(--dialog-bottom);
 	padding-inline: var(--dialog-start) var(--dialog-end);
 	color: var(--color-base);
@@ -93,10 +93,6 @@
 	}
 
 	&.lg {
-		--dialog-start: var(--spacing-32);
-		--dialog-end: var(--spacing-32);
-		--dialog-top: var(--spacing-24);
-		--dialog-bottom: var(--spacing-24);
 		inline-size: min(720px, calc(100vw - 2 * var(--spacing-16)));
 	}
 
@@ -174,8 +170,7 @@
 }
 
 @media (max-width: 720px) {
-	.atl-dialog,
-	.atl-dialog.lg {
+	.atl-dialog {
 		--dialog-start: var(--spacing-16);
 		--dialog-end: var(--spacing-16);
 	}
