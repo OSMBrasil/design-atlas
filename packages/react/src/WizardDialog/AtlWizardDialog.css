@@ -1,5 +1,5 @@
 .atl-dialog.atl-wizard-dialog {
-	inline-size: min(872px, calc(100vw - 2 * var(--spacing-16)));
+	inline-size: min(720px, calc(100vw - 2 * var(--spacing-16)));
 	block-size: min(617px, calc(100vh - 3 * var(--spacing-16)));
 	gap: 0;
 	padding: var(--spacing-32);
