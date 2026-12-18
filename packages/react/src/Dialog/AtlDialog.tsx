@@ -59,7 +59,9 @@ export interface AtlDialogProps
 	size?: "md" | "lg";
 	/** Keeps the same height whatever the content. @default true with `steps` */
 	fixedHeight?: boolean;
-	/** Custom footer content; replaces the action buttons. */
+	/** Custom header content. `title` stays as the accessible name. */
+	header?: React.ReactNode;
+	/** Custom content of the actions row; replaces the action buttons. */
 	footer?: React.ReactNode;
 	/** Shows the close button in the top end corner. @default true */
 	useCloseButton?: boolean;
@@ -90,6 +92,7 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			primaryAction,
 			defaultAction,
 			footer,
+			header,
 			backAction,
 			footerText,
 			stackedActions = false,
@@ -164,14 +167,15 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 							if (!closeOnOverlayClick) event.preventDefault();
 						}}
 					>
-						<div className="header">
+						<div className={header ? "header custom" : "header"}>
 							<Dialog.Title
-								className={["title header-5 bold", hideTitle && "sr-only"]
+								className={["title header-5 bold", (hideTitle || header) && "sr-only"]
 									.filter(Boolean)
 									.join(" ")}
 							>
 								{title}
 							</Dialog.Title>
+							{header}
 							{(description || steps?.length) && (
 								<Dialog.Description className="description body-md">
 									{description}
@@ -194,7 +198,7 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 							<div className={stackedActions ? "footer stacked" : "footer"}>
 								{footerText && <div className="footer-text body-sm">{footerText}</div>}
 								{footer !== undefined ? (
-									footer
+									<div className="actions">{footer}</div>
 								) : (
 									<div className="actions">
 										{backAction && (

@@ -48,6 +48,10 @@
 	}
 
 	> .header > .description,
+	> .header.custom {
+		padding-inline-end: 0;
+	}
+
 	> .body {
 		margin: 0;
 		color: var(--color-base);

@@ -45,6 +45,12 @@ Pass `steps` and `step` for a task split in steps: the header shows a counter an
 
 <Canvas of={DialogStories.FooterTextAndStackedActions} />
 
+### Custom header and footer
+
+`header` replaces the visible header; `title` stays as the accessible name, so hide any copy of it from screen readers. `footer` fills the row where the buttons are.
+
+<Canvas of={DialogStories.CustomHeaderAndFooter} />
+
 ## Technical implementation
 
 ### Events
@@ -65,7 +71,8 @@ Pass `steps` and `step` for a task split in steps: the header shows a counter an
 | `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled. |
 | `primaryAction` | `AtlDialogAction` | — | Main action, solid button. Closes the dialog. |
 | `defaultAction` | `AtlDialogAction` | — | Secondary action, ghost button. Closes the dialog. |
-| `footer` | `ReactNode` | — | Custom footer, replaces the actions. |
+| `header` | `ReactNode` | — | Custom header. |
+| `footer` | `ReactNode` | — | Custom actions row, replaces the buttons. |
 | `backAction` | `AtlDialogAction` | — | Back button at the start. Does not close. |
 | `footerText` | `ReactNode` | — | Text above the actions. |
 | `stackedActions` | `boolean` | `false` | Actions in a column. |

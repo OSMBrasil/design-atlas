@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
 import { AtlDialog } from "@atlas/Dialog";
 import { AtlButton } from "@atlas/Button";
+import { AtlCheckbox } from "@atlas/Checkbox";
 
 const meta = {
 	title: "Components/Dialog",
@@ -22,6 +23,7 @@ const meta = {
 	argTypes: {
 		trigger: { control: false },
 		footer: { control: false },
+		header: { control: false },
 	},
 } satisfies Meta<typeof AtlDialog>;
 
@@ -177,5 +179,44 @@ export const FooterTextAndStackedActions: Story = {
 		footerText: "Publishing makes the layer visible to everyone.",
 		stackedActions: true,
 		primaryAction: { label: "Publish layer" },
+	},
+};
+
+export const CustomHeaderAndFooter: Story = {
+	render: () => {
+		const [open, setOpen] = useState(false);
+		return (
+			<>
+				<AtlButton onClick={() => setOpen(true)}>Open custom dialog</AtlButton>
+				<AtlDialog
+					open={open}
+					onOpenChange={setOpen}
+					title="My custom dialog"
+					useCloseButton={false}
+					header={
+						<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+							<span className="header-5 bold" aria-hidden="true">My custom dialog</span>
+							<AtlButton kind="ghost" tone="neutral" onClick={() => setOpen(false)}>Close</AtlButton>
+						</div>
+					}
+					footer={
+						<>
+							<span style={{ marginInlineEnd: "auto" }}>
+								<AtlCheckbox label="Don't show again" />
+							</span>
+							<AtlButton icon="arrow_forward" aria-label="Next" onClick={() => setOpen(false)} />
+						</>
+					}
+				>
+					<p style={{ margin: 0 }}>The header and the actions row hold custom content.</p>
+				</AtlDialog>
+			</>
+		);
+	},
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "Open custom dialog" }));
+		await screen.findByRole("dialog", { name: "My custom dialog" });
+		await userEvent.click(screen.getByRole("button", { name: "Close" }));
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 	},
 };
