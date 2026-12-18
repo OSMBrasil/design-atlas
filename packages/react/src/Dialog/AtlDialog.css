@@ -58,6 +58,11 @@
 		min-block-size: 0;
 	}
 
+	> .header > .description > .subtitle:not(.sr-only) {
+		display: block;
+		color: var(--color-subtle);
+	}
+
 	> .footer {
 		display: flex;
 		flex-direction: column;

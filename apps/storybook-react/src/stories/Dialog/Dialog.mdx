@@ -27,6 +27,12 @@ Set `tone: "danger"` on `primaryAction` when the action deletes or cannot be und
 
 <Canvas of={DialogStories.WithBodyContent} />
 
+### Subtitle
+
+`subtitle` is a secondary line right under the title, above `description`.
+
+<Canvas of={DialogStories.WithSubtitle} />
+
 ### Controlled
 
 Pass `open` and `onOpenChange` to control the dialog from state.
@@ -65,6 +71,7 @@ Pass `steps` and `step` for a task split in steps: the header shows a counter an
 | --- | --- | --- | --- |
 | `title` | `ReactNode` | — | Title and accessible name. |
 | `hideTitle` | `boolean` | `false` | Hides the title visually only. |
+| `subtitle` | `ReactNode` | — | Secondary line under the title. |
 | `description` | `ReactNode` | — | Text under the title, the accessible description. |
 | `trigger` | `ReactElement` | — | Element that opens the dialog. |
 | `open` | `boolean` | — | Controlled open state. |

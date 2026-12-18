@@ -220,3 +220,12 @@ export const CustomHeaderAndFooter: Story = {
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 	},
 };
+
+export const WithSubtitle: Story = {
+	args: { subtitle: "Map layer settings" },
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+		const dialog = await screen.findByRole("dialog", { name: "Dialog title" });
+		await expect(dialog).toHaveAccessibleDescription(/^Map layer settings/);
+	},
+};
