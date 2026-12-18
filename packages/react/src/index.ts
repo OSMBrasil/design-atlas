@@ -48,8 +48,6 @@ export type {
 } from "./Checkbox";
 export { AtlAccordion, AtlAccordionItem } from "./Accordion";
 export type { AtlAccordionProps, AtlAccordionItemProps } from "./Accordion";
-export { CheckboxNative } from "./CheckboxNative";
-export type { CheckboxNativeProps } from "./CheckboxNative";
 export { AtlField, AtlFieldContext, useAtlField } from "./Field";
 export type {
 	AtlFieldProps,
