@@ -3,6 +3,7 @@ status: accepted
 date: 2025-05-31
 decision-makers:
   - Gustavo Soares
+  - Vitor George
 ---
 
 # ADR-003: Class-first CSS

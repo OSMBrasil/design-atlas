@@ -41,7 +41,7 @@ Applies to issues, pull requests, ADRs and commit messages.
 - Issues: the problem, the proposal, and when it is done. Aim for under 15 lines.
 - Pull requests: what changed and why, then how it was verified. Do not list every file.
 - ADRs: copy [docs/adr/templates/template.md](docs/adr/templates/template.md) (MADR, with the decision first) to `docs/adr/NNN-slug.md`. One screen is enough.
-- The ADR file is the only source. Every new ADR or edit is a pull request, and a new ADR is merged once its status is `accepted`.
+- The ADR file is the only source. Every new ADR or edit is a pull request, and a new ADR is merged once its status is `accepted`. ADRs moved from the docs site keep their status.
 - An issue can track the need for an ADR, but holds no draft text. The pull request closes it.
 - Add a checklist, risk list or options table only when someone has to act on it.
 - Plain English, short sentences, bullets over paragraphs.

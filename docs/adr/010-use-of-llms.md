@@ -1,8 +1,9 @@
 ---
 status: accepted
-date: 2026-12-03
+date: 2026-12-15
 decision-makers:
   - Gustavo Soares
+  - Vitor George
 ---
 
 # ADR-010: Use of LLMs in Atlas

@@ -3,6 +3,7 @@ status: superseded by ADR-006
 date: 2025-06-14
 decision-makers:
   - Gustavo Soares
+  - Vitor George
 ---
 
 # ADR-004: Demo tool

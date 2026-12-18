@@ -1,6 +1,6 @@
 ---
 status: proposed
-date: 2026-12-03
+date: 2026-12-15
 decision-makers:
   - Gustavo Soares
   - Vitor George
@@ -46,7 +46,7 @@ Risks:
 | Breaking changes for React users | Medium | Migration notes in releases |
 | Svelte and React differ | Medium | Document the React API and known gaps |
 
-Not yet accepted: who accepts this decision is open.
+Not yet accepted: Gustavo Soares and Vitor George decide.
 
 Open actions:
 
