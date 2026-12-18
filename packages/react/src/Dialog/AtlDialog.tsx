@@ -37,6 +37,8 @@ export interface AtlDialogProps
 	title: React.ReactNode;
 	/** Hides the title visually; it stays the accessible name. @default false */
 	hideTitle?: boolean;
+	/** Secondary line right under the title, part of the accessible description. Hidden with `hideTitle`. */
+	subtitle?: React.ReactNode;
 	/** Short text under the title, linked as the accessible description. */
 	description?: React.ReactNode;
 	/** Main action, shown as a solid button at the end of the footer. */
@@ -88,6 +90,7 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			trigger,
 			title,
 			hideTitle = false,
+			subtitle,
 			description,
 			primaryAction,
 			defaultAction,
@@ -162,7 +165,7 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 						className={classes}
 						// Without a description, pass the key explicitly (even as
 						// undefined) so Radix does not warn about a missing one.
-						{...(description || stepped ? {} : { "aria-describedby": restProps["aria-describedby"] })}
+						{...(subtitle || description || stepped ? {} : { "aria-describedby": restProps["aria-describedby"] })}
 						onPointerDownOutside={(event) => {
 							if (!closeOnOverlayClick) event.preventDefault();
 						}}
@@ -176,8 +179,11 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 								{title}
 							</Dialog.Title>
 							{header}
-							{(description || steps?.length) && (
+							{(subtitle || description || steps?.length) && (
 								<Dialog.Description className="description body-md">
+									{subtitle && (
+										<span className={hideTitle ? "subtitle sr-only" : "subtitle"}>{subtitle}</span>
+									)}
 									{description}
 									{steps?.length ? (
 										<>
