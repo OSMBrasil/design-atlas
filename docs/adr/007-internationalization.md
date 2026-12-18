@@ -3,7 +3,6 @@ status: proposed
 date: 2026-12-03
 decision-makers:
   - Gustavo Soares
-  - Vitor George
 ---
 
 # ADR-007: Internationalization and translation

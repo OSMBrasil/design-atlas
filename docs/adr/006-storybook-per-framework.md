@@ -3,7 +3,6 @@ status: accepted
 date: 2026-12-15
 decision-makers:
   - Gustavo Soares
-  - Vitor George
 ---
 
 # ADR-006: Storybook per framework
