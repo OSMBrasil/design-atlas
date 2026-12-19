@@ -107,7 +107,7 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 			onAccountSelect,
 			tooltip,
 			triggerLabel,
-			size = "md",
+			size = "sm",
 			children,
 			actions,
 			links,

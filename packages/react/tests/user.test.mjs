@@ -11,7 +11,7 @@ test("AtlUser renders avatar, name and caption", () => {
 		h(AtlUser, { name: "Rick Astley", caption: "@rick_astley" }),
 	);
 	assert.match(html, /class="atl-user md"/);
-	assert.match(html, /class="atl-avatar md"/);
+	assert.match(html, /class="atl-avatar sm"/);
 	assert.match(html, /class="name">Rick Astley</);
 	assert.match(html, /class="caption">@rick_astley</);
 });

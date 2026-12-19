@@ -49,7 +49,7 @@ function flattenChildren(children: React.ReactNode): AvatarElement[] {
 export const AtlAvatarGroup = forwardRef<HTMLDivElement, AtlAvatarGroupProps>(
 	function AtlAvatarGroup(
 		{
-			size = "md",
+			size = "sm",
 			max,
 			overflowLabel = (count) => `${count} more`,
 			className = "",

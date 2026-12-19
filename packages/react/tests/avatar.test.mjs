@@ -27,7 +27,7 @@ test("AtlAvatar renders custom fallback content", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlAvatar, { fallback: "?" }),
 	);
-	assert.match(html, /class="atl-avatar md"/);
+	assert.match(html, /class="atl-avatar sm"/);
 	assert.match(html, />\?</);
 });
 
@@ -35,7 +35,7 @@ test("AtlAvatar shows a person icon without name or fallback", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlAvatar, { "aria-label": "Guest" }),
 	);
-	assert.match(html, /class="atl-avatar md"/);
+	assert.match(html, /class="atl-avatar sm"/);
 	assert.match(html, /<svg[^>]*class="[^"]*person/);
 });
 

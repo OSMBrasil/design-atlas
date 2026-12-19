@@ -4,6 +4,8 @@ import "./AtlUser.css";
 
 export type AtlUserSize = "sm" | "md" | "lg";
 
+const AVATAR_SIZE = { sm: "xs", md: "sm", lg: "lg" } as const;
+
 /**
  * One count shown under the name on `lg` users (e.g. 42 Edits).
  */
@@ -56,7 +58,7 @@ export const AtlUser = forwardRef<HTMLSpanElement, AtlUserProps>(
 				className={["atl-user", size, className].filter(Boolean).join(" ")}
 			>
 				{/* The name is read from the text next to it, so the avatar is decorative. */}
-				<AtlAvatar src={src} name={name} size={size === "lg" ? "xl" : size} aria-hidden="true" />
+				<AtlAvatar src={src} name={name} size={AVATAR_SIZE[size]} aria-hidden="true" />
 				<span className="text">
 					<span className="name">{name}</span>
 					{caption && size !== "sm" && (
