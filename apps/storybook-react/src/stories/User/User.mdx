@@ -7,7 +7,7 @@ import * as UserStories from "./User.stories";
 
 ## Overview
 
-The User (`AtlUser`) shows a person: their avatar, name and, at larger sizes, a caption and counts. The User Menu (`AtlUserMenu`) is the button that opens the account switcher, built on the Radix UI DropdownMenu. Both are in alpha.
+The User (`AtlUser`) shows a person: their avatar, name and, at larger sizes, a caption and counts. The User Menu (`AtlUserMenu`) is the button that opens the account switcher, built on the Radix UI DropdownMenu. Both are in beta.
 
 <Canvas of={UserStories.BasicUsage} />
 
@@ -120,8 +120,9 @@ Add menu items as `children`, account actions in `actions` and small links in `l
 | Rendering of sizes, stats, chip, link, icon and menu trigger | Automated | Tested | `packages/react/tests/user.test.mjs`, 2026-12-18 |
 | Chip menu opens and the arrow turns | Manual | Tested | 2026-12-18, Storybook in the browser pane, dark theme |
 | Storybook accessibility addon (axe) | Automated | Not tested | |
-| Keyboard navigation | Manual | Not tested | |
+| Keyboard navigation | Manual | Tested | 2026-12-18, by the maintainer |
 | Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
 | Windows High Contrast (`forced-colors`) | Manual | Not tested | |
 | Zoom at 200% | Manual | Not tested | |
-| Light theme and right-to-left | Manual | Not tested | |
+| Left-to-right and right-to-left | Manual | Tested | 2026-12-18, by the maintainer |
+| Light theme | Manual | Not tested | |
