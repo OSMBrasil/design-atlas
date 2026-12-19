@@ -17,14 +17,27 @@
 	font-size: var(--font-size-16);
 	font-weight: var(--font-weight-semibold);
 
-	&.sm {
+	&.xs {
 		width: var(--dimension-20);
 		height: var(--dimension-20);
 		font-size: 10px;
 		font-weight: var(--font-weight-bold);
 	}
 
+	&.sm {
+		width: var(--size-24);
+		height: var(--size-24);
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-bold);
+	}
+
 	&.lg {
+		width: var(--size-40);
+		height: var(--size-40);
+		font-size: var(--font-size-20);
+	}
+
+	&.xl {
 		width: var(--size-64);
 		height: var(--size-64);
 		border-width: var(--border-width-2);

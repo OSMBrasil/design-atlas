@@ -14,7 +14,7 @@ const meta = {
 		size: "md",
 	},
 	argTypes: {
-		size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+		size: { control: "inline-radio", options: ["xs", "sm", "md", "lg", "xl"] },
 	},
 } satisfies Meta<typeof AtlAvatar>;
 
@@ -35,16 +35,22 @@ export const Fallback: Story = {
 
 export const Sizes: Story = {
 	render: () => (
-		<div style={{ display: "grid", gridTemplateColumns: "repeat(3, max-content)", alignItems: "center", gap: "24px" }}>
+		<div style={{ display: "grid", gridTemplateColumns: "repeat(5, max-content)", alignItems: "center", gap: "24px" }}>
+			<AtlAvatar size="xl" aria-label="Guest" />
 			<AtlAvatar size="lg" aria-label="Guest" />
 			<AtlAvatar size="md" aria-label="Guest" />
 			<AtlAvatar size="sm" aria-label="Guest" />
+			<AtlAvatar size="xs" aria-label="Guest" />
+			<AtlAvatar size="xl" name="Gustavo Soares" />
 			<AtlAvatar size="lg" name="Gustavo Soares" />
 			<AtlAvatar size="md" name="Gustavo Soares" />
 			<AtlAvatar size="sm" name="Gustavo Soares" />
+			<AtlAvatar size="xs" name="Gustavo Soares" />
+			<AtlAvatar size="xl" name="Rick Astley" src={avatarExample} />
 			<AtlAvatar size="lg" name="Rick Astley" src={avatarExample} />
 			<AtlAvatar size="md" name="Rick Astley" src={avatarExample} />
 			<AtlAvatar size="sm" name="Rick Astley" src={avatarExample} />
+			<AtlAvatar size="xs" name="Rick Astley" src={avatarExample} />
 		</div>
 	),
 };
@@ -72,9 +78,11 @@ const people = (
 export const Group: Story = {
 	render: () => (
 		<div style={{ display: "grid", gap: "32px", justifyItems: "start" }}>
+			<AtlAvatarGroup size="xl" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
 			<AtlAvatarGroup size="lg" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
 			<AtlAvatarGroup size="md" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
 			<AtlAvatarGroup size="sm" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
+			<AtlAvatarGroup size="xs" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
 		</div>
 	),
 };

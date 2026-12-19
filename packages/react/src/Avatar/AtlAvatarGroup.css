@@ -3,7 +3,11 @@
 	display: inline-flex;
 	align-items: center;
 
-	/* Each avatar overlaps the next (8 / 12 / 24px). */
+	/* Each avatar overlaps the next (4 / 8 / 12 / 16 / 24px). */
+	&.xs > .atl-avatar:not(:last-child) {
+		margin-inline-end: calc(var(--dimension-4) * -1);
+	}
+
 	&.sm > .atl-avatar:not(:last-child) {
 		margin-inline-end: calc(var(--dimension-8) * -1);
 	}
@@ -13,6 +17,10 @@
 	}
 
 	&.lg > .atl-avatar:not(:last-child) {
+		margin-inline-end: calc(var(--dimension-16) * -1);
+	}
+
+	&.xl > .atl-avatar:not(:last-child) {
 		margin-inline-end: calc(var(--dimension-24) * -1);
 	}
 }

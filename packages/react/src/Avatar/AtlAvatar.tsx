@@ -3,7 +3,7 @@ import { Avatar } from "radix-ui";
 import { AtlIcon } from "../Icon";
 import "./AtlAvatar.css";
 
-export type AtlAvatarSize = "sm" | "md" | "lg";
+export type AtlAvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 /**
  * Props for AtlAvatar.
@@ -24,7 +24,7 @@ export interface AtlAvatarProps
 	 */
 	fallback?: React.ReactNode;
 	/**
-	 * Avatar size: `"sm"` (20px), `"md"` (32px) or `"lg"` (64px).
+	 * Avatar size: `"xs"` (20px), `"sm"` (24px), `"md"` (32px), `"lg"` (40px) or `"xl"` (64px).
 	 * @default "md"
 	 */
 	size?: AtlAvatarSize;

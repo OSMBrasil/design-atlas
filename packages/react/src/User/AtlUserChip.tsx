@@ -27,7 +27,7 @@ export const AtlUserChip = forwardRef<HTMLAnchorElement, AtlUserChipProps>(
 				href={href}
 				className={["atl-user-chip", className].filter(Boolean).join(" ")}
 			>
-				<AtlAvatar src={src} name={name} size="sm" aria-hidden="true" />
+				<AtlAvatar src={src} name={name} size="xs" aria-hidden="true" />
 				<span className="name">{name}</span>
 			</Tag>
 		);

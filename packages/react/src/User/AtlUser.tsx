@@ -1,6 +1,8 @@
 import React, { forwardRef } from "react";
-import { AtlAvatar, type AtlAvatarSize } from "../Avatar/AtlAvatar";
+import { AtlAvatar } from "../Avatar/AtlAvatar";
 import "./AtlUser.css";
+
+export type AtlUserSize = "sm" | "md" | "lg";
 
 /**
  * One count shown under the name on `lg` users (e.g. 42 Edits).
@@ -32,7 +34,7 @@ export interface AtlUserProps extends React.HTMLAttributes<HTMLSpanElement> {
 	 * and caption) or `lg` (24px name, caption and `stats`).
 	 * @default "md"
 	 */
-	size?: AtlAvatarSize;
+	size?: AtlUserSize;
 	/**
 	 * Counts shown under the caption at `lg` (e.g. edits, followers).
 	 */
@@ -54,7 +56,7 @@ export const AtlUser = forwardRef<HTMLSpanElement, AtlUserProps>(
 				className={["atl-user", size, className].filter(Boolean).join(" ")}
 			>
 				{/* The name is read from the text next to it, so the avatar is decorative. */}
-				<AtlAvatar src={src} name={name} size={size} aria-hidden="true" />
+				<AtlAvatar src={src} name={name} size={size === "lg" ? "xl" : size} aria-hidden="true" />
 				<span className="text">
 					<span className="name">{name}</span>
 					{caption && size !== "sm" && (
