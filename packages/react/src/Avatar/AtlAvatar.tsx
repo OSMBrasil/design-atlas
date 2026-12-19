@@ -24,7 +24,7 @@ export interface AtlAvatarProps
 	 */
 	fallback?: React.ReactNode;
 	/**
-	 * Avatar size: `"sm"` (24px), `"md"` (40px) or `"lg"` (64px).
+	 * Avatar size: `"sm"` (20px), `"md"` (32px) or `"lg"` (64px).
 	 * @default "md"
 	 */
 	size?: AtlAvatarSize;

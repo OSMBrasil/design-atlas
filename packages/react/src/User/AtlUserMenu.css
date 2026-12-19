@@ -50,7 +50,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-8);
-		/* 40px avatar + 8px padding = 56px row; left edge lines up with the options. */
+		/* 32px avatar + 8px padding = 48px row; left edge lines up with the options. */
 		padding-block: var(--spacing-8);
 		padding-inline: var(--spacing-12) var(--spacing-16);
 		cursor: var(--cursor-pointer);

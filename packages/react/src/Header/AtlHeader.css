@@ -71,11 +71,6 @@
 		flex-shrink: 0;
 	}
 
-	.atl-user-menu .atl-avatar {
-		width: var(--dimension-32, 2rem);
-		height: var(--dimension-32, 2rem);
-	}
-
 	/* AtlButton (ghost, neutral, icon only); shown only in the mobile layout. */
 	.menu-toggle {
 		display: none;
