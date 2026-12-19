@@ -49,9 +49,13 @@ export interface AtlUserProps extends React.HTMLAttributes<HTMLSpanElement> {
 	 */
 	variant?: "plain" | "chip";
 	/** Icon after the name on a chip, such as `"arrow_drop_down"`. */
-	endIcon?: string;
+	icon?: string;
 	/** Profile address. With it the whole component is a link. */
 	href?: string;
+	/** Where the link opens, such as `"_blank"`. Only with `href`. */
+	target?: React.AnchorHTMLAttributes<HTMLAnchorElement>["target"];
+	/** Relation of the linked page. Only with `href`. */
+	rel?: string;
 }
 
 /**
@@ -59,7 +63,7 @@ export interface AtlUserProps extends React.HTMLAttributes<HTMLSpanElement> {
  */
 export const AtlUser = forwardRef<HTMLSpanElement, AtlUserProps>(
 	function AtlUser(
-		{ name, caption, src, size = "md", stats, variant = "plain", endIcon, href, className = "", ...rest },
+		{ name, caption, src, size = "md", stats, variant = "plain", icon, href, target, rel, className = "", ...rest },
 		ref,
 	) {
 		const chip = variant === "chip";
@@ -68,7 +72,7 @@ export const AtlUser = forwardRef<HTMLSpanElement, AtlUserProps>(
 			<Tag
 				ref={ref}
 				{...rest}
-				{...(href ? { href } : {})}
+				{...(href ? { href, target, rel } : {})}
 				className={["atl-user", chip ? "chip" : size, className].filter(Boolean).join(" ")}
 			>
 				{/* The name is read from the text next to it, so the avatar is decorative. */}
@@ -89,9 +93,9 @@ export const AtlUser = forwardRef<HTMLSpanElement, AtlUserProps>(
 						</span>
 					)}
 				</span>
-				{chip && endIcon && (
+				{chip && icon && (
 					<span className="icon" aria-hidden="true">
-						<AtlIcon icon={endIcon} size="16px" />
+						<AtlIcon icon={icon} size="16px" />
 					</span>
 				)}
 			</Tag>

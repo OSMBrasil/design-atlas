@@ -76,9 +76,9 @@ test("AtlUser without href is not a link", () => {
 	assert.doesNotMatch(html, /<a /);
 });
 
-test("AtlUser chip shows a decorative end icon", () => {
+test("AtlUser chip shows a decorative icon", () => {
 	const html = renderToStaticMarkup(
-		h(AtlUser, { variant: "chip", name: "Maria Silva", endIcon: "arrow_drop_down" }),
+		h(AtlUser, { variant: "chip", name: "Maria Silva", icon: "arrow_drop_down" }),
 	);
 	assert.match(html, /class="icon" aria-hidden="true"/);
 });
@@ -90,4 +90,12 @@ test("AtlUserMenu chip variant opens from a chip with the account name", () => {
 	assert.match(html, /class="atl-user-menu chip"/);
 	assert.match(html, /aria-label="Maria Silva: account menu"/);
 	assert.match(html, /class="atl-user chip"/);
+});
+
+test("AtlUser passes target and rel to the link", () => {
+	const html = renderToStaticMarkup(
+		h(AtlUser, { name: "Maria Silva", href: "/u/maria", target: "_blank", rel: "noreferrer" }),
+	);
+	assert.match(html, /target="_blank"/);
+	assert.match(html, /rel="noreferrer"/);
 });

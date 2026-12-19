@@ -176,7 +176,7 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 							variant="chip"
 							name={current?.name ?? ""}
 							src={current?.src}
-							endIcon="arrow_drop_down"
+							icon="arrow_drop_down"
 						/>
 					) : (
 						<>

@@ -19,7 +19,7 @@ const meta = {
 	argTypes: {
 		size: { control: "inline-radio", options: ["sm", "md", "lg"] },
 		variant: { control: "inline-radio", options: ["plain", "chip"] },
-		endIcon: { control: "select" },
+		icon: { control: "select" },
 	},
 } satisfies Meta<typeof AtlUser>;
 

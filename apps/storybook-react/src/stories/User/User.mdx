@@ -57,8 +57,9 @@ Add menu items as `children`, account actions in `actions` and small links in `l
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Avatar and text size. Ignored on a chip. |
 | `stats` | `AtlUserStat[]` | — | Counts, shown at `lg`. |
 | `variant` | `"plain" \| "chip"` | `"plain"` | Layout. |
-| `endIcon` | `string` | — | Icon after the name on a chip. |
+| `icon` | `string` | — | Icon after the name on a chip. |
 | `href` | `string` | — | Makes the component a link. |
+| `target`, `rel` | `string` | — | Passed to the link. |
 
 ### AtlUserMenu props
 
@@ -110,14 +111,13 @@ Add menu items as `children`, account actions in `actions` and small links in `l
 
 - The chip trigger and the linked chip are shorter than the 48 × 48 px touch target in the Atlas style guide.
 - The default trigger label is in English.
-- With `variant="chip"`, a long name is not guaranteed to fit a narrow container. It has not been checked.
 - Contrast and forced-colors (high contrast) mode have not been checked.
 
 ### Testing status
 
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
-| Rendering of sizes, stats, chip, link, end icon and menu trigger | Automated | Tested | `packages/react/tests/user.test.mjs`, 2026-12-18 |
+| Rendering of sizes, stats, chip, link, icon and menu trigger | Automated | Tested | `packages/react/tests/user.test.mjs`, 2026-12-18 |
 | Chip menu opens and the arrow turns | Manual | Tested | 2026-12-18, Storybook in the browser pane, dark theme |
 | Storybook accessibility addon (axe) | Automated | Not tested | |
 | Keyboard navigation | Manual | Not tested | |

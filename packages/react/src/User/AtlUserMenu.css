@@ -32,7 +32,13 @@
 		}
 	}
 
+	&.chip {
+		max-inline-size: 100%;
+	}
+
 	&.chip > .trigger {
+		min-width: 0;
+		max-inline-size: 100%;
 		padding: 0;
 		border-radius: var(--border-radius-16, 16px);
 		font: inherit;

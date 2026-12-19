@@ -4,6 +4,7 @@ export { AtlAvatar, AtlAvatarGroup, getAvatarInitials } from "./Avatar";
 export { AtlUser, AtlUserMenu } from "./User";
 export type {
 	AtlUserProps,
+	AtlUserSize,
 	AtlUserStat,
 	AtlUserMenuProps,
 	AtlUserAccount,
