@@ -6,18 +6,36 @@ import { join } from "path";
 import { tmpdir } from "os";
 
 const packageName = "@design-atlas/react";
+const root = process.cwd();
 const tempDir = mkdtempSync(join(tmpdir(), "smoke-react-"));
 
 // Read actual package version from package.json
-const packageJsonPath = join(process.cwd(), "packages/react/package.json");
+const packageJsonPath = join(root, "packages/react/package.json");
 const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf8"));
 const packageVersion = packageJson.version;
 
 const tarballPath = join(
-  process.cwd(),
+  root,
   "dist-tarballs",
   `${packageName.replace("@", "").replace("/", "-")}-${packageVersion}.tgz`
 );
+
+// Sibling workspace packages are not on npm yet, so resolve them from the
+// local tarballs instead of the registry.
+const localTarball = (name, dir) => {
+  const { version } = JSON.parse(
+    readFileSync(join(root, "packages", dir, "package.json"), "utf8")
+  );
+  return `file:${join(
+    root,
+    "dist-tarballs",
+    `${name.replace("@", "").replace("/", "-")}-${version}.tgz`
+  )}`;
+};
+const overrides = {
+  "@design-atlas/i18n": localTarball("@design-atlas/i18n", "i18n"),
+  "@design-atlas/ms-icons": localTarball("@design-atlas/ms-icons", "ms-icons"),
+};
 
 try {
   console.log(`🧪 Testing ${packageName}...`);
@@ -35,6 +53,7 @@ try {
     scripts: {
       build: "tsc && vite build",
     },
+    pnpm: { overrides },
     dependencies: {
       react: "^18.2.0",
       "react-dom": "^18.2.0",

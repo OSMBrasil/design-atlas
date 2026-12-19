@@ -63,3 +63,9 @@ pnpm changeset version
 pnpm -r build
 pnpm changeset publish
 ```
+
+## Dev releases (planned)
+
+Dev builds from `develop` are not automated yet. The release workflow only publishes from `main`.
+Options under evaluation: changesets pre mode (`changeset pre enter dev`) or snapshots
+(`changeset version --snapshot dev`), published under the `dev` npm tag.

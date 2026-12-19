@@ -17,12 +17,13 @@
     "docs:preview": "pnpm --filter @design-atlas/docs^... build && pnpm --filter @design-atlas/docs preview",
     "icons:sync": "pnpm --filter @design-atlas/ms-icons sync",
     "icons:check": "pnpm --filter @design-atlas/ms-icons check",
-    "pack:all": "pnpm -r build && mkdir -p dist-tarballs && pnpm --filter @design-atlas/css pack --pack-destination dist-tarballs && pnpm --filter @design-atlas/ms-icons pack --pack-destination dist-tarballs && pnpm --filter @design-atlas/react pack --pack-destination dist-tarballs && pnpm --filter @design-atlas/tokens pack --pack-destination dist-tarballs",
+    "pack:all": "pnpm -r build && mkdir -p dist-tarballs && pnpm --filter @design-atlas/css pack --pack-destination dist-tarballs && pnpm --filter @design-atlas/i18n pack --pack-destination dist-tarballs && pnpm --filter @design-atlas/ms-icons pack --pack-destination dist-tarballs && pnpm --filter @design-atlas/react pack --pack-destination dist-tarballs && pnpm --filter @design-atlas/tokens pack --pack-destination dist-tarballs",
     "smoke:css": "node scripts/smoke/css.mjs",
+    "smoke:i18n": "node scripts/smoke/i18n.mjs",
     "smoke:ms-icons": "node scripts/smoke/ms-icons.mjs",
     "smoke:react": "node scripts/smoke/react.mjs",
     "smoke:tokens": "node scripts/smoke/tokens.mjs",
-    "smoke:all": "pnpm pack:all && pnpm smoke:css && pnpm smoke:ms-icons && pnpm smoke:react && pnpm smoke:tokens"
+    "smoke:all": "pnpm pack:all && pnpm smoke:css && pnpm smoke:i18n && pnpm smoke:ms-icons && pnpm smoke:react && pnpm smoke:tokens"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.0",
