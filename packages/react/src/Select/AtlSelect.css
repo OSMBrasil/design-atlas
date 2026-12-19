@@ -202,3 +202,8 @@ html body[data-scroll-locked] {
 	overflow: visible !important;
 	margin-right: 0 !important;
 }
+
+html body[data-scroll-locked][style*="--atl-page-padding"] {
+	margin: var(--atl-page-margin) !important;
+	padding: var(--atl-page-padding) !important;
+}

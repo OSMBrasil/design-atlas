@@ -323,6 +323,7 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 					<Popover.Portal>
 						<Popover.Content
 							className="atl-multiselect-content"
+							// The portal does not inherit `dir`, and the page may set it without a provider.
 							dir={contentDir}
 							sideOffset={4}
 							align="start"
