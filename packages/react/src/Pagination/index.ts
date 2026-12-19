@@ -1,4 +1,4 @@
-export { AtlPagination, getPaginationRange } from "./AtlPagination";
+export { AtlPagination, getHiddenPages, getPaginationRange } from "./AtlPagination";
 export type {
 	AtlPaginationProps,
 	PaginationRangeItem,

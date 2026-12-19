@@ -190,8 +190,8 @@ const chipError = managerPrefersDark
 // brandTitle is rendered as HTML when no brandImage is set.
 const betaChip = `<span style="display:inline-block;margin-inline-start:8px;padding:2px 4px;border:1px solid ${chipWarning.ink};border-radius:100px;background:${chipWarning.background};color:${chipWarning.ink};font-size:12px;font-weight:400;line-height:1.2;vertical-align:middle">Beta</span>`;
 
-// Status badges (storybook-addon-tag-badges): alpha uses the error chip;
-// other tags keep the addon's defaults.
+// Status badges (storybook-addon-tag-badges): alpha uses the error chip,
+// beta the warning chip; other tags keep the addon's defaults.
 addons.setConfig({
   theme: create({
     base: managerPrefersDark ? "dark" : "light",
@@ -217,6 +217,27 @@ addons.setConfig({
         tooltip: {
           title: "Alpha",
           desc: "API and look can still change.",
+        },
+      },
+    },
+    {
+      tags: "beta",
+      badge: {
+        text: "Beta",
+        shortText: "β",
+        style: {
+          backgroundColor: chipWarning.background,
+          borderColor: chipWarning.ink,
+          color: chipWarning.ink,
+          borderRadius: "100px",
+          fontSize: "12px",
+          fontWeight: 400,
+          lineHeight: 1.2,
+          padding: "2px 4px",
+        },
+        tooltip: {
+          title: "Beta",
+          desc: "Ready to try. Small API and look changes can still happen.",
         },
       },
     },

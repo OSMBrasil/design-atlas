@@ -16,27 +16,37 @@ const containsCurrent = (entry: Entry): boolean =>
  * Show only the current section in the sidebar (Using Atlas, Contributing, Style Guide, ...),
  * matching the header navigation. Pages outside any section keep the full sidebar.
  */
-/** Component pages marked `status: alpha`, by URL path. */
-let alphaPaths: Promise<Set<string>> | undefined;
-const getAlphaPaths = () =>
-	(alphaPaths ??= getCollection('docs').then(
+/** Sidebar chip for each pre-release status set in a page's frontmatter. */
+const statusBadges = {
+	alpha: { text: 'Alpha', variant: 'danger', class: 'atl-sidebar-chip' },
+	beta: { text: 'Beta', variant: 'caution', class: 'atl-sidebar-chip beta' },
+} as const;
+type BadgeStatus = keyof typeof statusBadges;
+
+/** Component pages marked `status: alpha` or `status: beta`, by URL path. */
+let statusPaths: Promise<Map<string, BadgeStatus>> | undefined;
+const getStatusPaths = () =>
+	(statusPaths ??= getCollection('docs').then(
 		(entries) =>
-			new Set(entries.filter((entry) => entry.data.status === 'alpha').map((entry) => `/${entry.id}/`)),
+			new Map(
+				entries
+					.filter((entry) => entry.data.status === 'alpha' || entry.data.status === 'beta')
+					.map((entry) => [`/${entry.id}/`, entry.data.status as BadgeStatus]),
+			),
 	));
 
-/** Alpha components get an "Alpha" chip next to their sidebar link. */
-const markAlpha = (entries: Entry[], alpha: Set<string>) => {
+/** Alpha and beta components get a status chip next to their sidebar link. */
+const markStatus = (entries: Entry[], statuses: Map<string, BadgeStatus>) => {
 	for (const entry of entries) {
-		if (entry.type === 'link' && entry.href && alpha.has(entry.href)) {
-			entry.badge = { text: 'Alpha', variant: 'danger', class: 'atl-sidebar-chip' };
-		}
-		if (entry.entries) markAlpha(entry.entries, alpha);
+		const status = entry.type === 'link' && entry.href ? statuses.get(entry.href) : undefined;
+		if (status) entry.badge = { ...statusBadges[status] };
+		if (entry.entries) markStatus(entry.entries, statuses);
 	}
 };
 
 export const onRequest = defineRouteMiddleware(async (context) => {
 	const route = context.locals.starlightRoute;
-	markAlpha(route.sidebar as Entry[], await getAlphaPaths());
+	markStatus(route.sidebar as Entry[], await getStatusPaths());
 	const section = route.sidebar.find((entry) => entry.type === 'group' && containsCurrent(entry));
 	if (section?.type === 'group') {
 		route.sidebar = section.entries;

@@ -610,3 +610,10 @@ h1#_top,
 	font-weight: var(--font-weight-regular);
 	line-height: 1.2;
 }
+
+/* Beta uses the warning chip look. */
+.sidebar-content .sl-badge.atl-sidebar-chip.beta {
+	border-color: var(--border-color-warning);
+	background-color: var(--bgn-warning);
+	color: var(--color-warning);
+}

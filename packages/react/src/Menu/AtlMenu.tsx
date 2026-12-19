@@ -186,6 +186,13 @@ export const AtlMenuItem = forwardRef<
 		}
 	}
 
+	// Inside a Radix dropdown, Radix's Slot merges its props under ours, so an
+	// explicit `undefined` would erase the role and roving tabIndex it sets.
+	// Only pass tabIndex in the standalone menu, where we manage focus.
+	const ownTabIndex = ctx.inDropdown
+		? {}
+		: { tabIndex: disabled ? -1 : 0 };
+
 	const element = href ? (
 		<a
 			ref={ref as React.Ref<HTMLAnchorElement>}
@@ -195,7 +202,7 @@ export const AtlMenuItem = forwardRef<
 			rel={disabled ? undefined : rel}
 			role="menuitem"
 			aria-disabled={disabled || undefined}
-			tabIndex={ctx.inDropdown ? undefined : disabled ? -1 : 0}
+			{...ownTabIndex}
 			className={itemClass}
 			onClick={handleClick}
 		>
@@ -209,7 +216,7 @@ export const AtlMenuItem = forwardRef<
 			disabled={disabled}
 			role="menuitem"
 			aria-disabled={disabled || undefined}
-			tabIndex={ctx.inDropdown ? undefined : disabled ? -1 : 0}
+			{...ownTabIndex}
 			className={itemClass}
 			onClick={handleClick}
 		>
