@@ -4,6 +4,9 @@ export interface AtlMessages {
 	common: {
 		close: string;
 	};
+	dialog: {
+		step: (current: number, total: number, name: string) => string;
+	};
 	alert: {
 		dismiss: string;
 		defaultTitle: string;

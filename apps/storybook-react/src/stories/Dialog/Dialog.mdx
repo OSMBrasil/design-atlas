@@ -27,11 +27,35 @@ Set `tone: "danger"` on `primaryAction` when the action deletes or cannot be und
 
 <Canvas of={DialogStories.WithBodyContent} />
 
+### Subtitle
+
+`subtitle` is a secondary line right under the title, above `description`.
+
+<Canvas of={DialogStories.WithSubtitle} />
+
+### Form inputs
+
+Put form controls in the body, each inside an `AtlField`. Disable `primaryAction` until the required fields are filled. For long forms, use steps or a separate page.
+
+<Canvas of={DialogStories.WithFormInputs} />
+
 ### Controlled
 
 Pass `open` and `onOpenChange` to control the dialog from state.
 
 <Canvas of={DialogStories.Controlled} />
+
+### Multi-step
+
+Pass `steps` and `step` for a task split in steps: the header shows a counter and progress bars, the dialog gets wider and keeps its height. Use `backAction` to go back, and call `event.preventDefault()` in `primaryAction.onClick` to move on without closing. The content and validation of each step belong to the caller.
+
+<Canvas of={DialogStories.MultiStep} />
+
+### Custom header and footer
+
+`header` replaces the visible header; `title` stays as the accessible name, so hide any copy of it from screen readers. `footer` fills the row where the buttons are.
+
+<Canvas of={DialogStories.CustomHeaderAndFooter} />
 
 ## Technical implementation
 
@@ -47,13 +71,21 @@ Pass `open` and `onOpenChange` to control the dialog from state.
 | --- | --- | --- | --- |
 | `title` | `ReactNode` | — | Title and accessible name. |
 | `hideTitle` | `boolean` | `false` | Hides the title visually only. |
+| `subtitle` | `ReactNode` | — | Secondary line under the title. |
 | `description` | `ReactNode` | — | Text under the title, the accessible description. |
 | `trigger` | `ReactElement` | — | Element that opens the dialog. |
 | `open` | `boolean` | — | Controlled open state. |
 | `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled. |
 | `primaryAction` | `AtlDialogAction` | — | Main action, solid button. Closes the dialog. |
 | `defaultAction` | `AtlDialogAction` | — | Secondary action, ghost button. Closes the dialog. |
-| `footer` | `ReactNode` | — | Custom footer, replaces both actions. |
+| `header` | `ReactNode` | — | Custom header. |
+| `footer` | `ReactNode` | — | Custom actions row, replaces the buttons. |
+| `backAction` | `AtlDialogAction` | — | Back button at the start. Does not close. |
+| `steps` | `string[]` | — | Step names of a multi-step dialog. |
+| `step` | `number` | `0` | Current step. |
+| `stepText` | `(current, total, name) => string` | "Step 1 of 4: Name" | Step counter text. |
+| `size` | `"md" \| "lg"` | `"md"`, `"lg"` with `steps` | Width. |
+| `fixedHeight` | `boolean` | `true` with `steps` | Same height for any content. |
 | `useCloseButton` | `boolean` | `true` | Shows the close button. |
 | `closeText` | `string` | locale "Close" | Close button label. |
 | `closeOnOverlayClick` | `boolean` | `true` | Closes on a click outside. |

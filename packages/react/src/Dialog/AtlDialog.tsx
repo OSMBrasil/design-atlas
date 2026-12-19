@@ -2,7 +2,8 @@ import React, { forwardRef, useState } from "react";
 import { Dialog } from "radix-ui";
 import { AtlButton } from "../Button";
 import type { AtlButtonTone } from "../Button";
-import { AtlCloseButton } from "../CloseButton";
+import { useAtlLocale } from "../LocaleProvider";
+import { AtlTooltip } from "../Tooltip";
 import "./AtlDialog.css";
 
 /**
@@ -36,13 +37,29 @@ export interface AtlDialogProps
 	title: React.ReactNode;
 	/** Hides the title visually; it stays the accessible name. @default false */
 	hideTitle?: boolean;
+	/** Secondary line right under the title, part of the accessible description. Hidden with `hideTitle`. */
+	subtitle?: React.ReactNode;
 	/** Short text under the title, linked as the accessible description. */
 	description?: React.ReactNode;
 	/** Main action, shown as a solid button at the end of the footer. */
 	primaryAction?: AtlDialogAction;
 	/** Secondary action (usually "Cancel"), shown as a ghost button. */
 	defaultAction?: AtlDialogAction;
-	/** Custom footer content; replaces `primaryAction` and `defaultAction`. */
+	/** Back button at the start of the footer. It never closes the dialog by itself. */
+	backAction?: AtlDialogAction;
+	/** Names of the steps of a multi-step dialog, shown as a counter and progress bars. */
+	steps?: string[];
+	/** Index of the current step, from 0. @default 0 */
+	step?: number;
+	/** Text of the step counter. Defaults to the locale text, "Step 1 of 4: Name" in English. */
+	stepText?: (current: number, total: number, name: string) => string;
+	/** Width of the dialog. @default "lg" with `steps`, otherwise "md" */
+	size?: "md" | "lg";
+	/** Keeps the same height whatever the content. @default true with `steps` */
+	fixedHeight?: boolean;
+	/** Custom header content. `title` stays as the accessible name. */
+	header?: React.ReactNode;
+	/** Custom content of the actions row; replaces the action buttons. */
 	footer?: React.ReactNode;
 	/** Shows the close button in the top end corner. @default true */
 	useCloseButton?: boolean;
@@ -66,10 +83,18 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			trigger,
 			title,
 			hideTitle = false,
+			subtitle,
 			description,
 			primaryAction,
 			defaultAction,
 			footer,
+			header,
+			backAction,
+			steps,
+			step = 0,
+			stepText,
+			size,
+			fixedHeight,
 			useCloseButton = true,
 			closeText,
 			closeOnOverlayClick = true,
@@ -86,7 +111,24 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			if (open === undefined) setInnerOpen(next);
 			onOpenChange?.(next);
 		};
-		const hasActions = footer !== undefined || primaryAction || defaultAction;
+		const { messages } = useAtlLocale();
+		const closeLabel = closeText || messages.common.close;
+		const stepped = Boolean(steps?.length);
+		const current = Math.min(Math.max(step, 0), (steps?.length ?? 1) - 1);
+		const stepLabel = steps?.length
+			? (stepText ?? messages.dialog.step)(current + 1, steps.length, steps[current])
+			: "";
+		const hasActions =
+			footer !== undefined || primaryAction || defaultAction || backAction;
+		const classes = [
+			"atl-dialog",
+			(size ?? (stepped ? "lg" : "md")) === "lg" && "lg",
+			(fixedHeight ?? stepped) && "fixed-height",
+			stepped && "stepped",
+			className,
+		]
+			.filter(Boolean)
+			.join(" ");
 		const renderAction = (
 			action: AtlDialogAction,
 			kind: "solid" | "ghost",
@@ -115,45 +157,97 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 					<Dialog.Content
 						ref={ref}
 						{...restProps}
-						className={["atl-dialog", className].filter(Boolean).join(" ")}
+						className={classes}
 						// Without a description, pass the key explicitly (even as
 						// undefined) so Radix does not warn about a missing one.
-						{...(description ? {} : { "aria-describedby": restProps["aria-describedby"] })}
+						{...(subtitle || description || stepped ? {} : { "aria-describedby": restProps["aria-describedby"] })}
 						onPointerDownOutside={(event) => {
 							if (!closeOnOverlayClick) event.preventDefault();
 						}}
 					>
 						<div className="header">
 							<Dialog.Title
-								className={["title header-5 bold", hideTitle && "sr-only"]
+								className={["title header-5 bold", (hideTitle || header) && "sr-only"]
 									.filter(Boolean)
 									.join(" ")}
 							>
 								{title}
 							</Dialog.Title>
-							{description && (
+							{header}
+							{(subtitle || description || steps?.length) && (
 								<Dialog.Description className="description body-md">
+									{subtitle && (
+										<span
+											className={[
+												"subtitle",
+												(description || stepped) && "spaced",
+												hideTitle && "sr-only",
+											]
+												.filter(Boolean)
+												.join(" ")}
+										>
+											{subtitle}
+										</span>
+									)}
 									{description}
+									{steps?.length ? (
+										<>
+											{description && " · "}
+											{stepLabel}
+											<span className="steps" aria-hidden="true">
+												{steps.map((name, i) => (
+													<span key={i} className={i <= current ? "on" : undefined} />
+												))}
+											</span>
+										</>
+									) : null}
 								</Dialog.Description>
+							)}
+							{stepped && (
+								<span className="sr-only" role="status">
+									{stepLabel}
+								</span>
 							)}
 						</div>
 						{children && <div className="body body-md">{children}</div>}
 						{hasActions && (
 							<div className="footer">
 								{footer !== undefined ? (
-									footer
+									<div className="actions">{footer}</div>
 								) : (
-									<>
+									<div className="actions">
+										{backAction && (
+											<AtlButton
+												className="back"
+												kind="solid"
+												tone={backAction.tone}
+												disabled={backAction.disabled}
+												onClick={backAction.onClick}
+											>
+												{backAction.label}
+											</AtlButton>
+										)}
 										{defaultAction && renderAction(defaultAction, "ghost")}
 										{primaryAction && renderAction(primaryAction, "solid")}
-									</>
+									</div>
 								)}
 							</div>
 						)}
 						{useCloseButton && (
-							<Dialog.Close asChild>
-								<AtlCloseButton className="close" closeText={closeText} />
-							</Dialog.Close>
+							<AtlTooltip
+								className="close"
+								text={closeLabel}
+								direction="bottom"
+								enterDelayMs={300}
+							>
+								<AtlButton
+									kind="ghost"
+									tone="neutral"
+									icon="close"
+									aria-label={closeLabel}
+									onClick={() => setOpen(false)}
+								/>
+							</AtlTooltip>
 						)}
 					</Dialog.Content>
 				</Dialog.Portal>
