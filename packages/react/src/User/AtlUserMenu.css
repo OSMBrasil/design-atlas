@@ -14,7 +14,7 @@
 		cursor: var(--cursor-pointer);
 
 		&:hover,
-		&[data-state="open"] {
+		&[aria-expanded="true"] {
 			background-color: var(--bgn-surface-hover);
 		}
 
@@ -27,7 +27,21 @@
 			transition: transform 0.15s ease;
 		}
 
-		&[data-state="open"] > .arrow {
+		&[aria-expanded="true"] > .arrow {
+			transform: rotate(180deg);
+		}
+	}
+
+	&.chip > .trigger {
+		padding: 0;
+		border-radius: var(--border-radius-16, 16px);
+		font: inherit;
+
+		> .atl-user > .icon {
+			transition: transform 0.15s ease;
+		}
+
+		&[aria-expanded="true"] > .atl-user > .icon {
 			transform: rotate(180deg);
 		}
 	}

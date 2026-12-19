@@ -56,15 +56,26 @@ export const Chip: Story = {
 	args: { variant: "chip", href: "https://www.openstreetmap.org/" },
 };
 
-export const ChipWithoutLink: Story = {
-	args: { variant: "chip", endIcon: "arrow_drop_down" },
-};
-
 const accounts = [
 	{ id: "rick", name: "Rick Astley", caption: "@rick_astley", src: avatarExample },
 	{ id: "never", name: "Never Gonna", caption: "@never_gonna", src: avatarExample },
 	{ id: "give", name: "Give you up", caption: "@give-you-up", src: avatarExample },
 ];
+
+export const ChipWithoutLink: Story = {
+	render: () => {
+		const [current, setCurrent] = useState("rick");
+		return (
+			<AtlUserMenu
+				variant="chip"
+				align="start"
+				accounts={accounts}
+				currentAccountId={current}
+				onAccountSelect={setCurrent}
+			/>
+		);
+	},
+};
 
 export const UserMenu: Story = {
 	render: () => {
