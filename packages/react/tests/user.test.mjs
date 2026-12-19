@@ -75,3 +75,19 @@ test("AtlUser without href is not a link", () => {
 	const html = renderToStaticMarkup(h(AtlUser, { variant: "chip", name: "Maria Silva" }));
 	assert.doesNotMatch(html, /<a /);
 });
+
+test("AtlUser chip shows a decorative end icon", () => {
+	const html = renderToStaticMarkup(
+		h(AtlUser, { variant: "chip", name: "Maria Silva", endIcon: "arrow_drop_down" }),
+	);
+	assert.match(html, /class="icon" aria-hidden="true"/);
+});
+
+test("AtlUserMenu chip variant opens from a chip with the account name", () => {
+	const html = renderToStaticMarkup(
+		h(AtlUserMenu, { variant: "chip", accounts: [{ id: "m", name: "Maria Silva" }] }),
+	);
+	assert.match(html, /class="atl-user-menu chip"/);
+	assert.match(html, /aria-label="Maria Silva: account menu"/);
+	assert.match(html, /class="atl-user chip"/);
+});

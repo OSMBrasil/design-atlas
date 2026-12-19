@@ -87,9 +87,41 @@ Add menu items as `children`, account actions in `actions` and small links in `l
 | `onAccountSelect` | `(id: string) => void` | Called with the picked account. |
 | `onOpenChange` | `(open: boolean) => void` | Called when the menu opens or closes. |
 
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the menu trigger or a linked chip. A plain user is not focusable. |
+| `Enter` / `Space` | Opens the menu. Picks the focused account or item. |
+| `Arrow down` / `Arrow up` | Moves focus between items. |
+| `Home` / `End` | Moves focus to the first or last item. |
+| `Esc` | Closes the menu and returns focus to the trigger. |
+| `Enter` | On a chip with `href`, follows the link. |
+
 ## Accessibility
 
-- The avatar is decorative: the name next to it is what is read.
-- The menu trigger is a button named "Name: account menu".
-- <kbd>Enter</kbd> or <kbd>Space</kbd> opens the menu, arrow keys move, <kbd>Esc</kbd> closes it.
-- The active account is exposed as the checked item.
+- The avatar is decorative (`aria-hidden`): the name next to it is what is read. The chip icon is hidden too.
+- The menu trigger is a button named "Name: account menu", with `aria-haspopup` and `aria-expanded`. Translate it with `triggerLabel`.
+- Accounts are `role="menuitemradio"`, so the active one is announced as checked. The check mark is not the only cue.
+- With `href`, the component is a native `<a>`.
+- The arrow turns while the menu is open.
+
+### Known limitations
+
+- The chip trigger and the linked chip are shorter than the 48 × 48 px touch target in the Atlas style guide.
+- The default trigger label is in English.
+- With `variant="chip"`, a long name is not guaranteed to fit a narrow container. It has not been checked.
+- Contrast and forced-colors (high contrast) mode have not been checked.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of sizes, stats, chip, link, end icon and menu trigger | Automated | Tested | `packages/react/tests/user.test.mjs`, 2026-12-18 |
+| Chip menu opens and the arrow turns | Manual | Tested | 2026-12-18, Storybook in the browser pane, dark theme |
+| Storybook accessibility addon (axe) | Automated | Not tested | |
+| Keyboard navigation | Manual | Not tested | |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Windows High Contrast (`forced-colors`) | Manual | Not tested | |
+| Zoom at 200% | Manual | Not tested | |
+| Light theme and right-to-left | Manual | Not tested | |
