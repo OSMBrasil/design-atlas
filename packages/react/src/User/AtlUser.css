@@ -65,6 +65,11 @@
 		border-radius: var(--border-radius-16, 16px);
 		color: var(--color-base);
 
+		> .icon {
+			display: inline-flex;
+			flex-shrink: 0;
+		}
+
 		&:is(a):hover {
 			background: var(--bgn-surface-hover);
 		}

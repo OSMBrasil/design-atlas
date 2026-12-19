@@ -19,6 +19,7 @@ const meta = {
 	argTypes: {
 		size: { control: "inline-radio", options: ["sm", "md", "lg"] },
 		variant: { control: "inline-radio", options: ["plain", "chip"] },
+		endIcon: { control: "select" },
 	},
 } satisfies Meta<typeof AtlUser>;
 
@@ -56,7 +57,7 @@ export const Chip: Story = {
 };
 
 export const ChipWithoutLink: Story = {
-	args: { variant: "chip" },
+	args: { variant: "chip", endIcon: "arrow_drop_down" },
 };
 
 const accounts = [

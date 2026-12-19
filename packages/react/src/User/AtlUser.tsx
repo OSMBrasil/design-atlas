@@ -1,5 +1,6 @@
 import React, { forwardRef } from "react";
 import { AtlAvatar } from "../Avatar/AtlAvatar";
+import { AtlIcon } from "../Icon";
 import "./AtlUser.css";
 
 export type AtlUserSize = "sm" | "md" | "lg";
@@ -47,6 +48,8 @@ export interface AtlUserProps extends React.HTMLAttributes<HTMLSpanElement> {
 	 * @default "plain"
 	 */
 	variant?: "plain" | "chip";
+	/** Icon after the name on a chip, such as `"arrow_drop_down"`. */
+	endIcon?: string;
 	/** Profile address. With it the whole component is a link. */
 	href?: string;
 }
@@ -56,7 +59,7 @@ export interface AtlUserProps extends React.HTMLAttributes<HTMLSpanElement> {
  */
 export const AtlUser = forwardRef<HTMLSpanElement, AtlUserProps>(
 	function AtlUser(
-		{ name, caption, src, size = "md", stats, variant = "plain", href, className = "", ...rest },
+		{ name, caption, src, size = "md", stats, variant = "plain", endIcon, href, className = "", ...rest },
 		ref,
 	) {
 		const chip = variant === "chip";
@@ -86,6 +89,11 @@ export const AtlUser = forwardRef<HTMLSpanElement, AtlUserProps>(
 						</span>
 					)}
 				</span>
+				{chip && endIcon && (
+					<span className="icon" aria-hidden="true">
+						<AtlIcon icon={endIcon} size="16px" />
+					</span>
+				)}
 			</Tag>
 		);
 	},
