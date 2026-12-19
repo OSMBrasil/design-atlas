@@ -1,0 +1,16 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./UserChip.stories";
+
+<Meta of={Stories} />
+
+# UserChip
+
+A person as a small pill with their avatar and name, for tables and lists. With `href` it links to their profile.
+
+<Canvas of={Stories.BasicUsage} />
+
+<Controls of={Stories.BasicUsage} />
+
+## Without a link
+
+<Canvas of={Stories.WithoutLink} />
