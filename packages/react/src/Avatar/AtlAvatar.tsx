@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useState } from "react";
 import { Avatar } from "radix-ui";
 import { AtlIcon } from "../Icon";
 import "./AtlAvatar.css";
@@ -70,6 +70,10 @@ export const AtlAvatar = forwardRef<HTMLSpanElement, AtlAvatarProps>(
 		},
 		ref,
 	) {
+		const [status, setStatus] = useState("idle");
+		const loaded = Boolean(src) && status === "loaded";
+		const label = restProps["aria-label"] ?? name;
+
 		const rootClass = ["atl-avatar", size, className]
 			.filter(Boolean)
 			.join(" ");
@@ -83,21 +87,24 @@ export const AtlAvatar = forwardRef<HTMLSpanElement, AtlAvatarProps>(
 				ref={ref}
 				{...restProps}
 				className={rootClass}
-				role={!src && name ? "img" : restProps.role}
-				aria-label={!src && name ? name : restProps["aria-label"]}
+				role={!loaded && label ? "img" : restProps.role}
+				aria-label={loaded ? undefined : label}
 			>
 				{src ? (
 					<Avatar.Image
 						className="image"
 						src={src}
-						alt={name ?? ""}
-						onLoadingStatusChange={onLoadingStatusChange}
+						alt={label ?? ""}
+						onLoadingStatusChange={(next) => {
+							setStatus(next);
+							onLoadingStatusChange?.(next);
+						}}
 					/>
 				) : null}
 				<Avatar.Fallback
 					className="fallback"
 					delayMs={fallbackDelayMs}
-					aria-hidden={name ? true : undefined}
+					aria-hidden={label ? true : undefined}
 				>
 					{fallbackContent}
 				</Avatar.Fallback>

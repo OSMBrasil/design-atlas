@@ -59,3 +59,11 @@ test("AtlAvatarGroup applies size and collapses extra avatars into +N", () => {
 	assert.match(html, />\+2</);
 	assert.doesNotMatch(html, /GH|LT/);
 });
+
+test("AtlAvatar is a named image while no picture has loaded", () => {
+	for (const props of [{ name: "Ada Lovelace", src: "/a.png" }, { "aria-label": "Guest" }]) {
+		const html = renderToStaticMarkup(React.createElement(AtlAvatar, props));
+		assert.match(html, /role="img"/);
+		assert.match(html, /aria-label="(Ada Lovelace|Guest)"/);
+	}
+});

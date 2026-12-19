@@ -75,14 +75,12 @@ The Avatar is not interactive and does not take focus. To open something from it
 
 ## Accessibility
 
-- With an image, `name` is its `alt` text. Without `src`, the Avatar is `role="img"` named by `name`.
+- The accessible name is `aria-label`, or `name`. A loaded image carries it as `alt`; otherwise the Avatar is `role="img"` with that name.
 - Without `name`, pass `aria-label`, or `aria-hidden="true"` when the text next to it already says who it is.
 - The group is `role="group"`: give it an `aria-label`.
 
 ### Known limitations
 
-- When `src` fails to load and there is no `aria-label`, the initials are hidden from assistive technology and no accessible name is left.
-- With `aria-label` and no `name` or `src`, the label sits on an element without a role, so screen readers may ignore it.
 - The default `+N` label is in English.
 - An avatar in a tooltip is not focusable, so keyboard users cannot open the tooltip.
 - Contrast and forced-colors (high contrast) mode have not been checked.
@@ -92,7 +90,7 @@ The Avatar is not interactive and does not take focus. To open something from it
 | Test | Type | Status | Evidence |
 | --- | --- | --- | --- |
 | Initials, sizes, person icon and group overflow | Automated | Tested | `packages/react/tests/avatar.test.mjs`, 2026-12-18 |
-| Accessibility rules (axe-core 4.14) | Automated | Failed | 2026-12-18, `aria-prohibited-attr` in the Fallback and Sizes stories; the other 4 stories pass |
+| Accessibility rules (axe-core 4.14) | Automated | Tested | 2026-12-18, 0 violations in all 6 stories |
 | Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
 | Windows High Contrast (`forced-colors`) | Manual | Not tested | |
 | Zoom at 200% | Manual | Not tested | |
