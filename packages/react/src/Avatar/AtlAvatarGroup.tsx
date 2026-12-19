@@ -9,7 +9,7 @@ export interface AtlAvatarGroupProps
 	extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * Size applied to every avatar in the group.
-	 * @default "md"
+	 * @default "sm"
 	 */
 	size?: AtlAvatarSize;
 	/**
