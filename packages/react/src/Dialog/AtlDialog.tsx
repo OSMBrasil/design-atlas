@@ -51,7 +51,7 @@ export interface AtlDialogProps
 	steps?: string[];
 	/** Index of the current step, from 0. @default 0 */
 	step?: number;
-	/** Text of the step counter. @default "Step 1 of 4: Name" */
+	/** Text of the step counter. Defaults to the locale text, "Step 1 of 4: Name" in English. */
 	stepText?: (current: number, total: number, name: string) => string;
 	/** Width of the dialog. @default "lg" with `steps`, otherwise "md" */
 	size?: "md" | "lg";
@@ -70,9 +70,6 @@ export interface AtlDialogProps
 	/** Element the dialog is portaled into. @default document.body */
 	container?: HTMLElement | null;
 }
-
-const defaultStepText = (current: number, total: number, name: string) =>
-	`Step ${current} of ${total}: ${name}`;
 
 /**
  * Modal dialog (`AtlDialog`) built on the Radix UI Dialog primitive.
@@ -95,7 +92,7 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 			backAction,
 			steps,
 			step = 0,
-			stepText = defaultStepText,
+			stepText,
 			size,
 			fixedHeight,
 			useCloseButton = true,
@@ -117,6 +114,10 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 		const { messages } = useAtlLocale();
 		const closeLabel = closeText || messages.common.close;
 		const stepped = Boolean(steps?.length);
+		const current = Math.min(Math.max(step, 0), (steps?.length ?? 1) - 1);
+		const stepLabel = steps?.length
+			? (stepText ?? messages.dialog.step)(current + 1, steps.length, steps[current])
+			: "";
 		const hasActions =
 			footer !== undefined || primaryAction || defaultAction || backAction;
 		const classes = [
@@ -192,15 +193,20 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 									{steps?.length ? (
 										<>
 											{description && " · "}
-											{stepText(step + 1, steps.length, steps[step] ?? "")}
+											{stepLabel}
 											<span className="steps" aria-hidden="true">
 												{steps.map((name, i) => (
-													<span key={name} className={i <= step ? "on" : undefined} />
+													<span key={i} className={i <= current ? "on" : undefined} />
 												))}
 											</span>
 										</>
 									) : null}
 								</Dialog.Description>
+							)}
+							{stepped && (
+								<span className="sr-only" role="status">
+									{stepLabel}
+								</span>
 							)}
 						</div>
 						{children && <div className="body body-md">{children}</div>}
@@ -213,6 +219,7 @@ export const AtlDialog = forwardRef<HTMLDivElement, AtlDialogProps>(
 										{backAction && (
 											<AtlButton
 												className="back"
+												kind="solid"
 												tone={backAction.tone}
 												disabled={backAction.disabled}
 												onClick={backAction.onClick}

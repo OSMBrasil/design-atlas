@@ -183,8 +183,3 @@
 		--dialog-end: var(--spacing-16);
 	}
 }
-
-/* The tooltip is portaled with z-index 1000, under the dialog's 1001. */
-[data-radix-popper-content-wrapper]:has(> .atl-tooltip-content) {
-	z-index: 1100 !important;
-}

@@ -171,6 +171,7 @@ export const MultiStep: Story = {
 		await expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
 		await userEvent.click(screen.getByRole("button", { name: "Next" }));
 		await expect(dialog).toHaveAccessibleDescription(/Step 2 of 3: License/);
+		await expect(screen.getByRole("status")).toHaveTextContent("Step 2 of 3: License");
 		await userEvent.click(screen.getByRole("button", { name: "Next" }));
 		await userEvent.click(screen.getByRole("button", { name: "Finish" }));
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
