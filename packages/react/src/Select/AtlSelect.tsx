@@ -22,6 +22,18 @@ export type SelectOption =
 			disabled?: boolean;
 	  };
 
+// The scroll lock rewrites the body's margin and padding, so they are saved before the list opens.
+function keepPageSpacing(open: boolean) {
+	const { body } = document;
+	for (const property of ["margin", "padding"] as const) {
+		if (open) {
+			body.style.setProperty(`--atl-page-${property}`, getComputedStyle(body)[property]);
+		} else {
+			body.style.removeProperty(`--atl-page-${property}`);
+		}
+	}
+}
+
 /**
  * Props for AtlSelect.
  */
@@ -195,7 +207,15 @@ export const AtlSelect = forwardRef<HTMLButtonElement, AtlSelectProps>(
 					/>
 				)}
 
-				<Select.Root disabled={disabled} required={required} {...rootProps}>
+				<Select.Root
+					disabled={disabled}
+					required={required}
+					{...rootProps}
+					onOpenChange={(open) => {
+						keepPageSpacing(open);
+						rootProps.onOpenChange?.(open);
+					}}
+				>
 					<Select.Trigger
 						ref={ref}
 						id={resolvedId}

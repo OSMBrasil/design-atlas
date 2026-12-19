@@ -1,7 +1,9 @@
+import { createElement, useEffect, useState, type ReactNode } from "react";
 import type { Preview } from "@storybook/react-vite";
 import { addons } from "storybook/preview-api";
 import { themes } from "storybook/theming";
 import { icons } from "@design-atlas/ms-icons";
+import { AtlLocaleProvider } from "@atlas/LocaleProvider";
 import "@design-atlas/css/atl-style.css";
 import "./preview.css";
 import { AtlasDocsContainer, DocsPage } from "./DocsPage";
@@ -76,6 +78,19 @@ if (typeof document !== "undefined") {
   }
 }
 
+// Menus open in a portal, outside the story's `dir`; the provider tells them the direction.
+function PreviewDirection({ children }: { children?: ReactNode }) {
+  const [dir, setDir] = useState(currentDirection);
+  useEffect(() => {
+    const channel = addons.getChannel();
+    const update = () => setDir(currentDirection);
+    channel.on(PREVIEW_STATE_EVENT, update);
+    update();
+    return () => channel.off(PREVIEW_STATE_EVENT, update);
+  }, []);
+  return createElement(AtlLocaleProvider, { dir, style: { display: "contents" } }, children);
+}
+
 // The Docs page theme is picked once on load from the browser/OS preference
 // (Storybook does not switch it live; reload after changing the OS theme).
 const prefersDark =
@@ -113,7 +128,7 @@ const preview: Preview = {
   decorators: [
     (story, context) => {
       applyPreviewState(currentTheme, currentDirection, context.viewMode);
-      return story();
+      return createElement(PreviewDirection, null, story());
     },
   ],
   parameters: {
