@@ -4,7 +4,7 @@ import "./AtlUser.css";
 
 export type AtlUserSize = "sm" | "md" | "lg";
 
-const AVATAR_SIZE = { sm: "xs", md: "sm", lg: "lg" } as const;
+const AVATAR_SIZE = { sm: "xs", md: "md", lg: "lg" } as const;
 
 /**
  * One count shown under the name on `lg` users (e.g. 42 Edits).
