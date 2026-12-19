@@ -178,6 +178,7 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 		const [internalValue, setInternalValue] = useState<string[]>(defaultValue);
 		const selectedValues = isControlled ? value : internalValue;
 		const [open, setOpen] = useState(false);
+		const [contentDir, setContentDir] = useState<string>();
 
 		const resolvedPlaceholder = placeholder ?? messages.multiSelect.placeholder;
 		const resolvedClearText = clearText ?? messages.multiSelect.clear;
@@ -275,6 +276,9 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 							aria-invalid={isError || undefined}
 							aria-describedby={describedBy}
 							disabled={isDisabled}
+							onClick={(event) =>
+								setContentDir(getComputedStyle(event.currentTarget).direction)
+							}
 							className={["trigger", isError && "error"]
 								.filter(Boolean)
 								.join(" ")}
@@ -319,6 +323,7 @@ export const AtlMultiSelect = forwardRef<HTMLButtonElement, AtlMultiSelectProps>
 					<Popover.Portal>
 						<Popover.Content
 							className="atl-multiselect-content"
+							dir={contentDir}
 							sideOffset={4}
 							align="start"
 						>
