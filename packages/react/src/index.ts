@@ -190,5 +190,3 @@ export type {
 	AtlAnchorItemProps,
 	AnchorLevel,
 } from "./Anchor";
-export { AtlUserChip } from "./User";
-export type { AtlUserChipProps } from "./User";

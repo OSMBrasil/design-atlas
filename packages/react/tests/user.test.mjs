@@ -60,3 +60,18 @@ test("AtlUser shows stats at lg and hides the caption at sm", () => {
 	assert.match(sm, /class="atl-user sm"/);
 	assert.doesNotMatch(sm, /class="caption"/);
 });
+
+test("AtlUser chip with href is a link with a small avatar and no caption", () => {
+	const html = renderToStaticMarkup(
+		h(AtlUser, { variant: "chip", href: "/u/maria", name: "Maria Silva", caption: "@maria" }),
+	);
+	assert.match(html, /^<a [^>]*href="\/u\/maria"/);
+	assert.match(html, /class="atl-user chip"/);
+	assert.match(html, /class="atl-avatar xs"/);
+	assert.doesNotMatch(html, /class="caption"/);
+});
+
+test("AtlUser without href is not a link", () => {
+	const html = renderToStaticMarkup(h(AtlUser, { variant: "chip", name: "Maria Silva" }));
+	assert.doesNotMatch(html, /<a /);
+});

@@ -18,6 +18,7 @@ const meta = {
 	args: { name: "Rick Astley", caption: "@rick_astley", src: avatarExample, size: "md" },
 	argTypes: {
 		size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+		variant: { control: "inline-radio", options: ["plain", "chip"] },
 	},
 } satisfies Meta<typeof AtlUser>;
 
@@ -48,6 +49,14 @@ export const Sizes: Story = {
 			<AtlUser size="sm" name="Rick Astley" src={avatarExample} />
 		</div>
 	),
+};
+
+export const Chip: Story = {
+	args: { variant: "chip", href: "https://www.openstreetmap.org/" },
+};
+
+export const ChipWithoutLink: Story = {
+	args: { variant: "chip" },
 };
 
 const accounts = [

@@ -41,6 +41,14 @@ export interface AtlUserProps extends React.HTMLAttributes<HTMLSpanElement> {
 	 * Counts shown under the caption at `lg` (e.g. edits, followers).
 	 */
 	stats?: AtlUserStat[];
+	/**
+	 * `"chip"` is a small pill with avatar and name, for tables and lists. It
+	 * ignores `size`, `caption` and `stats`.
+	 * @default "plain"
+	 */
+	variant?: "plain" | "chip";
+	/** Profile address. With it the whole component is a link. */
+	href?: string;
 }
 
 /**
@@ -48,23 +56,26 @@ export interface AtlUserProps extends React.HTMLAttributes<HTMLSpanElement> {
  */
 export const AtlUser = forwardRef<HTMLSpanElement, AtlUserProps>(
 	function AtlUser(
-		{ name, caption, src, size = "md", stats, className = "", ...rest },
+		{ name, caption, src, size = "md", stats, variant = "plain", href, className = "", ...rest },
 		ref,
 	) {
+		const chip = variant === "chip";
+		const Tag = (href ? "a" : "span") as "span";
 		return (
-			<span
+			<Tag
 				ref={ref}
 				{...rest}
-				className={["atl-user", size, className].filter(Boolean).join(" ")}
+				{...(href ? { href } : {})}
+				className={["atl-user", chip ? "chip" : size, className].filter(Boolean).join(" ")}
 			>
 				{/* The name is read from the text next to it, so the avatar is decorative. */}
-				<AtlAvatar src={src} name={name} size={AVATAR_SIZE[size]} aria-hidden="true" />
+				<AtlAvatar src={src} name={name} size={chip ? "xs" : AVATAR_SIZE[size]} aria-hidden="true" />
 				<span className="text">
 					<span className="name">{name}</span>
-					{caption && size !== "sm" && (
+					{!chip && caption && size !== "sm" && (
 						<span className="caption">{caption}</span>
 					)}
-					{stats && stats.length > 0 && size === "lg" && (
+					{!chip && stats && stats.length > 0 && size === "lg" && (
 						<span className="stats">
 							{stats.map((stat) => (
 								<span key={stat.label} className="stat">
@@ -75,7 +86,7 @@ export const AtlUser = forwardRef<HTMLSpanElement, AtlUserProps>(
 						</span>
 					)}
 				</span>
-			</span>
+			</Tag>
 		);
 	},
 );
