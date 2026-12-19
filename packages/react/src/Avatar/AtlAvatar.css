@@ -8,20 +8,26 @@
 	overflow: hidden;
 	vertical-align: middle;
 	user-select: none;
-	width: var(--size-40);
-	height: var(--size-40);
+	width: var(--dimension-32);
+	height: var(--dimension-32);
 	border: var(--border-width-1) solid var(--color-disable);
 	border-radius: 50%;
 	background-color: var(--bgn-base);
 	color: var(--color-base);
-	font-size: var(--font-size-20);
+	font-size: var(--font-size-16);
 	font-weight: var(--font-weight-semibold);
 
-	&.sm {
-		width: var(--size-24);
-		height: var(--size-24);
-		font-size: var(--font-size-12);
+	&.xs {
+		width: var(--dimension-20);
+		height: var(--dimension-20);
+		font-size: 10px;
 		font-weight: var(--font-weight-bold);
+	}
+
+	&.md {
+		width: var(--size-40);
+		height: var(--size-40);
+		font-size: var(--font-size-20);
 	}
 
 	&.lg {

@@ -27,7 +27,7 @@ test("AtlAvatar renders custom fallback content", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlAvatar, { fallback: "?" }),
 	);
-	assert.match(html, /class="atl-avatar md"/);
+	assert.match(html, /class="atl-avatar sm"/);
 	assert.match(html, />\?</);
 });
 
@@ -35,7 +35,7 @@ test("AtlAvatar shows a person icon without name or fallback", () => {
 	const html = renderToStaticMarkup(
 		React.createElement(AtlAvatar, { "aria-label": "Guest" }),
 	);
-	assert.match(html, /class="atl-avatar md"/);
+	assert.match(html, /class="atl-avatar sm"/);
 	assert.match(html, /<svg[^>]*class="[^"]*person/);
 });
 
@@ -58,4 +58,12 @@ test("AtlAvatarGroup applies size and collapses extra avatars into +N", () => {
 	assert.match(html, /aria-label="2 more"/);
 	assert.match(html, />\+2</);
 	assert.doesNotMatch(html, /GH|LT/);
+});
+
+test("AtlAvatar is a named image while no picture has loaded", () => {
+	for (const props of [{ name: "Ada Lovelace", src: "/a.png" }, { "aria-label": "Guest" }]) {
+		const html = renderToStaticMarkup(React.createElement(AtlAvatar, props));
+		assert.match(html, /role="img"/);
+		assert.match(html, /aria-label="(Ada Lovelace|Guest)"/);
+	}
 });

@@ -1,0 +1,128 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as UserStories from "./User.stories";
+
+<Meta of={UserStories} />
+
+# User
+
+## Overview
+
+The User (`AtlUser`) shows a person: their avatar, name and, at larger sizes, a caption and counts. The User Menu (`AtlUserMenu`) is the button that opens the account switcher, built on the Radix UI DropdownMenu. Both are in beta.
+
+<Canvas of={UserStories.BasicUsage} />
+
+<Controls of={UserStories.BasicUsage} />
+
+## Examples
+
+### Initials
+
+Without `src`, the avatar shows the initials of `name`.
+
+<Canvas of={UserStories.WithInitials} />
+
+### Sizes
+
+`sm` shows the name only, `md` adds the caption and `lg` adds `stats`.
+
+<Canvas of={UserStories.Sizes} />
+
+### Chip
+
+`variant="chip"` is a small pill for tables and lists. With `href` it links to the profile.
+
+<Canvas of={UserStories.Chip} />
+
+### Account switcher from a chip
+
+`AtlUserMenu` with `variant="chip"` opens from a pill. With only `accounts`, the menu only switches accounts.
+
+<Canvas of={UserStories.ChipWithoutLink} />
+
+### User menu
+
+Add menu items as `children`, account actions in `actions` and small links in `links`.
+
+<Canvas of={UserStories.UserMenu} />
+
+## Technical implementation
+
+### AtlUser props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — | Display name. |
+| `caption` | `ReactNode` | — | Line under the name. Not shown at `sm` or on a chip. |
+| `src` | `string` | — | Avatar image. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Avatar and text size. Ignored on a chip. |
+| `stats` | `AtlUserStat[]` | — | Counts, shown at `lg`. |
+| `variant` | `"plain" \| "chip"` | `"plain"` | Layout. |
+| `icon` | `string` | — | Icon after the name on a chip. |
+| `href` | `string` | — | Makes the component a link. |
+| `target`, `rel` | `string` | — | Passed to the link. |
+
+### AtlUserMenu props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `accounts` | `AtlUserAccount[]` | — | Signed-in accounts. |
+| `currentAccountId` | `string` | first account | Active account. |
+| `variant` | `"avatar" \| "chip"` | `"avatar"` | Trigger. |
+| `size` | `AtlAvatarSize` | `"sm"` | Avatar size on the trigger. |
+| `tooltip` | `string \| false` | caption or name | Trigger tooltip. |
+| `triggerLabel` | `string` | "Name: account menu" | Accessible name of the trigger. |
+| `children` | `ReactNode` | — | Menu options. |
+| `actions` | `ReactNode` | — | Account actions. |
+| `links` | `ReactNode` | — | Small links at the bottom. |
+| `open` | `boolean` | — | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled. |
+| `modal` | `boolean` | `false` | Blocks the page while open. |
+| `align` | `"start" \| "center" \| "end"` | `"end"` | Menu alignment. |
+
+`AtlUserAccount` is `{ id, name, caption?, src? }`. `AtlUserStat` is `{ value, label }`.
+
+### Events
+
+| Event | Type | Description |
+| --- | --- | --- |
+| `onAccountSelect` | `(id: string) => void` | Called with the picked account. |
+| `onOpenChange` | `(open: boolean) => void` | Called when the menu opens or closes. |
+
+## Keyboard navigation
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift + Tab` | Moves focus to and from the menu trigger or a linked chip. A plain user is not focusable. |
+| `Enter` / `Space` | Opens the menu. Picks the focused account or item. |
+| `Arrow down` / `Arrow up` | Moves focus between items. |
+| `Home` / `End` | Moves focus to the first or last item. |
+| `Esc` | Closes the menu and returns focus to the trigger. |
+| `Enter` | On a chip with `href`, follows the link. |
+
+## Accessibility
+
+- The avatar is decorative (`aria-hidden`): the name next to it is what is read. The chip icon is hidden too.
+- The menu trigger is a button named "Name: account menu", with `aria-haspopup` and `aria-expanded`. Translate it with `triggerLabel`.
+- Accounts are `role="menuitemradio"`, so the active one is announced as checked. The check mark is not the only cue.
+- With `href`, the component is a native `<a>`.
+- The arrow turns while the menu is open.
+
+### Known limitations
+
+- The chip trigger and the linked chip are shorter than the 48 × 48 px touch target in the Atlas style guide.
+- The default trigger label is in English.
+- Contrast has not been measured.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Rendering of sizes, stats, chip, link, icon and menu trigger | Automated | Tested | `packages/react/tests/user.test.mjs`, 2026-12-18 |
+| Chip menu opens and the arrow turns | Manual | Tested | 2026-12-18, Storybook in the browser pane, dark theme |
+| Accessibility rules (axe-core 4.14) | Automated | Tested | 2026-12-18, 0 violations in all 6 stories and the open menus, run in the browser with the system theme |
+| Keyboard navigation | Manual | Tested | 2026-12-18, by the maintainer |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Windows High Contrast (`forced-colors`) | Manual | Tested | 2026-12-18, by the maintainer |
+| Zoom at 200% | Manual | Failed | 2026-12-18, by the maintainer: needs adjustments |
+| Left-to-right and right-to-left | Manual | Tested | 2026-12-18, by the maintainer |
+| Light theme | Manual | Not tested | |

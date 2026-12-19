@@ -147,6 +147,7 @@ export default defineConfig({
 								{ label: 'Checkbox', slug: 'components/demos/checkbox' },
 								{ label: 'Field', slug: 'components/demos/field' },
 								{ label: 'Label', slug: 'components/demos/label' },
+								{ label: 'MultiSelect', slug: 'components/demos/multiselect' },
 								{ label: 'Radio', slug: 'components/demos/radio' },
 								{ label: 'Select', slug: 'components/demos/select' },
 								{ label: 'TextArea', slug: 'components/demos/text-area' },

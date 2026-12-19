@@ -3,9 +3,13 @@
 	display: inline-flex;
 	align-items: center;
 
-	/* Each avatar overlaps the next (8 / 16 / 24px). */
+	/* Each avatar overlaps the next (4 / 12 / 16 / 24px). */
+	&.xs > .atl-avatar:not(:last-child) {
+		margin-inline-end: calc(var(--dimension-4) * -1);
+	}
+
 	&.sm > .atl-avatar:not(:last-child) {
-		margin-inline-end: calc(var(--dimension-8) * -1);
+		margin-inline-end: calc(var(--dimension-12) * -1);
 	}
 
 	&.md > .atl-avatar:not(:last-child) {

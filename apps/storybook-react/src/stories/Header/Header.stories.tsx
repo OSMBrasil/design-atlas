@@ -22,6 +22,8 @@ const meta = {
 	tags: ["autodocs", "alpha"],
 	parameters: {
 		layout: "fullscreen",
+		// Tall enough canvas on the docs page so an open dropdown does not add a scrollbar.
+		docs: { story: { inline: true, height: "360px" } },
 	},
 	args: {
 		title: "OpenHistoricMap",
@@ -112,7 +114,7 @@ export const Mobile: Story = {
 				{...args}
 				logo={brandLogo}
 				navigation={
-					<AtlNavigationMenu orientation="vertical" aria-label="Mobile navigation">
+					<AtlNavigationMenu aria-label="Mobile navigation">
 						<AtlNavigationMenuList>
 							<AtlNavigationMenuItem>
 								<AtlNavigationMenuLink href="#home" active>

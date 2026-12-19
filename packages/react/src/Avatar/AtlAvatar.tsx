@@ -1,9 +1,9 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useState } from "react";
 import { Avatar } from "radix-ui";
 import { AtlIcon } from "../Icon";
 import "./AtlAvatar.css";
 
-export type AtlAvatarSize = "sm" | "md" | "lg";
+export type AtlAvatarSize = "xs" | "sm" | "md" | "lg";
 
 /**
  * Props for AtlAvatar.
@@ -24,8 +24,8 @@ export interface AtlAvatarProps
 	 */
 	fallback?: React.ReactNode;
 	/**
-	 * Avatar size: `"sm"` (24px), `"md"` (40px) or `"lg"` (64px).
-	 * @default "md"
+	 * Avatar size: `"xs"` (20px), `"sm"` (32px), `"md"` (40px) or `"lg"` (64px).
+	 * @default "sm"
 	 */
 	size?: AtlAvatarSize;
 	/**
@@ -62,7 +62,7 @@ export const AtlAvatar = forwardRef<HTMLSpanElement, AtlAvatarProps>(
 			src,
 			name,
 			fallback,
-			size = "md",
+			size = "sm",
 			fallbackDelayMs,
 			onLoadingStatusChange,
 			className = "",
@@ -70,6 +70,10 @@ export const AtlAvatar = forwardRef<HTMLSpanElement, AtlAvatarProps>(
 		},
 		ref,
 	) {
+		const [status, setStatus] = useState("idle");
+		const loaded = Boolean(src) && status === "loaded";
+		const label = restProps["aria-label"] ?? name;
+
 		const rootClass = ["atl-avatar", size, className]
 			.filter(Boolean)
 			.join(" ");
@@ -83,21 +87,24 @@ export const AtlAvatar = forwardRef<HTMLSpanElement, AtlAvatarProps>(
 				ref={ref}
 				{...restProps}
 				className={rootClass}
-				role={!src && name ? "img" : restProps.role}
-				aria-label={!src && name ? name : restProps["aria-label"]}
+				role={!loaded && label ? "img" : restProps.role}
+				aria-label={loaded ? undefined : label}
 			>
 				{src ? (
 					<Avatar.Image
 						className="image"
 						src={src}
-						alt={name ?? ""}
-						onLoadingStatusChange={onLoadingStatusChange}
+						alt={label ?? ""}
+						onLoadingStatusChange={(next) => {
+							setStatus(next);
+							onLoadingStatusChange?.(next);
+						}}
 					/>
 				) : null}
 				<Avatar.Fallback
 					className="fallback"
 					delayMs={fallbackDelayMs}
-					aria-hidden={name ? true : undefined}
+					aria-hidden={label ? true : undefined}
 				>
 					{fallbackContent}
 				</Avatar.Fallback>
