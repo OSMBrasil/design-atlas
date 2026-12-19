@@ -8,7 +8,9 @@ import {
 	AtlLabel,
 	AtlTextInput,
 	AtlMessage,
+	defaultMessagesEn,
 	exampleMessagesPtBr,
+	mergeMessages,
 } from "../dist/index.js";
 
 test("AtlLocaleProvider applies lang, dir, and localized component defaults", () => {
@@ -38,4 +40,10 @@ test("AtlLocaleProvider applies lang, dir, and localized component defaults", ()
 	assert.match(html, /\(opcional\)/);
 	assert.match(html, /aria-label="Fechar"/);
 	assert.match(html, /aria-label="Limpar"/);
+});
+
+test("locale catalogs provide the AtlDialog step counter", () => {
+	assert.equal(defaultMessagesEn.dialog.step(2, 3, "License"), "Step 2 of 3: License");
+	assert.equal(exampleMessagesPtBr.dialog.step(2, 3, "Licença"), "Etapa 2 de 3: Licença");
+	assert.equal(mergeMessages({}).dialog.step(1, 2, "Area"), "Step 1 of 2: Area");
 });

@@ -45,7 +45,8 @@
 
 /* Portaled Radix Tooltip Content */
 .atl-tooltip-content {
-	z-index: 1000;
+	/* Above AtlDialog (1001). */
+	z-index: 1100;
 	width: max-content;
 	max-width: var(--dimension-240);
 	padding: var(--spacing-8) var(--spacing-4);
