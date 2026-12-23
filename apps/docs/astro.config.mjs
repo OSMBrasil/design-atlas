@@ -3,10 +3,25 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import react from '@astrojs/react';
 
+const adrs = 'https://github.com/OSMBrasil/design-atlas/blob/develop/docs/adr';
+const adrRedirects = {
+	'/using-atlas/adrs': 'https://github.com/OSMBrasil/design-atlas/tree/develop/docs/adr',
+	'/using-atlas/adrs/01-adr-design-tokens': `${adrs}/001-design-tokens.md`,
+	'/using-atlas/adrs/02-svelte': `${adrs}/002-svelte.md`,
+	'/using-atlas/adrs/03-adr-adoption-of-class-first-approach-in-css': `${adrs}/003-class-first-css.md`,
+	'/using-atlas/adrs/04-demo-tool': `${adrs}/004-demo-tool.md`,
+	'/using-atlas/adrs/05-react': `${adrs}/005-react.md`,
+	'/using-atlas/adrs/06-storybook-per-framework': `${adrs}/006-storybook-per-framework.md`,
+	'/using-atlas/adrs/07-internationalization': `${adrs}/007-internationalization.md`,
+	'/using-atlas/adrs/08-mit-license': `${adrs}/008-mit-license.md`,
+	'/using-atlas/adrs/09-react-first': `${adrs}/009-react-first.md`,
+	'/using-atlas/adrs/10-use-of-llms': `${adrs}/010-use-of-llms.md`,
+};
+
 // https://astro.build/config
 export default defineConfig({
 	// Using Atlas has no index page; send the section root to its first page.
-	redirects: { '/using-atlas': '/using-atlas/accessing-atlas/' },
+	redirects: { '/using-atlas': '/using-atlas/accessing-atlas/', ...adrRedirects },
 	integrations: [
 		react(),
 		starlight({
@@ -30,12 +45,6 @@ export default defineConfig({
 						{ label: 'Designing with Atlas', slug: 'using-atlas/designing' },
 						{ label: 'Developing with Atlas', slug: 'using-atlas/developing' },
 						{ label: 'Guiding principles', slug: 'using-atlas/guiding-principles' },
-						{
-							label: 'Architecture decisions',
-							items: [
-								{ autogenerate: { directory: 'using-atlas/adrs' } },
-							],
-						},
 						{ label: 'Contact', slug: 'using-atlas/contact' },
 					],
 				},
