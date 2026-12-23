@@ -16,6 +16,7 @@ Proposed: a shared, framework-independent package, `@design-atlas/i18n`, used by
 - Applications override only what they need; the rest falls back to English.
 - Each framework has a locale provider for language, text direction and messages.
 - Messages that depend on a number are functions.
+- Atlas does not format dates or numbers.
 
 ### Consequences
 
@@ -40,7 +41,6 @@ Open questions:
 - Which languages come after English and Brazilian Portuguese, and who reviews them?
 - How will the community contribute translations, for example through translatewiki.net?
 - How do we handle complex plural rules, such as in Arabic?
-- Should Atlas or the application format dates and numbers?
 - How will we test right-to-left layouts and screen reader labels?
 
 Original discussion: [#80](https://github.com/OSMBrasil/design-atlas/issues/80).

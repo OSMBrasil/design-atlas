@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by ADR-009
 date: 2025-05-31
 decision-makers:
   - Gustavo Soares
