@@ -53,6 +53,11 @@ export interface AtlUserMenuProps
 	 */
 	size?: AtlAvatarSize;
 	/**
+	 * `"chip"` shows the active account as a pill with its name; `size` is ignored.
+	 * @default "avatar"
+	 */
+	variant?: "avatar" | "chip";
+	/**
 	 * Menu options under the accounts (`AtlMenuItem`, `AtlMenuSub`).
 	 */
 	children?: React.ReactNode;
@@ -107,7 +112,8 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 			onAccountSelect,
 			tooltip,
 			triggerLabel,
-			size = "md",
+			size = "sm",
+			variant = "avatar",
 			children,
 			actions,
 			links,
@@ -165,13 +171,24 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 					onPointerLeave={releaseTooltip}
 					onBlur={releaseTooltip}
 				>
-					<AtlAvatar
-						src={current?.src}
-						name={current?.name}
-						size={size}
-						aria-hidden="true"
-					/>
-					<AtlIcon icon={arrowDropDown} size="20px" className="arrow" />
+					{variant === "chip" ? (
+						<AtlUser
+							variant="chip"
+							name={current?.name ?? ""}
+							src={current?.src}
+							icon="arrow_drop_down"
+						/>
+					) : (
+						<>
+							<AtlAvatar
+								src={current?.src}
+								name={current?.name}
+								size={size}
+								aria-hidden="true"
+							/>
+							<AtlIcon icon={arrowDropDown} size="20px" className="arrow" />
+						</>
+					)}
 				</button>
 			</DropdownMenu.Trigger>
 		);
@@ -179,7 +196,7 @@ export const AtlUserMenu = forwardRef<HTMLButtonElement, AtlUserMenuProps>(
 		return (
 			<div
 				{...rest}
-				className={["atl-user-menu", className].filter(Boolean).join(" ")}
+				className={["atl-user-menu", variant === "chip" && "chip", className].filter(Boolean).join(" ")}
 			>
 				<DropdownMenu.Root
 					modal={modal}

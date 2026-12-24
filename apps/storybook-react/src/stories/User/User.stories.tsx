@@ -14,10 +14,12 @@ import avatarExample from "../Avatar/avatar-example.png";
 const meta = {
 	title: "Components/User",
 	component: AtlUser,
-	tags: ["autodocs", "alpha"],
+	tags: ["!autodocs", "beta"],
 	args: { name: "Rick Astley", caption: "@rick_astley", src: avatarExample, size: "md" },
 	argTypes: {
 		size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+		variant: { control: "inline-radio", options: ["plain", "chip"] },
+		icon: { control: "select" },
 	},
 } satisfies Meta<typeof AtlUser>;
 
@@ -50,11 +52,30 @@ export const Sizes: Story = {
 	),
 };
 
+export const Chip: Story = {
+	args: { variant: "chip", href: "https://www.openstreetmap.org/" },
+};
+
 const accounts = [
 	{ id: "rick", name: "Rick Astley", caption: "@rick_astley", src: avatarExample },
 	{ id: "never", name: "Never Gonna", caption: "@never_gonna", src: avatarExample },
 	{ id: "give", name: "Give you up", caption: "@give-you-up", src: avatarExample },
 ];
+
+export const ChipWithoutLink: Story = {
+	render: () => {
+		const [current, setCurrent] = useState("rick");
+		return (
+			<AtlUserMenu
+				variant="chip"
+				align="start"
+				accounts={accounts}
+				currentAccountId={current}
+				onAccountSelect={setCurrent}
+			/>
+		);
+	},
+};
 
 export const UserMenu: Story = {
 	render: () => {

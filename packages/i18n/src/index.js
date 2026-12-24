@@ -10,6 +10,10 @@ export const defaultMessagesEn = Object.freeze({
 	common: {
 		close: "Close",
 	},
+	dialog: {
+		step: (current, total, name) =>
+			`Step ${current} of ${total}: ${name}`,
+	},
 	alert: {
 		dismiss: "Close",
 		defaultTitle: "Title",
@@ -59,6 +63,10 @@ export const exampleMessagesPtBr = Object.freeze({
 	common: {
 		close: "Fechar",
 	},
+	dialog: {
+		step: (current, total, name) =>
+			`Etapa ${current} de ${total}: ${name}`,
+	},
 	alert: {
 		dismiss: "Fechar",
 		defaultTitle: "Título",
@@ -107,6 +115,7 @@ export const exampleMessagesPtBr = Object.freeze({
 export function mergeMessages(overrides = {}) {
 	return {
 		common: { ...defaultMessagesEn.common, ...(overrides.common || {}) },
+		dialog: { ...defaultMessagesEn.dialog, ...(overrides.dialog || {}) },
 		alert: { ...defaultMessagesEn.alert, ...(overrides.alert || {}) },
 		textInput: {
 			...defaultMessagesEn.textInput,

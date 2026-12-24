@@ -6,13 +6,39 @@
 	width: 100%;
 	max-width: var(--size-416);
 
-	> .trigger {
+	> .control {
+		position: relative;
+
+		/* The clear button sits beside the trigger, not inside it, so no
+		   interactive element is nested in the trigger button. */
+		> :has(.clear) {
+			position: absolute;
+			inset-block-start: 50%;
+			inset-inline-end: calc(var(--spacing-12) + 24px + var(--spacing-8));
+			transform: translateY(-50%);
+		}
+
+		/* Invisible input that carries native required validation. */
+		> .validation {
+			position: absolute;
+			inset-block-end: 0;
+			inset-inline-start: var(--spacing-12);
+			inline-size: 1px;
+			block-size: 1px;
+			padding: 0;
+			border: 0;
+			opacity: 0;
+			pointer-events: none;
+		}
+	}
+
+	> .control > .trigger {
 		display: flex;
 		align-items: center;
 		gap: var(--spacing-8);
 		width: 100%;
 		min-height: var(--size-40);
-		padding: var(--spacing-4) var(--spacing-12);
+		padding: var(--spacing-8) var(--spacing-12);
 		background-color: transparent;
 		border: var(--border-width-1) solid var(--border-color-base);
 		border-radius: var(--border-radius-4);
@@ -38,8 +64,17 @@
 			border-color: var(--border-color-accent);
 		}
 
+		&.clearable {
+			padding-inline-end: calc(var(--spacing-12) + 24px + var(--spacing-8) + 24px + var(--spacing-8));
+		}
+
 		&.error {
 			border-color: var(--border-color-error);
+
+			> .value.placeholder,
+			> .arrow {
+				color: var(--color-error);
+			}
 		}
 
 		&:disabled {
@@ -58,15 +93,15 @@
 			color: inherit;
 		}
 
-		> .values {
-			display: flex;
+		> .value {
 			flex: 1 1 auto;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: var(--spacing-4);
 			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			color: var(--color-base-hover);
 
-			> .placeholder {
+			&.placeholder {
 				color: var(--color-subtle);
 			}
 		}
@@ -84,20 +119,13 @@
 			transform: rotate(180deg);
 		}
 	}
-
-	> .error {
-		margin: 0;
-		font-size: var(--font-size-12);
-		line-height: var(--line-height-label);
-		color: var(--border-color-error);
-	}
 }
 
 /* Portaled Radix Popover Content */
 .atl-multiselect-content {
 	z-index: 1000;
 	width: var(--radix-popover-trigger-width);
-	max-height: var(--dimension-208);
+	max-height: var(--dimension-320);
 	overflow-y: auto;
 	background-color: var(--bgn-surface);
 	border: var(--border-width-04) solid var(--border-color-subtle);
@@ -105,65 +133,25 @@
 	box-shadow: var(--shadow-md);
 	font-family: var(--font-family-sans-serif);
 
-	> .listbox {
+	padding-block: var(--spacing-8);
+
+	> .list {
 		display: flex;
 		flex-direction: column;
-		padding-block: var(--spacing-4);
+		gap: var(--spacing-12);
+		padding-inline: var(--spacing-12);
 
-		> .option {
-			display: flex;
-			align-items: center;
-			gap: var(--spacing-8);
-			width: 100%;
-			box-sizing: border-box;
-			padding: var(--spacing-8) var(--spacing-12);
-			border: none;
-			background: transparent;
-			font-family: inherit;
-			font-size: var(--font-size-16);
-			font-weight: var(--font-weight-regular);
-			line-height: var(--line-height-label);
-			color: var(--color-base);
-			text-align: start;
-			cursor: var(--cursor-pointer);
-			transition: background-color 0.15s ease;
+		> .item {
+			min-height: var(--size-24);
+			justify-content: center;
+		}
 
-			&:hover:not(:disabled) {
-				background-color: var(--bgn-surface-hover);
-			}
-
-			&:focus-visible {
-				outline: 2px solid var(--border-color-focus);
-				outline-offset: -2px;
-			}
-
-			&.select-all {
-				border-block-end: var(--border-width-1) solid var(--border-color-subtle);
-				margin-block-end: var(--spacing-4);
-			}
-
-			&.selected {
-				color: var(--color-accent);
-			}
-
-			&:disabled,
-			&.disabled {
-				color: var(--color-disable);
-				cursor: var(--cursor-not-allowed);
-			}
-
-			> .check {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				width: var(--size-16);
-				height: var(--size-16);
-				flex-shrink: 0;
-			}
-
-			> .text {
-				flex: 1 1 auto;
-			}
+		> .select-all {
+			align-self: stretch;
+			margin-inline: calc(-1 * var(--spacing-12));
+			padding-inline: var(--spacing-12);
+			padding-block-end: var(--spacing-12);
+			border-block-end: var(--border-width-1) solid var(--border-color-subtle);
 		}
 	}
 

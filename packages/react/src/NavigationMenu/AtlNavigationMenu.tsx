@@ -8,7 +8,6 @@ import { AtlIcon } from "../Icon";
 import { AtlMenu, type MenuItem } from "../Menu";
 import "./AtlNavigationMenu.css";
 
-export type NavigationMenuOrientation = "horizontal" | "vertical";
 export type NavigationMenuContentAlign = "start" | "end";
 
 /**
@@ -18,13 +17,7 @@ export interface AtlNavigationMenuProps
 	extends Omit<
 		React.ComponentPropsWithoutRef<typeof NavigationMenu.Root>,
 		"orientation"
-	> {
-	/**
-	 * Layout orientation of the navigation menu bar.
-	 * @default "horizontal"
-	 */
-	orientation?: NavigationMenuOrientation;
-}
+	> {}
 
 /**
  * Navigation menu (`AtlNavigationMenu`), built on `radix-ui` `NavigationMenu`
@@ -34,12 +27,11 @@ export const AtlNavigationMenu = forwardRef<
 	HTMLElement,
 	AtlNavigationMenuProps
 >(function AtlNavigationMenu(
-	{ orientation = "horizontal", className = "", children, ...restProps },
+	{ className = "", children, ...restProps },
 	ref,
 ) {
 	const rootClass = [
 		"atl-navigation-menu",
-		orientation === "vertical" && "vertical",
 		className,
 	]
 		.filter(Boolean)
@@ -48,7 +40,7 @@ export const AtlNavigationMenu = forwardRef<
 	return (
 		<NavigationMenu.Root
 			ref={ref}
-			orientation={orientation}
+			orientation="horizontal"
 			className={rootClass}
 			{...restProps}
 		>

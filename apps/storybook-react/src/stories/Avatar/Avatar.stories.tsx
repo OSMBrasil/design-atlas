@@ -7,14 +7,14 @@ import avatarExample from "./avatar-example.png";
 const meta = {
 	title: "Components/Avatar",
 	component: AtlAvatar,
-	tags: ["autodocs", "alpha"],
+	tags: ["!autodocs", "beta"],
 	args: {
 		name: "Rick Astley",
 		src: avatarExample,
-		size: "md",
+		size: "sm",
 	},
 	argTypes: {
-		size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+		size: { control: "inline-radio", options: ["xs", "sm", "md", "lg"] },
 	},
 } satisfies Meta<typeof AtlAvatar>;
 
@@ -35,16 +35,19 @@ export const Fallback: Story = {
 
 export const Sizes: Story = {
 	render: () => (
-		<div style={{ display: "grid", gridTemplateColumns: "repeat(3, max-content)", alignItems: "center", gap: "24px" }}>
+		<div style={{ display: "grid", gridTemplateColumns: "repeat(4, max-content)", alignItems: "center", gap: "24px" }}>
 			<AtlAvatar size="lg" aria-label="Guest" />
 			<AtlAvatar size="md" aria-label="Guest" />
 			<AtlAvatar size="sm" aria-label="Guest" />
+			<AtlAvatar size="xs" aria-label="Guest" />
 			<AtlAvatar size="lg" name="Gustavo Soares" />
 			<AtlAvatar size="md" name="Gustavo Soares" />
 			<AtlAvatar size="sm" name="Gustavo Soares" />
+			<AtlAvatar size="xs" name="Gustavo Soares" />
 			<AtlAvatar size="lg" name="Rick Astley" src={avatarExample} />
 			<AtlAvatar size="md" name="Rick Astley" src={avatarExample} />
 			<AtlAvatar size="sm" name="Rick Astley" src={avatarExample} />
+			<AtlAvatar size="xs" name="Rick Astley" src={avatarExample} />
 		</div>
 	),
 };
@@ -75,6 +78,7 @@ export const Group: Story = {
 			<AtlAvatarGroup size="lg" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
 			<AtlAvatarGroup size="md" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
 			<AtlAvatarGroup size="sm" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
+			<AtlAvatarGroup size="xs" max={4} aria-label="Contributors">{people}</AtlAvatarGroup>
 		</div>
 	),
 };

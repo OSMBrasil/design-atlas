@@ -14,7 +14,7 @@
 		cursor: var(--cursor-pointer);
 
 		&:hover,
-		&[data-state="open"] {
+		&[aria-expanded="true"] {
 			background-color: var(--bgn-surface-hover);
 		}
 
@@ -27,7 +27,27 @@
 			transition: transform 0.15s ease;
 		}
 
-		&[data-state="open"] > .arrow {
+		&[aria-expanded="true"] > .arrow {
+			transform: rotate(180deg);
+		}
+	}
+
+	&.chip {
+		max-inline-size: 100%;
+	}
+
+	&.chip > .trigger {
+		min-width: 0;
+		max-inline-size: 100%;
+		padding: 0;
+		border-radius: var(--border-radius-16, 16px);
+		font: inherit;
+
+		> .atl-user > .icon {
+			transition: transform 0.15s ease;
+		}
+
+		&[aria-expanded="true"] > .atl-user > .icon {
 			transform: rotate(180deg);
 		}
 	}
@@ -50,7 +70,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-8);
-		/* 40px avatar + 8px padding = 56px row; left edge lines up with the options. */
+		/* 32px avatar + 8px padding = 48px row; left edge lines up with the options. */
 		padding-block: var(--spacing-8);
 		padding-inline: var(--spacing-12) var(--spacing-16);
 		cursor: var(--cursor-pointer);

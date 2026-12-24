@@ -1,0 +1,97 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as AvatarStories from "./Avatar.stories";
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+## Overview
+
+The Avatar (`AtlAvatar`) represents a person or entity with a photo, initials or a person icon. The Avatar Group (`AtlAvatarGroup`) stacks several of them. It is built on the Radix UI Avatar. Both are in beta.
+
+To show the name next to the picture, use [User](?path=/docs/components-user--docs).
+
+<Canvas of={AvatarStories.BasicUsage} />
+
+<Controls of={AvatarStories.BasicUsage} />
+
+## Examples
+
+### Fallback
+
+Without an image, the Avatar shows up to two initials from `name`, or a person icon.
+
+<Canvas of={AvatarStories.Fallback} />
+
+### Sizes
+
+`xs` is 20 px, `sm` 32 px, `md` 40 px and `lg` 64 px.
+
+<Canvas of={AvatarStories.Sizes} />
+
+### With tooltip
+
+<Canvas of={AvatarStories.WithTooltip} />
+
+### Group
+
+`max` limits the avatars shown and collapses the rest into `+N`. The group sets the size of every avatar.
+
+<Canvas of={AvatarStories.Group} />
+
+### Group without a limit
+
+<Canvas of={AvatarStories.GroupWithoutMax} />
+
+## Technical implementation
+
+### AtlAvatar props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | — | Image URL. |
+| `name` | `string` | — | Accessible name, also used for the initials. |
+| `fallback` | `ReactNode` | — | Replaces the initials. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"sm"` | Size. |
+| `fallbackDelayMs` | `number` | — | Delay before the fallback shows. |
+
+### AtlAvatarGroup props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"sm"` | Size of every avatar. |
+| `max` | `number` | — | Avatars shown before `+N`. |
+| `overflowLabel` | `(count: number) => string` | "N more" | Accessible name of `+N`. |
+
+### Events
+
+| Event | Type | Description |
+| --- | --- | --- |
+| `onLoadingStatusChange` | `(status) => void` | Image status: `idle`, `loading`, `loaded` or `error`. |
+
+## Keyboard navigation
+
+The Avatar is not interactive and does not take focus. To open something from it, put it inside a button or a link, or use `AtlUserMenu`.
+
+## Accessibility
+
+- The accessible name is `aria-label`, or `name`. A loaded image carries it as `alt`; otherwise the Avatar is `role="img"` with that name.
+- Without `name`, pass `aria-label`, or `aria-hidden="true"` when the text next to it already says who it is.
+- The group is `role="group"`: give it an `aria-label`.
+
+### Known limitations
+
+- The default `+N` label is in English.
+- An avatar in a tooltip is not focusable, so keyboard users cannot open the tooltip.
+- Contrast has not been measured.
+
+### Testing status
+
+| Test | Type | Status | Evidence |
+| --- | --- | --- | --- |
+| Initials, sizes, person icon and group overflow | Automated | Tested | `packages/react/tests/avatar.test.mjs`, 2026-12-18 |
+| Accessibility rules (axe-core 4.14) | Automated | Tested | 2026-12-18, 0 violations in all 6 stories |
+| Screen reader (NVDA, VoiceOver) | Manual | Not tested | |
+| Windows High Contrast (`forced-colors`) | Manual | Tested | 2026-12-18, by the maintainer |
+| Zoom at 200% | Manual | Not tested | |
+| Left-to-right and right-to-left | Manual | Not tested | |

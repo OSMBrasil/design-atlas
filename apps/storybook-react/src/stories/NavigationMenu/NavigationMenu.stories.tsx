@@ -13,22 +13,15 @@ import { AtlMenuItem, AtlMenuDivider } from "@atlas/Menu";
 const meta = {
 	title: "Components/NavigationMenu",
 	component: AtlNavigationMenu,
-	tags: ["autodocs", "alpha"],
-	args: {
-		orientation: "horizontal",
-	},
-	argTypes: {
-		orientation: {
-			control: "inline-radio",
-			options: ["horizontal", "vertical"],
-		},
-	},
+	tags: ["!autodocs", "alpha"],
 } satisfies Meta<typeof AtlNavigationMenu>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+	// Tall enough canvas on the docs page so an open dropdown does not add a scrollbar.
+	parameters: { docs: { story: { inline: true, height: "320px" } } },
 	render: (args) => (
 		<AtlNavigationMenu {...args} aria-label="Main navigation">
 			<AtlNavigationMenuList>
@@ -65,6 +58,8 @@ export const Default: Story = {
 };
 
 export const EndAlignedDropdown: Story = {
+	// Tall enough canvas on the docs page so an open dropdown does not add a scrollbar.
+	parameters: { docs: { story: { inline: true, height: "320px" } } },
 	render: () => (
 		<div style={{ display: "flex", justifyContent: "flex-end" }}>
 			<AtlNavigationMenu aria-label="Account navigation">
@@ -79,35 +74,6 @@ export const EndAlignedDropdown: Story = {
 							<AtlMenuDivider />
 							<AtlMenuItem icon="logout" danger label="Sign out" />
 						</AtlNavigationMenuContent>
-					</AtlNavigationMenuItem>
-				</AtlNavigationMenuList>
-			</AtlNavigationMenu>
-		</div>
-	),
-};
-
-export const Vertical: Story = {
-	render: () => (
-		<div style={{ width: "220px" }}>
-			<AtlNavigationMenu orientation="vertical" aria-label="Sidebar navigation">
-				<AtlNavigationMenuList>
-					<AtlNavigationMenuItem>
-						<AtlNavigationMenuLink href="#overview" icon="home" active>
-							Overview
-						</AtlNavigationMenuLink>
-					</AtlNavigationMenuItem>
-					<AtlNavigationMenuItem>
-						<AtlNavigationMenuTrigger icon="layers">Layers</AtlNavigationMenuTrigger>
-						<AtlNavigationMenuContent>
-							<AtlMenuItem icon="map" label="Base map" href="#base" />
-							<AtlMenuItem icon="place" label="Points of interest" href="#poi" />
-							<AtlMenuItem icon="route" label="Routes" href="#routes" />
-						</AtlNavigationMenuContent>
-					</AtlNavigationMenuItem>
-					<AtlNavigationMenuItem>
-						<AtlNavigationMenuLink href="#settings" icon="settings">
-							Settings
-						</AtlNavigationMenuLink>
 					</AtlNavigationMenuItem>
 				</AtlNavigationMenuList>
 			</AtlNavigationMenu>

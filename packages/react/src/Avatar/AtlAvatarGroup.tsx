@@ -9,7 +9,7 @@ export interface AtlAvatarGroupProps
 	extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * Size applied to every avatar in the group.
-	 * @default "md"
+	 * @default "sm"
 	 */
 	size?: AtlAvatarSize;
 	/**
@@ -49,7 +49,7 @@ function flattenChildren(children: React.ReactNode): AvatarElement[] {
 export const AtlAvatarGroup = forwardRef<HTMLDivElement, AtlAvatarGroupProps>(
 	function AtlAvatarGroup(
 		{
-			size = "md",
+			size = "sm",
 			max,
 			overflowLabel = (count) => `${count} more`,
 			className = "",

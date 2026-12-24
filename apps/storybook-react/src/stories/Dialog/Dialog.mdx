@@ -1,0 +1,100 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as DialogStories from "./Dialog.stories";
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+## Overview
+
+The Dialog (`AtlDialog`) is a modal window shown in front of the page. Use it to ask the user to confirm a decision or to give information that needs attention before they go on. It is built on the Radix UI Dialog, which traps focus inside the dialog, returns focus to the trigger on close, closes on <kbd>Esc</kbd>, locks page scroll and links the title and description to the `dialog` role. The component is in alpha.
+
+<Canvas of={DialogStories.BasicUsage} />
+
+<Controls of={DialogStories.BasicUsage} />
+
+## Examples
+
+### Destructive action
+
+Set `tone: "danger"` on `primaryAction` when the action deletes or cannot be undone. Say what will happen in the title.
+
+<Canvas of={DialogStories.Destructive} />
+
+### Body content
+
+`children` render below the title. Long content scrolls inside the dialog.
+
+<Canvas of={DialogStories.WithBodyContent} />
+
+### Subtitle
+
+`subtitle` is a secondary line right under the title, above `description`.
+
+<Canvas of={DialogStories.WithSubtitle} />
+
+### Form inputs
+
+Put form controls in the body, each inside an `AtlField`. Disable `primaryAction` until the required fields are filled. For long forms, use steps or a separate page.
+
+<Canvas of={DialogStories.WithFormInputs} />
+
+### Controlled
+
+Pass `open` and `onOpenChange` to control the dialog from state.
+
+<Canvas of={DialogStories.Controlled} />
+
+### Multi-step
+
+Pass `steps` and `step` for a task split in steps: the header shows a counter and progress bars, the dialog gets wider and keeps its height. Use `backAction` to go back, and call `event.preventDefault()` in `primaryAction.onClick` to move on without closing. The content and validation of each step belong to the caller.
+
+<Canvas of={DialogStories.MultiStep} />
+
+### Custom header and footer
+
+`header` replaces the visible header; `title` stays as the accessible name, so hide any copy of it from screen readers. `footer` fills the row where the buttons are.
+
+<Canvas of={DialogStories.CustomHeaderAndFooter} />
+
+## Technical implementation
+
+### Events
+
+| Event | Type | Description |
+| --- | --- | --- |
+| `onOpenChange` | `(open: boolean) => void` | Called when the dialog opens or closes. |
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Title and accessible name. |
+| `hideTitle` | `boolean` | `false` | Hides the title visually only. |
+| `subtitle` | `ReactNode` | — | Secondary line under the title. |
+| `description` | `ReactNode` | — | Text under the title, the accessible description. |
+| `trigger` | `ReactElement` | — | Element that opens the dialog. |
+| `open` | `boolean` | — | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled. |
+| `primaryAction` | `AtlDialogAction` | — | Main action, solid button. Closes the dialog. |
+| `defaultAction` | `AtlDialogAction` | — | Secondary action, ghost button. Closes the dialog. |
+| `header` | `ReactNode` | — | Custom header. |
+| `footer` | `ReactNode` | — | Custom actions row, replaces the buttons. |
+| `backAction` | `AtlDialogAction` | — | Back button at the start. Does not close. |
+| `steps` | `string[]` | — | Step names of a multi-step dialog. |
+| `step` | `number` | `0` | Current step. |
+| `stepText` | `(current, total, name) => string` | "Step 1 of 4: Name" | Step counter text. |
+| `size` | `"md" \| "lg"` | `"md"`, `"lg"` with `steps` | Width. |
+| `fixedHeight` | `boolean` | `true` with `steps` | Same height for any content. |
+| `useCloseButton` | `boolean` | `true` | Shows the close button. |
+| `closeText` | `string` | locale "Close" | Close button label. |
+| `closeOnOverlayClick` | `boolean` | `true` | Closes on a click outside. |
+| `container` | `HTMLElement` | `document.body` | Portal target. |
+
+`AtlDialogAction` is `{ label, onClick?, tone?, disabled? }`.
+
+## Accessibility
+
+- Always give a `title`; use `hideTitle` when a visible title does not fit.
+- Focus moves into the dialog on open and back to the trigger on close.
+- <kbd>Tab</kbd> cycles inside the dialog; <kbd>Esc</kbd> closes it.
