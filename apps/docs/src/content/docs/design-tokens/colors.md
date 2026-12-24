@@ -530,6 +530,12 @@ For documentation on how all colors are applied, visit [Theme](/style-guide/them
             <span class="hex">#7c7c7c</span>
           </div>  
           <div class="color" style=
+            "background: var(--gray-450);
+            color: var(--white);">
+            gray-450
+            <span class="hex">#666666</span>
+          </div>
+          <div class="color" style=
             "background: var(--gray-500);
             color: var(--white);">
             gray-500

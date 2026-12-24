@@ -1,5 +1,6 @@
 ---
-"@design-atlas/tokens": patch
+"@design-atlas/tokens": minor
+"@design-atlas/css": minor
 ---
 
-Fix `--color-subtle` contrast in the token source: `#666666` in light mode and `--gray-300` in dark mode, so the build no longer reverts it to `--gray-400`.
+Add `--gray-450` (`#666666`) and use it for `--color-subtle` in light mode. Dark mode uses `--gray-300`. Subtle text now meets WCAG AA on the base and surface backgrounds.
