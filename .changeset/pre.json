@@ -1,0 +1,14 @@
+{
+  "mode": "pre",
+  "tag": "beta",
+  "initialVersions": {
+    "@design-atlas/docs": "0.0.1",
+    "@design-atlas/storybook-react": "0.0.1",
+    "@design-atlas/css": "0.1.0",
+    "@design-atlas/i18n": "0.1.0",
+    "@design-atlas/ms-icons": "0.1.0",
+    "@design-atlas/react": "0.1.1",
+    "@design-atlas/tokens": "0.1.1"
+  },
+  "changesets": []
+}

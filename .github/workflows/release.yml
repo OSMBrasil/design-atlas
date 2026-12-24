@@ -30,6 +30,9 @@ jobs:
           registry-url: "https://registry.npmjs.org"
           scope: "@design-atlas"
 
+      - name: Check branch, versions and npm tag
+        run: node scripts/release/check.mjs
+
       - name: Update npm
         run: npm install -g npm@latest
 
@@ -57,16 +60,7 @@ jobs:
       - name: Run smoke tests
         run: pnpm run smoke:all
 
-      - name: Version packages
-        if: ${{ github.ref == 'refs/heads/main' }}
-        run: pnpm changeset version
-
-      - name: Build packages again
-        if: ${{ github.ref == 'refs/heads/main' }}
-        run: pnpm -r build
-
       - name: Publish packages
-        if: ${{ github.ref == 'refs/heads/main' }}
         run: pnpm changeset publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
