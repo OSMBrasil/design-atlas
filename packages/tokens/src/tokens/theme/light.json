@@ -375,7 +375,7 @@
         }
       },
       "$type": "color",
-      "$value": "{colors.gray.400}",
+      "$value": "{colors.gray.450}",
       "$description": "- Subtle text/icons that shouldn't be distracting (e.g. subtitles, descriptions)"
     }
   },

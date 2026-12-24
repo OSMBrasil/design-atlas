@@ -386,6 +386,10 @@
         "$type": "color",
         "$value": "#7c7c7c"
       },
+      "450": {
+        "$type": "color",
+        "$value": "#666666"
+      },
       "500": {
         "$type": "color",
         "$value": "#4c4c4c"
