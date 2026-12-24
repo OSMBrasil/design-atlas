@@ -38,5 +38,8 @@ jobs:
       - name: Test React package
         run: pnpm --filter @design-atlas/react test
 
+      - name: Test release check
+        run: pnpm release:test
+
       - name: Smoke test packed packages
         run: pnpm smoke:all
